@@ -3,6 +3,15 @@
   "version": "2.2",
   "base_currency": "SEK",
   "benchmark": "iShares MSCI ACWI UCITS ETF USD (Acc)",
+  "as_of_date": "2026-12-09",
+  "glossary": {
+    "TWR": "Time-weighted return: how the strategy performed, ignoring when you added money (chain of daily returns).",
+    "XIRR": "Money-weighted return (IRR): the annualised return that matches your deposits and the current value.",
+    "drawdown trigger": "Volatility-scaled drop level: how far an ETF must fall from its 52-week high before a tranche buy fires.",
+    "tranche": "A slice of a buy, fired in steps when losses are large \u2014 never the full amount at once.",
+    "overflow": "Extra sleeve in the cheapest-valued small-cap regions when the reserve is full.",
+    "valuation dial": "Invested share (50\u201395%) set by how expensive each region is vs its own history."
+  },
   "adjustable": {
     "params": [
       {

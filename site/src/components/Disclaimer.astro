@@ -1,10 +1,11 @@
 ---
-const shortEn = `Open Portfolio is a fictional, paper-money portfolio for educational purposes only. It is not investment advice, a recommendation, or an offer to buy or sell any financial instrument. Content is produced by an AI agent on behalf of Sebastian Gedda (Stockholm; contact: [AUTHOR EMAIL PLACEHOLDER]). All performance is hypothetical and simulated; past performance is no guide to future results and you can lose money investing.`;
-const shortSv = `Open Portfolio är en fiktiv portfölj med låtsaspengar, enbart i utbildningssyfte. Innehållet är inte investeringsrådgivning, ingen rekommendation och inget erbjudande att köpa eller sälja finansiella instrument. Innehållet produceras av en AI-agent för Sebastian Gedda (Stockholm). Alla resultat är hypotetiska och simulerade; historisk avkastning är ingen garanti för framtida avkastning och du kan förlora pengar på att investera.`;
-const marEn = `Interests (MAR / Finansinspektionen, disclosure version B): The author or closely associated persons may hold positions, including through broad funds, in instruments of the type discussed on this site. These holdings are not published here. Trades on the site are never made in advance of publication, and the author will not trade in a listed instrument in the 24 hours before publishing a new trade in it. There is no sponsorship, no affiliate link and no paid placement.`;
+const banner =
+  "Educational fiction only — not investment advice. Paper money; hypothetical results. AI-generated content on behalf of Sebastian Gedda (contact placeholder).";
+const footerEn =
+  "Interests (MAR / Finansinspektionen, disclosure B): The author or closely associated persons may hold similar instruments. No sponsorship or affiliate links. See full disclaimer.";
+const footerSv =
+  "Fiktiv portfölj, utbildningssyfte. Inte investeringsrådgivning. Hypotetiska resultat.";
 ---
-<div class="disclaimer" role="note">
-  <p><strong>Not financial advice.</strong> {shortEn}</p>
-  <p>{shortSv}</p>
-  <p class="muted">{marEn}</p>
+<div class="disclaimer-bar" role="note">
+  <p>{banner} <a href="/disclaimer">Full disclaimer</a></p>
 </div>

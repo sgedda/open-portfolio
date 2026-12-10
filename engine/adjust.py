@@ -43,12 +43,29 @@ def summary(r):
     return dict(window=r["window"], twr=r["twr"], xirr=r["xirr"], max_drawdown=r["max_drawdown_portfolio"], end_value_sek=r["end_value_sek"],
                 bench_twr=r["bench_twr"], bench_xirr=r["bench_xirr"], bench_max_drawdown=r["max_drawdown_benchmark"], bench_end_value_sek=r["bench_end_value_sek"])
 
-def whatif(cfg, values):
+def _resolve_end_date(env, as_of_date):
+    """Pin hindsight window end to a ledger snapshot date (reproducible builds)."""
+    if not as_of_date:
+        return max(env.P["BENCH"])
+    dates = sorted(env.P["BENCH"])
+    if as_of_date in env.P["BENCH"]:
+        return as_of_date
+    import bisect
+
+    j = bisect.bisect_right(dates, as_of_date) - 1
+    if j < 0:
+        raise SystemExit(f"as-of date {as_of_date} before available price history")
+    return dates[j]
+
+
+def whatif(cfg, values, as_of_date=None):
     os.environ["OP_PORTFOLIO"] = cfg["_dir"]; os.environ["OP_DATA_DIR"] = cfg["_data"]
     import engine as E
     vals = validate(cfg, values)
     ids = sorted({x["id"] for x in E.V3["inst"]} | {o["id"] for o in E.V3["overflow"]} | {"BENCH", "XEON"})
-    env = E.Env(ids); last = max(env.P["BENCH"]); start = str(dt.date.fromisoformat(last) - dt.timedelta(days=365))
+    env = E.Env(ids)
+    last = _resolve_end_date(env, as_of_date)
+    start = str(dt.date.fromisoformat(last) - dt.timedelta(days=365))
     kw = dict(park_contributions=True, rebal_full=True)          # v2.1 rules
     off, _, _ = E.run(E.V3, env, start, last, contrib=cfg["contributions"]["monthly_amount"], **kw)
     off_day, _, _ = E.run(E.V3, env, last, last, **kw)
@@ -61,7 +78,9 @@ def whatif(cfg, values):
         weights = {u["id"]: round(u["weight"], 2) for u in c["universe"] if u["role"] != "overflow"}
     finally:
         E.CFG, E.DB, E.fc.MIN_INV = saved["CFG"], saved["DB"], saved["MIN"]
-    out = dict(label="WHAT-IF / HINDSIGHT on real past prices - NOT a track record; does not change the official portfolio or ledger.",
+    out = dict(
+               as_of_date=last,
+               label="WHAT-IF / HINDSIGHT on real past prices - NOT a track record; does not change the official portfolio or ledger.",
                adjustments=vals, bounds=bounds(cfg),
                official=dict(hindsight=summary(off), dayone_weights=off_day.get("final_weights")),
                adjusted=dict(hindsight=summary(adj), dayone_weights=adj_day.get("final_weights"), strategy_weights=weights))

@@ -5,16 +5,18 @@ const meta = loadJson<any>("meta.json");
 const params = meta.adjustable?.params || [];
 ---
 <Layout title="Adjust (what-if)">
-  <h2>Adjust panel</h2>
-  <p class="muted">
-    Client-side only. Values live in your browser (localStorage) and can be shared via URL parameters. This never changes the official ledger.
+  <h1>Adjust (what-if)</h1>
+  <p class="lead">
+    Slide the rules in your browser only — the official ledger never changes. Hindsight numbers are pinned to the ledger snapshot date shown below.
   </p>
-  <h3 id="official-heading">Official portfolio</h3>
+  <div class="card">
+  <p id="as-of" class="muted"></p>
   <div id="sliders"></div>
   <p>
-    <button type="button" id="reset">Reset to official</button>
-    <button type="button" id="copy">Copy share link</button>
+    <button type="button" class="btn" id="reset">Reset to official</button>
+    <button type="button" class="btn" id="copy">Copy share link</button>
   </p>
+  </div>
   <div class="two-col">
     <div>
       <h4>Official (default)</h4>
@@ -130,6 +132,8 @@ const params = meta.adjustable?.params || [];
     fromStore();
     loadGrid().then((grid) => {
       window.__grid = grid;
+      const el = document.getElementById("as-of");
+      if (el && grid.as_of_date) el.textContent = "Hindsight window end date (from ledger): " + grid.as_of_date;
       buildSliders();
       renderOfficial(grid);
       renderWhatIf(grid);

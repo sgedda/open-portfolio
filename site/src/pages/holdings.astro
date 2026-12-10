@@ -1,0 +1,34 @@
+---
+import Layout from "../components/Layout.astro";
+import { loadJson } from "../lib/md";
+import { loadInstruments, getInstrument } from "../lib/instruments";
+import InstrumentDisplay from "../components/InstrumentDisplay.astro";
+
+const snap = loadJson<any>("snapshot.json");
+const meta = loadJson<any>("meta.json");
+const instruments = loadInstruments();
+const positions = (snap.positions || []).sort((a: any, b: any) => Number(b.weight_pct) - Number(a.weight_pct));
+const total = snap.total || {};
+---
+
+<Layout title="Holdings">
+  <h1>Holdings</h1>
+  <p class="lead">
+    Snapshot <strong>{total.snapshot_date}</strong>. Every line shows the fund name, what it invests in, and its role — not just a ticker.
+  </p>
+  <div class="card-grid">
+    {positions.map((p: any) => {
+      const inst = getInstrument(p.instrument_id, instruments);
+      return (
+        <article class="card">
+          <InstrumentDisplay id={p.instrument_id} inst={inst} showDetails={true} />
+          <hr style="border:none;border-top:1px solid var(--border);margin:0.75rem 0" />
+          <p class="muted" style="margin:0">
+            <strong>{p.weight_pct}%</strong> of portfolio · {p.value_base} {meta.base_currency}
+            {p.target_weight_pct && <> · target {p.target_weight_pct}%</>}
+          </p>
+        </article>
+      );
+    })}
+  </div>
+</Layout>

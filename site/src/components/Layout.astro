@@ -1,44 +1,32 @@
 ---
 import "../styles/global.css";
 import Disclaimer from "./Disclaimer.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+
 interface Props {
   title: string;
 }
 const { title } = Astro.props;
-const nav = [
-  { href: "/", label: "Home" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/trades", label: "Trades" },
-  { href: "/adjust", label: "Adjust" },
-  { href: "/rulebook", label: "Rulebook" },
-  { href: "/crash-playbook", label: "Crash playbook" },
-  { href: "/changelog", label: "Changelog" },
-  { href: "/theses", label: "Theses" },
-  { href: "/disclaimer", label: "Disclaimer" },
-];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>{title} · Open Portfolio</title>
   </head>
   <body>
+    <Disclaimer />
+    <SiteHeader />
     <div class="wrap">
-      <header>
-        <h1>Open Portfolio</h1>
-        <p class="muted">Fictional educational paper-money portfolio · rulebook v2.2</p>
-        <Disclaimer />
-        <nav>
-          {nav.map((n) => (
-            <a href={n.href}>{n.label}</a>
-          ))}
-        </nav>
-      </header>
       <main>
         <slot />
       </main>
+    </div>
+    <div class="wrap wrap--footer">
+      <SiteFooter />
     </div>
   </body>
 </html>

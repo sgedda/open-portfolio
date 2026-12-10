@@ -1,0 +1,38 @@
+---
+import type { InstrumentMeta } from "../lib/instruments";
+
+interface Props {
+  id: string;
+  inst?: InstrumentMeta;
+  compact?: boolean;
+  showDetails?: boolean;
+}
+
+const { id, inst, compact = false, showDetails = false } = Astro.props;
+const name = inst?.name || id;
+const ticker = inst?.ticker || "—";
+const role = inst?.role_label || inst?.role || "";
+const theme = inst?.theme || "";
+const holds = inst?.holds_plain_en || "";
+const issuer = inst?.issuer || "";
+---
+
+<div class={`instrument ${compact ? "instrument--compact" : ""}`}>
+  <div class="instrument__title">{name}</div>
+  <div class="instrument__meta">
+  <span class="pill">{role}</span>
+  {theme && <span class="pill pill--muted">{theme}</span>}
+  </div>
+  {!compact && holds && <p class="instrument__holds">{holds}</p>}
+  <div class="instrument__tickers">
+    <span class="mono">Ticker {ticker}</span>
+    <span class="mono">· ID {id}</span>
+  </div>
+  {showDetails && inst && (
+    <dl class="instrument__details">
+      <div><dt>ISIN</dt><dd class="mono">{inst.isin || "—"}</dd></div>
+      <div><dt>Issuer</dt><dd>{issuer || "—"}</dd></div>
+      <div><dt>Exchange</dt><dd>{inst.exchange || "—"} · {inst.currency || ""}</dd></div>
+    </dl>
+  )}
+</div>

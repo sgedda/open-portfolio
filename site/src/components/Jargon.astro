@@ -1,0 +1,15 @@
+---
+interface Props {
+  term: string;
+  glossary?: Record<string, string>;
+}
+const { term, glossary = {} } = Astro.props;
+const tip = glossary[term] ?? "";
+---
+{tip ? (
+  <abbr class="jargon" title={tip}>
+    {term}
+  </abbr>
+) : (
+  <span>{term}</span>
+)}
