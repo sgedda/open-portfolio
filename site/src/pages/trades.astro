@@ -1,0 +1,30 @@
+---
+import Layout from "../components/Layout.astro";
+import { loadJson } from "../lib/md";
+const trades = loadJson<any[]>("trades.json");
+---
+<Layout title="Trades">
+  <h2>Every trade (append-only ledger)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Instrument</th><th>Side</th><th>Qty</th><th>Price</th><th>SEK</th><th>Rule</th><th>Source / fetched</th><th>Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      {(trades || []).map((t: any) => (
+        <tr>
+          <td>{t.trade_id}</td>
+          <td>{t.instrument_id}</td>
+          <td>{t.side}</td>
+          <td>{t.quantity}</td>
+          <td>{t.price} {t.currency}</td>
+          <td>{t.gross_value_base}</td>
+          <td>{t.rule_id}</td>
+          <td>{t.price_source} · {t.price_fetch_time}</td>
+          <td>{t.note}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Layout>

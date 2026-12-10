@@ -1,0 +1,60 @@
+---
+import Layout from "../components/Layout.astro";
+import { loadJson } from "../lib/md";
+const snap = loadJson<any>("snapshot.json");
+const meta = loadJson<any>("meta.json");
+const total = snap.total || {};
+const bench = snap.benchmark || {};
+const positions = (snap.positions || []).sort((a: any, b: any) => Number(b.weight_pct) - Number(a.weight_pct));
+---
+<Layout title="Home">
+  <h2>Current allocation</h2>
+  {positions.length === 0 ? (
+    <p>Ledger not launched yet.</p>
+  ) : (
+    <>
+      <p>
+        Snapshot date: <strong>{total.snapshot_date}</strong>. Portfolio NAV <strong>{total.value_base} {meta.base_currency}</strong>;
+        benchmark <strong>{bench.value_base} {meta.base_currency}</strong>. TWR since inception: portfolio <strong>{total.twr_cumulative_pct}%</strong>,
+        benchmark <strong>{bench.twr_cumulative_pct}%</strong> (excess {total.excess_return_pp} pp). Invested share {total.invested_share_pct}%.
+      </p>
+      <h3>Allocation chart</h3>
+      <svg viewBox="0 0 400 200" width="100%" style="max-width:640px;background:#fff;border:1px solid #ddd">
+        {
+          (() => {
+            let x = 0;
+            const colors = ["#0b5fff", "#2a9d8f", "#e9c46a", "#f4a261", "#e76f51", "#9b5de5", "#06d6a0"];
+            return positions.map((p: any, i: number) => {
+              const w = Math.max(2, Number(p.weight_pct) * 4);
+              const rect = (
+                <g>
+                  <rect x={x} y={20} width={w} height={140} fill={colors[i % colors.length]} />
+                  <text x={x + 2} y={175} font-size="9" transform={`rotate(65 ${x + 2} 175)`}>
+                    {p.instrument_id}
+                  </text>
+                </g>
+              );
+              x += w;
+              return rect;
+            });
+          })()
+        }
+      </svg>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Weight %</th><th>Value (SEK)</th><th>Target %</th></tr>
+        </thead>
+        <tbody>
+          {positions.map((p: any) => (
+            <tr>
+              <td>{p.instrument_id}</td>
+              <td>{p.weight_pct}</td>
+              <td>{p.value_base}</td>
+              <td>{p.target_weight_pct}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+</Layout>

@@ -1,0 +1,9 @@
+---
+import Layout from "../components/Layout.astro";
+import fs from "node:fs";
+import path from "node:path";
+const md = fs.readFileSync(path.join(import.meta.dirname, "../../../portfolios/open-portfolio/ledger/changelog.md"), "utf8");
+---
+<Layout title="Changelog">
+  <pre style="white-space: pre-wrap; font-family: inherit; font-size: 0.88rem">{md}</pre>
+</Layout>

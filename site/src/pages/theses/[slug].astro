@@ -1,0 +1,22 @@
+---
+import Layout from "../../components/Layout.astro";
+import { readPortfolioMd } from "../../lib/md";
+export function getStaticPaths() {
+  const names = [
+    "ai-infrastructure",
+    "bitcoin",
+    "emerging-growth-india",
+    "energy-transition-materials",
+    "gold",
+    "longevity-healthcare",
+    "value-regions-overflow",
+  ];
+  return names.map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const md = readPortfolioMd(`theses/${slug}.md`);
+---
+<Layout title={slug}>
+  <p><a href="/theses">← All theses</a></p>
+  <pre style="white-space: pre-wrap; font-family: inherit; font-size: 0.9rem">{md}</pre>
+</Layout>

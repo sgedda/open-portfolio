@@ -1,0 +1,12 @@
+---
+import Layout from "../../components/Layout.astro";
+import { loadJson } from "../../lib/md";
+const theses = loadJson<any[]>("theses.json");
+---
+<Layout title="Theses">
+  <ul>
+    {(theses || []).map((t) => (
+      <li><a href={`/theses/${t.slug}`}>{t.title}</a></li>
+    ))}
+  </ul>
+</Layout>
