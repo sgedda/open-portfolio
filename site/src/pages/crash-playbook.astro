@@ -1,8 +1,12 @@
 ---
 import Layout from "../components/Layout.astro";
 import { readPortfolioMd } from "../lib/md";
-const md = readPortfolioMd("crash-playbook.md");
+import { renderMarkdown } from "../lib/markdown";
+import MarkdownArticle from "../components/MarkdownArticle.astro";
+
+const html = renderMarkdown(readPortfolioMd("crash-playbook.md"));
 ---
 <Layout title="Crash playbook">
-  <pre style="white-space: pre-wrap; font-family: inherit; font-size: 0.88rem">{md}</pre>
+  <h1>Crash playbook</h1>
+  <MarkdownArticle html={html} />
 </Layout>

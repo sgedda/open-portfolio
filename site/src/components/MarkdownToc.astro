@@ -1,0 +1,23 @@
+---
+import type { TocItem } from "../lib/markdown";
+
+interface Props {
+  items: TocItem[];
+  label?: string;
+}
+const { items, label = "On this page" } = Astro.props;
+---
+{items.length > 0 && (
+  <nav class="markdown-toc card" aria-label={label}>
+    <strong>{label}</strong>
+    <ol>
+      {items.map((item) => (
+        <li>
+          <a href={`#${item.id}`}>
+            {item.num}. {item.title}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

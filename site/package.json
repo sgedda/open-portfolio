@@ -5,9 +5,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "verify-markdown": "tsx scripts/verify-markdown.ts"
   },
   "dependencies": {
-    "astro": "^5.1.0"
+    "astro": "^5.1.0",
+    "github-slugger": "^2.0.0",
+    "marked": "^15.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
   }
 }

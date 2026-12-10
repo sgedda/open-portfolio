@@ -29,5 +29,7 @@ jobs:
       - run: python engine/build_site_data.py --portfolio open-portfolio
         env:
           OP_SKIP_FETCH: "1"
+      - run: npm run verify-markdown
+        working-directory: site
       - run: npm run build
         working-directory: site

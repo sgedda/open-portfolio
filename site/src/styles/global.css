@@ -361,3 +361,118 @@ tr:last-child td {
 .teaser {
   margin-top: 1.5rem;
 }
+
+.markdown-body {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow);
+  max-width: 72ch;
+}
+
+.markdown-body h1 {
+  font-size: 1.65rem;
+  margin-top: 0;
+}
+
+.markdown-body h2 {
+  font-size: 1.28rem;
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.markdown-body h2 .heading-anchor,
+.markdown-body h3 .heading-anchor {
+  opacity: 0.35;
+  margin-right: 0.35rem;
+  text-decoration: none;
+  user-select: none;
+}
+
+.markdown-body blockquote {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: #f8fafc;
+  color: #334155;
+}
+
+.markdown-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.markdown-body pre {
+  overflow-x: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.35rem;
+}
+
+.markdown-body li {
+  margin: 0.35rem 0;
+}
+
+.markdown-table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.markdown-body table {
+  width: 100%;
+  margin: 0;
+  border: none;
+  font-size: 0.86rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+  white-space: nowrap;
+  min-width: 4rem;
+}
+
+.markdown-toc {
+  margin: 1rem 0 1.25rem;
+  max-width: 72ch;
+}
+
+.markdown-toc ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.drafting-notes {
+  margin-top: 1.5rem;
+  max-width: 72ch;
+}
+
+.drafting-notes summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+
+.drafting-notes .markdown-body {
+  margin-top: 0.75rem;
+  box-shadow: none;
+}

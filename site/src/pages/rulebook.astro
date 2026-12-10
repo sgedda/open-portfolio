@@ -1,8 +1,25 @@
 ---
 import Layout from "../components/Layout.astro";
 import { readPortfolioMd } from "../lib/md";
-const md = readPortfolioMd("rulebook.md");
+import { extractRulebookDraftingNote, extractNumberedToc, renderMarkdown } from "../lib/markdown";
+import MarkdownArticle from "../components/MarkdownArticle.astro";
+import MarkdownToc from "../components/MarkdownToc.astro";
+
+const raw = readPortfolioMd("rulebook.md");
+const { body, drafting } = extractRulebookDraftingNote(raw);
+const toc = extractNumberedToc(body);
+const bodyHtml = renderMarkdown(body.replace(/^# [^\n]+\n+/, ""));
+const draftingHtml = drafting ? renderMarkdown(drafting) : "";
 ---
+
 <Layout title="Rulebook">
-  <pre style="white-space: pre-wrap; font-family: inherit; font-size: 0.88rem">{md}</pre>
+  <p class="lead">Public rules for the fictional paper-money portfolio (v2.2). Same text as the repository; formatted for reading.</p>
+  <MarkdownToc items={toc} />
+  <MarkdownArticle html={bodyHtml} />
+  {draftingHtml && (
+    <details class="drafting-notes card">
+      <summary>Version history notes (pre-launch, collapsible)</summary>
+      <MarkdownArticle html={draftingHtml} />
+    </details>
+  )}
 </Layout>
