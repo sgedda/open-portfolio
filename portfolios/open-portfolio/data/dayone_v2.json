@@ -1,0 +1,803 @@
+{
+ "v1": {
+  "result": {
+   "design": "a) previous version (v1)",
+   "window": [
+    "2026-12-08",
+    "2026-12-08"
+   ],
+   "n_days": 1,
+   "contributions_made": 0,
+   "total_contributed_sek": 1000000.0,
+   "end_value_sek": 999469,
+   "bench_end_value_sek": 999000,
+   "twr": -0.0005306661149978575,
+   "bench_twr": -0.0010000000000000009,
+   "xirr": -0.99,
+   "bench_xirr": -0.99,
+   "max_drawdown_portfolio": -0.0005306661149978575,
+   "max_drawdown_benchmark": -0.0010000000000000009,
+   "risk_asset_share_end": 0.5304169231709387,
+   "final_weights": {
+    "IWDA": {
+     "sek": 113523,
+     "pct": 11.36
+    },
+    "CNDX": {
+     "sek": 56761,
+     "pct": 5.68
+    },
+    "EIMI": {
+     "sek": 45409,
+     "pct": 4.54
+    },
+    "VVSM": {
+     "sek": 78326,
+     "pct": 7.84
+    },
+    "COPX": {
+     "sek": 32636,
+     "pct": 3.27
+    },
+    "REMX": {
+     "sek": 26108,
+     "pct": 2.61
+    },
+    "HEAL": {
+     "sek": 39733,
+     "pct": 3.98
+    },
+    "BTCW": {
+     "sek": 52217,
+     "pct": 5.22
+    },
+    "SGLD": {
+     "sek": 45690,
+     "pct": 4.57
+    },
+    "NDIA": {
+     "sek": 39733,
+     "pct": 3.98
+    },
+    "XEON": {
+     "sek": 469334,
+     "pct": 46.96
+    }
+   },
+   "n_trades": 15,
+   "targets_last": {
+    "IWDA": 0.1136,
+    "CNDX": 0.0568,
+    "EIMI": 0.0455,
+    "VVSM": 0.0682,
+    "COPX": 0.0284,
+    "REMX": 0.0227,
+    "HEAL": 0.0398,
+    "BTCW": 0.0455,
+    "SGLD": 0.0398,
+    "NDIA": 0.0398
+   },
+   "xeon_target": 0.5,
+   "I_applied": 0.5,
+   "triggers": {
+    "IWDA": 0.0931,
+    "CNDX": 0.1573,
+    "EIMI": 0.184,
+    "VVSM": 0.3,
+    "COPX": 0.3,
+    "REMX": 0.3,
+    "HEAL": 0.1289,
+    "BTCW": 0.3,
+    "SGLD": 0.1983,
+    "NDIA": 0.1264
+   },
+   "trend_variant": "B",
+   "pending_trend_tranches": [
+    {
+     "id": "REMX",
+     "level": "T2"
+    },
+    {
+     "id": "BTCW",
+     "level": "T2"
+    }
+   ],
+   "pending_trend_fear": {}
+  },
+  "trades": [
+   [
+    "2026-12-08",
+    "BUY",
+    "IWDA",
+    113636,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "CNDX",
+    56818,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "EIMI",
+    45455,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VVSM",
+    68182,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "COPX",
+    28409,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "REMX",
+    22727,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "HEAL",
+    39773,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "BTCW",
+    45455,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "SGLD",
+    39773,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "NDIA",
+    39773,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VVSM",
+    10222,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "COPX",
+    4259,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "REMX",
+    3407,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "BTCW",
+    6815,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "SGLD",
+    5963,
+    "T1"
+   ]
+  ]
+ },
+ "v2": {
+  "result": {
+   "design": "b) v2 without edge additions",
+   "window": [
+    "2026-12-08",
+    "2026-12-08"
+   ],
+   "n_days": 1,
+   "contributions_made": 0,
+   "total_contributed_sek": 1000000.0,
+   "end_value_sek": 999200,
+   "bench_end_value_sek": 999000,
+   "twr": -0.0008001295443351708,
+   "bench_twr": -0.0010000000000000009,
+   "xirr": -0.99,
+   "bench_xirr": -0.99,
+   "max_drawdown_portfolio": -0.0008001295443351708,
+   "max_drawdown_benchmark": -0.0010000000000000009,
+   "risk_asset_share_end": 0.7999694940173656,
+   "final_weights": {
+    "CSPX": {
+     "sek": 69930,
+     "pct": 7.0
+    },
+    "CNDX": {
+     "sek": 29970,
+     "pct": 3.0
+    },
+    "EUNK": {
+     "sek": 34965,
+     "pct": 3.5
+    },
+    "IJPA": {
+     "sek": 41958,
+     "pct": 4.2
+    },
+    "EIMI": {
+     "sek": 29970,
+     "pct": 3.0
+    },
+    "COPX": {
+     "sek": 34463,
+     "pct": 3.45
+    },
+    "HEAL": {
+     "sek": 29970,
+     "pct": 3.0
+    },
+    "NDIA": {
+     "sek": 24975,
+     "pct": 2.5
+    },
+    "BTCW": {
+     "sek": 91901,
+     "pct": 9.2
+    },
+    "SGLD": {
+     "sek": 114876,
+     "pct": 11.5
+    },
+    "VVSM": {
+     "sek": 86157,
+     "pct": 8.62
+    },
+    "GRID": {
+     "sek": 34965,
+     "pct": 3.5
+    },
+    "VPN": {
+     "sek": 22975,
+     "pct": 2.3
+    },
+    "ZPRV": {
+     "sek": 65340,
+     "pct": 6.54
+    },
+    "AVWS": {
+     "sek": 43458,
+     "pct": 4.35
+    },
+    "ZPRX": {
+     "sek": 43458,
+     "pct": 4.35
+    },
+    "XEON": {
+     "sek": 199870,
+     "pct": 20.0
+    }
+   },
+   "n_trades": 21,
+   "targets_last": {
+    "CSPX": 0.07,
+    "CNDX": 0.03,
+    "EUNK": 0.035,
+    "IJPA": 0.042,
+    "EIMI": 0.03,
+    "COPX": 0.03,
+    "HEAL": 0.03,
+    "NDIA": 0.025,
+    "BTCW": 0.08,
+    "SGLD": 0.1,
+    "VVSM": 0.075,
+    "GRID": 0.035,
+    "VPN": 0.02,
+    "ZPRV": 0.085,
+    "AVWS": 0.0565,
+    "ZPRX": 0.0565
+   },
+   "xeon_target": 0.2,
+   "I_applied": 0.602,
+   "triggers": {
+    "CSPX": 0.0981,
+    "CNDX": 0.1573,
+    "EUNK": 0.0991,
+    "IJPA": 0.15,
+    "EIMI": 0.184,
+    "COPX": 0.3,
+    "HEAL": 0.1289,
+    "NDIA": 0.1264,
+    "BTCW": 0.3,
+    "SGLD": 0.1983,
+    "VVSM": 0.3,
+    "GRID": 0.1933,
+    "VPN": 0.1924
+   },
+   "trend_variant": "B",
+   "pending_trend_tranches": [
+    {
+     "id": "BTCW",
+     "level": "T2"
+    }
+   ],
+   "pending_trend_fear": {}
+  },
+  "trades": [
+   [
+    "2026-12-08",
+    "BUY",
+    "CSPX",
+    70000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "CNDX",
+    30000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "EUNK",
+    35000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "IJPA",
+    42000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "EIMI",
+    30000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "COPX",
+    30000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "HEAL",
+    30000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "NDIA",
+    25000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "BTCW",
+    80000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "SGLD",
+    100000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VVSM",
+    75000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "GRID",
+    35000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VPN",
+    20000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "COPX",
+    4497,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "BTCW",
+    11993,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "SGLD",
+    14991,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VVSM",
+    11243,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VPN",
+    2998,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "ZPRV",
+    65405,
+    "overflow"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "AVWS",
+    43501,
+    "overflow"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "ZPRX",
+    43501,
+    "overflow"
+   ]
+  ]
+ },
+ "v3": {
+  "result": {
+   "design": "b) new version v2.1 (config)",
+   "window": [
+    "2026-12-08",
+    "2026-12-08"
+   ],
+   "n_days": 1,
+   "contributions_made": 0,
+   "total_contributed_sek": 1000000.0,
+   "end_value_sek": 999200,
+   "bench_end_value_sek": 999000,
+   "twr": -0.0008001296942352631,
+   "bench_twr": -0.0010000000000000009,
+   "xirr": -0.99,
+   "bench_xirr": -0.99,
+   "max_drawdown_portfolio": -0.0008001296942352631,
+   "max_drawdown_benchmark": -0.0010000000000000009,
+   "risk_asset_share_end": 0.7999696440075361,
+   "final_weights": {
+    "CSPX": {
+     "sek": 69930,
+     "pct": 7.0
+    },
+    "CNDX": {
+     "sek": 29970,
+     "pct": 3.0
+    },
+    "EUNK": {
+     "sek": 34965,
+     "pct": 3.5
+    },
+    "IJPA": {
+     "sek": 41958,
+     "pct": 4.2
+    },
+    "EIMI": {
+     "sek": 29970,
+     "pct": 3.0
+    },
+    "VVSM": {
+     "sek": 74669,
+     "pct": 7.47
+    },
+    "GRID": {
+     "sek": 29970,
+     "pct": 3.0
+    },
+    "VPN": {
+     "sek": 17231,
+     "pct": 1.72
+    },
+    "NUKL": {
+     "sek": 22975,
+     "pct": 2.3
+    },
+    "COPX": {
+     "sek": 34463,
+     "pct": 3.45
+    },
+    "HEAL": {
+     "sek": 29970,
+     "pct": 3.0
+    },
+    "NDIA": {
+     "sek": 24975,
+     "pct": 2.5
+    },
+    "BTCW": {
+     "sek": 91901,
+     "pct": 9.2
+    },
+    "SGLD": {
+     "sek": 114876,
+     "pct": 11.5
+    },
+    "ZPRV": {
+     "sek": 65019,
+     "pct": 6.51
+    },
+    "AVWS": {
+     "sek": 43244,
+     "pct": 4.33
+    },
+    "ZPRX": {
+     "sek": 43244,
+     "pct": 4.33
+    },
+    "XEON": {
+     "sek": 199870,
+     "pct": 20.0
+    }
+   },
+   "n_trades": 23,
+   "targets_last": {
+    "CSPX": 0.07,
+    "CNDX": 0.03,
+    "EUNK": 0.035,
+    "IJPA": 0.042,
+    "EIMI": 0.03,
+    "VVSM": 0.065,
+    "GRID": 0.03,
+    "VPN": 0.015,
+    "NUKL": 0.02,
+    "COPX": 0.03,
+    "HEAL": 0.03,
+    "NDIA": 0.025,
+    "BTCW": 0.08,
+    "SGLD": 0.1,
+    "ZPRV": 0.085,
+    "AVWS": 0.0565,
+    "ZPRX": 0.0565
+   },
+   "xeon_target": 0.2,
+   "I_applied": 0.602,
+   "triggers": {
+    "CSPX": 0.0981,
+    "CNDX": 0.1573,
+    "EUNK": 0.0991,
+    "IJPA": 0.15,
+    "EIMI": 0.184,
+    "VVSM": 0.3,
+    "GRID": 0.1933,
+    "VPN": 0.1924,
+    "NUKL": 0.298,
+    "COPX": 0.3,
+    "HEAL": 0.1289,
+    "NDIA": 0.1264,
+    "BTCW": 0.3,
+    "SGLD": 0.1983
+   },
+   "trend_variant": "B",
+   "pending_trend_tranches": [
+    {
+     "id": "BTCW",
+     "level": "T2"
+    }
+   ],
+   "pending_trend_fear": {}
+  },
+  "trades": [
+   [
+    "2026-12-08",
+    "BUY",
+    "CSPX",
+    70000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "CNDX",
+    30000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "EUNK",
+    35000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "IJPA",
+    42000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "EIMI",
+    30000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VVSM",
+    65000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "GRID",
+    30000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VPN",
+    15000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "NUKL",
+    20000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "COPX",
+    30000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "HEAL",
+    30000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "NDIA",
+    25000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "BTCW",
+    80000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "SGLD",
+    100000,
+    "dial/contribution"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VVSM",
+    9744,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "VPN",
+    2249,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "NUKL",
+    2998,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "COPX",
+    4497,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "BTCW",
+    11993,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "SGLD",
+    14990,
+    "T1"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "ZPRV",
+    65084,
+    "overflow"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "AVWS",
+    43287,
+    "overflow"
+   ],
+   [
+    "2026-12-08",
+    "BUY",
+    "ZPRX",
+    43287,
+    "overflow"
+   ]
+  ]
+ }
+}

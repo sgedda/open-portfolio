@@ -1,0 +1,20 @@
+role,theme,id,name,isin,ticker,exchange,currency,ter_pct,target_weight_pct,cap_pct,yahoo_symbol,valuation_group,source_of_master_data
+core,Core: US large cap,CSPX,iShares Core S&P 500 UCITS ETF USD (Acc),IE00B5BMR087,SXR8,Xetra,EUR,0.07,14,25,SXR8.DE,US (Shiller CAPE),justETF 2026-12-10
+core,Core: US growth tilt,CNDX,iShares Nasdaq 100 UCITS ETF (Acc),IE00B53SZB19,SXRV,Xetra,EUR,0.3,6,12,SXRV.DE,US (Shiller CAPE),justETF 2026-12-10
+core,Core: Europe,EUNK,iShares Core MSCI Europe UCITS ETF EUR (Acc),IE00B4K48X80,EUNK,Xetra,EUR,0.12,7,12,EUNK.DE,Europe (Research Affiliates CAPE via Portfolio Lab),justETF 2026-12-10
+core,Core: Japan,IJPA,iShares Core MSCI Japan IMI UCITS ETF (Acc),IE00B4L5YX21,EUNN,Xetra,EUR,0.12,6,10,EUNN.DE,Japan (RA CAPE via Portfolio Lab),justETF 2026-12-10
+core,Core: emerging markets,EIMI,iShares Core MSCI Emerging Markets IMI UCITS ETF (Acc),IE00BKM4GZ66,IS3N,Xetra,EUR,0.18,6,11,IS3N.DE,Emerging Markets (RA CAPE via Portfolio Lab),justETF 2026-12-10
+satellite,AI infrastructure,VVSM,VanEck Semiconductor UCITS ETF,IE00BMC38736,VVSM,Xetra,EUR,0.35,13,20,VVSM.DE,US (Shiller CAPE),justETF 2026-12-10
+satellite,AI infrastructure,GRID,First Trust Nasdaq Clean Edge Smart Grid Infrastructure UCITS ETF Acc,IE000J80JTL1,GRID,Xetra,EUR,0.63,6,10,GRID.DE,US (Shiller CAPE),justETF 2026-12-10 / extraETF fact sheet 2026-09-30
+satellite,AI infrastructure,VPN,Global X Data Center REITs & Digital Infrastructure UCITS ETF USD Acc,IE00BMH5Y327,V9N,Xetra,EUR,0.5,3,6,V9N.DE,US (Shiller CAPE),justETF 2026-12-10 / Global X Europe 2026-12-08
+satellite,AI infrastructure,NUKL,VanEck Uranium and Nuclear Technologies UCITS ETF A,IE000M7V94E1,NUKL,Xetra,EUR,0.55,4,8,NUKL.DE,US (Shiller CAPE),justETF 2026-12-10
+satellite,Energy-transition materials (copper + rare earths theme; copper instrument),COPX,Global X Copper Miners UCITS ETF USD Accumulating,IE0003Z9E2Y3,4COP,Xetra,EUR,0.55,6,10,4COP.DE,All Country (RA CAPE via Portfolio Lab),justETF 2026-12-10
+satellite,Longevity & healthcare innovation,HEAL,iShares Healthcare Innovation UCITS ETF,IE00BYZK4776,2B78,Xetra,EUR,0.4,6,10,2B78.DE,US (Shiller CAPE),justETF 2026-12-10
+satellite,Emerging growth: India,NDIA,iShares MSCI India UCITS ETF USD (Acc),IE00BZCQB185,QDV5,Xetra,EUR,0.65,5,9,QDV5.DE,India (RA CAPE via Portfolio Lab),justETF 2026-12-10
+satellite,Bitcoin (monetary hedge),BTCW,WisdomTree Physical Bitcoin (ETP; physically backed),GB00BJYDH287,BTCW,London Stock Exchange,USD,0.15,8,12,BTCW.L,none (always at full strategic weight),justETF 2026-12-10
+satellite,Gold (monetary hedge),SGLD,Invesco Physical Gold ETC (physically backed),IE00B579F325,8PSG,Xetra,EUR,0.12,10,15,8PSG.DE,none (always at full strategic weight),justETF 2026-12-10
+overflow,Overflow: US small-cap value,ZPRV,State Street SPDR MSCI USA Small Cap Value Weighted UCITS ETF (Acc),IE00BSPLC413,ZPRV,Xetra,EUR,0.3,0,10,ZPRV.DE,US Small (RA CAPE via Portfolio Lab),justETF 2026-12-10
+overflow,Overflow: global small-cap value,AVWS,Avantis Global Small Cap Value UCITS ETF USD Acc,IE0003R87OG3,AVWS,Xetra,EUR,0.39,0,12,AVWS.DE,Developed Markets Small (RA CAPE via Portfolio Lab),justETF 2026-12-10
+overflow,Overflow: Europe small-cap value,ZPRX,State Street SPDR MSCI Europe Small Cap Value Weighted UCITS ETF (Acc),IE00BSPLC298,ZPRX,Xetra,EUR,0.3,0,8,ZPRX.DE,Dev ex US Small (proxy; RA CAPE via Portfolio Lab),justETF 2026-12-10
+reserve,"Cash / short-term reserve (= 100% - dial, at most 20%)",XEON,Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C,LU0290358497,XEON,Xetra,EUR,0.1,0,20,XEON.DE,n/a,justETF 2026-12-10
+benchmark,Benchmark (not held),ACWI,iShares MSCI ACWI UCITS ETF USD (Acc),IE00B6R52259,IUSQ,Xetra,EUR,0.2,0,0,IUSQ.DE,n/a,justETF 2026-12-10

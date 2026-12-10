@@ -1,0 +1,167 @@
+# Open Portfolio – strategy parameters (rulebook v2.2, pre-launch).
+# Every number the engine uses lives here; the code in ../../engine reads only this file (plus fetched market data).
+# Change a rule = change this file AND add a dated changelog entry (see ledger/changelog.md).
+portfolio:
+  name: Open Portfolio
+  version: "2.2"
+  base_currency: SEK
+  timezone: Europe/Stockholm
+  launch_capital: 1000000
+  paper_money: true
+
+benchmark:
+  id: ACWI
+  name: iShares MSCI ACWI UCITS ETF USD (Acc)
+  isin: IE00B6R52259
+  yahoo_symbol: IUSQ.DE
+  currency: EUR
+  cost_per_trade: 0.001          # same 0.10 % as the portfolio, on every purchase
+
+contributions:
+  monthly_amount: 10000
+  currency: SEK
+  day: first_trading_day_of_month
+  destination: reserve            # v2.1: always parked in XEON first
+  deploy_only_on_buy_signal: true # buy signals: drop tranche, regional dial rising, VIX fear tranche, rebalancing
+
+costs:
+  per_trade_risk_instruments: 0.001   # 0.10 % notional
+  reserve_trades_free: true
+
+fx:                                   # conversion of listing currency -> base currency
+  EUR: {yahoo_symbol: "EURSEK=X"}
+  USD: {yahoo_symbol: "USDSEK=X"}
+
+reserve:
+  id: XEON
+  name: Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C
+  isin: LU0290358497
+  yahoo_symbol: XEON.DE
+  currency: EUR
+  cap: 0.20                           # XEON target = min(100 % - invested share, 20 %)
+  powder_floor_min: 0.05              # floor of powder (XEON + overflow) = max(5 %, unallocated - 15 pp)
+  powder_floor_offset: 0.15
+
+# role: core | satellite | overflow
+# valuation_group: key into dial.groups (null = not dialled, always full strategic weight)
+universe:
+- {id: CSPX, role: core, theme: "Core: US large cap", name: "iShares Core S&P 500 UCITS ETF USD (Acc)", isin: IE00B5BMR087, ticker: SXR8, exchange: Xetra, currency: EUR, ter_pct: 0.07, weight: 14, cap: 0.25, yahoo_symbol: SXR8.DE, valuation_group: US}
+- {id: CNDX, role: core, theme: "Core: US growth tilt", name: "iShares Nasdaq 100 UCITS ETF (Acc)", isin: IE00B53SZB19, ticker: SXRV, exchange: Xetra, currency: EUR, ter_pct: 0.30, weight: 6, cap: 0.12, yahoo_symbol: SXRV.DE, valuation_group: US}
+- {id: EUNK, role: core, theme: "Core: Europe", name: "iShares Core MSCI Europe UCITS ETF EUR (Acc)", isin: IE00B4K48X80, ticker: EUNK, exchange: Xetra, currency: EUR, ter_pct: 0.12, weight: 7, cap: 0.12, yahoo_symbol: EUNK.DE, valuation_group: EU}
+- {id: IJPA, role: core, theme: "Core: Japan", name: "iShares Core MSCI Japan IMI UCITS ETF (Acc)", isin: IE00B4L5YX21, ticker: EUNN, exchange: Xetra, currency: EUR, ter_pct: 0.12, weight: 6, cap: 0.10, yahoo_symbol: EUNN.DE, valuation_group: JP}
+- {id: EIMI, role: core, theme: "Core: emerging markets", name: "iShares Core MSCI Emerging Markets IMI UCITS ETF (Acc)", isin: IE00BKM4GZ66, ticker: IS3N, exchange: Xetra, currency: EUR, ter_pct: 0.18, weight: 6, cap: 0.11, yahoo_symbol: IS3N.DE, valuation_group: EM}
+- {id: VVSM, role: satellite, theme: AI, name: "VanEck Semiconductor UCITS ETF", isin: IE00BMC38736, ticker: VVSM, exchange: Xetra, currency: EUR, ter_pct: 0.35, weight: 13, cap: 0.20, yahoo_symbol: VVSM.DE, valuation_group: US}
+- {id: GRID, role: satellite, theme: AI, name: "First Trust Nasdaq Clean Edge Smart Grid Infrastructure UCITS ETF Acc", isin: IE000J80JTL1, ticker: GRID, exchange: Xetra, currency: EUR, ter_pct: 0.63, weight: 6, cap: 0.10, yahoo_symbol: GRID.DE, valuation_group: US}
+- {id: VPN, role: satellite, theme: AI, name: "Global X Data Center REITs & Digital Infrastructure UCITS ETF USD Acc", isin: IE00BMH5Y327, ticker: V9N, exchange: Xetra, currency: EUR, ter_pct: 0.50, weight: 3, cap: 0.06, yahoo_symbol: V9N.DE, valuation_group: US}
+- {id: NUKL, role: satellite, theme: AI, name: "VanEck Uranium and Nuclear Technologies UCITS ETF A", isin: IE000M7V94E1, ticker: NUKL, exchange: Xetra, currency: EUR, ter_pct: 0.55, weight: 4, cap: 0.08, yahoo_symbol: NUKL.DE, valuation_group: US}
+- {id: COPX, role: satellite, theme: ENERGY, name: "Global X Copper Miners UCITS ETF USD Accumulating", isin: IE0003Z9E2Y3, ticker: 4COP, exchange: Xetra, currency: EUR, ter_pct: 0.55, weight: 6, cap: 0.10, yahoo_symbol: 4COP.DE, valuation_group: ALLC}
+- {id: HEAL, role: satellite, theme: LONGEV, name: "iShares Healthcare Innovation UCITS ETF", isin: IE00BYZK4776, ticker: 2B78, exchange: Xetra, currency: EUR, ter_pct: 0.40, weight: 6, cap: 0.10, yahoo_symbol: 2B78.DE, valuation_group: US}
+- {id: NDIA, role: satellite, theme: INDIA, name: "iShares MSCI India UCITS ETF USD (Acc)", isin: IE00BZCQB185, ticker: QDV5, exchange: Xetra, currency: EUR, ter_pct: 0.65, weight: 5, cap: 0.09, yahoo_symbol: QDV5.DE, valuation_group: IN}
+- {id: BTCW, role: satellite, theme: BTC, name: "WisdomTree Physical Bitcoin (ETP; physically backed)", isin: GB00BJYDH287, ticker: BTCW, exchange: London Stock Exchange, currency: USD, ter_pct: 0.15, weight: 8, cap: 0.12, yahoo_symbol: BTCW.L, valuation_group: null}
+- {id: SGLD, role: satellite, theme: GOLD, name: "Invesco Physical Gold ETC (physically backed)", isin: IE00B579F325, ticker: 8PSG, exchange: Xetra, currency: EUR, ter_pct: 0.12, weight: 10, cap: 0.15, yahoo_symbol: 8PSG.DE, valuation_group: null}
+- {id: ZPRV, role: overflow, theme: OVERFLOW, name: "State Street SPDR MSCI USA Small Cap Value Weighted UCITS ETF (Acc)", isin: IE00BSPLC413, ticker: ZPRV, exchange: Xetra, currency: EUR, ter_pct: 0.30, weight: 0, cap: 0.10, yahoo_symbol: ZPRV.DE, valuation_group: USSV}
+- {id: AVWS, role: overflow, theme: OVERFLOW, name: "Avantis Global Small Cap Value UCITS ETF USD Acc (active)", isin: IE0003R87OG3, ticker: AVWS, exchange: Xetra, currency: EUR, ter_pct: 0.39, weight: 0, cap: 0.12, yahoo_symbol: AVWS.DE, valuation_group: DMSV}
+- {id: ZPRX, role: overflow, theme: OVERFLOW, name: "State Street SPDR MSCI Europe Small Cap Value Weighted UCITS ETF (Acc)", isin: IE00BSPLC298, ticker: ZPRX, exchange: Xetra, currency: EUR, ter_pct: 0.30, weight: 0, cap: 0.08, yahoo_symbol: ZPRX.DE, valuation_group: DXSV}
+
+theme_caps:            # all positions of a theme together, share of NAV
+  AI: 0.32
+  ENERGY: 0.10
+  LONGEV: 0.10
+  BTC: 0.12
+  GOLD: 0.15
+  INDIA: 0.09
+group_caps:
+- {members: [BTCW, SGLD], cap: 0.25}
+- {members: [CNDX, VVSM], cap: 0.32}
+- {members: SATELLITES, cap: 0.65}
+
+drop_buying:                       # rulebook §4 (sizes and thresholds unchanged from v1)
+  base_drop: 0.10
+  trigger_floor: 0.08
+  trigger_cap: 0.30
+  volatility_lookback_days: 365
+  high_lookback_trading_days: 252
+  refresh: quarterly               # triggers frozen until next quarterly refresh
+  tranches:                        # level = multiple of trigger ; size = share of the dial-scaled target
+    - {level: 1.0, size: 0.15}
+    - {level: 1.5, size: 0.20}
+    - {level: 2.0, size: 0.25}
+  rearm_at: 0.25                   # tranche units sold + levels re-armed when drawdown <= 0.25 x trigger
+  execution: next_close            # launch day: same close (already-crossed tranches)
+  launch_day_apply_crossed: true
+
+fear_tranche:                      # rulebook §4a – Cboe VIX close
+  enabled: true
+  source: "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+  levels:
+    - {vix_at_least: 28, size: 0.05}
+    - {vix_at_least: 35, size: 0.10}
+    - {vix_at_least: 45, size: 0.15}
+  unwind_below: 20
+  exclude_themes: [BTC, GOLD]      # equity-like instruments only
+  signal_uses_max_vix_since_previous_close: true
+
+dial:                              # rulebook §5 – per-region valuation dial
+  min_invested: 0.50
+  max_invested: 0.95
+  min_change_to_act: 0.05
+  bands:                           # percentile of CAPE within own history -> region dial
+    - {below: 20, dial: 0.95}
+    - {below: 40, dial: 0.85}
+    - {below: 60, dial: 0.70}
+    - {below: 80, dial: 0.60}
+    - {below: 101, dial: 0.50}
+  drawdown_boost:                  # benchmark drawdown from 52-week high >= x -> +boost
+    - {at_least: 0.10, boost: 0.05}
+    - {at_least: 0.20, boost: 0.10}
+    - {at_least: 0.30, boost: 0.15}
+  sources:
+    shiller: "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+    shiller_page: "https://shillerdata.com/"
+    portfoliolab: "https://www.portfoliolab.app/tools/global-cape-valuations"
+    siblis: "https://siblisresearch.com/data/cape-ratios-by-country/"
+  us_lag_months: 2                 # month M value treated as known from the 1st of month M+2
+  groups:
+    US:   {source: shiller, note: "trailing 30-year percentile"}
+    EU:   {source: portfoliolab, market: "Europe"}
+    JP:   {source: portfoliolab, market: "Japan"}
+    EM:   {source: portfoliolab, market: "Emerging Markets"}
+    IN:   {source: portfoliolab, market: "India"}
+    ALLC: {source: portfoliolab, market: "All Country"}
+    USSV: {source: portfoliolab, market: "US Small"}
+    DMSV: {source: portfoliolab, market: "Developed Markets Small"}
+    DXSV: {source: portfoliolab, market: "Dev ex US Small", note: "proxy for Europe small value"}
+
+overflow:                          # rulebook §6
+  eligible_below_percentile: 60
+  weighting: proportional_to_60_minus_percentile
+
+profit_taking:                     # rulebook §8
+  trim_above: 1.5
+  trim_to: 1.25
+  ai_theme: AI
+  ai_trim_above: 1.35
+  ai_trim_to: 1.15
+
+rebalancing:                       # rulebook §7 – volatility harvest basket
+  members: {BTC: [BTCW], GOLD: [SGLD], EM: [EIMI, NDIA], AI: [VVSM, GRID, VPN, NUKL]}
+  calendar: quarterly              # first trading day of Jan/Apr/Jul/Oct
+  calendar_band: 0.10
+  monthly_band: 0.30
+  use_parked_reserve_for_shortfalls: true   # v2.1: laggards may be topped up from XEON above its target
+
+trend_filter:                      # rulebook §4 "Trend filter" – see longrun-trend-test.md
+  enabled: true                    # OFFICIAL v2.2 (pre-launch): variant B adopted 2026-12-10 (Sebastian delegated the choice: "change in the best way, not based on just this year")
+  variant: B                       # variant used if enabled: A none | B T2/T3/fear tranche need close > 200d MA (T1 always buys) | C all buys | D like B with 50d
+  ma_days: 200
+  status: adopted_v2.2_pre_launch  # official from v2.2 (2026-12-10)
+
+adjustable:                            # site "Adjust" panel (docs/site-spec.md): client-side what-if only.
+  # Bounds and defaults for the visitor sliders. Never changes the official portfolio or ledger;
+  # official changes only via a dated changelog entry. Defaults must equal the official values above.
+  params:
+    - {id: btc_weight, label: "Bitcoin weight", unit: percent_of_mix, min: 0, max: 12, step: 1, default: 8, applies_to: "universe.BTCW.weight", funded_from: proportional_other_strategy_weights}
+    - {id: min_invested, label: "Minimum invested share (dial floor)", unit: share_of_nav, min: 0.50, max: 0.70, step: 0.05, default: 0.50, applies_to: "dial.min_invested"}
+    - {id: ai_theme_shift, label: "AI theme weight shift", unit: percentage_points_of_mix, min: -5, max: 5, step: 1, default: 0, applies_to: "universe theme AI (VVSM, GRID, VPN, NUKL), pro rata", funded_from: proportional_other_strategy_weights}
+    - {id: monthly_contribution, label: "Monthly contribution (SEK)", unit: sek, min: 0, max: 30000, step: 1000, default: 10000, applies_to: "contributions.monthly_amount", note: "parked in XEON until a buy signal (v2.1)"}
+    - {id: trigger_base_drop, label: "Drop-trigger base", unit: share, min: 0.08, max: 0.12, step: 0.01, default: 0.10, applies_to: "drop_buying.base_drop"}
