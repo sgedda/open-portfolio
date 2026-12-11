@@ -26,3 +26,13 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Effective:** 2026-12-09 (launch close)
 - **Affects past results?** No (first public snapshot)
 - **Commit:** (set on merge)
+
+## [2026-12-11] Pre-launch editorial tidy of the rulebook
+- **Type:** correction
+- **What changed:** Pre-launch editorial tidy of the rulebook: corrected outdated drafting notes, labelled section 3 as pre-launch targets, and updated version labels. No rule changes. Made before publication, so no public history is rewritten.
+- **Why:** Sebastian Gedda approved a pre-launch text tidy before publication; no rule changes.
+- **Proposed by:** AI agent
+- **Approved by:** Sebastian Gedda (2026-12-11)
+- **Effective:** 2026-12-11 (documentation only)
+- **Affects past results?** No (ledger and rules unchanged)
+- **Commit:** (set on merge)

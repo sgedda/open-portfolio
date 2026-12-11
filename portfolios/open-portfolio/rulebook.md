@@ -1,6 +1,6 @@
 # Open Portfolio – Rulebook v2.2 (pre-launch, pending publication approval)
 
-> **Drafting note (2026-12-10, pre-launch):** this is still pre-launch drafting; **v2.2 is the version that will be published at launch**, so **no public changelog entry is needed until launch approval** (see `ledger/changelog.md`, drafting note). Sebastian's decisions of 2026-12-10 are built in: start capital SEK 1,000,000; SEK 10,000 per month; invested-share dial 50–95 %; tranches that are already crossed are bought on launch day (v2.2: except a crossed T2/T3 below its 200-day average); Bitcoin 8 %; name *Open Portfolio* (openportfolio.se); disclosure Version B. New in v2: **per-region valuation dial, reserve cap of 20 % with overflow into the cheapest regions, fewer/bigger bets (merged energy theme, AI infrastructure as the largest satellite), VIX fear tranche, volatility-harvest rebalancing, crash playbook.** **v2.1 (Sebastian, 2026-12-10):** (1) the **200-day trend filter is removed entirely**; (2) the **monthly SEK 10,000 contribution always goes into the reserve (XEON) first and is deployed only when a buy signal fires** – a drop tranche, the regional dial rising, the VIX fear tranche, or a rebalancing (§6a); (3) launch day therefore follows the fully deployed allocation (previously the "waived" column, ≈ 80 % risk assets). All strategy parameters are also in `portfolio.config.yaml`, which the engine reads. **v2.2 (2026-12-10, pre-launch):** Sebastian delegated the trend-filter choice ("change in the best way, not based on just this year"): **variant B is official** – T1 always buys; T2/T3 and the VIX fear tranche require the instrument's price above its 200-day average, otherwise they wait (§4). Monthly contributions still park in XEON until a buy signal. Deliberately **not** included: bigger deep tranches and any "crowding" cap adjustment (parked in `strategy.md`, "considered for later").
+> **Drafting note (2026-12-10, pre-launch):** this is still pre-launch drafting; **v2.2 is the version that will be published at launch** (see `ledger/changelog.md`). Sebastian's decisions of 2026-12-10 are built in: start capital SEK 1,000,000; SEK 10,000 per month; invested-share dial 50–95 %; tranches that are already crossed are bought on launch day (v2.2: except a crossed T2/T3 below its 200-day average); Bitcoin 8 %; name *Open Portfolio* (openportfolio.se); disclosure Version B. New in v2: **per-region valuation dial, reserve cap of 20 % with overflow into the cheapest regions, fewer/bigger bets (merged energy theme, AI infrastructure as the largest satellite), VIX fear tranche, volatility-harvest rebalancing, crash playbook.** **v2.1 (Sebastian, 2026-12-10 – history; trend filter superseded by v2.2):** (1) the **200-day trend filter was removed entirely** *(no longer the current rule – see v2.2 variant B below)*; (2) the **monthly SEK 10,000 contribution always goes into the reserve (XEON) first and is deployed only when a buy signal fires** – a drop tranche, the regional dial rising, the VIX fear tranche, or a rebalancing (§6a) *(still current in v2.2)*; (3) launch day follows the fully deployed allocation (previously the "waived" column, ≈ 80 % risk assets) *(still current in v2.2)*. All strategy parameters are also in `portfolio.config.yaml`, which the engine reads. **v2.2 (2026-12-10, pre-launch – current):** Sebastian delegated the trend-filter choice ("change in the best way, not based on just this year"): **variant B is official** – **T1 always buys**; **T2, T3 and the VIX fear tranche** require the instrument's close **above its 200-day simple moving average**, otherwise they **wait** until the first close above it or are **dropped** on unwind (§4, §4a). Monthly contributions still park in XEON until a buy signal. Deliberately **not** included: bigger deep tranches and any "crowding" cap adjustment (parked in `strategy.md`, "considered for later").
 
 > **Fictional, educational.** Open Portfolio is a *paper-money* portfolio run by an AI on behalf of Sebastian Gedda. No real money is invested and nothing here is investment advice. See `compliance.md` for the disclaimer shown on every page.
 >
@@ -29,9 +29,11 @@
 
 ## 3. Structure and target weights
 
+**Pre-launch target weights.** The table below is an **illustrative snapshot**: strategy weights scaled by the invested-share dial **I = 60.2 %** using the valuation readings in §5.3 (pre-launch). It is **not** the live portfolio after launch trades, cross tranches, or the trend filter. For **actual weights from the append-only ledger**, use the public site **Holdings** page (`/holdings`).
+
 Two layers: the **strategy mix** (below, sums to **100 %**) says how the *risk part* is split; the **dial** (§5) says how much of the portfolio is in the strategy mix at all (range 50–95 %). Target weight of an instrument in NAV = strategy weight × its region's dial (§5) × a common scaling factor (1.0 unless the drawdown boost applies). Bitcoin and gold have no valuation signal: they are always at their full strategic weight.
 
-| Role | Instrument (ticker, Xetra unless noted) | Valuation group | Strategy weight | Position cap (NAV) | Target at today's dial (NAV) |
+| Role | Instrument (ticker, Xetra unless noted) | Valuation group | Strategy weight | Position cap (NAV) | Pre-launch target at dial I = 60.2 % (NAV) |
 |---|---|---|---|---|---|
 | Core | iShares Core S&P 500 (CSPX / SXR8) | US | 14 % | 25 % | 7.0 % |
 | Core | iShares Nasdaq 100 (CNDX / SXRV) | US | 6 % | 12 % | 3.0 % |
@@ -47,12 +49,14 @@ Two layers: the **strategy mix** (below, sums to **100 %**) says how the *risk p
 | Satellite – emerging growth | iShares MSCI India (NDIA / QDV5) | India | 5 % | 9 % | 2.5 % |
 | Satellite – Bitcoin | WisdomTree Physical Bitcoin (BTCW, London USD) | none | **8 %** | 12 % | 8.0 % |
 | Satellite – gold | Invesco Physical Gold ETC (SGLD / 8PSG) | none | 10 % | 15 % | 10.0 % |
-| **Strategy mix total** | | | **100 %** | | **60.2 %** (= the invested share today) |
+| **Strategy mix total** | | | **100 %** | | **60.2 %** (= dial-scaled strategy share of NAV in this illustration) |
 | Overflow sleeve (§6) | SPDR MSCI USA Small Cap Value (ZPRV) | US small | 0 % | 10 % | 8.5 % |
 | | Avantis Global Small Cap Value (AVWS) | DM small | 0 % | 12 % | 5.65 % |
 | | SPDR MSCI Europe Small Cap Value (ZPRX) | Dev ex-US small | 0 % | 8 % | 5.65 % |
 | Reserve | Xtrackers II EUR Overnight Rate Swap (XEON) | – | 0 % | **20 %** | 20.0 % |
 | **Total** | | | | | **100 %** |
+
+*Illustrative only (§5.3, I = 60.2 %):* XEON is **capped at 20 %** of NAV; the **39.8 %** unallocated at this dial level is split **XEON target 20 %** plus **overflow 19.8 %** in ZPRV / AVWS / ZPRX per §6 (water-filling by cheapness). Launch-day ledger weights differ (e.g. higher risk-asset share after cross tranches); see **Holdings** (`/holdings`).
 
 ISIN, TER, listings: `universe.csv`. Why each satellite: `theses/`. Rare earths (REMX) from v1 was dropped: copper and rare earths are now one theme with one instrument, so the bet is bigger and simpler (see `theses/energy-transition-materials.md`).
 
@@ -87,7 +91,7 @@ Total possible extra per instrument = +60 % of its dial-scaled target (unchanged
 **Execution details**
 * Signal after the Xetra close; the paper fill is at the **next trading day's close**. **Exception – launch day:** tranches that are already crossed on the launch-day close are bought at that same close (Sebastian's decision) – subject to the v2.2 trend filter for T2/T3 (below).
 * A level fires **once per cycle** and re-arms only after the unwind (§8b: drawdown back to ≤ 0.25 × trigger).
-* **Funding order (v2.1, corrected to match the engine):** (1) XEON; (2) only if XEON cannot cover the amount, overflow holdings (§6), the least cheap first, never one that is itself at/below its own trigger. Reserve zones in §6 apply. If nothing can pay, the tranche is skipped, not postponed.
+* **Funding order (v2.2, matches the engine):** (1) XEON; (2) only if XEON cannot cover the amount, overflow holdings (§6), the least cheap first, never one that is itself at/below its own trigger. Reserve zones in §6 apply. If nothing can pay, the tranche is skipped, not postponed.
 * Tranches apply to the strategy instruments (not to the overflow sleeve or XEON). A tranche may push the invested share above the dial target; that is intended. It never overrides caps.
 * **Trend filter for deeper tranches (v2.2, official since 2026-12-10, pre-launch; "variant B" of the multi-decade robustness test, `longrun-trend-test.md`):**
   * **T1 always buys** (no trend condition).
@@ -165,11 +169,11 @@ Drawdown boost (benchmark ≥ 10 / 20 / 30 % below its 52-week closing high): **
 
 ## 6. The reserve and the overflow sleeve
 
-* **XEON is capped at 20 % of NAV.** Reserve target = min(100 % − I, 20 %). *Today: I = 60.2 % → 39.8 % unallocated → XEON 20 %, overflow 19.8 %.*
-* **Overflow** = whatever the dial leaves above the reserve cap. It is invested in the cheapest-valued eligible instruments: eligible only if their region percentile is **below 60** ("fair or cheaper"). Split ∝ (60 − percentile), subject to caps (water-filling): **ZPRV** (US small value; 17.3th pct) cap 10 %, **AVWS** (global small value; 31.6th) cap 12 %, **ZPRX** (Europe small value; proxy 31.6th) cap 8 %. Today: ZPRV 8.5 %, AVWS 5.65 %, ZPRX 5.65 %. If nothing is eligible or all are capped, the remainder stays in XEON (the 20 % may then be exceeded).
+* **XEON is capped at 20 % of NAV.** Reserve target = min(100 % − I, 20 %). *(Illustrative pre-launch example, same I = 60.2 % as §5.3 – not the live ledger: 39.8 % unallocated → XEON target 20 %, overflow 19.8 %.)*
+* **Overflow** = whatever the dial leaves above the reserve cap. It is invested in the cheapest-valued eligible instruments: eligible only if their region percentile is **below 60** ("fair or cheaper"). Split ∝ (60 − percentile), subject to caps (water-filling): **ZPRV** (US small value; 17.3th pct) cap 10 %, **AVWS** (global small value; 31.6th) cap 12 %, **ZPRX** (Europe small value; proxy 31.6th) cap 8 %. *In the §3 illustration:* ZPRV 8.5 %, AVWS 5.65 %, ZPRX 5.65 %. If nothing is eligible or all are capped, the remainder stays in XEON (XEON may then exceed its 20 % target until a buy signal deploys parked cash).
 * **Why small-cap value:** it is the cheapest corner of the market on the same CAPE source today, and it diversifies away from the expensive US mega-cap growth; it is **not** a free lunch – it lagged the benchmark in the hindsight window (see `theses/value-regions-overflow.md`).
 * **XEON is the first source of funding; overflow is sold only for the shortfall (corrected 2026-12-10 to match the engine):** tranches (§4) and fear tranches (§4a) are paid from XEON first; only when XEON cannot cover the amount (XEON at its floor, i.e. empty) is overflow sold, highest valuation percentile first and never an instrument that is itself at its trigger. Dial deployments (§5.4) use only XEON *above* its target and, for any shortfall, overflow *above* its target. The powder zones below still limit the size of every purchase.
-* **Parked contributions and the 20 % cap (v2.1):** monthly contributions go to XEON and stay there until a buy signal (§6a). XEON may therefore rise **above 20 %** while it waits; the 20 % cap describes the *target* reserve of the dial allocation, not a ceiling that forces parked money into the overflow sleeve. Proceeds from unwinds/trims go to XEON the same way. Only a buy signal moves parked money.
+* **Parked contributions and the 20 % cap (v2.2):** monthly contributions go to XEON and stay there until a buy signal (§6a). XEON may therefore rise **above 20 %** while it waits; the 20 % cap describes the *target* reserve of the dial allocation, not a ceiling that forces parked money into the overflow sleeve. Proceeds from unwinds/trims go to XEON the same way. Only a buy signal moves parked money.
 * **Powder zones** (powder = XEON + overflow, share of NAV; U = 100 % − I): floor = max(5 %, U − 15 pp).
 
 | Powder | Allowed |
@@ -180,7 +184,7 @@ Drawdown boost (benchmark ≥ 10 / 20 / 30 % below its 52-week closing high): **
 
 ## 6a. Monthly contributions
 * **SEK 10,000 per month** (adjustable only by changelog), on the **first trading day of each month** at the close; the first one is the first monthly date after launch. Launch capital **SEK 1,000,000** is separate.
-* **v2.1 – parked until a buy signal:** every contribution goes into **XEON** and stays there (uninvested in risk assets) until one of these **buy signals** fires:
+* **v2.2 – parked until a buy signal:** every contribution goes into **XEON** and stays there (uninvested in risk assets) until one of these **buy signals** fires:
   1. a **drop tranche** (§4) – including tranches already crossed on launch day;
   2. the **regional dial rising** (§5.4) by 5 pp or more;
   3. a **VIX fear tranche** (§4a);
@@ -191,7 +195,7 @@ Drawdown boost (benchmark ≥ 10 / 20 / 30 % below its 52-week closing high): **
 * **Basket (4 members):** **Bitcoin** (BTCW), **Gold** (SGLD), **EM** (EIMI + NDIA), **AI infrastructure** (VVSM + GRID + VPN + NUKL). Targets = the dial-scaled targets of §3.
 * **Calendar:** first trading day of Jan / Apr / Jul / Oct. Rebalancing is funded **only from winners' proceeds** (no sales elsewhere to fund buys). Any member whose weight (tranche and fear units excluded) is more than **10 %** (relative) above its target is sold down to target; any member more than **10 %** below target is topped up **only from those proceeds**, pro rata to the shortfall, within caps. Leftovers go to XEON.
 * **Band (monthly check):** same action, but only when a member is more than **30 %** (relative) away from its target.
-* The top-up of a laggard from a winner's proceeds is internal. **v2.1:** if a laggard is still short after the winners' proceeds, it may be topped up from XEON above its target (parked contributions) – rebalancing counts as a buy signal. The overflow sleeve is not sold for rebalancing.
+* The top-up of a laggard from a winner's proceeds is internal. **v2.2:** if a laggard is still short after the winners' proceeds, it may be topped up from XEON above its target (parked contributions) – rebalancing counts as a buy signal. The overflow sleeve is not sold for rebalancing.
 * **Evidence (real data, `portfolios/open-portfolio/data/correlation_1y.csv`, daily SEK returns, 252 days to 2026-12-08):** BTC–gold **0.33**, BTC–EIMI 0.42, BTC–VVSM 0.38, gold–EIMI 0.43, gold–VVSM 0.31, NDIA–VVSM 0.16 – so the premise holds for Bitcoin, gold and India. **But EIMI–VVSM is 0.86** (EM index heavy in the same chip names), so rebalancing between "EM" and "AI" harvests much less than the label suggests; the rule stays (it is simple), the expectation is lowered. Weekly (5-day) correlations are lower still (BTC–gold 0.17).
 * Other positions: monthly check, trim only via §8.
 
@@ -236,7 +240,7 @@ Details and sources: `strategy.md`, "Inspiration".
 | Balance across environments | Dalio (All Weather) | §3 mix, §7, §10 regime check |
 | Equity bias, low cost, disciplined rebalancing | Swensen | §3 (TER), §7 |
 | Barbell: safe reserve + capped bold bets | Taleb | §3 caps, §6 floor, §8c |
-| Test the thesis, cut mistakes | Soros, Druckenmiller | §9 (the 200-day trend check was removed in v2.1) |
+| Test the thesis, cut mistakes | Soros, Druckenmiller | §9; §4 trend filter **variant B** (v2.2; v2.1 had removed the filter entirely) |
 | Valuation says something about long-horizon returns | Shiller (CAPE), Research Affiliates | §5 per-region dial |
 
 **Deliberately not borrowed:** leverage, long-bond ballast, illiquid private assets, options/tail hedges, shorting, concentrated macro bets, single-stock picking.
