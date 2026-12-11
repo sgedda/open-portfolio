@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 
@@ -5,40 +6,75 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "engine"))
 
 from config import load_portfolio
-from crash_lab import simulate, params_from_config
+from crash_lab import MARKER_KINDS_CHART, attach_plot_indices, downsample_curve, episode_window, run_crash, simulate, params_from_config
+from crash_lab_data import cache_dir
+
+
+def test_plot_markers_match_chart_events():
+    path = os.path.join(HERE, "site", "public", "data", "crash_lab.json")
+    data = json.load(open(path))
+    for cid, ep in data["crashes"].items():
+        events = [m for m in ep["markers"] if m.get("kind") in MARKER_KINDS_CHART]
+        assert len(ep["plot_markers"]) == len(events), cid
+        for pm in ep["plot_markers"]:
+            assert "plot_index" in pm
+            assert 0 <= pm["plot_index"] < len(ep["curve"])
+
+
+def test_downsample_keeps_marker_indices():
+    curve = [{"date": f"2020-01-{i+1:02d}", "nav": 100 - i} for i in range(30)]
+    markers = [{"date": "2020-01-15", "kind": "tranche"}, {"date": "2020-01-28", "kind": "sell"}]
+    ds = downsample_curve(curve, markers, max_points=8)
+    pm = attach_plot_indices(ds, markers)
+    assert len(pm) == 2
+
+
+def test_recovery_not_zero_on_peak_day():
+    cfg = load_portfolio("open-portfolio")
+    cdir = cache_dir(cfg)
+    if not os.path.exists(os.path.join(cdir, "yahoo_SPY.csv")):
+        return
+    r = run_crash(cfg, "covid", cdir)
+    rec = r["metrics"]["recovery_days_calendar_rules"]
+    assert rec != 0
+    assert rec != "not recovered by window end" or r["window"]["end"] < "2021-01-01"
+
+
+def test_covid_starts_at_peak_not_prior_drawdown():
+    cfg = load_portfolio("open-portfolio")
+    cdir = cache_dir(cfg)
+    if not os.path.exists(os.path.join(cdir, "yahoo_ACWI.csv")):
+        return
+    r = run_crash(cfg, "covid", cdir)
+    assert r["window"]["trade_start"] == "2020-02-19"
+    first_day_trades = [t for t in r["trades"] if t["date"] == r["window"]["trade_start"]]
+    assert len(first_day_trades) == 0
+
+
+def test_gross_buys_explainable_with_sells():
+    path = os.path.join(HERE, "site", "public", "data", "crash_lab.json")
+    data = json.load(open(path))
+    for ep in data["crashes"].values():
+        m = ep["metrics"]
+        assert m["gross_buys_sek"] >= m["net_cash_into_equity_sek"]
+        if m["n_sells"]:
+            assert m["gross_sells_sek"] > 0
 
 
 def test_simulate_runs_on_synthetic_prices():
     px = {}
     p = 100.0
     for i in range(400):
-        d = f"2020-{1 + i // 28:02d}-{1 + i % 28:02d}"
-        if i > 200:
-            p *= 0.998
-        elif i > 250:
-            p *= 0.99
-        else:
-            p *= 1.0003
+        d = f"2020-{1 + (i // 28):02d}-{1 + (i % 28):02d}"
+        p *= 0.9985 if i > 250 else 1.0002
         px[d] = p
     dates = sorted(px)
     vix = {d: 18.0 for d in dates}
-    vix_dates = dates
     tbill = {d: 2.0 for d in dates}
-
     cfg = load_portfolio("open-portfolio")
     params = params_from_config(cfg)
-    params["peak_date"] = dates[300]
-    params["include_dial_boost"] = False
-
-    out = simulate(px, vix, vix_dates, tbill, dates, dates[:350], cfg, params, nav_start=1_000_000)
-    assert out["metrics"]["n_buys"] >= 0
-    assert len(out["curve"]) > 100
-
-
-def test_official_json_exists():
-    path = os.path.join(HERE, "site", "public", "data", "crash_lab.json")
-    assert os.path.isfile(path), "commit crash_lab.json for OP_SKIP_FETCH builds"
-    import json
-
-    data = json.load(open(path))
-    assert "crashes" in data and "dotcom" in data["crashes"]
+    peak = dates[200]
+    params["peak_date"] = peak
+    trade = [d for d in dates if d >= peak]
+    out = simulate(px, vix, dates, tbill, dates, trade, cfg, params, nav_start=1_000_000)
+    assert "static_8020_total_return" in out["metrics"]

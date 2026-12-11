@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single-instrument Crash Lab backtest: drop tranches, variant-B trend filter, VIX fear, optional dial drawdown boost."""
+"""Single-instrument Crash Lab backtest: drop tranches, variant-B trend filter, VIX fear, dial drawdown boost."""
 import bisect
 import copy
 import csv
@@ -14,6 +14,8 @@ sys.path.insert(0, HERE)
 from config import load_portfolio
 
 import yaml
+
+MARKER_KINDS_CHART = frozenset({"trigger", "tranche", "fear", "dial", "fear_signal", "sell"})
 
 
 def load_clab(cfg):
@@ -35,7 +37,6 @@ def clamp(x, lo, hi):
 
 
 def build_stand_in(cdir, spec, dates):
-    """Return dict date->price for dates in *dates* (sorted)."""
     if spec["type"] == "spy_us_only":
         spy = load_series(cdir, "yahoo_SPY.csv")
         return {d: spy[d] for d in dates if d in spy}, spec["label"]
@@ -47,13 +48,12 @@ def build_stand_in(cdir, spec, dates):
     if spec["type"] == "spy_efa_blend":
         spy = load_series(cdir, "yahoo_SPY.csv")
         efa = load_series(cdir, "yahoo_EFA.csv")
-        efa_from = spec["tickers"][1].get("available_from", "2001-08-15")
         efa_keys = sorted(efa)
-        efa_start = next((x for x in efa_keys if x >= efa_from), efa_keys[0])
+        efa_start = next((x for x in efa_keys if x >= spec["tickers"][1].get("available_from", "2001-08-15")), efa_keys[0])
         w_spy, w_efa = 0.6, 0.4
         out = {}
         blend_anchor = None
-        ns, ne = 1.0, 1.0
+        ns = 1.0
         for d in dates:
             if d not in spy:
                 continue
@@ -74,12 +74,10 @@ def build_stand_in(cdir, spec, dates):
 
 def align_vix(cdir):
     vix = load_series(cdir, "fred_VIXCLS.csv")
-    dates = sorted(vix)
-    return vix, dates
+    return vix, sorted(vix)
 
 
 def cash_daily_rate(d, tbill):
-    """Approximate daily cash return from annualised 3-month T-bill %."""
     if d in tbill:
         annual = tbill[d] / 100.0
     else:
@@ -90,18 +88,15 @@ def cash_daily_rate(d, tbill):
 
 
 def dd_boost(bdd, boosts):
-    b = 0.0
     for at, inc in sorted(boosts, reverse=True):
         if bdd >= at:
-            b = inc
-            break
-    return b
+            return inc
+    return 0.0
 
 
 def hist(px, sorted_dates, d, n):
     j = bisect.bisect_right(sorted_dates, d)
-    sl = sorted_dates[max(0, j - n) : j]
-    return [px[x] for x in sl]
+    return [px[x] for x in sorted_dates[max(0, j - n) : j]]
 
 
 def above_ma(px, sorted_dates, d, n):
@@ -111,13 +106,13 @@ def above_ma(px, sorted_dates, d, n):
     return h[-1] > sum(h) / len(h)
 
 
-def pick_window(px, sim_start, peak_date, end_cap):
-    sd = sorted(d for d in px if d >= sim_start)
+def episode_window(px, peak_date, end_cap, warmup_trading_days=280):
+    sd = sorted(px)
     if peak_date not in px:
-        raise ValueError(f"peak_date {peak_date} missing from stand-in")
-    peak_px = px[peak_date]
+        raise ValueError(f"peak_date {peak_date} missing")
     peak_idx = bisect.bisect_left(sd, peak_date)
-    start = sd[max(0, peak_idx - 280)]
+    warmup_start = sd[max(0, peak_idx - warmup_trading_days)]
+    peak_px = px[peak_date]
     trough_seen = False
     end = None
     for d in sd:
@@ -130,8 +125,69 @@ def pick_window(px, sim_start, peak_date, end_cap):
             break
     if end is None:
         end = end_cap if end_cap <= sd[-1] else sd[-1]
-    dates = [d for d in sd if start <= d <= end]
-    return dates, peak_px, peak_date, end
+    history_dates = [d for d in sd if warmup_start <= d <= end]
+    trade_dates = [d for d in sd if peak_date <= d <= end]
+    return history_dates, trade_dates, peak_px, end
+
+
+def stand_in_drawdown_stats(px, trade_dates, peak_date):
+    """Peak-to-trough on stand-in price vs max 52-week-high drawdown the rules use."""
+    peak_px = px[peak_date]
+    after = [d for d in trade_dates if d >= peak_date]
+    min_px = min(px[d] for d in after)
+    peak_to_trough = round(100 * (1 - min_px / peak_px), 2)
+    max_rule = 0.0
+    sd = sorted(px.keys())
+    for d in after:
+        h = hist(px, sd, d, 252)
+        if len(h) >= 2:
+            max_rule = max(max_rule, 1 - h[-1] / max(h))
+    return dict(peak_to_trough_pct=peak_to_trough, max_rule_drawdown_pct=round(100 * max_rule, 2))
+
+
+def recovery_calendar_days(curve, nav_key, peak_date):
+    """Days from pre-crash peak to first day after the post-peak trough when NAV >= NAV at peak."""
+    peak_val = next(c[nav_key] for c in curve if c["date"] == peak_date)
+    after = [c for c in curve if c["date"] >= peak_date]
+    if len(after) < 2:
+        return None
+    trough_i = max(range(len(after)), key=lambda i: -after[i][nav_key])
+    if trough_i == 0:
+        trough_i = max(range(1, len(after)), key=lambda i: -after[i][nav_key])
+    trough_date = after[trough_i]["date"]
+    for c in after[trough_i + 1 :]:
+        if c[nav_key] >= peak_val - 0.01:
+            return (dt.date.fromisoformat(c["date"]) - dt.date.fromisoformat(peak_date)).days
+    return None
+
+
+def simulate_static_8020(px, tbill, trade_dates, nav_start, eq_share, cost):
+    """80/20 stand-in + cash, rebalanced on first trading day each calendar year."""
+    eq_u, cash = 0.0, nav_start
+    d0 = trade_dates[0]
+    cash = nav_start * (1 - eq_share)
+    eq_u = nav_start * eq_share * (1 - cost) / px[d0]
+    curve_vals = []
+
+    def nav(d):
+        return eq_u * px[d] + cash
+
+    for k, d in enumerate(trade_dates):
+        cash *= 1 + cash_daily_rate(d, tbill)
+        if k == 0 or trade_dates[k][:4] != trade_dates[k - 1][:4]:
+            nv = nav(d)
+            tgt_eq = eq_share * nv
+            cur_eq = eq_u * px[d]
+            if cur_eq > tgt_eq + 1:
+                sell = (cur_eq - tgt_eq) / px[d]
+                eq_u -= sell
+                cash += sell * px[d] * (1 - cost)
+            elif cur_eq < tgt_eq - 1:
+                buy = min(cash, (tgt_eq - cur_eq))
+                cash -= buy
+                eq_u += buy * (1 - cost) / px[d]
+        curve_vals.append(round(nav(d), 2))
+    return curve_vals
 
 
 def simulate(
@@ -140,13 +196,12 @@ def simulate(
     vix_dates,
     tbill,
     sorted_px_dates,
-    dates,
+    trade_dates,
     cfg,
     params,
     *,
     nav_start=1_000_000.0,
 ):
-    """params: base_drop, trigger_floor, trigger_cap, tranches, rearm_at, ma_days, trend_B, fear levels, dial boosts."""
     db = params["drop"]
     tr_levels = [(t["level"], t["size"]) for t in db["tranches"]]
     rearm = db["rearm_at"]
@@ -157,24 +212,23 @@ def simulate(
     boosts = params.get("dd_boosts", [])
     use_dial = params.get("include_dial_boost", True)
     fear = params.get("fear")
+    initial_reserve = nav_start * (1 - eq_target)
 
-    eq_units = 0.0
-    cash = nav_start
-    # initialise at first close
-    d0 = dates[0]
+    d0 = trade_dates[0]
     init_eq = nav_start * eq_target
-    cash = nav_start - init_eq
+    cash = initial_reserve
     eq_units = init_eq * (1 - cost) / px[d0]
-
     I_app = eq_target
     fired = set()
     tr_units = {}
     pend = []
     fear_fired = set()
     fear_units = 0.0
-    fear_wait = set()
     trades = []
     markers = []
+
+    bh_units = nav_start * (1 - cost) / px[d0]
+    static_navs = simulate_static_8020(px, tbill, trade_dates, nav_start, eq_target, cost)
 
     def nav(d):
         return eq_units * px[d] + cash
@@ -185,25 +239,17 @@ def simulate(
             return 0.0
         return 1.0 - h[-1] / max(h)
 
-    def refresh_trigger(d):
-        bv = vol_from_closes(hist(px, sorted_px_dates, d, 253))
-        iv = bv
-        return clamp(db["base_drop"] * iv / bv, db["trigger_floor"], db["trigger_cap"])
+    bv = vol_from_closes(hist(px, sorted_px_dates, d0, 253))
+    trigger = clamp(db["base_drop"], db["trigger_floor"], db["trigger_cap"])
 
-    trigger = refresh_trigger(d0)
-    markers.append(dict(date=d0, kind="start", label="Backtest start", dd=0.0, trigger_pct=round(100 * trigger, 2)))
-
-    first_of_month = lambda k: k == 0 or dates[k][:7] != dates[k - 1][:7]
+    first_of_month = lambda k: k == 0 or trade_dates[k][:7] != trade_dates[k - 1][:7]
 
     def vix_at(d):
         j = bisect.bisect_right(vix_dates, d) - 1
-        if j < 0:
-            return 20.0
-        return vix[vix_dates[j]]
+        return vix[vix_dates[j]] if j >= 0 else 20.0
 
     def vix_max(d0_, d1):
-        j0 = bisect.bisect_right(vix_dates, d0_)
-        j1 = bisect.bisect_right(vix_dates, d1)
+        j0, j1 = bisect.bisect_right(vix_dates, d0_), bisect.bisect_right(vix_dates, d1)
         vals = [vix[x] for x in vix_dates[j0:j1]]
         return max(vals) if vals else vix_at(d1)
 
@@ -231,87 +277,73 @@ def simulate(
         eq_units -= amt / px[d]
         cash += amt * (1 - cost)
         trades.append(dict(date=d, side="SELL", amount=round(amt), rule=rule))
+        markers.append(dict(date=d, kind="sell", level=rule, amount_sek=round(amt)))
         return amt
 
     curve = []
-    bh_units = nav_start * (1 - cost) / px[d0]
-    peak_nav = nav_start
-    recover_date = None
 
-    for k, d in enumerate(dates):
-        # cash interest
-        cash *= 1.0 + cash_daily_rate(d, tbill)
+    def run_tranche_buy(lv, d, pre_nav, dd):
+        share = tr_levels[lv][1]
+        size = share * I_app * pre_nav
+        floor = max(0.05, (1 - I_app) - 0.15)
+        if cash / pre_nav < floor and lv == 2:
+            return
+        if cash / pre_nav < floor:
+            size *= 0.5
+        if size <= 1:
+            return
+        bought = buy_equity(min(size, cash), d, f"T{lv + 1}")
+        if bought > 0:
+            tr_units[lv] = tr_units.get(lv, 0) + bought / px[d]
+            markers.append(
+                dict(date=d, kind="tranche", level=f"T{lv + 1}", dd_pct=round(100 * dd, 2), amount_sek=round(bought))
+            )
 
+    for k, d in enumerate(trade_dates):
+        cash *= 1 + cash_daily_rate(d, tbill)
         pre_nav = nav(d)
         dd = dd_of(d)
 
-        # execute pending from prior close
         new_pend = []
         for kind, lv in pend:
             if kind == "T" and lv in fired:
                 if tranche_allowed(lv, d):
-                    share = tr_levels[lv][1]
-                    size = share * I_app * pre_nav
-                    p, floor = pre_nav and (cash / pre_nav), max(0.05, (1 - I_app) - 0.15)
-                    if cash / pre_nav < floor and lv == 2:
-                        pass
-                    elif cash / pre_nav < floor:
-                        size *= 0.5
-                    if size > 1 and cash >= 1:
-                        bought = buy_equity(size, d, f"T{lv + 1}")
-                        if bought > 0:
-                            tr_units[lv] = tr_units.get(lv, 0) + bought / px[d]
-                            markers.append(
-                                dict(
-                                    date=d,
-                                    kind="tranche",
-                                    level=f"T{lv + 1}",
-                                    dd_pct=round(100 * dd, 2),
-                                    trigger_pct=round(100 * trigger, 2),
-                                    amount_sek=round(bought),
-                                )
-                            )
+                    run_tranche_buy(lv, d, pre_nav, dd)
                 else:
                     new_pend.append((kind, lv))
             elif kind == "F" and lv in fear_fired:
                 if params.get("trend_B", True) and not above_ma(px, sorted_px_dates, d, params.get("ma_days", 200)):
-                    fear_wait.add(lv)
-                else:
-                    share = fear["levels"][lv][1]
-                    size = share * I_app * pre_nav
-                    if cash > 1:
-                        bought = buy_equity(size, d, f"F{lv + 1}")
-                        if bought > 0:
-                            fear_units += bought / px[d]
-                            markers.append(
-                                dict(date=d, kind="fear", level=f"F{lv + 1}", vix=round(vix_at(d), 1), amount_sek=round(bought))
-                            )
+                    continue
+                share = fear["levels"][lv][1]
+                size = share * I_app * pre_nav
+                if cash > 1:
+                    bought = buy_equity(size, d, f"F{lv + 1}")
+                    if bought > 0:
+                        fear_units += bought / px[d]
+                        markers.append(dict(date=d, kind="fear", level=f"F{lv + 1}", amount_sek=round(bought)))
             elif kind == "U":
                 if tr_units:
                     q = sum(tr_units.values())
-                    if q > 0:
-                        sell_equity(q * px[d], d, "tranche unwind")
+                    sell_equity(q * px[d], d, "tranche unwind (§8b)")
                     tr_units = {}
                 fired.clear()
             elif kind == "FU":
                 if fear_units > 0:
-                    sell_equity(fear_units * px[d], d, "fear unwind")
+                    sell_equity(fear_units * px[d], d, "fear unwind (§4a)")
                     fear_units = 0.0
                 fear_fired.clear()
-                fear_wait.clear()
         pend = new_pend
 
-        # monthly dial boost check
         if use_dial and (k == 0 or first_of_month(k)):
             bh = hist(px, sorted_px_dates, d, 252)
-            bdd = 1.0 - bh[-1] / max(bh) if bh else 0
+            bdd = 1 - bh[-1] / max(bh) if bh else 0
             Inew = clamp(dial_base + dd_boost(bdd, boosts), min_inv, max_inv)
             if Inew > I_app + 0.001:
                 gap = (Inew - I_app) * pre_nav
                 if gap > 1 and cash > 1:
-                    deployed = buy_equity(min(gap, cash), d, "dial drawdown boost")
+                    deployed = buy_equity(min(gap, cash), d, "dial drawdown boost (§5.2)")
                     if deployed > 0:
-                        markers.append(dict(date=d, kind="dial", boost_pp=round(100 * (Inew - dial_base), 1), amount_sek=round(deployed)))
+                        markers.append(dict(date=d, kind="dial", amount_sek=round(deployed)))
                 I_app = Inew
 
         sig = []
@@ -333,7 +365,7 @@ def simulate(
 
         if fear:
             v = vix_at(d)
-            vmax = vix_max(dates[k - 1], d) if k > 0 else v
+            vmax = vix_max(trade_dates[k - 1], d) if k > 0 else v
             if v < fear["unwind_below"] and (fear_fired or fear_units > 0):
                 sig.append(("FU", None))
             else:
@@ -346,27 +378,7 @@ def simulate(
         for kind, lv in sig:
             if kind == "T":
                 if tranche_allowed(lv, d):
-                    share = tr_levels[lv][1]
-                    size = share * I_app * pre_nav
-                    p = cash / pre_nav if pre_nav else 0
-                    floor = max(0.05, (1 - I_app) - 0.15)
-                    if p < floor and lv == 2:
-                        continue
-                    if p < floor:
-                        size *= 0.5
-                    if size > 1:
-                        bought = buy_equity(min(size, cash), d, f"T{lv + 1}")
-                        if bought > 0:
-                            tr_units[lv] = tr_units.get(lv, 0) + bought / px[d]
-                            markers.append(
-                                dict(
-                                    date=d,
-                                    kind="tranche",
-                                    level=f"T{lv + 1}",
-                                    dd_pct=round(100 * dd, 2),
-                                    amount_sek=round(bought),
-                                )
-                            )
+                    run_tranche_buy(lv, d, pre_nav, dd)
                 else:
                     pend.append((kind, lv))
             elif kind == "F":
@@ -374,58 +386,73 @@ def simulate(
             elif kind == "U":
                 if tr_units:
                     q = sum(tr_units.values())
-                    sell_equity(q * px[d], d, "tranche unwind")
+                    sell_equity(q * px[d], d, "tranche unwind (§8b)")
                     tr_units = {}
                 fired.clear()
             elif kind == "FU":
                 if fear_units > 0:
-                    sell_equity(fear_units * px[d], d, "fear unwind")
+                    sell_equity(fear_units * px[d], d, "fear unwind (§4a)")
                     fear_units = 0.0
                 fear_fired.clear()
 
         n = nav(d)
         bh = bh_units * px[d]
-        curve.append(dict(date=d, nav=round(n, 2), bh_nav=round(bh, 2), dd_pct=round(100 * dd, 2), equity_pct=round(100 * eq_units * px[d] / n, 2)))
-        if n > peak_nav:
-            peak_nav = n
+        st = static_navs[k]
+        curve.append(dict(date=d, nav=round(n, 2), bh_nav=round(bh, 2), static_8020_nav=round(st, 2), rule_dd_pct=round(100 * dd, 2)))
 
-    last = dates[-1]
-    end_nav = nav(last)
-    end_bh = bh_units * px[last]
-    peak_a, peak_b = nav_start, nav_start
-    mdd_p = mdd_b = 0.0
-    for c in curve:
-        peak_a = max(peak_a, c["nav"])
-        peak_b = max(peak_b, c["bh_nav"])
-        mdd_p = min(mdd_p, c["nav"] / peak_a - 1)
-        mdd_b = min(mdd_b, c["bh_nav"] / peak_b - 1)
+    peak_date = params["peak_date"]
+    last = trade_dates[-1]
+    end_nav, end_bh, end_st = nav(last), bh_units * px[last], static_navs[-1]
 
-    peak_i = next(i for i, c in enumerate(curve) if c["date"] == params.get("peak_date"))
-    nav_at_peak = curve[peak_i]["nav"]
-    for c in curve[peak_i:]:
-        if c["nav"] >= nav_at_peak:
-            recover_date = c["date"]
-            break
+    def mdd_for(key):
+        peak = nav_start
+        mdd = 0.0
+        for c in curve:
+            peak = max(peak, c[key])
+            mdd = min(mdd, c[key] / peak - 1)
+        return round(mdd, 4)
 
-    cash_deployed = sum(t["amount"] for t in trades if t["side"] == "BUY")
+    gross_buys = sum(t["amount"] for t in trades if t["side"] == "BUY")
+    gross_sells = sum(t["amount"] for t in trades if t["side"] == "SELL")
+    n_buys = sum(1 for t in trades if t["side"] == "BUY")
+    n_sells = sum(1 for t in trades if t["side"] == "SELL")
+
+    rec_rules = recovery_calendar_days(curve, "nav", peak_date)
+    rec_bh = recovery_calendar_days(curve, "bh_nav", peak_date)
+    rec_st = recovery_calendar_days(curve, "static_8020_nav", peak_date)
+
+    dd_stats = stand_in_drawdown_stats(px, trade_dates, peak_date)
+
+    def rec_label(days):
+        return days if days is not None else "not recovered by window end"
 
     return dict(
         trigger=round(trigger, 4),
         curve=curve,
         markers=markers,
+        trades=trades,
+        drawdown_stats=dd_stats,
         metrics=dict(
             total_return=round(end_nav / nav_start - 1, 4),
             bh_total_return=round(end_bh / nav_start - 1, 4),
-            max_drawdown=round(mdd_p, 4),
-            bh_max_drawdown=round(mdd_b, 4),
-            cash_deployed_sek=round(cash_deployed),
-            n_buys=sum(1 for t in trades if t["side"] == "BUY"),
-            n_trades=len(trades),
+            static_8020_total_return=round(end_st / nav_start - 1, 4),
+            max_drawdown=mdd_for("nav"),
+            bh_max_drawdown=mdd_for("bh_nav"),
+            static_8020_max_drawdown=mdd_for("static_8020_nav"),
+            gross_buys_sek=round(gross_buys),
+            gross_sells_sek=round(gross_sells),
+            net_cash_into_equity_sek=round(gross_buys - gross_sells),
+            starting_reserve_sek=round(initial_reserve),
+            n_buys=n_buys,
+            n_sells=n_sells,
             end_nav_sek=round(end_nav),
             end_bh_nav_sek=round(end_bh),
-            days_to_recover_nav=((dt.date.fromisoformat(recover_date) - dt.date.fromisoformat(params["peak_date"])).days if recover_date else None),
+            end_static_8020_nav_sek=round(end_st),
+            recovery_days_calendar_rules=rec_label(rec_rules),
+            recovery_days_calendar_bh=rec_label(rec_bh),
+            recovery_days_calendar_static_8020=rec_label(rec_st),
+            **dd_stats,
         ),
-        trades=trades,
     )
 
 
@@ -447,10 +474,7 @@ def params_from_config(cfg, overrides=None):
     if isinstance(trend_on, str):
         trend_on = trend_on.lower() in ("1", "true", "yes")
     fz = cfg["fear_tranche"]
-    fear = dict(
-        levels=[(l["vix_at_least"], l["size"]) for l in fz["levels"]],
-        unwind_below=fz["unwind_below"],
-    )
+    fear = dict(levels=[(l["vix_at_least"], l["size"]) for l in fz["levels"]], unwind_below=fz["unwind_below"])
     boosts = [(b["at_least"], b["boost"]) for b in cfg["dial"]["drawdown_boost"]]
     return dict(
         drop=db,
@@ -475,22 +499,60 @@ def run_crash(cfg, crash_id, cdir, overrides=None):
     vix, vix_dates = align_vix(cdir)
     tbill = load_series(cdir, "fred_DTB3.csv")
     sd = sorted(px_all)
-    dates, peak_px, peak_date, end = pick_window(px_all, crash["sim_start"], crash["peak_date"], crash["sim_end_cap"])
+    _hist, trade_dates, _peak_px, end = episode_window(px_all, crash["peak_date"], crash["sim_end_cap"])
     params = params_from_config(cfg, overrides)
-    params["peak_date"] = peak_date
-    sim = simulate(px_all, vix, vix_dates, tbill, sd, dates, cfg, params, nav_start=clab["defaults"]["nav_start"])
+    params["peak_date"] = crash["peak_date"]
+    sim = simulate(px_all, vix, vix_dates, tbill, sd, trade_dates, cfg, params, nav_start=clab["defaults"]["nav_start"])
     vol_ex = clab["volatile_theme_example"]
     trig_ex = clamp(params["drop"]["base_drop"] * vol_ex["vol_ratio"], params["drop"]["trigger_floor"], params["drop"]["trigger_cap"])
-    peak_dd = max(c["dd_pct"] for c in sim["curve"])
     return dict(
         id=crash_id,
         title=crash["title"],
         stand_in_label=label,
-        window=dict(start=dates[0], peak_date=peak_date, end=dates[-1], end_reason="regain_pre_crash_high" if dates[-1] < crash["sim_end_cap"] else "cap"),
-        peak_drawdown_pct=peak_dd,
+        window=dict(
+            warmup_start=_hist[0] if _hist else trade_dates[0],
+            trade_start=crash["peak_date"],
+            peak_date=crash["peak_date"],
+            end=trade_dates[-1],
+            end_reason="regain_pre_crash_high" if trade_dates[-1] < crash["sim_end_cap"] else "cap",
+        ),
         trigger_pct=round(100 * sim["trigger"], 2),
         example_volatile_trigger_pct=round(100 * trig_ex, 2),
         volatile_example_note=vol_ex["label"],
         story_peak_note=crash.get("story_peak_note"),
         **sim,
     )
+
+
+def downsample_curve(curve, markers, max_points=200):
+    """Downsample NAV curve but keep every marker date on the series."""
+    must = {m["date"] for m in markers if m.get("kind") in MARKER_KINDS_CHART}
+    if len(curve) <= max_points and not must:
+        return curve
+    keep_idx = set(range(0, len(curve), max(1, len(curve) // max_points)))
+    keep_idx.add(len(curve) - 1)
+    date_to_i = {c["date"]: i for i, c in enumerate(curve)}
+    for d in must:
+        if d in date_to_i:
+            keep_idx.add(date_to_i[d])
+        else:
+            j = min(range(len(curve)), key=lambda i: abs(i - bisect.bisect_left([c["date"] for c in curve], d)))
+            keep_idx.add(j)
+    return [curve[i] for i in sorted(keep_idx)]
+
+
+def attach_plot_indices(curve, markers):
+    """Snap each chart marker to nearest point on *curve* (for client draw)."""
+    dates = [c["date"] for c in curve]
+    out = []
+    for m in markers:
+        if m.get("kind") not in MARKER_KINDS_CHART:
+            continue
+        d = m["date"]
+        if d in dates:
+            idx = dates.index(d)
+        else:
+            idx = min(range(len(dates)), key=lambda i: abs(i - bisect.bisect_left(dates, d)))
+        row = dict(m, plot_index=idx, plot_date=dates[idx])
+        out.append(row)
+    return out

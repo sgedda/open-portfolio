@@ -7,43 +7,57 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from config import load_portfolio
-from crash_lab import load_clab, params_from_config, run_crash
+from crash_lab import (
+    MARKER_KINDS_CHART,
+    attach_plot_indices,
+    downsample_curve,
+    load_clab,
+    params_from_config,
+    run_crash,
+)
 from crash_lab_data import cache_dir, fetch_all
 
 
-def downsample(curve, max_points=180):
-    if len(curve) <= max_points:
-        return curve
-    step = max(1, len(curve) // max_points)
-    out = curve[::step]
-    if out[-1] != curve[-1]:
-        out.append(curve[-1])
-    return out
+def pack_episode(r, max_curve=200):
+    curve = downsample_curve(r["curve"], r["markers"], max_curve)
+    plot_markers = attach_plot_indices(curve, r["markers"])
+    chart_events = [m for m in r["markers"] if m.get("kind") in MARKER_KINDS_CHART]
+    assert len(plot_markers) == len(chart_events), (len(plot_markers), len(chart_events), r["id"])
+    return dict(
+        id=r["id"],
+        title=r["title"],
+        stand_in_label=r["stand_in_label"],
+        window=r["window"],
+        trigger_pct=r["trigger_pct"],
+        example_volatile_trigger_pct=r["example_volatile_trigger_pct"],
+        volatile_example_note=r["volatile_example_note"],
+        story_peak_note=r["story_peak_note"],
+        metrics=r["metrics"],
+        trades=r["trades"],
+        markers=r["markers"],
+        plot_markers=plot_markers,
+        curve=curve,
+    )
 
 
 def build_official(cfg, cdir, clab):
-    params = params_from_config(cfg)
     crashes = {}
     for cid in clab["crashes"]:
-        r = run_crash(cfg, cid, cdir)
-        crashes[cid] = dict(
-            id=r["id"],
-            title=r["title"],
-            stand_in_label=r["stand_in_label"],
-            window=r["window"],
-            peak_drawdown_pct=r["peak_drawdown_pct"],
-            trigger_pct=r["trigger_pct"],
-            example_volatile_trigger_pct=r["example_volatile_trigger_pct"],
-            volatile_example_note=r["volatile_example_note"],
-            story_peak_note=r["story_peak_note"],
-            metrics=r["metrics"],
-            markers=r["markers"],
-            curve=downsample(r["curve"]),
-        )
+        crashes[cid] = pack_episode(run_crash(cfg, cid, cdir))
     return dict(
         label="Hypothetical backtest on historical stand-ins — NOT the live Open Portfolio ledger. Past performance does not predict future results.",
+        recovery_label="calendar days from pre-crash peak NAV to first close after the post-peak trough when NAV reaches the peak-NAV level again",
         rules_version=cfg["portfolio"].get("version", "2.2"),
         defaults=clab["defaults"],
+        comparison_notes=dict(
+            rules="v2.2 drop/fear/dial rules; starts 80 % stand-in / 20 % cash reserve on the peak day",
+            bh="100 % buy-and-hold in the stand-in from the peak day (same starting capital)",
+            static_8020="80 % stand-in / 20 % cash at the 3-month T-bill rate, rebalanced to 80/20 each calendar year (no dip-buying)",
+        ),
+        cash_flow_note=(
+            "Gross buys can exceed the SEK 200,000 starting reserve because tranche and fear unwinds (rulebook §8b / §4a) "
+            "sell back into cash; that cash can fund later buys. Gross buys/sells are not the same as net new money from the reserve."
+        ),
         params_official=params_from_config(cfg),
         crashes=crashes,
     )
@@ -60,12 +74,15 @@ def build_grid(cfg, cdir, clab):
                     key = f"bd={bd}|trend={int(trend)}|t1={t1}"
                     ov = dict(base_drop=bd, trend_filter=trend, tranche_t1_size=t1)
                     r = run_crash(cfg, cid, cdir, ov)
+                    curve = downsample_curve(r["curve"], r["markers"], 120)
+                    pm = attach_plot_indices(curve, r["markers"])
                     grid["crashes"][cid][key] = dict(
                         params=ov,
                         metrics=r["metrics"],
                         trigger_pct=r["trigger_pct"],
-                        curve=downsample(r["curve"], 120),
-                        markers=r["markers"],
+                        curve=curve,
+                        plot_markers=pm,
+                        trades=r["trades"],
                     )
     return grid
 
@@ -75,8 +92,8 @@ def main():
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--portfolio", default="open-portfolio")
-    ap.add_argument("--fetch", action="store_true", help="download Yahoo/FRED series into gitignored cache")
-    ap.add_argument("--grid", action="store_true", help="also build crash_lab_grid.json (slow)")
+    ap.add_argument("--fetch", action="store_true")
+    ap.add_argument("--grid", action="store_true")
     a = ap.parse_args()
     cfg = load_portfolio(a.portfolio)
     clab = load_clab(cfg)

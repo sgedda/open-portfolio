@@ -68,7 +68,7 @@ ISIN, TER, listings: `universe.csv`. Why each satellite: `theses/`. Rare earths 
 
 ## 4. The drop-buying rule ("buy big drops, but in steps")
 
-*Educational backtests (not the live ledger): the site **Crash lab** ([`/crash-lab`](/crash-lab)) replays these mechanics on historical equity stand-ins for 2000, 2008, COVID and 2022 — clearly labelled hypothetical.*
+*Educational backtests (not the live ledger): the site [Crash lab](/crash-lab) replays these mechanics on historical equity stand-ins for 2000, 2008, COVID and 2022 — clearly labelled hypothetical.*
 
 **Reference high.** For every strategy instrument: the highest *daily closing price* of the last **52 weeks (252 trading days)** on its listing in the listing currency.
 **Drawdown** = 1 − close ÷ 52-week high.
