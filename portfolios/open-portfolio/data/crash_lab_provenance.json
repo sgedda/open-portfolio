@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-11T08:47:26Z",
+  "cache_dir": "/workspace/.cache/open-portfolio-data/crash_lab",
+  "note": "Raw daily prices stay in the gitignored cache; the site ships computed backtest outputs only.",
+  "series": [
+    {
+      "id": "ACWI",
+      "source": "yahoo_chart",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ACWI",
+      "ticker": "ACWI",
+      "first_date": "2008-03-28",
+      "last_date": "2026-12-10",
+      "n_days": 4707,
+      "cached_file": "yahoo_ACWI.csv"
+    },
+    {
+      "id": "EFA",
+      "source": "yahoo_chart",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EFA",
+      "ticker": "EFA",
+      "first_date": "2001-08-27",
+      "last_date": "2026-12-10",
+      "n_days": 6360,
+      "cached_file": "yahoo_EFA.csv"
+    },
+    {
+      "id": "SPY",
+      "source": "yahoo_chart",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY",
+      "ticker": "SPY",
+      "first_date": "1995-01-03",
+      "last_date": "2026-12-10",
+      "n_days": 8039,
+      "cached_file": "yahoo_SPY.csv"
+    },
+    {
+      "id": "VIXCLS",
+      "source": "fred",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+      "ticker": "VIXCLS",
+      "first_date": "1990-01-02",
+      "last_date": "2026-12-09",
+      "n_days": 9335,
+      "cached_file": "fred_VIXCLS.csv",
+      "units": "index"
+    },
+    {
+      "id": "DTB3",
+      "source": "fred",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+      "ticker": "DTB3",
+      "first_date": "1954-01-04",
+      "last_date": "2026-12-09",
+      "n_days": 18225,
+      "cached_file": "fred_DTB3.csv",
+      "units": "percent_per_year"
+    }
+  ]
+}

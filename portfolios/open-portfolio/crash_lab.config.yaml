@@ -1,0 +1,76 @@
+# Crash Lab – educational backtest only (not the live ledger).
+# Stand-ins substitute for IUSQ/ACWI where history is too short. See crash_lab_provenance.json for fetch metadata.
+
+defaults:
+  nav_start: 1000000
+  equity_target: 0.80          # start 80 % in the equity stand-in, 20 % cash (reserve), SEK notional
+  monthly_contribution: 0      # no flows in the published scenarios (documented)
+  cost_per_trade: 0.001
+  trigger_frozen_at: window_start  # one vol refresh at first simulated day (quarterly in live rules)
+  include_dial_drawdown_boost: true  # rulebook §5.2 benchmark drawdown → deploy parked cash (+5/+10/+15 pp)
+  dial_base: 0.80              # fixed invested share before boost (no CAPE dial in this lab)
+
+volatile_theme_example:
+  # Shown on charts: if 1y vol were 1.45× the stand-in, trigger ≈ base_drop × 1.45 (capped).
+  vol_ratio: 1.45
+  label: "Example high-vol satellite (e.g. semiconductors ~45 % above global vol)"
+
+crashes:
+  dotcom:
+    title: "Dot-com crash (2000–02)"
+    stand_in:
+      type: spy_us_only
+      label: "SPY (S&P 500) — US-only stand-in; not global ACWI"
+      tickers: [{symbol: SPY, source: yahoo}]
+    peak_date: "2000-03-24"
+    sim_start: "1998-09-01"
+    sim_end_cap: "2007-08-01"
+    story_peak_note: "SPY peak around 24 Mar 2000"
+
+  gfc:
+    title: "Global financial crisis (2007–09)"
+    stand_in:
+      type: spy_efa_blend
+      label: "60 % SPY + 40 % EFA blend (US + developed ex-US); stand-in for global equity"
+      tickers:
+        - {symbol: SPY, weight: 0.6, source: yahoo}
+        - {symbol: EFA, weight: 0.4, source: yahoo, available_from: "2001-08-15"}
+      pre_efa_fallback: SPY
+    peak_date: "2007-10-09"
+    sim_start: "2006-01-03"
+    sim_end_cap: "2013-06-01"
+    story_peak_note: "Blended index peak around 9 Oct 2007"
+
+  covid:
+    title: "COVID shock (Feb–Mar 2020)"
+    stand_in:
+      type: acwi
+      label: "ACWI (iShares MSCI ACWI, US-listed) — global equity stand-in"
+      tickers: [{symbol: ACWI, source: yahoo}]
+    peak_date: "2020-02-19"
+    sim_start: "2019-01-02"
+    sim_end_cap: "2021-12-31"
+    story_peak_note: "ACWI peak around 19 Feb 2020"
+
+  bear_2022:
+    title: "2022 bear market"
+    stand_in:
+      type: acwi
+      label: "ACWI (iShares MSCI ACWI, US-listed) — global equity stand-in"
+      tickers: [{symbol: ACWI, source: yahoo}]
+    peak_date: "2022-01-04"
+    sim_start: "2021-01-04"
+    sim_end_cap: "2024-08-01"
+    story_peak_note: "ACWI peak around 4 Jan 2022"
+
+data_sources:
+  yahoo_chart: "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
+  vix_fred: "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS"
+  cash_fred: "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3"
+  vix_cboe_alt: "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+
+grid:
+  # Small static grid for /crash-lab/ calculator (full series only for official defaults in crash_lab.json).
+  base_drop: [0.08, 0.10, 0.12]
+  trend_filter: [true, false]
+  tranche_t1_size: [0.10, 0.15, 0.20]

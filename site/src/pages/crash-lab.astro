@@ -1,0 +1,197 @@
+---
+import Layout from "../components/Layout.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import { loadJson } from "../lib/md";
+const lab = loadJson<any>("crash_lab.json");
+const crashIds = Object.keys(lab.crashes);
+const gridParams = {
+  base_drop: [0.08, 0.1, 0.12],
+  trend_filter: [true, false],
+  tranche_t1_size: [0.1, 0.15, 0.2],
+};
+---
+<Layout title="Crash lab (hypothetical)">
+  <div class="crash-banner" role="note">
+    <strong>Hypothetical backtest only</strong> — not the live Open Portfolio ledger or track record.
+    Past performance does not predict future results.
+  </div>
+  <h1>Crash lab</h1>
+  <p class="lead">
+    See what the <strong>v2.2 drop rules</strong> would have done in famous selloffs on documented equity stand-ins (not today's fund lineup).
+    The goal is to learn the mechanics ahead of time so you can stay calm and follow rules — not to promise outperformance.
+  </p>
+
+  <section class="card" id="calculator">
+    <h2>Calculator</h2>
+    <p class="muted">Precomputed grid (like Adjust). Sliders change parameters; curves stay labelled as hypothetical backtests.</p>
+    <div class="crash-sliders">
+      <label>Crash episode
+        <select id="crash-select">
+          {crashIds.map((id) => (
+            <option value={id}>{lab.crashes[id].title}</option>
+          ))}
+        </select>
+      </label>
+      <label>Drop-trigger base
+        <input type="range" id="bd" min="0" max="2" step="1" value="1" />
+        <span id="bd-val"></span>
+      </label>
+      <label>Trend filter variant B (T2/T3/fear need &gt; 200d MA)
+        <input type="checkbox" id="trend" checked />
+      </label>
+      <label>T1 tranche size (% of target)
+        <input type="range" id="t1" min="0" max="2" step="1" value="1" />
+        <span id="t1-val"></span>
+      </label>
+    </div>
+    <div class="crash-chart-wrap">
+      <p class="chart-label">Drawdown (%) — <em>hypothetical backtest</em></p>
+      <svg id="chart" viewBox="0 0 800 260" class="crash-chart" aria-labelledby="chart-desc"></svg>
+      <p id="chart-desc" class="visually-hidden">Drawdown chart with tranche markers, hypothetical backtest</p>
+    </div>
+    <pre id="metrics-out" class="metrics-box"></pre>
+    <p id="story-out" class="story-box"></p>
+  </section>
+
+  <section>
+    <h2>Episodes (official parameters)</h2>
+    {crashIds.map((id) => {
+      const c = lab.crashes[id];
+      return (
+        <article class="card crash-episode" id={`ep-${id}`}>
+          <div class="crash-banner crash-banner--sm">Hypothetical backtest · past performance does not predict future results</div>
+          <h3>{c.title}</h3>
+          <p><strong>Stand-in:</strong> {c.stand_in_label}</p>
+          <p class="muted">
+            Window {c.window.start} → {c.window.end} ({c.window.end_reason.replaceAll("_", " ")}).
+            Trigger at T1: {c.trigger_pct}% (vol-scaled; ratio 1 on stand-in).
+            Example higher-vol theme (~{c.example_volatile_trigger_pct}%): {c.volatile_example_note}.
+          </p>
+          <div class="crash-chart-wrap">
+            <p class="chart-label">Drawdown (%) — {c.title} — <em>hypothetical</em></p>
+            <svg class="crash-chart static-chart" data-crash={id} viewBox="0 0 800 260"></svg>
+          </div>
+          <table class="results-table">
+            <thead>
+              <tr><th></th><th>Drop rules + reserve</th><th>Buy &amp; hold (100% stand-in from day 1)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Total return</td>
+                <td>{(c.metrics.total_return * 100).toFixed(2)}%</td>
+                <td>{(c.metrics.bh_total_return * 100).toFixed(2)}%</td>
+              </tr>
+              <tr>
+                <td>Max drawdown</td>
+                <td>{(c.metrics.max_drawdown * 100).toFixed(1)}%</td>
+                <td>{(c.metrics.bh_max_drawdown * 100).toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td>Cash deployed (buys)</td>
+                <td colSpan={2}>SEK {c.metrics.cash_deployed_sek.toLocaleString()} ({c.metrics.n_buys} buys)</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="story-box" data-story={id}></div>
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="card muted">
+    <h3>Data &amp; methodology</h3>
+    <ul>
+      <li>Equity: Yahoo Finance chart API (adjusted daily closes). VIX: FRED VIXCLS. Cash reserve accrual: FRED DTB3 (3-month T-bill).</li>
+      <li>Raw price series are <strong>not</strong> published (licensing); only drawdowns, markers, and summary stats ship in <code>crash_lab.json</code>.</li>
+      <li>Fetched series live in the gitignored engine cache; provenance is recorded in <code>portfolios/open-portfolio/data/crash_lab_provenance.json</code>.</li>
+      <li>Rules: {lab.rules_version} drop tranches, VIX fear tranche, variant-B trend filter, optional dial drawdown boost — see <a href="/rulebook">rulebook §4</a>.</li>
+      <li>Starting point: {Math.round(lab.defaults.equity_target * 100)}% stand-in / {(100 - Math.round(lab.defaults.equity_target * 100))}% cash; no monthly contributions in these runs.</li>
+    </ul>
+  </section>
+  <Disclaimer />
+</Layout>
+
+<script define:vars={{ lab, gridParams }}>
+  const HYP = "Hypothetical backtest — not the live ledger. Past performance does not predict future results.";
+
+  function gridKey(bdIdx, trend, t1Idx) {
+    const bd = gridParams.base_drop[bdIdx];
+    const t1 = gridParams.tranche_t1_size[t1Idx];
+    return `bd=${bd}|trend=${trend ? 1 : 0}|t1=${t1}`;
+  }
+
+  function drawdownSeries(curve) {
+    let peak = curve[0]?.nav || 1;
+    let peakB = curve[0]?.bh_nav || 1;
+    return curve.map((p) => {
+      peak = Math.max(peak, p.nav);
+      peakB = Math.max(peakB, p.bh_nav);
+      return { date: p.date, dd: (p.nav / peak - 1) * 100, bh: (p.bh_nav / peakB - 1) * 100 };
+    });
+  }
+
+  function drawChart(svg, curve, markers) {
+    const series = drawdownSeries(curve);
+    const w = 800, h = 260, pad = 28;
+    const minY = Math.min(-5, ...series.map((s) => Math.min(s.dd, s.bh))) - 2;
+    const x = (i) => pad + (i / (series.length - 1)) * (w - pad * 2);
+    const y = (v) => h - pad - ((v - minY) / (0 - minY)) * (h - pad * 2);
+    const path = (key) =>
+      series.map((s, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(s[key]).toFixed(1)}`).join(" ");
+    svg.innerHTML = `<text x="${pad}" y="16" fill="#64748b" font-size="11">${HYP}</text>
+      <line x1="${pad}" y1="${y(0)}" x2="${w - pad}" y2="${y(0)}" stroke="#94a3b8" stroke-dasharray="4"/>
+      <path d="${path("bh")}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+      <path d="${path("dd")}" fill="none" stroke="#0ea5e9" stroke-width="2"/>
+      <text x="${w - pad}" y="${h - 6}" text-anchor="end" fill="#64748b" font-size="10">Blue: rules · Grey: buy &amp; hold</text>`;
+    const dateIdx = Object.fromEntries(series.map((s, i) => [s.date, i]));
+    for (const m of markers || []) {
+      const i = dateIdx[m.date];
+      if (i == null) continue;
+      const color = m.kind === "tranche" || m.kind === "fear" ? "#22c55e" : m.kind === "trigger" ? "#f59e0b" : "#a855f7";
+      svg.innerHTML += `<circle cx="${x(i).toFixed(1)}" cy="${y(series[i].dd).toFixed(1)}" r="4" fill="${color}"><title>${m.date} ${m.level || m.kind}</title></circle>`;
+    }
+  }
+
+  function storyFromMarkers(c, markers) {
+    const buys = markers.filter((m) => m.kind === "tranche" || m.kind === "fear");
+    const peak = c.peak_drawdown_pct;
+    let s = `The stand-in fell about ${peak}% from its running high in this window. `;
+    if (!buys.length) s += "No tranche fills fired with these settings.";
+    else {
+      s += buys.slice(0, 5).map((m) => `On ${m.date}, ${m.level} deployed ~SEK ${m.amount_sek?.toLocaleString() || "?"}.`).join(" ");
+    }
+    const m = c.metrics || {};
+    if (m.total_return < m.bh_total_return) s += " In this episode the rules finished slightly below buy-and-hold on total return (that can happen).";
+    return s;
+  }
+
+  async function initCalc() {
+    const grid = await fetch("/data/crash_lab_grid.json").then((r) => r.json());
+    const bd = document.getElementById("bd");
+    const t1 = document.getElementById("t1");
+    const trend = document.getElementById("trend");
+    const sel = document.getElementById("crash-select");
+    const render = () => {
+      const id = sel.value;
+      const key = gridKey(Number(bd.value), trend.checked, Number(t1.value));
+      const cell = grid.crashes[id]?.[key] || grid.crashes[id][Object.keys(grid.crashes[id])[0]];
+      document.getElementById("bd-val").textContent = (gridParams.base_drop[bd.value] * 100).toFixed(0) + "%";
+      document.getElementById("t1-val").textContent = (gridParams.tranche_t1_size[t1.value] * 100).toFixed(0) + "%";
+      drawChart(document.getElementById("chart"), cell.curve, cell.markers);
+      document.getElementById("metrics-out").textContent = JSON.stringify(cell.metrics, null, 2);
+      document.getElementById("story-out").textContent = storyFromMarkers({ peak_drawdown_pct: lab.crashes[id].peak_drawdown_pct, metrics: cell.metrics }, cell.markers);
+    };
+    [bd, t1, trend, sel].forEach((el) => el.addEventListener("input", render));
+    render();
+  }
+
+  document.querySelectorAll(".static-chart").forEach((svg) => {
+    const id = svg.dataset.crash;
+    const c = lab.crashes[id];
+    drawChart(svg, c.curve, c.markers);
+    const el = document.querySelector(`[data-story="${id}"]`);
+    if (el) el.textContent = storyFromMarkers(c, c.markers);
+  });
+
+  initCalc();
+</script>

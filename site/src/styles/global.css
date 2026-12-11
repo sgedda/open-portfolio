@@ -476,3 +476,61 @@ tr:last-child td {
   margin-top: 0.75rem;
   box-shadow: none;
 }
+
+.crash-banner {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+.crash-banner--sm {
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+}
+.crash-chart {
+  width: 100%;
+  max-width: 800px;
+  background: var(--surface, #f8fafc);
+  border-radius: 8px;
+}
+.chart-label {
+  font-size: 0.85rem;
+  color: var(--muted, #64748b);
+  margin-bottom: 0.35rem;
+}
+.crash-sliders label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.results-table th,
+.results-table td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+}
+.story-box {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 72ch;
+}
+.metrics-box {
+  font-size: 0.75rem;
+  max-height: 12rem;
+  overflow: auto;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}

@@ -1,0 +1,6295 @@
+{
+ "label": "Hypothetical backtest on historical stand-ins \u2014 NOT the live Open Portfolio ledger. Past performance does not predict future results.",
+ "rules_version": "2.2",
+ "defaults": {
+  "nav_start": 1000000,
+  "equity_target": 0.8,
+  "monthly_contribution": 0,
+  "cost_per_trade": 0.001,
+  "trigger_frozen_at": "window_start",
+  "include_dial_drawdown_boost": true,
+  "dial_base": 0.8
+ },
+ "params_official": {
+  "drop": {
+   "base_drop": 0.1,
+   "trigger_floor": 0.08,
+   "trigger_cap": 0.3,
+   "volatility_lookback_days": 365,
+   "high_lookback_trading_days": 252,
+   "refresh": "quarterly",
+   "tranches": [
+    {
+     "level": 1.0,
+     "size": 0.15
+    },
+    {
+     "level": 1.5,
+     "size": 0.2
+    },
+    {
+     "level": 2.0,
+     "size": 0.25
+    }
+   ],
+   "rearm_at": 0.25,
+   "execution": "next_close",
+   "launch_day_apply_crossed": true
+  },
+  "equity_target": 0.8,
+  "dial_base": 0.8,
+  "include_dial_boost": true,
+  "dial_min": 0.5,
+  "dial_max": 0.95,
+  "dd_boosts": [
+   [
+    0.1,
+    0.05
+   ],
+   [
+    0.2,
+    0.1
+   ],
+   [
+    0.3,
+    0.15
+   ]
+  ],
+  "fear": {
+   "levels": [
+    [
+     28,
+     0.05
+    ],
+    [
+     35,
+     0.1
+    ],
+    [
+     45,
+     0.15
+    ]
+   ],
+   "unwind_below": 20
+  },
+  "trend_B": true,
+  "ma_days": 200,
+  "cost": 0.001
+ },
+ "crashes": {
+  "dotcom": {
+   "id": "dotcom",
+   "title": "Dot-com crash (2000\u201302)",
+   "stand_in_label": "SPY (S&P 500) \u2014 US-only stand-in; not global ACWI",
+   "window": {
+    "start": "1999-02-16",
+    "peak_date": "2000-03-24",
+    "end": "2006-10-26",
+    "end_reason": "regain_pre_crash_high"
+   },
+   "peak_drawdown_pct": 33.9,
+   "trigger_pct": 10.0,
+   "example_volatile_trigger_pct": 14.5,
+   "volatile_example_note": "Example high-vol satellite (e.g. semiconductors ~45 % above global vol)",
+   "story_peak_note": "SPY peak around 24 Mar 2000",
+   "metrics": {
+    "total_return": 0.2638,
+    "bh_total_return": 0.2658,
+    "max_drawdown": -0.4538,
+    "bh_max_drawdown": -0.4752,
+    "cash_deployed_sek": 639558,
+    "n_buys": 9,
+    "n_trades": 15,
+    "end_nav_sek": 1263754,
+    "end_bh_nav_sek": 1265814,
+    "days_to_recover_nav": 0
+   },
+   "markers": [
+    {
+     "date": "1999-02-16",
+     "kind": "start",
+     "label": "Backtest start",
+     "dd": 0.0,
+     "trigger_pct": 10.0
+    },
+    {
+     "date": "1999-02-16",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 29.6
+    },
+    {
+     "date": "1999-02-17",
+     "kind": "fear",
+     "level": "F1",
+     "vix": 30.6,
+     "amount_sek": 39938
+    },
+    {
+     "date": "1999-08-10",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.4
+    },
+    {
+     "date": "1999-08-11",
+     "kind": "fear",
+     "level": "F1",
+     "vix": 25.4,
+     "amount_sek": 42421
+    },
+    {
+     "date": "1999-09-29",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 10.33,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "1999-09-29",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 10.33,
+     "amount_sek": 124874
+    },
+    {
+     "date": "2000-04-05",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.4
+    },
+    {
+     "date": "2000-04-06",
+     "kind": "fear",
+     "level": "F1",
+     "vix": 27.1,
+     "amount_sek": 48874
+    },
+    {
+     "date": "2000-04-14",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 11.44,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2000-04-14",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 11.44,
+     "amount_sek": 134630
+    },
+    {
+     "date": "2000-10-11",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 10.66,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2000-10-11",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 10.66,
+     "amount_sek": 138082
+    },
+    {
+     "date": "2000-10-12",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 30.5
+    },
+    {
+     "date": "2000-12-01",
+     "kind": "dial",
+     "boost_pp": 5.0,
+     "amount_sek": 55930
+    },
+    {
+     "date": "2000-12-20",
+     "kind": "trigger",
+     "level": "T2 signal",
+     "dd_pct": 17.13,
+     "threshold_pct": 15.0
+    },
+    {
+     "date": "2001-03-12",
+     "kind": "trigger",
+     "level": "T3 signal",
+     "dd_pct": 22.49,
+     "threshold_pct": 20.0
+    },
+    {
+     "date": "2001-04-02",
+     "kind": "dial",
+     "boost_pp": 10.0,
+     "amount_sek": 48982
+    },
+    {
+     "date": "2001-09-06",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.6
+    },
+    {
+     "date": "2001-09-17",
+     "kind": "fear_signal",
+     "level": "F2",
+     "vix_max": 41.8
+    },
+    {
+     "date": "2002-01-03",
+     "kind": "tranche",
+     "level": "T2",
+     "dd_pct": 14.21,
+     "trigger_pct": 10.0,
+     "amount_sek": 5827
+    },
+    {
+     "date": "2002-06-26",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.4
+    },
+    {
+     "date": "2002-07-15",
+     "kind": "fear_signal",
+     "level": "F2",
+     "vix_max": 35.0
+    },
+    {
+     "date": "2002-08-05",
+     "kind": "fear_signal",
+     "level": "F3",
+     "vix_max": 45.1
+    }
+   ],
+   "curve": [
+    {
+     "date": "1999-02-16",
+     "nav": 999235.0,
+     "bh_nav": 999000.0,
+     "dd_pct": 3.82,
+     "equity_pct": 79.98
+    },
+    {
+     "date": "1999-03-02",
+     "nav": 999102.15,
+     "bh_nav": 998491.76,
+     "dd_pct": 3.86,
+     "equity_pct": 83.95
+    },
+    {
+     "date": "1999-03-16",
+     "nav": 1053380.41,
+     "bh_nav": 1062770.78,
+     "dd_pct": 0.38,
+     "equity_pct": 84.75
+    },
+    {
+     "date": "1999-03-30",
+     "nav": 1054114.79,
+     "bh_nav": 1063311.72,
+     "dd_pct": 1.11,
+     "equity_pct": 84.73
+    },
+    {
+     "date": "1999-04-14",
+     "nav": 1072786.08,
+     "bh_nav": 1085214.61,
+     "dd_pct": 2.32,
+     "equity_pct": 84.97
+    },
+    {
+     "date": "1999-04-28",
+     "nav": 1088249.53,
+     "bh_nav": 1103297.32,
+     "dd_pct": 1.37,
+     "equity_pct": 85.16
+    },
+    {
+     "date": "1999-05-12",
+     "nav": 1097948.46,
+     "bh_nav": 1114502.78,
+     "dd_pct": 0.36,
+     "equity_pct": 85.26
+    },
+    {
+     "date": "1999-05-26",
+     "nav": 1055024.66,
+     "bh_nav": 1063057.05,
+     "dd_pct": 5.03,
+     "equity_pct": 84.64
+    },
+    {
+     "date": "1999-06-10",
+     "nav": 1058523.87,
+     "bh_nav": 1066877.43,
+     "dd_pct": 4.69,
+     "equity_pct": 84.66
+    },
+    {
+     "date": "1999-06-24",
+     "nav": 1069248.18,
+     "bh_nav": 1079293.56,
+     "dd_pct": 3.58,
+     "equity_pct": 84.79
+    },
+    {
+     "date": "1999-07-09",
+     "nav": 1126883.92,
+     "bh_nav": 1148522.49,
+     "dd_pct": 0.0,
+     "equity_pct": 81.53
+    },
+    {
+     "date": "1999-07-23",
+     "nav": 1096197.26,
+     "bh_nav": 1109693.7,
+     "dd_pct": 4.27,
+     "equity_pct": 80.98
+    },
+    {
+     "date": "1999-08-06",
+     "nav": 1061430.54,
+     "bh_nav": 1065754.83,
+     "dd_pct": 8.07,
+     "equity_pct": 80.32
+    },
+    {
+     "date": "1999-08-20",
+     "nav": 1086014.26,
+     "bh_nav": 1094621.42,
+     "dd_pct": 5.58,
+     "equity_pct": 84.64
+    },
+    {
+     "date": "1999-09-03",
+     "nav": 1100491.54,
+     "bh_nav": 1111481.32,
+     "dd_pct": 4.12,
+     "equity_pct": 84.82
+    },
+    {
+     "date": "1999-09-20",
+     "nav": 1086863.14,
+     "bh_nav": 1094886.73,
+     "dd_pct": 5.55,
+     "equity_pct": 84.6
+    },
+    {
+     "date": "1999-10-04",
+     "nav": 1071491.77,
+     "bh_nav": 1071830.74,
+     "dd_pct": 7.54,
+     "equity_pct": 96.01
+    },
+    {
+     "date": "1999-10-18",
+     "nav": 1032480.0,
+     "bh_nav": 1031099.39,
+     "dd_pct": 11.05,
+     "equity_pct": 95.85
+    },
+    {
+     "date": "1999-11-01",
+     "nav": 1109521.22,
+     "bh_nav": 1111281.42,
+     "dd_pct": 4.14,
+     "equity_pct": 96.13
+    },
+    {
+     "date": "1999-11-15",
+     "nav": 1143089.66,
+     "bh_nav": 1148298.91,
+     "dd_pct": 0.94,
+     "equity_pct": 84.35
+    },
+    {
+     "date": "1999-11-30",
+     "nav": 1139080.02,
+     "bh_nav": 1141765.71,
+     "dd_pct": 2.34,
+     "equity_pct": 80.17
+    },
+    {
+     "date": "1999-12-14",
+     "nav": 1149169.59,
+     "bh_nav": 1153806.01,
+     "dd_pct": 2.15,
+     "equity_pct": 80.3
+    },
+    {
+     "date": "1999-12-29",
+     "nav": 1191755.16,
+     "bh_nav": 1206457.29,
+     "dd_pct": 0.0,
+     "equity_pct": 80.97
+    },
+    {
+     "date": "2000-01-12",
+     "nav": 1167580.8,
+     "bh_nav": 1175642.29,
+     "dd_pct": 2.6,
+     "equity_pct": 80.53
+    },
+    {
+     "date": "2000-01-27",
+     "nav": 1149576.41,
+     "bh_nav": 1152529.84,
+     "dd_pct": 4.59,
+     "equity_pct": 80.19
+    },
+    {
+     "date": "2000-02-10",
+     "nav": 1158700.18,
+     "bh_nav": 1163315.43,
+     "dd_pct": 3.7,
+     "equity_pct": 80.3
+    },
+    {
+     "date": "2000-02-25",
+     "nav": 1105085.07,
+     "bh_nav": 1095647.83,
+     "dd_pct": 9.3,
+     "equity_pct": 79.3
+    },
+    {
+     "date": "2000-03-10",
+     "nav": 1150270.5,
+     "bh_nav": 1151502.42,
+     "dd_pct": 4.68,
+     "equity_pct": 80.07
+    },
+    {
+     "date": "2000-03-24",
+     "nav": 1241674.89,
+     "bh_nav": 1265134.84,
+     "dd_pct": 0.0,
+     "equity_pct": 81.49
+    },
+    {
+     "date": "2000-04-07",
+     "nav": 1228442.93,
+     "bh_nav": 1247627.57,
+     "dd_pct": 1.38,
+     "equity_pct": 85.23
+    },
+    {
+     "date": "2000-04-24",
+     "nav": 1171227.04,
+     "bh_nav": 1171936.16,
+     "dd_pct": 7.37,
+     "equity_pct": 95.98
+    },
+    {
+     "date": "2000-05-08",
+     "nav": 1172938.53,
+     "bh_nav": 1173609.23,
+     "dd_pct": 7.23,
+     "equity_pct": 95.98
+    },
+    {
+     "date": "2000-05-22",
+     "nav": 1154157.2,
+     "bh_nav": 1153914.43,
+     "dd_pct": 8.79,
+     "equity_pct": 95.9
+    },
+    {
+     "date": "2000-06-06",
+     "nav": 1204890.01,
+     "bh_nav": 1206692.8,
+     "dd_pct": 4.62,
+     "equity_pct": 96.07
+    },
+    {
+     "date": "2000-06-20",
+     "nav": 1219356.49,
+     "bh_nav": 1221662.57,
+     "dd_pct": 3.44,
+     "equity_pct": 96.1
+    },
+    {
+     "date": "2000-07-05",
+     "nav": 1193067.59,
+     "bh_nav": 1194307.86,
+     "dd_pct": 5.6,
+     "equity_pct": 92.08
+    },
+    {
+     "date": "2000-07-19",
+     "nav": 1224400.89,
+     "bh_nav": 1226823.72,
+     "dd_pct": 3.03,
+     "equity_pct": 80.12
+    },
+    {
+     "date": "2000-08-02",
+     "nav": 1198775.22,
+     "bh_nav": 1194049.58,
+     "dd_pct": 5.62,
+     "equity_pct": 79.65
+    },
+    {
+     "date": "2000-08-16",
+     "nav": 1225984.37,
+     "bh_nav": 1227339.78,
+     "dd_pct": 2.99,
+     "equity_pct": 80.05
+    },
+    {
+     "date": "2000-08-30",
+     "nav": 1237927.97,
+     "bh_nav": 1241533.3,
+     "dd_pct": 1.87,
+     "equity_pct": 80.2
+    },
+    {
+     "date": "2000-09-14",
+     "nav": 1233870.09,
+     "bh_nav": 1235727.1,
+     "dd_pct": 2.32,
+     "equity_pct": 80.08
+    },
+    {
+     "date": "2000-09-28",
+     "nav": 1206216.47,
+     "bh_nav": 1200412.57,
+     "dd_pct": 5.12,
+     "equity_pct": 79.58
+    },
+    {
+     "date": "2000-10-12",
+     "nav": 1124584.08,
+     "bh_nav": 1102103.5,
+     "dd_pct": 12.89,
+     "equity_pct": 90.33
+    },
+    {
+     "date": "2000-10-26",
+     "nav": 1152032.01,
+     "bh_nav": 1131596.29,
+     "dd_pct": 10.56,
+     "equity_pct": 90.53
+    },
+    {
+     "date": "2000-11-09",
+     "nav": 1177814.45,
+     "bh_nav": 1159277.99,
+     "dd_pct": 8.37,
+     "equity_pct": 90.72
+    },
+    {
+     "date": "2000-11-24",
+     "nav": 1138500.82,
+     "bh_nav": 1116332.53,
+     "dd_pct": 11.76,
+     "equity_pct": 90.37
+    },
+    {
+     "date": "2000-12-08",
+     "nav": 1132702.84,
+     "bh_nav": 1109087.97,
+     "dd_pct": 12.33,
+     "equity_pct": 95.24
+    },
+    {
+     "date": "2000-12-22",
+     "nav": 1111649.02,
+     "bh_nav": 1087318.49,
+     "dd_pct": 14.06,
+     "equity_pct": 95.14
+    },
+    {
+     "date": "2001-01-09",
+     "nav": 1102930.01,
+     "bh_nav": 1078235.46,
+     "dd_pct": 14.77,
+     "equity_pct": 95.09
+    },
+    {
+     "date": "2001-01-24",
+     "nav": 1155798.29,
+     "bh_nav": 1132472.14,
+     "dd_pct": 10.49,
+     "equity_pct": 95.31
+    },
+    {
+     "date": "2001-02-07",
+     "nav": 1142294.0,
+     "bh_nav": 1118479.53,
+     "dd_pct": 11.59,
+     "equity_pct": 95.24
+    },
+    {
+     "date": "2001-02-22",
+     "nav": 1070670.42,
+     "bh_nav": 1044738.73,
+     "dd_pct": 17.42,
+     "equity_pct": 94.92
+    },
+    {
+     "date": "2001-03-08",
+     "nav": 1081353.38,
+     "bh_nav": 1055617.1,
+     "dd_pct": 16.56,
+     "equity_pct": 94.96
+    },
+    {
+     "date": "2001-03-22",
+     "nav": 954624.05,
+     "bh_nav": 925236.43,
+     "dd_pct": 26.87,
+     "equity_pct": 94.28
+    },
+    {
+     "date": "2001-04-05",
+     "nav": 986836.4,
+     "bh_nav": 957959.51,
+     "dd_pct": 23.93,
+     "equity_pct": 99.42
+    },
+    {
+     "date": "2001-04-20",
+     "nav": 1067433.21,
+     "bh_nav": 1036644.3,
+     "dd_pct": 17.68,
+     "equity_pct": 99.46
+    },
+    {
+     "date": "2001-05-04",
+     "nav": 1091660.46,
+     "bh_nav": 1060291.07,
+     "dd_pct": 15.81,
+     "equity_pct": 99.48
+    },
+    {
+     "date": "2001-05-18",
+     "nav": 1112135.87,
+     "bh_nav": 1080274.94,
+     "dd_pct": 14.22,
+     "equity_pct": 99.48
+    },
+    {
+     "date": "2001-06-04",
+     "nav": 1091676.79,
+     "bh_nav": 1060291.07,
+     "dd_pct": 15.81,
+     "equity_pct": 99.47
+    },
+    {
+     "date": "2001-06-18",
+     "nav": 1042776.89,
+     "bh_nav": 1012538.23,
+     "dd_pct": 19.6,
+     "equity_pct": 99.45
+    },
+    {
+     "date": "2001-07-02",
+     "nav": 1067329.27,
+     "bh_nav": 1036503.07,
+     "dd_pct": 17.69,
+     "equity_pct": 99.46
+    },
+    {
+     "date": "2001-07-17",
+     "nav": 1047753.31,
+     "bh_nav": 1017381.51,
+     "dd_pct": 19.21,
+     "equity_pct": 99.45
+    },
+    {
+     "date": "2001-07-31",
+     "nav": 1043570.59,
+     "bh_nav": 1013289.81,
+     "dd_pct": 19.54,
+     "equity_pct": 99.45
+    },
+    {
+     "date": "2001-08-14",
+     "nav": 1025789.64,
+     "bh_nav": 995921.17,
+     "dd_pct": 20.92,
+     "equity_pct": 99.44
+    },
+    {
+     "date": "2001-08-28",
+     "nav": 1002792.3,
+     "bh_nav": 973459.49,
+     "dd_pct": 22.7,
+     "equity_pct": 99.42
+    },
+    {
+     "date": "2001-09-18",
+     "nav": 895641.53,
+     "bh_nav": 868832.27,
+     "dd_pct": 29.69,
+     "equity_pct": 99.35
+    },
+    {
+     "date": "2001-10-02",
+     "nav": 912119.76,
+     "bh_nav": 884916.22,
+     "dd_pct": 26.28,
+     "equity_pct": 99.36
+    },
+    {
+     "date": "2001-10-16",
+     "nav": 949980.65,
+     "bh_nav": 921878.05,
+     "dd_pct": 22.55,
+     "equity_pct": 99.39
+    },
+    {
+     "date": "2001-10-30",
+     "nav": 917108.6,
+     "bh_nav": 889777.55,
+     "dd_pct": 25.25,
+     "equity_pct": 99.37
+    },
+    {
+     "date": "2001-11-13",
+     "nav": 989134.28,
+     "bh_nav": 960097.99,
+     "dd_pct": 17.49,
+     "equity_pct": 99.41
+    },
+    {
+     "date": "2001-11-28",
+     "nav": 978751.6,
+     "bh_nav": 949956.25,
+     "dd_pct": 17.22,
+     "equity_pct": 99.41
+    },
+    {
+     "date": "2001-12-12",
+     "nav": 986824.48,
+     "bh_nav": 957834.63,
+     "dd_pct": 16.54,
+     "equity_pct": 99.41
+    },
+    {
+     "date": "2001-12-27",
+     "nav": 1005535.23,
+     "bh_nav": 976099.69,
+     "dd_pct": 14.78,
+     "equity_pct": 99.42
+    },
+    {
+     "date": "2002-01-11",
+     "nav": 995788.82,
+     "bh_nav": 966680.04,
+     "dd_pct": 15.6,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-01-28",
+     "nav": 986432.59,
+     "bh_nav": 957597.31,
+     "dd_pct": 16.4,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-02-11",
+     "nav": 965466.53,
+     "bh_nav": 937244.12,
+     "dd_pct": 16.64,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-02-26",
+     "nav": 963560.71,
+     "bh_nav": 935394.01,
+     "dd_pct": 14.67,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-03-12",
+     "nav": 1015108.83,
+     "bh_nav": 985435.29,
+     "dd_pct": 10.1,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-03-26",
+     "nav": 992820.11,
+     "bh_nav": 963798.11,
+     "dd_pct": 12.08,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-04-10",
+     "nav": 985348.31,
+     "bh_nav": 956544.72,
+     "dd_pct": 12.74,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-04-24",
+     "nav": 950595.15,
+     "bh_nav": 922807.47,
+     "dd_pct": 15.82,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-05-08",
+     "nav": 947119.53,
+     "bh_nav": 919433.44,
+     "dd_pct": 16.12,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-05-22",
+     "nav": 946511.67,
+     "bh_nav": 918843.35,
+     "dd_pct": 16.18,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-06-06",
+     "nav": 898898.86,
+     "bh_nav": 872622.36,
+     "dd_pct": 18.63,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-06-20",
+     "nav": 879350.1,
+     "bh_nav": 853645.04,
+     "dd_pct": 17.64,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-07-05",
+     "nav": 865862.49,
+     "bh_nav": 840551.7,
+     "dd_pct": 18.91,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-07-19",
+     "nav": 738568.05,
+     "bh_nav": 716978.31,
+     "dd_pct": 29.97,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-08-02",
+     "nav": 756702.92,
+     "bh_nav": 734583.07,
+     "dd_pct": 28.25,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-08-16",
+     "nav": 812764.41,
+     "bh_nav": 789005.77,
+     "dd_pct": 20.81,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-08-30",
+     "nav": 800209.82,
+     "bh_nav": 776818.18,
+     "dd_pct": 21.58,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-09-16",
+     "nav": 783731.08,
+     "bh_nav": 760821.15,
+     "dd_pct": 23.2,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-09-30",
+     "nav": 716305.57,
+     "bh_nav": 695366.61,
+     "dd_pct": 29.8,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-10-14",
+     "nav": 741178.43,
+     "bh_nav": 719512.39,
+     "dd_pct": 27.37,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-10-28",
+     "nav": 784792.17,
+     "bh_nav": 761851.22,
+     "dd_pct": 23.09,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-11-11",
+     "nav": 772969.64,
+     "bh_nav": 750374.28,
+     "dd_pct": 24.25,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-11-25",
+     "nav": 818685.67,
+     "bh_nav": 794753.94,
+     "dd_pct": 19.77,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-12-10",
+     "nav": 794338.05,
+     "bh_nav": 771118.06,
+     "dd_pct": 22.16,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2002-12-24",
+     "nav": 786360.84,
+     "bh_nav": 763374.03,
+     "dd_pct": 22.94,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-01-09",
+     "nav": 816812.24,
+     "bh_nav": 792935.28,
+     "dd_pct": 19.96,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-01-24",
+     "nav": 760221.89,
+     "bh_nav": 737999.17,
+     "dd_pct": 25.5,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-02-07",
+     "nav": 734171.23,
+     "bh_nav": 712710.02,
+     "dd_pct": 28.05,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-02-24",
+     "nav": 737515.84,
+     "bh_nav": 715956.87,
+     "dd_pct": 27.73,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-03-10",
+     "nav": 715689.39,
+     "bh_nav": 694768.45,
+     "dd_pct": 29.87,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-03-24",
+     "nav": 766026.81,
+     "bh_nav": 743634.4,
+     "dd_pct": 23.05,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-04-07",
+     "nav": 778044.11,
+     "bh_nav": 755300.41,
+     "dd_pct": 21.04,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-04-22",
+     "nav": 807115.71,
+     "bh_nav": 783522.2,
+     "dd_pct": 16.23,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-05-06",
+     "nav": 829825.43,
+     "bh_nav": 805568.07,
+     "dd_pct": 13.88,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-05-20",
+     "nav": 817012.79,
+     "bh_nav": 793129.97,
+     "dd_pct": 14.59,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-06-04",
+     "nav": 876216.48,
+     "bh_nav": 850603.02,
+     "dd_pct": 4.51,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2003-06-18",
+     "nav": 897507.06,
+     "bh_nav": 871276.18,
+     "dd_pct": 0.09,
+     "equity_pct": 87.57
+    },
+    {
+     "date": "2003-07-02",
+     "nav": 886405.57,
+     "bh_nav": 858927.05,
+     "dd_pct": 1.5,
+     "equity_pct": 87.41
+    },
+    {
+     "date": "2003-07-17",
+     "nav": 876582.27,
+     "bh_nav": 847993.31,
+     "dd_pct": 2.76,
+     "equity_pct": 87.26
+    },
+    {
+     "date": "2003-07-31",
+     "nav": 883534.59,
+     "bh_nav": 855655.33,
+     "dd_pct": 1.88,
+     "equity_pct": 87.36
+    },
+    {
+     "date": "2003-08-14",
+     "nav": 882955.2,
+     "bh_nav": 854966.95,
+     "dd_pct": 1.96,
+     "equity_pct": 87.34
+    },
+    {
+     "date": "2003-08-28",
+     "nav": 894257.89,
+     "bh_nav": 867450.18,
+     "dd_pct": 0.53,
+     "equity_pct": 87.5
+    },
+    {
+     "date": "2003-09-12",
+     "nav": 907423.37,
+     "bh_nav": 881999.18,
+     "dd_pct": 1.19,
+     "equity_pct": 87.67
+    },
+    {
+     "date": "2003-09-26",
+     "nav": 891030.41,
+     "bh_nav": 863779.86,
+     "dd_pct": 4.08,
+     "equity_pct": 87.44
+    },
+    {
+     "date": "2003-10-10",
+     "nav": 927085.2,
+     "bh_nav": 903706.07,
+     "dd_pct": 0.0,
+     "equity_pct": 87.93
+    },
+    {
+     "date": "2003-10-24",
+     "nav": 919408.6,
+     "bh_nav": 895150.34,
+     "dd_pct": 1.74,
+     "equity_pct": 87.82
+    },
+    {
+     "date": "2003-11-07",
+     "nav": 935275.4,
+     "bh_nav": 912694.31,
+     "dd_pct": 0.74,
+     "equity_pct": 88.02
+    },
+    {
+     "date": "2003-11-21",
+     "nav": 924403.07,
+     "bh_nav": 900594.94,
+     "dd_pct": 2.06,
+     "equity_pct": 87.88
+    },
+    {
+     "date": "2003-12-08",
+     "nav": 950636.84,
+     "bh_nav": 929633.05,
+     "dd_pct": 0.03,
+     "equity_pct": 88.21
+    },
+    {
+     "date": "2003-12-22",
+     "nav": 971007.53,
+     "bh_nav": 952172.77,
+     "dd_pct": 0.0,
+     "equity_pct": 88.45
+    },
+    {
+     "date": "2004-01-07",
+     "nav": 996658.68,
+     "bh_nav": 980566.13,
+     "dd_pct": 0.0,
+     "equity_pct": 88.75
+    },
+    {
+     "date": "2004-01-22",
+     "nav": 1011343.76,
+     "bh_nav": 996803.64,
+     "dd_pct": 0.26,
+     "equity_pct": 88.9
+    },
+    {
+     "date": "2004-02-05",
+     "nav": 998695.79,
+     "bh_nav": 982736.91,
+     "dd_pct": 2.32,
+     "equity_pct": 88.76
+    },
+    {
+     "date": "2004-02-20",
+     "nav": 1012051.51,
+     "bh_nav": 997498.05,
+     "dd_pct": 1.11,
+     "equity_pct": 88.9
+    },
+    {
+     "date": "2004-03-05",
+     "nav": 1023841.26,
+     "bh_nav": 1010521.82,
+     "dd_pct": 0.0,
+     "equity_pct": 89.03
+    },
+    {
+     "date": "2004-03-19",
+     "nav": 985265.6,
+     "bh_nav": 967709.56,
+     "dd_pct": 4.24,
+     "equity_pct": 88.59
+    },
+    {
+     "date": "2004-04-02",
+     "nav": 1013444.81,
+     "bh_nav": 998903.71,
+     "dd_pct": 1.15,
+     "equity_pct": 88.91
+    },
+    {
+     "date": "2004-04-19",
+     "nav": 1007119.68,
+     "bh_nav": 991845.52,
+     "dd_pct": 1.85,
+     "equity_pct": 88.83
+    },
+    {
+     "date": "2004-05-03",
+     "nav": 993959.0,
+     "bh_nav": 977207.45,
+     "dd_pct": 3.3,
+     "equity_pct": 88.68
+    },
+    {
+     "date": "2004-05-17",
+     "nav": 970031.93,
+     "bh_nav": 950631.2,
+     "dd_pct": 5.93,
+     "equity_pct": 88.4
+    },
+    {
+     "date": "2004-06-01",
+     "nav": 998452.16,
+     "bh_nav": 982086.54,
+     "dd_pct": 2.81,
+     "equity_pct": 88.72
+    },
+    {
+     "date": "2004-06-16",
+     "nav": 1008646.86,
+     "bh_nav": 993326.8,
+     "dd_pct": 1.7,
+     "equity_pct": 88.83
+    },
+    {
+     "date": "2004-06-30",
+     "nav": 1016156.54,
+     "bh_nav": 1001587.94,
+     "dd_pct": 0.88,
+     "equity_pct": 88.91
+    },
+    {
+     "date": "2004-07-15",
+     "nav": 986790.23,
+     "bh_nav": 968967.98,
+     "dd_pct": 4.11,
+     "equity_pct": 88.57
+    },
+    {
+     "date": "2004-07-29",
+     "nav": 985037.55,
+     "bh_nav": 966956.78,
+     "dd_pct": 4.31,
+     "equity_pct": 88.55
+    },
+    {
+     "date": "2004-08-12",
+     "nav": 956783.58,
+     "bh_nav": 935561.82,
+     "dd_pct": 7.42,
+     "equity_pct": 88.2
+    },
+    {
+     "date": "2004-08-26",
+     "nav": 989349.56,
+     "bh_nav": 971591.83,
+     "dd_pct": 3.85,
+     "equity_pct": 88.58
+    },
+    {
+     "date": "2004-09-10",
+     "nav": 1004882.44,
+     "bh_nav": 988732.78,
+     "dd_pct": 2.16,
+     "equity_pct": 88.75
+    },
+    {
+     "date": "2004-09-24",
+     "nav": 995995.76,
+     "bh_nav": 978797.77,
+     "dd_pct": 3.14,
+     "equity_pct": 88.64
+    },
+    {
+     "date": "2004-10-08",
+     "nav": 1004388.82,
+     "bh_nav": 988018.72,
+     "dd_pct": 2.23,
+     "equity_pct": 88.73
+    },
+    {
+     "date": "2004-10-22",
+     "nav": 984505.09,
+     "bh_nav": 965888.14,
+     "dd_pct": 4.42,
+     "equity_pct": 88.5
+    },
+    {
+     "date": "2004-11-05",
+     "nav": 1042337.19,
+     "bh_nav": 1029906.98,
+     "dd_pct": 0.0,
+     "equity_pct": 89.13
+    },
+    {
+     "date": "2004-11-19",
+     "nav": 1046295.05,
+     "bh_nav": 1034191.66,
+     "dd_pct": 1.11,
+     "equity_pct": 89.16
+    },
+    {
+     "date": "2004-12-06",
+     "nav": 1060614.02,
+     "bh_nav": 1049957.45,
+     "dd_pct": 0.1,
+     "equity_pct": 89.3
+    },
+    {
+     "date": "2004-12-20",
+     "nav": 1067262.06,
+     "bh_nav": 1057218.26,
+     "dd_pct": 0.7,
+     "equity_pct": 89.35
+    },
+    {
+     "date": "2005-01-04",
+     "nav": 1062253.07,
+     "bh_nav": 1051554.79,
+     "dd_pct": 2.08,
+     "equity_pct": 89.29
+    },
+    {
+     "date": "2005-01-19",
+     "nav": 1057488.31,
+     "bh_nav": 1046156.83,
+     "dd_pct": 2.59,
+     "equity_pct": 89.24
+    },
+    {
+     "date": "2005-02-02",
+     "nav": 1065977.38,
+     "bh_nav": 1055448.19,
+     "dd_pct": 1.72,
+     "equity_pct": 89.31
+    },
+    {
+     "date": "2005-02-16",
+     "nav": 1081575.17,
+     "bh_nav": 1072615.42,
+     "dd_pct": 0.12,
+     "equity_pct": 89.45
+    },
+    {
+     "date": "2005-03-03",
+     "nav": 1081774.88,
+     "bh_nav": 1072703.89,
+     "dd_pct": 0.17,
+     "equity_pct": 89.45
+    },
+    {
+     "date": "2005-03-17",
+     "nav": 1067051.74,
+     "bh_nav": 1056244.91,
+     "dd_pct": 2.79,
+     "equity_pct": 89.29
+    },
+    {
+     "date": "2005-04-01",
+     "nav": 1055453.56,
+     "bh_nav": 1043247.31,
+     "dd_pct": 3.99,
+     "equity_pct": 89.16
+    },
+    {
+     "date": "2005-04-15",
+     "nav": 1029292.98,
+     "bh_nav": 1014107.89,
+     "dd_pct": 6.67,
+     "equity_pct": 88.87
+    },
+    {
+     "date": "2005-04-29",
+     "nav": 1042243.91,
+     "bh_nav": 1028322.27,
+     "dd_pct": 5.36,
+     "equity_pct": 89.0
+    },
+    {
+     "date": "2005-05-13",
+     "nav": 1042131.46,
+     "bh_nav": 1028055.36,
+     "dd_pct": 5.39,
+     "equity_pct": 88.98
+    },
+    {
+     "date": "2005-05-27",
+     "nav": 1078562.97,
+     "bh_nav": 1068299.94,
+     "dd_pct": 1.68,
+     "equity_pct": 89.34
+    },
+    {
+     "date": "2005-06-13",
+     "nav": 1081341.61,
+     "bh_nav": 1071231.63,
+     "dd_pct": 1.41,
+     "equity_pct": 89.36
+    },
+    {
+     "date": "2005-06-27",
+     "nav": 1073871.89,
+     "bh_nav": 1062799.97,
+     "dd_pct": 2.19,
+     "equity_pct": 89.27
+    },
+    {
+     "date": "2005-07-12",
+     "nav": 1099036.29,
+     "bh_nav": 1090540.55,
+     "dd_pct": 0.0,
+     "equity_pct": 89.5
+    },
+    {
+     "date": "2005-07-26",
+     "nav": 1107874.41,
+     "bh_nav": 1100173.75,
+     "dd_pct": 0.16,
+     "equity_pct": 89.57
+    },
+    {
+     "date": "2005-08-09",
+     "nav": 1108432.59,
+     "bh_nav": 1100620.0,
+     "dd_pct": 1.07,
+     "equity_pct": 89.57
+    },
+    {
+     "date": "2005-08-23",
+     "nav": 1099337.9,
+     "bh_nav": 1090362.01,
+     "dd_pct": 1.99,
+     "equity_pct": 89.47
+    },
+    {
+     "date": "2005-09-07",
+     "nav": 1112933.09,
+     "bh_nav": 1105258.66,
+     "dd_pct": 0.65,
+     "equity_pct": 89.58
+    },
+    {
+     "date": "2005-09-21",
+     "nav": 1093093.74,
+     "bh_nav": 1083089.77,
+     "dd_pct": 2.64,
+     "equity_pct": 89.38
+    },
+    {
+     "date": "2005-10-05",
+     "nav": 1082910.69,
+     "bh_nav": 1071623.82,
+     "dd_pct": 3.67,
+     "equity_pct": 89.26
+    },
+    {
+     "date": "2005-10-19",
+     "nav": 1084291.35,
+     "bh_nav": 1072967.39,
+     "dd_pct": 3.55,
+     "equity_pct": 89.26
+    },
+    {
+     "date": "2005-11-02",
+     "nav": 1100386.22,
+     "bh_nav": 1090614.48,
+     "dd_pct": 1.97,
+     "equity_pct": 89.4
+    },
+    {
+     "date": "2005-11-16",
+     "nav": 1114625.86,
+     "bh_nav": 1106201.22,
+     "dd_pct": 0.56,
+     "equity_pct": 89.52
+    },
+    {
+     "date": "2005-12-01",
+     "nav": 1140662.08,
+     "bh_nav": 1134866.0,
+     "dd_pct": 0.35,
+     "equity_pct": 89.74
+    },
+    {
+     "date": "2005-12-15",
+     "nav": 1146902.01,
+     "bh_nav": 1141584.16,
+     "dd_pct": 0.29,
+     "equity_pct": 89.78
+    },
+    {
+     "date": "2005-12-30",
+     "nav": 1128742.08,
+     "bh_nav": 1121250.53,
+     "dd_pct": 2.07,
+     "equity_pct": 89.6
+    },
+    {
+     "date": "2006-01-17",
+     "nav": 1159965.7,
+     "bh_nav": 1155650.7,
+     "dd_pct": 0.76,
+     "equity_pct": 89.87
+    },
+    {
+     "date": "2006-01-31",
+     "nav": 1153424.54,
+     "bh_nav": 1148176.04,
+     "dd_pct": 1.4,
+     "equity_pct": 89.79
+    },
+    {
+     "date": "2006-02-14",
+     "nav": 1155661.07,
+     "bh_nav": 1150427.37,
+     "dd_pct": 1.21,
+     "equity_pct": 89.79
+    },
+    {
+     "date": "2006-03-01",
+     "nav": 1169029.71,
+     "bh_nav": 1165015.98,
+     "dd_pct": 0.07,
+     "equity_pct": 89.89
+    },
+    {
+     "date": "2006-03-15",
+     "nav": 1180531.38,
+     "bh_nav": 1177533.32,
+     "dd_pct": 0.0,
+     "equity_pct": 89.97
+    },
+    {
+     "date": "2006-03-29",
+     "nav": 1179015.13,
+     "bh_nav": 1175616.01,
+     "dd_pct": 0.45,
+     "equity_pct": 89.94
+    },
+    {
+     "date": "2006-04-12",
+     "nav": 1169851.27,
+     "bh_nav": 1165218.9,
+     "dd_pct": 1.63,
+     "equity_pct": 89.84
+    },
+    {
+     "date": "2006-04-27",
+     "nav": 1187603.39,
+     "bh_nav": 1184657.21,
+     "dd_pct": 0.09,
+     "equity_pct": 89.98
+    },
+    {
+     "date": "2006-05-11",
+     "nav": 1187174.2,
+     "bh_nav": 1183934.62,
+     "dd_pct": 1.26,
+     "equity_pct": 89.96
+    },
+    {
+     "date": "2006-05-25",
+     "nav": 1161137.05,
+     "bh_nav": 1154821.79,
+     "dd_pct": 3.69,
+     "equity_pct": 89.71
+    },
+    {
+     "date": "2006-06-09",
+     "nav": 1141951.83,
+     "bh_nav": 1133303.87,
+     "dd_pct": 5.48,
+     "equity_pct": 89.52
+    },
+    {
+     "date": "2006-06-23",
+     "nav": 1139243.53,
+     "bh_nav": 1130049.2,
+     "dd_pct": 5.75,
+     "equity_pct": 89.47
+    },
+    {
+     "date": "2006-07-10",
+     "nav": 1159218.01,
+     "bh_nav": 1151934.73,
+     "dd_pct": 3.93,
+     "equity_pct": 89.64
+    },
+    {
+     "date": "2006-07-24",
+     "nav": 1154211.79,
+     "bh_nav": 1146122.62,
+     "dd_pct": 4.41,
+     "equity_pct": 89.57
+    },
+    {
+     "date": "2006-08-07",
+     "nav": 1168292.87,
+     "bh_nav": 1161469.53,
+     "dd_pct": 3.13,
+     "equity_pct": 89.67
+    },
+    {
+     "date": "2006-08-21",
+     "nav": 1186797.42,
+     "bh_nav": 1181720.81,
+     "dd_pct": 1.44,
+     "equity_pct": 89.82
+    },
+    {
+     "date": "2006-09-05",
+     "nav": 1199648.73,
+     "bh_nav": 1195705.3,
+     "dd_pct": 0.28,
+     "equity_pct": 89.91
+    },
+    {
+     "date": "2006-09-19",
+     "nav": 1205775.46,
+     "bh_nav": 1202240.81,
+     "dd_pct": 0.25,
+     "equity_pct": 89.94
+    },
+    {
+     "date": "2006-10-03",
+     "nav": 1218758.38,
+     "bh_nav": 1216378.96,
+     "dd_pct": 0.28,
+     "equity_pct": 90.03
+    },
+    {
+     "date": "2006-10-17",
+     "nav": 1244087.24,
+     "bh_nav": 1244198.08,
+     "dd_pct": 0.31,
+     "equity_pct": 90.21
+    },
+    {
+     "date": "2006-10-26",
+     "nav": 1263754.05,
+     "bh_nav": 1265814.3,
+     "dd_pct": 0.0,
+     "equity_pct": 90.35
+    }
+   ]
+  },
+  "gfc": {
+   "id": "gfc",
+   "title": "Global financial crisis (2007\u201309)",
+   "stand_in_label": "60 % SPY + 40 % EFA blend (US + developed ex-US); stand-in for global equity",
+   "window": {
+    "start": "2006-08-28",
+    "peak_date": "2007-10-09",
+    "end": "2013-04-11",
+    "end_reason": "regain_pre_crash_high"
+   },
+   "peak_drawdown_pct": 54.87,
+   "trigger_pct": 10.0,
+   "example_volatile_trigger_pct": 14.5,
+   "volatile_example_note": "Example high-vol satellite (e.g. semiconductors ~45 % above global vol)",
+   "story_peak_note": "Blended index peak around 9 Oct 2007",
+   "metrics": {
+    "total_return": 0.2569,
+    "bh_total_return": 0.2581,
+    "max_drawdown": -0.5691,
+    "bh_max_drawdown": -0.5786,
+    "cash_deployed_sek": 1017994,
+    "n_buys": 12,
+    "n_trades": 21,
+    "end_nav_sek": 1256943,
+    "end_bh_nav_sek": 1258120,
+    "days_to_recover_nav": 0
+   },
+   "markers": [
+    {
+     "date": "2006-08-28",
+     "kind": "start",
+     "label": "Backtest start",
+     "dd": 0.0,
+     "trigger_pct": 10.0
+    },
+    {
+     "date": "2007-08-10",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.3
+    },
+    {
+     "date": "2007-08-13",
+     "kind": "fear",
+     "level": "F1",
+     "vix": 26.6,
+     "amount_sek": 45173
+    },
+    {
+     "date": "2007-08-15",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 10.01,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2007-08-15",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 10.01,
+     "amount_sek": 131954
+    },
+    {
+     "date": "2007-11-09",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.5
+    },
+    {
+     "date": "2008-01-15",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 11.1,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2008-01-15",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 11.1,
+     "amount_sek": 134507
+    },
+    {
+     "date": "2008-01-17",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.5
+    },
+    {
+     "date": "2008-01-22",
+     "kind": "trigger",
+     "level": "T2 signal",
+     "dd_pct": 16.0,
+     "threshold_pct": 15.0
+    },
+    {
+     "date": "2008-02-01",
+     "kind": "dial",
+     "boost_pp": 5.0,
+     "amount_sek": 56193
+    },
+    {
+     "date": "2008-05-06",
+     "kind": "tranche",
+     "level": "T2",
+     "dd_pct": 7.64,
+     "trigger_pct": 10.0,
+     "amount_sek": 35027
+    },
+    {
+     "date": "2008-07-14",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.5
+    },
+    {
+     "date": "2008-07-15",
+     "kind": "trigger",
+     "level": "T3 signal",
+     "dd_pct": 21.14,
+     "threshold_pct": 20.0
+    },
+    {
+     "date": "2008-09-15",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 31.7
+    },
+    {
+     "date": "2008-09-17",
+     "kind": "fear_signal",
+     "level": "F2",
+     "vix_max": 36.2
+    },
+    {
+     "date": "2008-09-29",
+     "kind": "fear_signal",
+     "level": "F3",
+     "vix_max": 46.7
+    },
+    {
+     "date": "2010-02-08",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 10.33,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2010-02-08",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 10.33,
+     "amount_sek": 122488
+    },
+    {
+     "date": "2010-05-06",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 10.7,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2010-05-06",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 32.8
+    },
+    {
+     "date": "2010-05-06",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 10.7,
+     "amount_sek": 126779
+    },
+    {
+     "date": "2010-05-07",
+     "kind": "fear_signal",
+     "level": "F2",
+     "vix_max": 41.0
+    },
+    {
+     "date": "2010-05-10",
+     "kind": "fear",
+     "level": "F2",
+     "vix": 28.8,
+     "amount_sek": 15978
+    },
+    {
+     "date": "2010-05-20",
+     "kind": "fear_signal",
+     "level": "F3",
+     "vix_max": 45.8
+    },
+    {
+     "date": "2010-05-26",
+     "kind": "trigger",
+     "level": "T2 signal",
+     "dd_pct": 15.41,
+     "threshold_pct": 15.0
+    },
+    {
+     "date": "2011-03-16",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 29.4
+    },
+    {
+     "date": "2011-03-17",
+     "kind": "fear",
+     "level": "F1",
+     "vix": 26.4,
+     "amount_sek": 48794
+    },
+    {
+     "date": "2011-08-04",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 13.36,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2011-08-04",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 31.7
+    },
+    {
+     "date": "2011-08-04",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 13.36,
+     "amount_sek": 139872
+    },
+    {
+     "date": "2011-08-08",
+     "kind": "trigger",
+     "level": "T2 signal",
+     "dd_pct": 18.8,
+     "threshold_pct": 15.0
+    },
+    {
+     "date": "2011-08-08",
+     "kind": "fear_signal",
+     "level": "F2",
+     "vix_max": 48.0
+    },
+    {
+     "date": "2011-08-08",
+     "kind": "fear_signal",
+     "level": "F3",
+     "vix_max": 48.0
+    },
+    {
+     "date": "2011-09-22",
+     "kind": "trigger",
+     "level": "T3 signal",
+     "dd_pct": 20.63,
+     "threshold_pct": 20.0
+    },
+    {
+     "date": "2012-01-18",
+     "kind": "tranche",
+     "level": "T2",
+     "dd_pct": 9.52,
+     "trigger_pct": 10.0,
+     "amount_sek": 16751
+    },
+    {
+     "date": "2012-05-18",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 10.59,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2012-05-18",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 10.59,
+     "amount_sek": 144478
+    }
+   ],
+   "curve": [
+    {
+     "date": "2006-08-28",
+     "nav": 999239.44,
+     "bh_nav": 999000.0,
+     "dd_pct": 3.07,
+     "equity_pct": 79.98
+    },
+    {
+     "date": "2006-09-11",
+     "nav": 994114.65,
+     "bh_nav": 992158.76,
+     "dd_pct": 3.74,
+     "equity_pct": 79.84
+    },
+    {
+     "date": "2006-09-22",
+     "nav": 1003792.97,
+     "bh_nav": 1003826.34,
+     "dd_pct": 2.61,
+     "equity_pct": 80.0
+    },
+    {
+     "date": "2006-10-05",
+     "nav": 1026819.19,
+     "bh_nav": 1032181.14,
+     "dd_pct": 0.0,
+     "equity_pct": 80.42
+    },
+    {
+     "date": "2006-10-18",
+     "nav": 1033500.37,
+     "bh_nav": 1040092.12,
+     "dd_pct": 0.27,
+     "equity_pct": 80.51
+    },
+    {
+     "date": "2006-10-31",
+     "nav": 1044814.13,
+     "bh_nav": 1053786.35,
+     "dd_pct": 0.78,
+     "equity_pct": 80.69
+    },
+    {
+     "date": "2006-11-13",
+     "nav": 1050448.1,
+     "bh_nav": 1060381.95,
+     "dd_pct": 0.48,
+     "equity_pct": 80.76
+    },
+    {
+     "date": "2006-11-27",
+     "nav": 1049893.21,
+     "bh_nav": 1059241.99,
+     "dd_pct": 1.57,
+     "equity_pct": 80.71
+    },
+    {
+     "date": "2006-12-08",
+     "nav": 1073893.52,
+     "bh_nav": 1088800.97,
+     "dd_pct": 0.23,
+     "equity_pct": 81.11
+    },
+    {
+     "date": "2006-12-21",
+     "nav": 1082755.94,
+     "bh_nav": 1099441.77,
+     "dd_pct": 0.42,
+     "equity_pct": 81.23
+    },
+    {
+     "date": "2007-01-08",
+     "nav": 1080266.03,
+     "bh_nav": 1095885.14,
+     "dd_pct": 1.11,
+     "equity_pct": 81.16
+    },
+    {
+     "date": "2007-01-22",
+     "nav": 1090430.75,
+     "bh_nav": 1108138.13,
+     "dd_pct": 0.4,
+     "equity_pct": 81.3
+    },
+    {
+     "date": "2007-02-02",
+     "nav": 1106740.12,
+     "bh_nav": 1128069.0,
+     "dd_pct": 0.03,
+     "equity_pct": 81.54
+    },
+    {
+     "date": "2007-02-15",
+     "nav": 1120265.57,
+     "bh_nav": 1144517.22,
+     "dd_pct": 0.0,
+     "equity_pct": 81.73
+    },
+    {
+     "date": "2007-03-01",
+     "nav": 1085957.28,
+     "bh_nav": 1101171.83,
+     "dd_pct": 3.92,
+     "equity_pct": 81.12
+    },
+    {
+     "date": "2007-03-14",
+     "nav": 1079093.81,
+     "bh_nav": 1092138.17,
+     "dd_pct": 4.71,
+     "equity_pct": 80.97
+    },
+    {
+     "date": "2007-03-27",
+     "nav": 1112470.28,
+     "bh_nav": 1133407.2,
+     "dd_pct": 1.1,
+     "equity_pct": 81.51
+    },
+    {
+     "date": "2007-04-10",
+     "nav": 1130618.11,
+     "bh_nav": 1155641.05,
+     "dd_pct": 0.0,
+     "equity_pct": 81.77
+    },
+    {
+     "date": "2007-04-23",
+     "nav": 1148172.82,
+     "bh_nav": 1177136.0,
+     "dd_pct": 0.67,
+     "equity_pct": 82.02
+    },
+    {
+     "date": "2007-05-04",
+     "nav": 1165002.38,
+     "bh_nav": 1197730.8,
+     "dd_pct": 0.0,
+     "equity_pct": 82.25
+    },
+    {
+     "date": "2007-05-17",
+     "nav": 1161812.02,
+     "bh_nav": 1193306.94,
+     "dd_pct": 0.45,
+     "equity_pct": 82.17
+    },
+    {
+     "date": "2007-05-31",
+     "nav": 1176291.93,
+     "bh_nav": 1210968.63,
+     "dd_pct": 0.0,
+     "equity_pct": 82.36
+    },
+    {
+     "date": "2007-06-13",
+     "nav": 1163344.15,
+     "bh_nav": 1194353.93,
+     "dd_pct": 2.07,
+     "equity_pct": 82.13
+    },
+    {
+     "date": "2007-06-26",
+     "nav": 1154170.8,
+     "bh_nav": 1182462.86,
+     "dd_pct": 3.05,
+     "equity_pct": 81.96
+    },
+    {
+     "date": "2007-07-10",
+     "nav": 1175646.0,
+     "bh_nav": 1208864.1,
+     "dd_pct": 1.32,
+     "equity_pct": 82.26
+    },
+    {
+     "date": "2007-07-23",
+     "nav": 1192958.26,
+     "bh_nav": 1230054.08,
+     "dd_pct": 0.67,
+     "equity_pct": 82.49
+    },
+    {
+     "date": "2007-08-03",
+     "nav": 1130823.78,
+     "bh_nav": 1151939.11,
+     "dd_pct": 6.98,
+     "equity_pct": 81.49
+    },
+    {
+     "date": "2007-08-16",
+     "nav": 1101331.83,
+     "bh_nav": 1116286.32,
+     "dd_pct": 9.86,
+     "equity_pct": 97.05
+    },
+    {
+     "date": "2007-08-29",
+     "nav": 1144338.82,
+     "bh_nav": 1161153.94,
+     "dd_pct": 6.24,
+     "equity_pct": 97.16
+    },
+    {
+     "date": "2007-09-12",
+     "nav": 1155219.37,
+     "bh_nav": 1172468.21,
+     "dd_pct": 5.32,
+     "equity_pct": 97.18
+    },
+    {
+     "date": "2007-09-25",
+     "nav": 1189668.61,
+     "bh_nav": 1208367.5,
+     "dd_pct": 2.42,
+     "equity_pct": 81.24
+    },
+    {
+     "date": "2007-10-08",
+     "nav": 1216073.44,
+     "bh_nav": 1241001.61,
+     "dd_pct": 0.73,
+     "equity_pct": 81.62
+    },
+    {
+     "date": "2007-10-19",
+     "nav": 1191822.11,
+     "bh_nav": 1210285.86,
+     "dd_pct": 3.76,
+     "equity_pct": 81.22
+    },
+    {
+     "date": "2007-11-01",
+     "nav": 1208875.77,
+     "bh_nav": 1231223.3,
+     "dd_pct": 2.22,
+     "equity_pct": 81.46
+    },
+    {
+     "date": "2007-11-14",
+     "nav": 1187269.93,
+     "bh_nav": 1203870.07,
+     "dd_pct": 4.39,
+     "equity_pct": 81.1
+    },
+    {
+     "date": "2007-11-28",
+     "nav": 1190413.83,
+     "bh_nav": 1207485.32,
+     "dd_pct": 4.11,
+     "equity_pct": 81.13
+    },
+    {
+     "date": "2007-12-11",
+     "nav": 1187365.2,
+     "bh_nav": 1203373.87,
+     "dd_pct": 4.43,
+     "equity_pct": 81.06
+    },
+    {
+     "date": "2007-12-24",
+     "nav": 1184858.09,
+     "bh_nav": 1199945.94,
+     "dd_pct": 4.7,
+     "equity_pct": 81.0
+    },
+    {
+     "date": "2008-01-08",
+     "nav": 1137264.16,
+     "bh_nav": 1140122.92,
+     "dd_pct": 9.46,
+     "equity_pct": 80.19
+    },
+    {
+     "date": "2008-01-22",
+     "nav": 1063980.55,
+     "bh_nav": 1057713.75,
+     "dd_pct": 16.0,
+     "equity_pct": 91.45
+    },
+    {
+     "date": "2008-02-04",
+     "nav": 1111370.11,
+     "bh_nav": 1109917.51,
+     "dd_pct": 11.85,
+     "equity_pct": 96.86
+    },
+    {
+     "date": "2008-02-15",
+     "nav": 1084733.54,
+     "bh_nav": 1082425.51,
+     "dd_pct": 14.04,
+     "equity_pct": 96.78
+    },
+    {
+     "date": "2008-02-29",
+     "nav": 1086850.31,
+     "bh_nav": 1084581.49,
+     "dd_pct": 13.87,
+     "equity_pct": 96.78
+    },
+    {
+     "date": "2008-03-13",
+     "nav": 1078878.89,
+     "bh_nav": 1076343.64,
+     "dd_pct": 14.52,
+     "equity_pct": 96.76
+    },
+    {
+     "date": "2008-03-27",
+     "nav": 1086100.26,
+     "bh_nav": 1083775.84,
+     "dd_pct": 13.93,
+     "equity_pct": 96.78
+    },
+    {
+     "date": "2008-04-09",
+     "nav": 1114010.61,
+     "bh_nav": 1112535.61,
+     "dd_pct": 11.65,
+     "equity_pct": 96.86
+    },
+    {
+     "date": "2008-04-22",
+     "nav": 1131537.03,
+     "bh_nav": 1130590.96,
+     "dd_pct": 10.21,
+     "equity_pct": 96.91
+    },
+    {
+     "date": "2008-05-05",
+     "nav": 1153990.26,
+     "bh_nav": 1153723.79,
+     "dd_pct": 8.38,
+     "equity_pct": 96.96
+    },
+    {
+     "date": "2008-05-16",
+     "nav": 1175557.94,
+     "bh_nav": 1175604.62,
+     "dd_pct": 6.64,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-05-30",
+     "nav": 1152466.01,
+     "bh_nav": 1152511.77,
+     "dd_pct": 8.47,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-06-12",
+     "nav": 1091473.89,
+     "bh_nav": 1091517.23,
+     "dd_pct": 13.32,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-06-25",
+     "nav": 1078482.98,
+     "bh_nav": 1078525.81,
+     "dd_pct": 14.35,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-07-09",
+     "nav": 1021429.21,
+     "bh_nav": 1021469.77,
+     "dd_pct": 18.88,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-07-22",
+     "nav": 1044548.38,
+     "bh_nav": 1044589.86,
+     "dd_pct": 17.04,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-08-04",
+     "nav": 1011506.05,
+     "bh_nav": 1011546.22,
+     "dd_pct": 19.67,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-08-15",
+     "nav": 1020384.03,
+     "bh_nav": 1020424.54,
+     "dd_pct": 18.96,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-08-28",
+     "nav": 1025071.95,
+     "bh_nav": 1025112.65,
+     "dd_pct": 18.59,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-09-11",
+     "nav": 971121.75,
+     "bh_nav": 971160.31,
+     "dd_pct": 22.87,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-09-24",
+     "nav": 945268.95,
+     "bh_nav": 945306.49,
+     "dd_pct": 24.93,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-10-07",
+     "nav": 781393.33,
+     "bh_nav": 781424.36,
+     "dd_pct": 37.94,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-10-20",
+     "nav": 772353.29,
+     "bh_nav": 772383.96,
+     "dd_pct": 38.66,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-10-31",
+     "nav": 742820.62,
+     "bh_nav": 742850.12,
+     "dd_pct": 40.01,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-11-13",
+     "nav": 712796.73,
+     "bh_nav": 712825.03,
+     "dd_pct": 42.35,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-11-26",
+     "nav": 688647.91,
+     "bh_nav": 688675.25,
+     "dd_pct": 44.3,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-12-10",
+     "nav": 701425.04,
+     "bh_nav": 701452.9,
+     "dd_pct": 42.57,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2008-12-23",
+     "nav": 687489.39,
+     "bh_nav": 687516.69,
+     "dd_pct": 42.85,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-01-07",
+     "nav": 723483.92,
+     "bh_nav": 723512.64,
+     "dd_pct": 38.46,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-01-21",
+     "nav": 657231.76,
+     "bh_nav": 657257.86,
+     "dd_pct": 44.09,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-02-03",
+     "nav": 655783.0,
+     "bh_nav": 655809.04,
+     "dd_pct": 44.22,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-02-17",
+     "nav": 614227.71,
+     "bh_nav": 614252.1,
+     "dd_pct": 47.75,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-03-02",
+     "nav": 548649.21,
+     "bh_nav": 548671.0,
+     "dd_pct": 53.33,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-03-13",
+     "nav": 589665.02,
+     "bh_nav": 589688.44,
+     "dd_pct": 49.84,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-03-26",
+     "nav": 655092.53,
+     "bh_nav": 655118.55,
+     "dd_pct": 44.27,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-04-08",
+     "nav": 651955.78,
+     "bh_nav": 651981.66,
+     "dd_pct": 44.54,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-04-22",
+     "nav": 665143.09,
+     "bh_nav": 665169.5,
+     "dd_pct": 43.42,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-05-05",
+     "nav": 720485.09,
+     "bh_nav": 720513.7,
+     "dd_pct": 38.71,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-05-18",
+     "nav": 736395.44,
+     "bh_nav": 736424.68,
+     "dd_pct": 37.31,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-06-01",
+     "nav": 776144.76,
+     "bh_nav": 776175.58,
+     "dd_pct": 32.69,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-06-12",
+     "nav": 775970.29,
+     "bh_nav": 776001.1,
+     "dd_pct": 29.87,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-06-25",
+     "nav": 754655.77,
+     "bh_nav": 754685.74,
+     "dd_pct": 28.38,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-07-09",
+     "nav": 726226.33,
+     "bh_nav": 726255.17,
+     "dd_pct": 30.79,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-07-22",
+     "nav": 785989.52,
+     "bh_nav": 786020.73,
+     "dd_pct": 25.09,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-08-04",
+     "nav": 834344.99,
+     "bh_nav": 834378.12,
+     "dd_pct": 19.81,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-08-17",
+     "nav": 809003.79,
+     "bh_nav": 809035.92,
+     "dd_pct": 21.08,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-08-28",
+     "nav": 858132.88,
+     "bh_nav": 858166.95,
+     "dd_pct": 15.69,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-09-11",
+     "nav": 876231.83,
+     "bh_nav": 876266.63,
+     "dd_pct": 11.32,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-09-24",
+     "nav": 878327.58,
+     "bh_nav": 878362.46,
+     "dd_pct": 8.83,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2009-10-07",
+     "nav": 881443.68,
+     "bh_nav": 882033.97,
+     "dd_pct": 1.71,
+     "equity_pct": 85.03
+    },
+    {
+     "date": "2009-10-20",
+     "nav": 908522.12,
+     "bh_nav": 913898.56,
+     "dd_pct": 0.53,
+     "equity_pct": 85.47
+    },
+    {
+     "date": "2009-11-02",
+     "nav": 871388.99,
+     "bh_nav": 870192.98,
+     "dd_pct": 5.28,
+     "equity_pct": 84.85
+    },
+    {
+     "date": "2009-11-13",
+     "nav": 907781.18,
+     "bh_nav": 913019.46,
+     "dd_pct": 0.62,
+     "equity_pct": 85.46
+    },
+    {
+     "date": "2009-11-27",
+     "nav": 899710.36,
+     "bh_nav": 903518.53,
+     "dd_pct": 2.52,
+     "equity_pct": 85.33
+    },
+    {
+     "date": "2009-12-10",
+     "nav": 905393.94,
+     "bh_nav": 910205.0,
+     "dd_pct": 1.8,
+     "equity_pct": 85.42
+    },
+    {
+     "date": "2009-12-23",
+     "nav": 914817.58,
+     "bh_nav": 921292.7,
+     "dd_pct": 0.61,
+     "equity_pct": 85.57
+    },
+    {
+     "date": "2010-01-07",
+     "nav": 932815.45,
+     "bh_nav": 942470.46,
+     "dd_pct": 0.0,
+     "equity_pct": 85.85
+    },
+    {
+     "date": "2010-01-21",
+     "nav": 911125.71,
+     "bh_nav": 916940.9,
+     "dd_pct": 3.98,
+     "equity_pct": 85.51
+    },
+    {
+     "date": "2010-02-03",
+     "nav": 896314.77,
+     "bh_nav": 899505.45,
+     "dd_pct": 5.8,
+     "equity_pct": 85.27
+    },
+    {
+     "date": "2010-02-17",
+     "nav": 897915.41,
+     "bh_nav": 895011.87,
+     "dd_pct": 6.27,
+     "equity_pct": 98.94
+    },
+    {
+     "date": "2010-03-02",
+     "nav": 909793.64,
+     "bh_nav": 906978.23,
+     "dd_pct": 5.02,
+     "equity_pct": 98.95
+    },
+    {
+     "date": "2010-03-15",
+     "nav": 937699.49,
+     "bh_nav": 935762.62,
+     "dd_pct": 2.01,
+     "equity_pct": 84.78
+    },
+    {
+     "date": "2010-03-26",
+     "nav": 945034.13,
+     "bh_nav": 944387.25,
+     "dd_pct": 1.1,
+     "equity_pct": 84.9
+    },
+    {
+     "date": "2010-04-09",
+     "nav": 967019.14,
+     "bh_nav": 970255.84,
+     "dd_pct": 0.0,
+     "equity_pct": 85.24
+    },
+    {
+     "date": "2010-04-22",
+     "nav": 964825.43,
+     "bh_nav": 967664.1,
+     "dd_pct": 1.71,
+     "equity_pct": 85.2
+    },
+    {
+     "date": "2010-05-05",
+     "nav": 919457.84,
+     "bh_nav": 914252.45,
+     "dd_pct": 7.14,
+     "equity_pct": 84.47
+    },
+    {
+     "date": "2010-05-18",
+     "nav": 883771.07,
+     "bh_nav": 874158.03,
+     "dd_pct": 11.21,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-06-01",
+     "nav": 853434.39,
+     "bh_nav": 844151.33,
+     "dd_pct": 14.26,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-06-14",
+     "nav": 873191.35,
+     "bh_nav": 863693.38,
+     "dd_pct": 12.27,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-06-25",
+     "nav": 872233.74,
+     "bh_nav": 862746.19,
+     "dd_pct": 12.37,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-07-09",
+     "nav": 882597.09,
+     "bh_nav": 872996.81,
+     "dd_pct": 11.33,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-07-22",
+     "nav": 896792.3,
+     "bh_nav": 887037.62,
+     "dd_pct": 9.9,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-08-04",
+     "nav": 933830.74,
+     "bh_nav": 923673.18,
+     "dd_pct": 6.18,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-08-17",
+     "nav": 903127.08,
+     "bh_nav": 893303.49,
+     "dd_pct": 9.27,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-08-30",
+     "nav": 868834.14,
+     "bh_nav": 859383.57,
+     "dd_pct": 12.71,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-09-13",
+     "nav": 933896.04,
+     "bh_nav": 923737.77,
+     "dd_pct": 6.17,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-09-24",
+     "nav": 958983.94,
+     "bh_nav": 948552.78,
+     "dd_pct": 3.65,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2010-10-07",
+     "nav": 972524.78,
+     "bh_nav": 962314.84,
+     "dd_pct": 2.26,
+     "equity_pct": 85.77
+    },
+    {
+     "date": "2010-10-20",
+     "nav": 986474.21,
+     "bh_nav": 978631.44,
+     "dd_pct": 0.6,
+     "equity_pct": 84.26
+    },
+    {
+     "date": "2010-11-02",
+     "nav": 994373.28,
+     "bh_nav": 987922.55,
+     "dd_pct": 0.0,
+     "equity_pct": 84.39
+    },
+    {
+     "date": "2010-11-15",
+     "nav": 994086.16,
+     "bh_nav": 987575.96,
+     "dd_pct": 2.61,
+     "equity_pct": 84.38
+    },
+    {
+     "date": "2010-11-29",
+     "nav": 973447.54,
+     "bh_nav": 963267.7,
+     "dd_pct": 5.01,
+     "equity_pct": 84.05
+    },
+    {
+     "date": "2010-12-10",
+     "nav": 1012060.2,
+     "bh_nav": 1008717.41,
+     "dd_pct": 0.52,
+     "equity_pct": 84.66
+    },
+    {
+     "date": "2010-12-23",
+     "nav": 1023000.38,
+     "bh_nav": 1021588.5,
+     "dd_pct": 0.1,
+     "equity_pct": 84.82
+    },
+    {
+     "date": "2011-01-06",
+     "nav": 1028786.9,
+     "bh_nav": 1028391.87,
+     "dd_pct": 0.73,
+     "equity_pct": 84.91
+    },
+    {
+     "date": "2011-01-20",
+     "nav": 1040571.46,
+     "bh_nav": 1042256.12,
+     "dd_pct": 1.31,
+     "equity_pct": 85.08
+    },
+    {
+     "date": "2011-02-02",
+     "nav": 1062628.66,
+     "bh_nav": 1068214.33,
+     "dd_pct": 0.14,
+     "equity_pct": 85.39
+    },
+    {
+     "date": "2011-02-15",
+     "nav": 1071742.92,
+     "bh_nav": 1078935.74,
+     "dd_pct": 0.31,
+     "equity_pct": 85.51
+    },
+    {
+     "date": "2011-03-01",
+     "nav": 1063500.93,
+     "bh_nav": 1069224.3,
+     "dd_pct": 2.36,
+     "equity_pct": 85.4
+    },
+    {
+     "date": "2011-03-14",
+     "nav": 1043410.53,
+     "bh_nav": 1045564.59,
+     "dd_pct": 4.52,
+     "equity_pct": 85.11
+    },
+    {
+     "date": "2011-03-25",
+     "nav": 1059051.64,
+     "bh_nav": 1062538.28,
+     "dd_pct": 2.97,
+     "equity_pct": 85.21
+    },
+    {
+     "date": "2011-04-07",
+     "nav": 1076339.73,
+     "bh_nav": 1082887.91,
+     "dd_pct": 1.11,
+     "equity_pct": 85.45
+    },
+    {
+     "date": "2011-04-20",
+     "nav": 1081745.85,
+     "bh_nav": 1089249.11,
+     "dd_pct": 0.53,
+     "equity_pct": 85.52
+    },
+    {
+     "date": "2011-05-04",
+     "nav": 1096138.61,
+     "bh_nav": 1106191.64,
+     "dd_pct": 1.32,
+     "equity_pct": 85.71
+    },
+    {
+     "date": "2011-05-17",
+     "nav": 1074742.38,
+     "bh_nav": 1080998.14,
+     "dd_pct": 3.57,
+     "equity_pct": 85.43
+    },
+    {
+     "date": "2011-05-31",
+     "nav": 1091161.7,
+     "bh_nav": 1100326.42,
+     "dd_pct": 1.84,
+     "equity_pct": 85.65
+    },
+    {
+     "date": "2011-06-13",
+     "nav": 1044585.63,
+     "bh_nav": 1045485.36,
+     "dd_pct": 6.74,
+     "equity_pct": 85.01
+    },
+    {
+     "date": "2011-06-24",
+     "nav": 1036555.61,
+     "bh_nav": 1036028.74,
+     "dd_pct": 7.58,
+     "equity_pct": 84.89
+    },
+    {
+     "date": "2011-07-08",
+     "nav": 1084325.44,
+     "bh_nav": 1092270.7,
+     "dd_pct": 2.56,
+     "equity_pct": 85.56
+    },
+    {
+     "date": "2011-07-21",
+     "nav": 1086728.62,
+     "bh_nav": 1095098.56,
+     "dd_pct": 2.31,
+     "equity_pct": 85.59
+    },
+    {
+     "date": "2011-08-03",
+     "nav": 1031823.19,
+     "bh_nav": 1030449.32,
+     "dd_pct": 8.08,
+     "equity_pct": 84.82
+    },
+    {
+     "date": "2011-08-16",
+     "nav": 982912.54,
+     "bh_nav": 972772.55,
+     "dd_pct": 13.22,
+     "equity_pct": 98.3
+    },
+    {
+     "date": "2011-08-29",
+     "nav": 987136.47,
+     "bh_nav": 977025.3,
+     "dd_pct": 12.84,
+     "equity_pct": 98.3
+    },
+    {
+     "date": "2011-09-12",
+     "nav": 930183.59,
+     "bh_nav": 919682.69,
+     "dd_pct": 17.96,
+     "equity_pct": 98.2
+    },
+    {
+     "date": "2011-09-23",
+     "nav": 907843.27,
+     "bh_nav": 897189.48,
+     "dd_pct": 19.96,
+     "equity_pct": 98.15
+    },
+    {
+     "date": "2011-10-06",
+     "nav": 938526.22,
+     "bh_nav": 928082.26,
+     "dd_pct": 17.21,
+     "equity_pct": 98.22
+    },
+    {
+     "date": "2011-10-19",
+     "nav": 970539.46,
+     "bh_nav": 960314.36,
+     "dd_pct": 14.33,
+     "equity_pct": 98.27
+    },
+    {
+     "date": "2011-11-01",
+     "nav": 974521.67,
+     "bh_nav": 964323.71,
+     "dd_pct": 13.98,
+     "equity_pct": 98.28
+    },
+    {
+     "date": "2011-11-14",
+     "nav": 990862.64,
+     "bh_nav": 980776.41,
+     "dd_pct": 12.51,
+     "equity_pct": 98.31
+    },
+    {
+     "date": "2011-11-28",
+     "nav": 945233.98,
+     "bh_nav": 934835.5,
+     "dd_pct": 16.61,
+     "equity_pct": 98.23
+    },
+    {
+     "date": "2011-12-09",
+     "nav": 994783.58,
+     "bh_nav": 984723.99,
+     "dd_pct": 12.16,
+     "equity_pct": 98.32
+    },
+    {
+     "date": "2011-12-22",
+     "nav": 984193.47,
+     "bh_nav": 974061.38,
+     "dd_pct": 13.11,
+     "equity_pct": 98.3
+    },
+    {
+     "date": "2012-01-06",
+     "nav": 994794.04,
+     "bh_nav": 984734.37,
+     "dd_pct": 12.15,
+     "equity_pct": 98.32
+    },
+    {
+     "date": "2012-01-20",
+     "nav": 1037141.97,
+     "bh_nav": 1027174.74,
+     "dd_pct": 8.37,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2012-02-02",
+     "nav": 1050188.48,
+     "bh_nav": 1040095.88,
+     "dd_pct": 7.22,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2012-02-15",
+     "nav": 1062652.45,
+     "bh_nav": 1052440.07,
+     "dd_pct": 6.12,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2012-02-29",
+     "nav": 1083289.79,
+     "bh_nav": 1072879.08,
+     "dd_pct": 4.29,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2012-03-13",
+     "nav": 1100700.99,
+     "bh_nav": 1090122.95,
+     "dd_pct": 2.75,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2012-03-26",
+     "nav": 1111971.7,
+     "bh_nav": 1102994.39,
+     "dd_pct": 1.61,
+     "equity_pct": 84.23
+    },
+    {
+     "date": "2012-04-09",
+     "nav": 1079737.39,
+     "bh_nav": 1065029.03,
+     "dd_pct": 4.99,
+     "equity_pct": 83.76
+    },
+    {
+     "date": "2012-04-20",
+     "nav": 1083477.03,
+     "bh_nav": 1069426.79,
+     "dd_pct": 4.6,
+     "equity_pct": 83.82
+    },
+    {
+     "date": "2012-05-03",
+     "nav": 1085742.52,
+     "bh_nav": 1072088.1,
+     "dd_pct": 3.35,
+     "equity_pct": 83.85
+    },
+    {
+     "date": "2012-05-16",
+     "nav": 1032437.86,
+     "bh_nav": 1009309.22,
+     "dd_pct": 8.61,
+     "equity_pct": 83.02
+    },
+    {
+     "date": "2012-05-30",
+     "nav": 1018062.38,
+     "bh_nav": 991800.14,
+     "dd_pct": 10.2,
+     "equity_pct": 96.97
+    },
+    {
+     "date": "2012-06-12",
+     "nav": 1034031.65,
+     "bh_nav": 1007843.13,
+     "dd_pct": 8.75,
+     "equity_pct": 97.01
+    },
+    {
+     "date": "2012-06-25",
+     "nav": 1026764.82,
+     "bh_nav": 1000541.27,
+     "dd_pct": 9.41,
+     "equity_pct": 96.99
+    },
+    {
+     "date": "2012-07-09",
+     "nav": 1061660.69,
+     "bh_nav": 1035599.29,
+     "dd_pct": 6.23,
+     "equity_pct": 97.09
+    },
+    {
+     "date": "2012-07-20",
+     "nav": 1065240.58,
+     "bh_nav": 1039194.86,
+     "dd_pct": 5.91,
+     "equity_pct": 97.1
+    },
+    {
+     "date": "2012-08-02",
+     "nav": 1067384.5,
+     "bh_nav": 1041347.66,
+     "dd_pct": 5.71,
+     "equity_pct": 97.11
+    },
+    {
+     "date": "2012-08-15",
+     "nav": 1106018.8,
+     "bh_nav": 1080488.95,
+     "dd_pct": 2.17,
+     "equity_pct": 82.94
+    },
+    {
+     "date": "2012-08-28",
+     "nav": 1111353.73,
+     "bh_nav": 1086764.3,
+     "dd_pct": 1.6,
+     "equity_pct": 83.02
+    },
+    {
+     "date": "2012-09-11",
+     "nav": 1130951.68,
+     "bh_nav": 1109838.69,
+     "dd_pct": 0.03,
+     "equity_pct": 83.32
+    },
+    {
+     "date": "2012-09-24",
+     "nav": 1147259.53,
+     "bh_nav": 1129037.78,
+     "dd_pct": 0.93,
+     "equity_pct": 83.55
+    },
+    {
+     "date": "2012-10-05",
+     "nav": 1147593.97,
+     "bh_nav": 1129423.84,
+     "dd_pct": 0.9,
+     "equity_pct": 83.56
+    },
+    {
+     "date": "2012-10-18",
+     "nav": 1151833.08,
+     "bh_nav": 1134408.5,
+     "dd_pct": 0.46,
+     "equity_pct": 83.62
+    },
+    {
+     "date": "2012-11-02",
+     "nav": 1126750.26,
+     "bh_nav": 1104857.4,
+     "dd_pct": 3.05,
+     "equity_pct": 83.25
+    },
+    {
+     "date": "2012-11-15",
+     "nav": 1092737.92,
+     "bh_nav": 1064789.53,
+     "dd_pct": 6.57,
+     "equity_pct": 82.73
+    },
+    {
+     "date": "2012-11-29",
+     "nav": 1138569.23,
+     "bh_nav": 1118762.92,
+     "dd_pct": 1.83,
+     "equity_pct": 83.43
+    },
+    {
+     "date": "2012-12-12",
+     "nav": 1151641.94,
+     "bh_nav": 1134152.95,
+     "dd_pct": 0.48,
+     "equity_pct": 83.61
+    },
+    {
+     "date": "2012-12-26",
+     "nav": 1155520.0,
+     "bh_nav": 1138715.9,
+     "dd_pct": 1.31,
+     "equity_pct": 83.67
+    },
+    {
+     "date": "2013-01-09",
+     "nav": 1177869.2,
+     "bh_nav": 1165034.0,
+     "dd_pct": 0.47,
+     "equity_pct": 83.98
+    },
+    {
+     "date": "2013-01-23",
+     "nav": 1198113.32,
+     "bh_nav": 1188871.66,
+     "dd_pct": 0.0,
+     "equity_pct": 84.25
+    },
+    {
+     "date": "2013-02-05",
+     "nav": 1208548.79,
+     "bh_nav": 1201157.02,
+     "dd_pct": 0.65,
+     "equity_pct": 84.38
+    },
+    {
+     "date": "2013-02-19",
+     "nav": 1220543.72,
+     "bh_nav": 1215277.54,
+     "dd_pct": 0.0,
+     "equity_pct": 84.54
+    },
+    {
+     "date": "2013-03-04",
+     "nav": 1213538.13,
+     "bh_nav": 1207016.76,
+     "dd_pct": 0.68,
+     "equity_pct": 84.45
+    },
+    {
+     "date": "2013-03-15",
+     "nav": 1238772.92,
+     "bh_nav": 1236730.98,
+     "dd_pct": 0.0,
+     "equity_pct": 84.76
+    },
+    {
+     "date": "2013-03-28",
+     "nav": 1235395.89,
+     "bh_nav": 1232747.65,
+     "dd_pct": 0.32,
+     "equity_pct": 84.72
+    },
+    {
+     "date": "2013-04-11",
+     "nav": 1256942.73,
+     "bh_nav": 1258120.28,
+     "dd_pct": 0.0,
+     "equity_pct": 84.98
+    }
+   ]
+  },
+  "covid": {
+   "id": "covid",
+   "title": "COVID shock (Feb\u2013Mar 2020)",
+   "stand_in_label": "ACWI (iShares MSCI ACWI, US-listed) \u2014 global equity stand-in",
+   "window": {
+    "start": "2019-01-08",
+    "peak_date": "2020-02-19",
+    "end": "2020-08-18",
+    "end_reason": "regain_pre_crash_high"
+   },
+   "peak_drawdown_pct": 33.53,
+   "trigger_pct": 10.0,
+   "example_volatile_trigger_pct": 14.5,
+   "volatile_example_note": "Example high-vol satellite (e.g. semiconductors ~45 % above global vol)",
+   "story_peak_note": "ACWI peak around 19 Feb 2020",
+   "metrics": {
+    "total_return": 0.263,
+    "bh_total_return": 0.266,
+    "max_drawdown": -0.3203,
+    "bh_max_drawdown": -0.3353,
+    "cash_deployed_sek": 342942,
+    "n_buys": 4,
+    "n_trades": 6,
+    "end_nav_sek": 1262954,
+    "end_bh_nav_sek": 1265956,
+    "days_to_recover_nav": 0
+   },
+   "markers": [
+    {
+     "date": "2019-01-08",
+     "kind": "start",
+     "label": "Backtest start",
+     "dd": 0.0,
+     "trigger_pct": 10.0
+    },
+    {
+     "date": "2019-01-08",
+     "kind": "dial",
+     "boost_pp": 5.0,
+     "amount_sek": 49961
+    },
+    {
+     "date": "2019-01-08",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 13.17,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2019-01-08",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 13.17,
+     "amount_sek": 127400
+    },
+    {
+     "date": "2020-02-27",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 10.64,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2020-02-27",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 39.2
+    },
+    {
+     "date": "2020-02-27",
+     "kind": "fear_signal",
+     "level": "F2",
+     "vix_max": 39.2
+    },
+    {
+     "date": "2020-02-27",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 10.64,
+     "amount_sek": 143975
+    },
+    {
+     "date": "2020-03-09",
+     "kind": "trigger",
+     "level": "T2 signal",
+     "dd_pct": 18.28,
+     "threshold_pct": 15.0
+    },
+    {
+     "date": "2020-03-09",
+     "kind": "fear_signal",
+     "level": "F3",
+     "vix_max": 54.5
+    },
+    {
+     "date": "2020-03-12",
+     "kind": "trigger",
+     "level": "T3 signal",
+     "dd_pct": 26.91,
+     "threshold_pct": 20.0
+    },
+    {
+     "date": "2020-04-01",
+     "kind": "dial",
+     "boost_pp": 10.0,
+     "amount_sek": 21606
+    }
+   ],
+   "curve": [
+    {
+     "date": "2019-01-08",
+     "nav": 999041.77,
+     "bh_nav": 999000.0,
+     "dd_pct": 13.17,
+     "equity_pct": 97.73
+    },
+    {
+     "date": "2019-01-10",
+     "nav": 1012668.59,
+     "bh_nav": 1012938.06,
+     "dd_pct": 11.96,
+     "equity_pct": 97.76
+    },
+    {
+     "date": "2019-01-14",
+     "nav": 1003492.57,
+     "bh_nav": 1003545.1,
+     "dd_pct": 12.77,
+     "equity_pct": 97.74
+    },
+    {
+     "date": "2019-01-16",
+     "nav": 1015194.59,
+     "bh_nav": 1015513.78,
+     "dd_pct": 11.73,
+     "equity_pct": 97.77
+    },
+    {
+     "date": "2019-01-18",
+     "nav": 1032967.53,
+     "bh_nav": 1033694.04,
+     "dd_pct": 10.15,
+     "equity_pct": 97.8
+    },
+    {
+     "date": "2019-01-23",
+     "nav": 1022162.4,
+     "bh_nav": 1022634.26,
+     "dd_pct": 11.11,
+     "equity_pct": 97.78
+    },
+    {
+     "date": "2019-01-25",
+     "nav": 1035048.88,
+     "bh_nav": 1035814.94,
+     "dd_pct": 9.97,
+     "equity_pct": 97.81
+    },
+    {
+     "date": "2019-01-29",
+     "nav": 1028241.95,
+     "bh_nav": 1028845.97,
+     "dd_pct": 9.79,
+     "equity_pct": 97.79
+    },
+    {
+     "date": "2019-01-31",
+     "nav": 1049123.99,
+     "bh_nav": 1050207.35,
+     "dd_pct": 7.11,
+     "equity_pct": 97.84
+    },
+    {
+     "date": "2019-02-04",
+     "nav": 1053866.68,
+     "bh_nav": 1055055.55,
+     "dd_pct": 5.84,
+     "equity_pct": 97.85
+    },
+    {
+     "date": "2019-02-06",
+     "nav": 1055944.03,
+     "bh_nav": 1057176.65,
+     "dd_pct": 5.65,
+     "equity_pct": 97.85
+    },
+    {
+     "date": "2019-02-08",
+     "nav": 1044842.8,
+     "bh_nav": 1045813.9,
+     "dd_pct": 6.66,
+     "equity_pct": 97.83
+    },
+    {
+     "date": "2019-02-12",
+     "nav": 1056100.57,
+     "bh_nav": 1057328.03,
+     "dd_pct": 5.64,
+     "equity_pct": 97.85
+    },
+    {
+     "date": "2019-02-14",
+     "nav": 1056104.87,
+     "bh_nav": 1057328.03,
+     "dd_pct": 5.64,
+     "equity_pct": 97.85
+    },
+    {
+     "date": "2019-02-19",
+     "nav": 1070324.06,
+     "bh_nav": 1071872.16,
+     "dd_pct": 4.34,
+     "equity_pct": 97.88
+    },
+    {
+     "date": "2019-02-21",
+     "nav": 1070624.43,
+     "bh_nav": 1072175.06,
+     "dd_pct": 4.31,
+     "equity_pct": 97.88
+    },
+    {
+     "date": "2019-02-25",
+     "nav": 1079661.35,
+     "bh_nav": 1081416.84,
+     "dd_pct": 3.49,
+     "equity_pct": 97.9
+    },
+    {
+     "date": "2019-02-27",
+     "nav": 1078184.62,
+     "bh_nav": 1079901.48,
+     "dd_pct": 3.62,
+     "equity_pct": 97.89
+    },
+    {
+     "date": "2019-03-01",
+     "nav": 1080114.13,
+     "bh_nav": 1081871.26,
+     "dd_pct": 3.44,
+     "equity_pct": 97.9
+    },
+    {
+     "date": "2019-03-05",
+     "nav": 1077156.88,
+     "bh_nav": 1078841.06,
+     "dd_pct": 3.72,
+     "equity_pct": 97.89
+    },
+    {
+     "date": "2019-03-07",
+     "nav": 1061021.48,
+     "bh_nav": 1062327.48,
+     "dd_pct": 5.19,
+     "equity_pct": 97.86
+    },
+    {
+     "date": "2019-03-11",
+     "nav": 1072131.6,
+     "bh_nav": 1073690.49,
+     "dd_pct": 4.18,
+     "equity_pct": 97.88
+    },
+    {
+     "date": "2019-03-13",
+     "nav": 1082204.52,
+     "bh_nav": 1083992.29,
+     "dd_pct": 3.26,
+     "equity_pct": 97.9
+    },
+    {
+     "date": "2019-03-15",
+     "nav": 1089760.42,
+     "bh_nav": 1091718.77,
+     "dd_pct": 2.57,
+     "equity_pct": 97.91
+    },
+    {
+     "date": "2019-03-19",
+     "nav": 1096333.51,
+     "bh_nav": 1098687.8,
+     "dd_pct": 1.94,
+     "equity_pct": 85.17
+    },
+    {
+     "date": "2019-03-21",
+     "nav": 1100613.68,
+     "bh_nav": 1103687.45,
+     "dd_pct": 1.5,
+     "equity_pct": 85.22
+    },
+    {
+     "date": "2019-03-25",
+     "nav": 1081074.72,
+     "bh_nav": 1080659.32,
+     "dd_pct": 3.55,
+     "equity_pct": 84.95
+    },
+    {
+     "date": "2019-03-27",
+     "nav": 1083165.54,
+     "bh_nav": 1083083.13,
+     "dd_pct": 3.34,
+     "equity_pct": 84.98
+    },
+    {
+     "date": "2019-03-29",
+     "nav": 1091693.99,
+     "bh_nav": 1093082.62,
+     "dd_pct": 2.44,
+     "equity_pct": 85.09
+    },
+    {
+     "date": "2019-04-02",
+     "nav": 1102668.24,
+     "bh_nav": 1105959.93,
+     "dd_pct": 1.3,
+     "equity_pct": 85.24
+    },
+    {
+     "date": "2019-04-04",
+     "nav": 1108492.93,
+     "bh_nav": 1112777.52,
+     "dd_pct": 0.69,
+     "equity_pct": 85.31
+    },
+    {
+     "date": "2019-04-08",
+     "nav": 1113287.5,
+     "bh_nav": 1118383.03,
+     "dd_pct": 0.19,
+     "equity_pct": 85.37
+    },
+    {
+     "date": "2019-04-10",
+     "nav": 1112288.32,
+     "bh_nav": 1117171.16,
+     "dd_pct": 0.29,
+     "equity_pct": 85.36
+    },
+    {
+     "date": "2019-04-12",
+     "nav": 1116052.57,
+     "bh_nav": 1121564.28,
+     "dd_pct": 0.0,
+     "equity_pct": 85.4
+    },
+    {
+     "date": "2019-04-16",
+     "nav": 1116727.33,
+     "bh_nav": 1122322.06,
+     "dd_pct": 0.0,
+     "equity_pct": 85.41
+    },
+    {
+     "date": "2019-04-18",
+     "nav": 1117401.76,
+     "bh_nav": 1123079.45,
+     "dd_pct": 0.0,
+     "equity_pct": 85.42
+    },
+    {
+     "date": "2019-04-23",
+     "nav": 1122454.24,
+     "bh_nav": 1128988.26,
+     "dd_pct": 0.0,
+     "equity_pct": 85.48
+    },
+    {
+     "date": "2019-04-25",
+     "nav": 1116948.65,
+     "bh_nav": 1122473.51,
+     "dd_pct": 0.58,
+     "equity_pct": 85.4
+    },
+    {
+     "date": "2019-04-29",
+     "nav": 1122902.02,
+     "bh_nav": 1129442.61,
+     "dd_pct": 0.0,
+     "equity_pct": 85.48
+    },
+    {
+     "date": "2019-05-01",
+     "nav": 1117267.78,
+     "bh_nav": 1122776.55,
+     "dd_pct": 0.68,
+     "equity_pct": 85.4
+    },
+    {
+     "date": "2019-05-03",
+     "nav": 1125152.64,
+     "bh_nav": 1132018.19,
+     "dd_pct": 0.0,
+     "equity_pct": 85.5
+    },
+    {
+     "date": "2019-05-07",
+     "nav": 1100978.4,
+     "bh_nav": 1103536.0,
+     "dd_pct": 2.52,
+     "equity_pct": 85.18
+    },
+    {
+     "date": "2019-05-09",
+     "nav": 1095730.35,
+     "bh_nav": 1097324.35,
+     "dd_pct": 3.06,
+     "equity_pct": 85.11
+    },
+    {
+     "date": "2019-05-13",
+     "nav": 1077993.61,
+     "bh_nav": 1076417.39,
+     "dd_pct": 4.91,
+     "equity_pct": 84.86
+    },
+    {
+     "date": "2019-05-15",
+     "nav": 1090255.35,
+     "bh_nav": 1090809.74,
+     "dd_pct": 3.64,
+     "equity_pct": 85.03
+    },
+    {
+     "date": "2019-05-17",
+     "nav": 1090157.14,
+     "bh_nav": 1090658.42,
+     "dd_pct": 3.65,
+     "equity_pct": 85.02
+    },
+    {
+     "date": "2019-05-21",
+     "nav": 1092891.11,
+     "bh_nav": 1093839.81,
+     "dd_pct": 3.37,
+     "equity_pct": 85.06
+    },
+    {
+     "date": "2019-05-23",
+     "nav": 1078758.63,
+     "bh_nav": 1077174.64,
+     "dd_pct": 4.84,
+     "equity_pct": 84.86
+    },
+    {
+     "date": "2019-05-28",
+     "nav": 1075956.11,
+     "bh_nav": 1073841.68,
+     "dd_pct": 5.14,
+     "equity_pct": 84.82
+    },
+    {
+     "date": "2019-05-30",
+     "nav": 1074698.9,
+     "bh_nav": 1072326.84,
+     "dd_pct": 5.27,
+     "equity_pct": 84.8
+    },
+    {
+     "date": "2019-06-03",
+     "nav": 1067518.63,
+     "bh_nav": 1063842.71,
+     "dd_pct": 6.02,
+     "equity_pct": 84.69
+    },
+    {
+     "date": "2019-06-05",
+     "nav": 1085444.72,
+     "bh_nav": 1084901.26,
+     "dd_pct": 4.16,
+     "equity_pct": 84.94
+    },
+    {
+     "date": "2019-06-07",
+     "nav": 1100151.7,
+     "bh_nav": 1102172.55,
+     "dd_pct": 2.64,
+     "equity_pct": 85.14
+    },
+    {
+     "date": "2019-06-11",
+     "nav": 1106875.46,
+     "bh_nav": 1110050.35,
+     "dd_pct": 1.94,
+     "equity_pct": 85.23
+    },
+    {
+     "date": "2019-06-13",
+     "nav": 1104715.13,
+     "bh_nav": 1107475.23,
+     "dd_pct": 2.17,
+     "equity_pct": 85.2
+    },
+    {
+     "date": "2019-06-17",
+     "nav": 1101483.62,
+     "bh_nav": 1103639.64,
+     "dd_pct": 2.51,
+     "equity_pct": 85.15
+    },
+    {
+     "date": "2019-06-19",
+     "nav": 1116765.29,
+     "bh_nav": 1121588.75,
+     "dd_pct": 0.92,
+     "equity_pct": 85.35
+    },
+    {
+     "date": "2019-06-21",
+     "nav": 1125005.86,
+     "bh_nav": 1131253.67,
+     "dd_pct": 0.27,
+     "equity_pct": 85.46
+    },
+    {
+     "date": "2019-06-25",
+     "nav": 1116297.44,
+     "bh_nav": 1120974.75,
+     "dd_pct": 1.18,
+     "equity_pct": 85.34
+    },
+    {
+     "date": "2019-06-27",
+     "nav": 1120627.2,
+     "bh_nav": 1126037.56,
+     "dd_pct": 0.73,
+     "equity_pct": 85.39
+    },
+    {
+     "date": "2019-07-01",
+     "nav": 1132257.98,
+     "bh_nav": 1139691.11,
+     "dd_pct": 0.0,
+     "equity_pct": 85.54
+    },
+    {
+     "date": "2019-07-03",
+     "nav": 1140760.11,
+     "bh_nav": 1149662.62,
+     "dd_pct": 0.0,
+     "equity_pct": 85.65
+    },
+    {
+     "date": "2019-07-08",
+     "nav": 1131141.3,
+     "bh_nav": 1138310.59,
+     "dd_pct": 0.99,
+     "equity_pct": 85.52
+    },
+    {
+     "date": "2019-07-10",
+     "nav": 1135602.35,
+     "bh_nav": 1143526.57,
+     "dd_pct": 0.53,
+     "equity_pct": 85.58
+    },
+    {
+     "date": "2019-07-12",
+     "nav": 1139671.31,
+     "bh_nav": 1148282.24,
+     "dd_pct": 0.12,
+     "equity_pct": 85.63
+    },
+    {
+     "date": "2019-07-16",
+     "nav": 1136830.24,
+     "bh_nav": 1144906.95,
+     "dd_pct": 0.41,
+     "equity_pct": 85.59
+    },
+    {
+     "date": "2019-07-18",
+     "nav": 1137117.91,
+     "bh_nav": 1145214.08,
+     "dd_pct": 0.39,
+     "equity_pct": 85.59
+    },
+    {
+     "date": "2019-07-22",
+     "nav": 1133884.81,
+     "bh_nav": 1141378.62,
+     "dd_pct": 0.72,
+     "equity_pct": 85.54
+    },
+    {
+     "date": "2019-07-24",
+     "nav": 1142385.53,
+     "bh_nav": 1151350.27,
+     "dd_pct": 0.0,
+     "equity_pct": 85.65
+    },
+    {
+     "date": "2019-07-26",
+     "nav": 1139935.43,
+     "bh_nav": 1148435.55,
+     "dd_pct": 0.25,
+     "equity_pct": 85.62
+    },
+    {
+     "date": "2019-07-30",
+     "nav": 1134617.04,
+     "bh_nav": 1142145.92,
+     "dd_pct": 0.8,
+     "equity_pct": 85.55
+    },
+    {
+     "date": "2019-08-01",
+     "nav": 1117825.21,
+     "bh_nav": 1122355.79,
+     "dd_pct": 2.52,
+     "equity_pct": 85.33
+    },
+    {
+     "date": "2019-08-05",
+     "nav": 1081477.04,
+     "bh_nav": 1079554.07,
+     "dd_pct": 6.24,
+     "equity_pct": 84.83
+    },
+    {
+     "date": "2019-08-07",
+     "nav": 1095192.27,
+     "bh_nav": 1095662.24,
+     "dd_pct": 4.84,
+     "equity_pct": 85.02
+    },
+    {
+     "date": "2019-08-09",
+     "nav": 1102518.85,
+     "bh_nav": 1104253.24,
+     "dd_pct": 4.09,
+     "equity_pct": 85.12
+    },
+    {
+     "date": "2019-08-13",
+     "nav": 1105542.98,
+     "bh_nav": 1107781.7,
+     "dd_pct": 3.78,
+     "equity_pct": 85.16
+    },
+    {
+     "date": "2019-08-15",
+     "nav": 1080405.39,
+     "bh_nav": 1078173.22,
+     "dd_pct": 6.36,
+     "equity_pct": 84.81
+    },
+    {
+     "date": "2019-08-19",
+     "nav": 1100767.9,
+     "bh_nav": 1102105.23,
+     "dd_pct": 4.28,
+     "equity_pct": 85.09
+    },
+    {
+     "date": "2019-08-21",
+     "nav": 1103531.0,
+     "bh_nav": 1105327.22,
+     "dd_pct": 4.0,
+     "equity_pct": 85.12
+    },
+    {
+     "date": "2019-08-23",
+     "nav": 1082566.0,
+     "bh_nav": 1080627.84,
+     "dd_pct": 6.14,
+     "equity_pct": 84.83
+    },
+    {
+     "date": "2019-08-27",
+     "nav": 1088588.9,
+     "bh_nav": 1087685.1,
+     "dd_pct": 5.53,
+     "equity_pct": 84.91
+    },
+    {
+     "date": "2019-08-29",
+     "nav": 1102824.76,
+     "bh_nav": 1104406.54,
+     "dd_pct": 4.08,
+     "equity_pct": 85.11
+    },
+    {
+     "date": "2019-09-03",
+     "nav": 1099590.73,
+     "bh_nav": 1100571.21,
+     "dd_pct": 4.41,
+     "equity_pct": 85.06
+    },
+    {
+     "date": "2019-09-05",
+     "nav": 1122431.48,
+     "bh_nav": 1127418.34,
+     "dd_pct": 2.08,
+     "equity_pct": 85.36
+    },
+    {
+     "date": "2019-09-09",
+     "nav": 1124933.43,
+     "bh_nav": 1130332.93,
+     "dd_pct": 1.83,
+     "equity_pct": 85.39
+    },
+    {
+     "date": "2019-09-11",
+     "nav": 1132520.24,
+     "bh_nav": 1139230.93,
+     "dd_pct": 1.05,
+     "equity_pct": 85.49
+    },
+    {
+     "date": "2019-09-13",
+     "nav": 1137760.4,
+     "bh_nav": 1145367.65,
+     "dd_pct": 0.52,
+     "equity_pct": 85.55
+    },
+    {
+     "date": "2019-09-17",
+     "nav": 1135308.25,
+     "bh_nav": 1142452.26,
+     "dd_pct": 0.77,
+     "equity_pct": 85.52
+    },
+    {
+     "date": "2019-09-19",
+     "nav": 1135854.85,
+     "bh_nav": 1143066.27,
+     "dd_pct": 0.72,
+     "equity_pct": 85.52
+    },
+    {
+     "date": "2019-09-23",
+     "nav": 1130925.27,
+     "bh_nav": 1137236.68,
+     "dd_pct": 1.23,
+     "equity_pct": 85.46
+    },
+    {
+     "date": "2019-09-25",
+     "nav": 1127820.51,
+     "bh_nav": 1133554.65,
+     "dd_pct": 1.55,
+     "equity_pct": 85.42
+    },
+    {
+     "date": "2019-09-27",
+     "nav": 1121455.4,
+     "bh_nav": 1126037.56,
+     "dd_pct": 2.2,
+     "equity_pct": 85.33
+    },
+    {
+     "date": "2019-10-01",
+     "nav": 1114960.25,
+     "bh_nav": 1118366.89,
+     "dd_pct": 2.86,
+     "equity_pct": 85.24
+    },
+    {
+     "date": "2019-10-03",
+     "nav": 1106899.23,
+     "bh_nav": 1108855.22,
+     "dd_pct": 3.69,
+     "equity_pct": 85.13
+    },
+    {
+     "date": "2019-10-07",
+     "nav": 1113049.03,
+     "bh_nav": 1116065.64,
+     "dd_pct": 3.06,
+     "equity_pct": 85.21
+    },
+    {
+     "date": "2019-10-09",
+     "nav": 1108638.25,
+     "bh_nav": 1110849.8,
+     "dd_pct": 3.52,
+     "equity_pct": 85.15
+    },
+    {
+     "date": "2019-10-11",
+     "nav": 1128998.19,
+     "bh_nav": 1134782.0,
+     "dd_pct": 1.44,
+     "equity_pct": 85.42
+    },
+    {
+     "date": "2019-10-15",
+     "nav": 1136059.93,
+     "bh_nav": 1143066.27,
+     "dd_pct": 0.72,
+     "equity_pct": 85.51
+    },
+    {
+     "date": "2019-10-17",
+     "nav": 1138688.65,
+     "bh_nav": 1146134.43,
+     "dd_pct": 0.45,
+     "equity_pct": 85.54
+    },
+    {
+     "date": "2019-10-21",
+     "nav": 1142490.76,
+     "bh_nav": 1150583.23,
+     "dd_pct": 0.07,
+     "equity_pct": 85.59
+    },
+    {
+     "date": "2019-10-23",
+     "nav": 1142903.01,
+     "bh_nav": 1151043.4,
+     "dd_pct": 0.03,
+     "equity_pct": 85.59
+    },
+    {
+     "date": "2019-10-25",
+     "nav": 1147878.67,
+     "bh_nav": 1156873.12,
+     "dd_pct": 0.0,
+     "equity_pct": 85.65
+    },
+    {
+     "date": "2019-10-29",
+     "nav": 1152593.21,
+     "bh_nav": 1162395.96,
+     "dd_pct": 0.12,
+     "equity_pct": 85.71
+    },
+    {
+     "date": "2019-10-31",
+     "nav": 1152613.48,
+     "bh_nav": 1162395.96,
+     "dd_pct": 0.24,
+     "equity_pct": 85.7
+    },
+    {
+     "date": "2019-11-04",
+     "nav": 1166974.09,
+     "bh_nav": 1179271.1,
+     "dd_pct": 0.0,
+     "equity_pct": 85.88
+    },
+    {
+     "date": "2019-11-06",
+     "nav": 1166733.43,
+     "bh_nav": 1178964.37,
+     "dd_pct": 0.05,
+     "equity_pct": 85.87
+    },
+    {
+     "date": "2019-11-08",
+     "nav": 1170925.41,
+     "bh_nav": 1183873.61,
+     "dd_pct": 0.0,
+     "equity_pct": 85.92
+    },
+    {
+     "date": "2019-11-12",
+     "nav": 1167946.84,
+     "bh_nav": 1180345.01,
+     "dd_pct": 0.3,
+     "equity_pct": 85.89
+    },
+    {
+     "date": "2019-11-14",
+     "nav": 1167184.74,
+     "bh_nav": 1179424.54,
+     "dd_pct": 0.38,
+     "equity_pct": 85.87
+    },
+    {
+     "date": "2019-11-18",
+     "nav": 1174766.49,
+     "bh_nav": 1188322.28,
+     "dd_pct": 0.0,
+     "equity_pct": 85.96
+    },
+    {
+     "date": "2019-11-20",
+     "nav": 1169311.23,
+     "bh_nav": 1181879.36,
+     "dd_pct": 0.54,
+     "equity_pct": 85.9
+    },
+    {
+     "date": "2019-11-22",
+     "nav": 1169852.76,
+     "bh_nav": 1182492.7,
+     "dd_pct": 0.49,
+     "equity_pct": 85.9
+    },
+    {
+     "date": "2019-11-26",
+     "nav": 1178347.84,
+     "bh_nav": 1192464.61,
+     "dd_pct": 0.0,
+     "equity_pct": 86.0
+    },
+    {
+     "date": "2019-11-29",
+     "nav": 1175891.32,
+     "bh_nav": 1189549.76,
+     "dd_pct": 0.62,
+     "equity_pct": 85.97
+    },
+    {
+     "date": "2019-12-03",
+     "nav": 1164308.21,
+     "bh_nav": 1175895.94,
+     "dd_pct": 1.76,
+     "equity_pct": 85.83
+    },
+    {
+     "date": "2019-12-05",
+     "nav": 1172281.17,
+     "bh_nav": 1185254.39,
+     "dd_pct": 0.97,
+     "equity_pct": 85.92
+    },
+    {
+     "date": "2019-12-09",
+     "nav": 1176994.38,
+     "bh_nav": 1190777.23,
+     "dd_pct": 0.51,
+     "equity_pct": 85.98
+    },
+    {
+     "date": "2019-12-11",
+     "nav": 1181186.41,
+     "bh_nav": 1195686.34,
+     "dd_pct": 0.1,
+     "equity_pct": 86.03
+    },
+    {
+     "date": "2019-12-13",
+     "nav": 1193461.5,
+     "bh_nav": 1210106.79,
+     "dd_pct": 0.0,
+     "equity_pct": 86.17
+    },
+    {
+     "date": "2019-12-17",
+     "nav": 1200910.46,
+     "bh_nav": 1218848.32,
+     "dd_pct": 0.01,
+     "equity_pct": 86.25
+    },
+    {
+     "date": "2019-12-19",
+     "nav": 1203965.37,
+     "bh_nav": 1222419.38,
+     "dd_pct": 0.0,
+     "equity_pct": 86.29
+    },
+    {
+     "date": "2019-12-23",
+     "nav": 1208208.37,
+     "bh_nav": 1227388.14,
+     "dd_pct": 0.0,
+     "equity_pct": 86.33
+    },
+    {
+     "date": "2019-12-26",
+     "nav": 1214166.54,
+     "bh_nav": 1234375.23,
+     "dd_pct": 0.0,
+     "equity_pct": 86.4
+    },
+    {
+     "date": "2019-12-30",
+     "nav": 1208512.69,
+     "bh_nav": 1227698.58,
+     "dd_pct": 0.6,
+     "equity_pct": 86.33
+    },
+    {
+     "date": "2020-01-02",
+     "nav": 1221727.61,
+     "bh_nav": 1243225.22,
+     "dd_pct": 0.0,
+     "equity_pct": 86.48
+    },
+    {
+     "date": "2020-01-06",
+     "nav": 1215017.97,
+     "bh_nav": 1235306.68,
+     "dd_pct": 0.64,
+     "equity_pct": 86.4
+    },
+    {
+     "date": "2020-01-08",
+     "nav": 1217544.92,
+     "bh_nav": 1238256.85,
+     "dd_pct": 0.4,
+     "equity_pct": 86.43
+    },
+    {
+     "date": "2020-01-10",
+     "nav": 1221127.06,
+     "bh_nav": 1242448.66,
+     "dd_pct": 0.22,
+     "equity_pct": 86.47
+    },
+    {
+     "date": "2020-01-14",
+     "nav": 1228140.97,
+     "bh_nav": 1250678.16,
+     "dd_pct": 0.09,
+     "equity_pct": 86.54
+    },
+    {
+     "date": "2020-01-16",
+     "nav": 1235286.27,
+     "bh_nav": 1259062.43,
+     "dd_pct": 0.0,
+     "equity_pct": 86.62
+    },
+    {
+     "date": "2020-01-21",
+     "nav": 1232403.5,
+     "bh_nav": 1255646.66,
+     "dd_pct": 0.54,
+     "equity_pct": 86.59
+    },
+    {
+     "date": "2020-01-23",
+     "nav": 1233347.33,
+     "bh_nav": 1256733.8,
+     "dd_pct": 0.46,
+     "equity_pct": 86.59
+    },
+    {
+     "date": "2020-01-27",
+     "nav": 1204865.4,
+     "bh_nav": 1223195.68,
+     "dd_pct": 3.11,
+     "equity_pct": 86.28
+    },
+    {
+     "date": "2020-01-29",
+     "nav": 1214518.04,
+     "bh_nav": 1234530.25,
+     "dd_pct": 2.21,
+     "equity_pct": 86.38
+    },
+    {
+     "date": "2020-01-31",
+     "nav": 1196065.04,
+     "bh_nav": 1212792.96,
+     "dd_pct": 3.94,
+     "equity_pct": 86.17
+    },
+    {
+     "date": "2020-02-04",
+     "nav": 1220891.98,
+     "bh_nav": 1241983.06,
+     "dd_pct": 1.62,
+     "equity_pct": 86.45
+    },
+    {
+     "date": "2020-02-06",
+     "nav": 1233051.86,
+     "bh_nav": 1256267.81,
+     "dd_pct": 0.49,
+     "equity_pct": 86.58
+    },
+    {
+     "date": "2020-02-10",
+     "nav": 1231356.73,
+     "bh_nav": 1254249.35,
+     "dd_pct": 0.65,
+     "equity_pct": 86.56
+    },
+    {
+     "date": "2020-02-12",
+     "nav": 1243912.23,
+     "bh_nav": 1268999.56,
+     "dd_pct": 0.0,
+     "equity_pct": 86.7
+    },
+    {
+     "date": "2020-02-14",
+     "nav": 1240106.27,
+     "bh_nav": 1264497.05,
+     "dd_pct": 0.35,
+     "equity_pct": 86.65
+    },
+    {
+     "date": "2020-02-19",
+     "nav": 1240390.46,
+     "bh_nav": 1264807.49,
+     "dd_pct": 0.33,
+     "equity_pct": 86.66
+    },
+    {
+     "date": "2020-02-21",
+     "nav": 1225895.96,
+     "bh_nav": 1247727.99,
+     "dd_pct": 1.68,
+     "equity_pct": 86.5
+    },
+    {
+     "date": "2020-02-25",
+     "nav": 1163239.0,
+     "bh_nav": 1173976.29,
+     "dd_pct": 7.49,
+     "equity_pct": 85.77
+    },
+    {
+     "date": "2020-02-27",
+     "nav": 1129070.55,
+     "bh_nav": 1133917.08,
+     "dd_pct": 10.64,
+     "equity_pct": 98.09
+    },
+    {
+     "date": "2020-03-02",
+     "nav": 1153639.39,
+     "bh_nav": 1159070.54,
+     "dd_pct": 8.66,
+     "equity_pct": 98.13
+    },
+    {
+     "date": "2020-03-04",
+     "nav": 1171989.88,
+     "bh_nav": 1177857.79,
+     "dd_pct": 7.18,
+     "equity_pct": 98.16
+    },
+    {
+     "date": "2020-03-06",
+     "nav": 1116943.26,
+     "bh_nav": 1121495.77,
+     "dd_pct": 11.62,
+     "equity_pct": 98.07
+    },
+    {
+     "date": "2020-03-10",
+     "nav": 1081003.86,
+     "bh_nav": 1084697.49,
+     "dd_pct": 14.52,
+     "equity_pct": 98.0
+    },
+    {
+     "date": "2020-03-12",
+     "nav": 927538.46,
+     "bh_nav": 927566.82,
+     "dd_pct": 26.91,
+     "equity_pct": 97.67
+    },
+    {
+     "date": "2020-03-16",
+     "nav": 883561.59,
+     "bh_nav": 882539.37,
+     "dd_pct": 30.45,
+     "equity_pct": 97.55
+    },
+    {
+     "date": "2020-03-18",
+     "nav": 882348.52,
+     "bh_nav": 881297.14,
+     "dd_pct": 30.55,
+     "equity_pct": 97.55
+    },
+    {
+     "date": "2020-03-20",
+     "nav": 860360.01,
+     "bh_nav": 858783.48,
+     "dd_pct": 32.33,
+     "equity_pct": 97.49
+    },
+    {
+     "date": "2020-03-24",
+     "nav": 912526.32,
+     "bh_nav": 912195.46,
+     "dd_pct": 28.12,
+     "equity_pct": 97.63
+    },
+    {
+     "date": "2020-03-26",
+     "nav": 985164.74,
+     "bh_nav": 986568.5,
+     "dd_pct": 22.26,
+     "equity_pct": 97.81
+    },
+    {
+     "date": "2020-03-30",
+     "nav": 977582.54,
+     "bh_nav": 978805.12,
+     "dd_pct": 22.87,
+     "equity_pct": 97.79
+    },
+    {
+     "date": "2020-04-01",
+     "nav": 926911.27,
+     "bh_nav": 926945.8,
+     "dd_pct": 26.95,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-03",
+     "nav": 931413.81,
+     "bh_nav": 931448.51,
+     "dd_pct": 26.6,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-07",
+     "nav": 989947.46,
+     "bh_nav": 989984.34,
+     "dd_pct": 21.99,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-09",
+     "nav": 1028607.72,
+     "bh_nav": 1028646.05,
+     "dd_pct": 18.94,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-14",
+     "nav": 1046618.01,
+     "bh_nav": 1046657.0,
+     "dd_pct": 17.52,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-16",
+     "nav": 1024881.32,
+     "bh_nav": 1024919.51,
+     "dd_pct": 19.23,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-20",
+     "nav": 1037457.39,
+     "bh_nav": 1037496.04,
+     "dd_pct": 18.24,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-22",
+     "nav": 1029228.65,
+     "bh_nav": 1029266.99,
+     "dd_pct": 18.89,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-24",
+     "nav": 1038699.5,
+     "bh_nav": 1038738.19,
+     "dd_pct": 18.15,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-28",
+     "nav": 1055778.23,
+     "bh_nav": 1055817.56,
+     "dd_pct": 16.8,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-04-30",
+     "nav": 1066957.3,
+     "bh_nav": 1066997.05,
+     "dd_pct": 15.92,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-04",
+     "nav": 1042270.42,
+     "bh_nav": 1042309.25,
+     "dd_pct": 17.86,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-06",
+     "nav": 1043978.37,
+     "bh_nav": 1044017.26,
+     "dd_pct": 17.73,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-08",
+     "nav": 1075341.18,
+     "bh_nav": 1075381.25,
+     "dd_pct": 15.26,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-12",
+     "nav": 1058262.52,
+     "bh_nav": 1058301.94,
+     "dd_pct": 16.6,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-14",
+     "nav": 1050809.98,
+     "bh_nav": 1050849.13,
+     "dd_pct": 17.19,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-18",
+     "nav": 1087451.67,
+     "bh_nav": 1087492.18,
+     "dd_pct": 14.3,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-20",
+     "nav": 1094438.43,
+     "bh_nav": 1094479.2,
+     "dd_pct": 13.75,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-22",
+     "nav": 1083570.19,
+     "bh_nav": 1083610.56,
+     "dd_pct": 14.61,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-27",
+     "nav": 1117727.65,
+     "bh_nav": 1117769.29,
+     "dd_pct": 11.92,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-05-29",
+     "nav": 1121298.57,
+     "bh_nav": 1121340.35,
+     "dd_pct": 11.64,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-02",
+     "nav": 1148003.63,
+     "bh_nav": 1148046.4,
+     "dd_pct": 9.53,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-04",
+     "nav": 1160424.61,
+     "bh_nav": 1160467.85,
+     "dd_pct": 8.55,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-08",
+     "nav": 1200792.5,
+     "bh_nav": 1200837.24,
+     "dd_pct": 5.37,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-10",
+     "nav": 1186974.26,
+     "bh_nav": 1187018.48,
+     "dd_pct": 6.46,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-12",
+     "nav": 1136358.92,
+     "bh_nav": 1136401.26,
+     "dd_pct": 10.45,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-16",
+     "nav": 1163039.25,
+     "bh_nav": 1163082.58,
+     "dd_pct": 8.35,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-18",
+     "nav": 1161003.94,
+     "bh_nav": 1161047.19,
+     "dd_pct": 8.51,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-22",
+     "nav": 1166014.18,
+     "bh_nav": 1166057.62,
+     "dd_pct": 8.11,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-24",
+     "nav": 1143937.11,
+     "bh_nav": 1143979.73,
+     "dd_pct": 9.85,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-26",
+     "nav": 1133759.89,
+     "bh_nav": 1133802.13,
+     "dd_pct": 10.65,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-06-30",
+     "nav": 1154271.2,
+     "bh_nav": 1154314.2,
+     "dd_pct": 9.04,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-02",
+     "nav": 1173686.41,
+     "bh_nav": 1173730.14,
+     "dd_pct": 7.51,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-07",
+     "nav": 1182298.13,
+     "bh_nav": 1182342.17,
+     "dd_pct": 6.83,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-09",
+     "nav": 1187152.03,
+     "bh_nav": 1187196.26,
+     "dd_pct": 6.45,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-13",
+     "nav": 1186212.14,
+     "bh_nav": 1186256.34,
+     "dd_pct": 6.52,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-15",
+     "nav": 1212829.91,
+     "bh_nav": 1212875.1,
+     "dd_pct": 4.42,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-17",
+     "nav": 1209698.91,
+     "bh_nav": 1209743.98,
+     "dd_pct": 4.67,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-21",
+     "nav": 1224103.61,
+     "bh_nav": 1224149.22,
+     "dd_pct": 3.53,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-23",
+     "nav": 1215335.69,
+     "bh_nav": 1215380.97,
+     "dd_pct": 4.23,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-27",
+     "nav": 1221598.36,
+     "bh_nav": 1221643.87,
+     "dd_pct": 3.73,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-29",
+     "nav": 1227704.96,
+     "bh_nav": 1227750.7,
+     "dd_pct": 3.25,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-07-31",
+     "nav": 1216118.31,
+     "bh_nav": 1216163.62,
+     "dd_pct": 4.16,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-08-04",
+     "nav": 1235377.05,
+     "bh_nav": 1235423.08,
+     "dd_pct": 2.65,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2020-08-06",
+     "nav": 1247502.24,
+     "bh_nav": 1248262.76,
+     "dd_pct": 1.63,
+     "equity_pct": 87.35
+    },
+    {
+     "date": "2020-08-10",
+     "nav": 1245316.41,
+     "bh_nav": 1245757.42,
+     "dd_pct": 1.83,
+     "equity_pct": 87.33
+    },
+    {
+     "date": "2020-08-12",
+     "nav": 1258577.15,
+     "bh_nav": 1260945.84,
+     "dd_pct": 0.63,
+     "equity_pct": 87.46
+    },
+    {
+     "date": "2020-08-14",
+     "nav": 1253794.07,
+     "bh_nav": 1255465.45,
+     "dd_pct": 1.07,
+     "equity_pct": 87.42
+    },
+    {
+     "date": "2020-08-18",
+     "nav": 1262953.77,
+     "bh_nav": 1265956.4,
+     "dd_pct": 0.24,
+     "equity_pct": 87.51
+    }
+   ]
+  },
+  "bear_2022": {
+   "id": "bear_2022",
+   "title": "2022 bear market",
+   "stand_in_label": "ACWI (iShares MSCI ACWI, US-listed) \u2014 global equity stand-in",
+   "window": {
+    "start": "2021-01-04",
+    "peak_date": "2022-01-04",
+    "end": "2024-01-25",
+    "end_reason": "regain_pre_crash_high"
+   },
+   "peak_drawdown_pct": 26.42,
+   "trigger_pct": 10.0,
+   "example_volatile_trigger_pct": 14.5,
+   "volatile_example_note": "Example high-vol satellite (e.g. semiconductors ~45 % above global vol)",
+   "story_peak_note": "ACWI peak around 4 Jan 2022",
+   "metrics": {
+    "total_return": 0.2001,
+    "bh_total_return": 0.2015,
+    "max_drawdown": -0.2438,
+    "bh_max_drawdown": -0.2642,
+    "cash_deployed_sek": 545597,
+    "n_buys": 8,
+    "n_trades": 13,
+    "end_nav_sek": 1200050,
+    "end_bh_nav_sek": 1201462,
+    "days_to_recover_nav": 0
+   },
+   "markers": [
+    {
+     "date": "2021-01-04",
+     "kind": "start",
+     "label": "Backtest start",
+     "dd": 0.0,
+     "trigger_pct": 10.0
+    },
+    {
+     "date": "2021-01-27",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 37.2
+    },
+    {
+     "date": "2021-01-27",
+     "kind": "fear_signal",
+     "level": "F2",
+     "vix_max": 37.2
+    },
+    {
+     "date": "2021-01-28",
+     "kind": "fear",
+     "level": "F1",
+     "vix": 30.2,
+     "amount_sek": 40688
+    },
+    {
+     "date": "2021-01-28",
+     "kind": "fear",
+     "level": "F2",
+     "vix": 30.2,
+     "amount_sek": 81376
+    },
+    {
+     "date": "2021-02-25",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.9
+    },
+    {
+     "date": "2021-02-26",
+     "kind": "fear",
+     "level": "F1",
+     "vix": 27.9,
+     "amount_sek": 40987
+    },
+    {
+     "date": "2021-11-26",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.6
+    },
+    {
+     "date": "2021-11-29",
+     "kind": "fear",
+     "level": "F1",
+     "vix": 23.0,
+     "amount_sek": 45485
+    },
+    {
+     "date": "2022-01-21",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.9
+    },
+    {
+     "date": "2022-02-14",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.3
+    },
+    {
+     "date": "2022-03-04",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 10.49,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2022-03-04",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 10.49,
+     "amount_sek": 127836
+    },
+    {
+     "date": "2022-03-07",
+     "kind": "fear_signal",
+     "level": "F2",
+     "vix_max": 36.5
+    },
+    {
+     "date": "2022-04-22",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 28.2
+    },
+    {
+     "date": "2022-05-02",
+     "kind": "dial",
+     "boost_pp": 5.0,
+     "amount_sek": 51632
+    },
+    {
+     "date": "2022-05-09",
+     "kind": "trigger",
+     "level": "T2 signal",
+     "dd_pct": 17.47,
+     "threshold_pct": 15.0
+    },
+    {
+     "date": "2022-06-13",
+     "kind": "trigger",
+     "level": "T3 signal",
+     "dd_pct": 20.82,
+     "threshold_pct": 20.0
+    },
+    {
+     "date": "2022-09-23",
+     "kind": "fear_signal",
+     "level": "F1",
+     "vix_max": 29.9
+    },
+    {
+     "date": "2022-10-03",
+     "kind": "dial",
+     "boost_pp": 10.0,
+     "amount_sek": 28333
+    },
+    {
+     "date": "2023-10-26",
+     "kind": "trigger",
+     "level": "T1 signal",
+     "dd_pct": 10.54,
+     "threshold_pct": 10.0
+    },
+    {
+     "date": "2023-10-26",
+     "kind": "tranche",
+     "level": "T1",
+     "dd_pct": 10.54,
+     "amount_sek": 129260
+    }
+   ],
+   "curve": [
+    {
+     "date": "2021-01-04",
+     "nav": 999200.71,
+     "bh_nav": 999000.0,
+     "dd_pct": 0.55,
+     "equity_pct": 79.98
+    },
+    {
+     "date": "2021-01-08",
+     "nav": 1027727.5,
+     "bh_nav": 1034655.01,
+     "dd_pct": 0.0,
+     "equity_pct": 80.54
+    },
+    {
+     "date": "2021-01-14",
+     "nav": 1025161.36,
+     "bh_nav": 1031443.86,
+     "dd_pct": 0.31,
+     "equity_pct": 80.49
+    },
+    {
+     "date": "2021-01-21",
+     "nav": 1034554.03,
+     "bh_nav": 1043181.22,
+     "dd_pct": 0.0,
+     "equity_pct": 80.67
+    },
+    {
+     "date": "2021-01-27",
+     "nav": 1010373.2,
+     "bh_nav": 1012952.01,
+     "dd_pct": 2.9,
+     "equity_pct": 80.2
+    },
+    {
+     "date": "2021-02-02",
+     "nav": 1026235.47,
+     "bh_nav": 1031443.86,
+     "dd_pct": 1.13,
+     "equity_pct": 92.4
+    },
+    {
+     "date": "2021-02-08",
+     "nav": 1047105.37,
+     "bh_nav": 1054143.37,
+     "dd_pct": 0.0,
+     "equity_pct": 92.56
+    },
+    {
+     "date": "2021-02-12",
+     "nav": 1058583.87,
+     "bh_nav": 1066766.49,
+     "dd_pct": 0.0,
+     "equity_pct": 80.61
+    },
+    {
+     "date": "2021-02-19",
+     "nav": 1054067.96,
+     "bh_nav": 1061119.23,
+     "dd_pct": 0.71,
+     "equity_pct": 80.52
+    },
+    {
+     "date": "2021-02-25",
+     "nav": 1032015.09,
+     "bh_nav": 1033547.59,
+     "dd_pct": 3.29,
+     "equity_pct": 80.11
+    },
+    {
+     "date": "2021-03-03",
+     "nav": 1029180.81,
+     "bh_nav": 1029782.78,
+     "dd_pct": 3.65,
+     "equity_pct": 84.03
+    },
+    {
+     "date": "2021-03-09",
+     "nav": 1035784.83,
+     "bh_nav": 1037644.7,
+     "dd_pct": 2.91,
+     "equity_pct": 84.14
+    },
+    {
+     "date": "2021-03-15",
+     "nav": 1054106.12,
+     "bh_nav": 1059458.34,
+     "dd_pct": 0.87,
+     "equity_pct": 84.41
+    },
+    {
+     "date": "2021-03-19",
+     "nav": 1045646.07,
+     "bh_nav": 1048939.13,
+     "dd_pct": 1.85,
+     "equity_pct": 80.24
+    },
+    {
+     "date": "2021-03-25",
+     "nav": 1037144.54,
+     "bh_nav": 1038309.28,
+     "dd_pct": 2.85,
+     "equity_pct": 80.07
+    },
+    {
+     "date": "2021-03-31",
+     "nav": 1049367.26,
+     "bh_nav": 1053589.7,
+     "dd_pct": 1.42,
+     "equity_pct": 80.31
+    },
+    {
+     "date": "2021-04-07",
+     "nav": 1067435.56,
+     "bh_nav": 1076178.66,
+     "dd_pct": 0.28,
+     "equity_pct": 80.64
+    },
+    {
+     "date": "2021-04-13",
+     "nav": 1078329.67,
+     "bh_nav": 1089798.19,
+     "dd_pct": 0.0,
+     "equity_pct": 80.83
+    },
+    {
+     "date": "2021-04-19",
+     "nav": 1085858.48,
+     "bh_nav": 1099210.26,
+     "dd_pct": 0.41,
+     "equity_pct": 80.97
+    },
+    {
+     "date": "2021-04-23",
+     "nav": 1088339.16,
+     "bh_nav": 1102310.49,
+     "dd_pct": 0.13,
+     "equity_pct": 81.01
+    },
+    {
+     "date": "2021-04-29",
+     "nav": 1093388.04,
+     "bh_nav": 1108622.24,
+     "dd_pct": 0.0,
+     "equity_pct": 81.1
+    },
+    {
+     "date": "2021-05-05",
+     "nav": 1083469.28,
+     "bh_nav": 1096220.4,
+     "dd_pct": 1.12,
+     "equity_pct": 80.93
+    },
+    {
+     "date": "2021-05-11",
+     "nav": 1081698.71,
+     "bh_nav": 1094006.03,
+     "dd_pct": 1.8,
+     "equity_pct": 80.89
+    },
+    {
+     "date": "2021-05-17",
+     "nav": 1082850.52,
+     "bh_nav": 1095445.36,
+     "dd_pct": 1.67,
+     "equity_pct": 80.91
+    },
+    {
+     "date": "2021-05-21",
+     "nav": 1085419.41,
+     "bh_nav": 1098656.6,
+     "dd_pct": 1.38,
+     "equity_pct": 80.96
+    },
+    {
+     "date": "2021-05-27",
+     "nav": 1095427.99,
+     "bh_nav": 1111169.0,
+     "dd_pct": 0.26,
+     "equity_pct": 81.13
+    },
+    {
+     "date": "2021-06-03",
+     "nav": 1097288.5,
+     "bh_nav": 1113494.38,
+     "dd_pct": 0.52,
+     "equity_pct": 81.17
+    },
+    {
+     "date": "2021-06-09",
+     "nav": 1103045.95,
+     "bh_nav": 1120691.71,
+     "dd_pct": 0.31,
+     "equity_pct": 81.26
+    },
+    {
+     "date": "2021-06-15",
+     "nav": 1109772.86,
+     "bh_nav": 1129100.78,
+     "dd_pct": 0.2,
+     "equity_pct": 81.38
+    },
+    {
+     "date": "2021-06-21",
+     "nav": 1100853.81,
+     "bh_nav": 1117947.9,
+     "dd_pct": 1.18,
+     "equity_pct": 81.23
+    },
+    {
+     "date": "2021-06-25",
+     "nav": 1112808.97,
+     "bh_nav": 1132892.79,
+     "dd_pct": 0.0,
+     "equity_pct": 81.43
+    },
+    {
+     "date": "2021-07-01",
+     "nav": 1113078.02,
+     "bh_nav": 1133227.22,
+     "dd_pct": 0.0,
+     "equity_pct": 81.43
+    },
+    {
+     "date": "2021-07-08",
+     "nav": 1105408.3,
+     "bh_nav": 1123636.0,
+     "dd_pct": 1.3,
+     "equity_pct": 81.3
+    },
+    {
+     "date": "2021-07-14",
+     "nav": 1118076.93,
+     "bh_nav": 1139472.69,
+     "dd_pct": 0.21,
+     "equity_pct": 81.51
+    },
+    {
+     "date": "2021-07-20",
+     "nav": 1103538.52,
+     "bh_nav": 1121294.01,
+     "dd_pct": 1.8,
+     "equity_pct": 81.27
+    },
+    {
+     "date": "2021-07-26",
+     "nav": 1119686.02,
+     "bh_nav": 1141480.36,
+     "dd_pct": 0.06,
+     "equity_pct": 81.54
+    },
+    {
+     "date": "2021-07-30",
+     "nav": 1117547.04,
+     "bh_nav": 1138803.84,
+     "dd_pct": 0.56,
+     "equity_pct": 81.51
+    },
+    {
+     "date": "2021-08-05",
+     "nav": 1126558.15,
+     "bh_nav": 1150067.92,
+     "dd_pct": 0.0,
+     "equity_pct": 81.65
+    },
+    {
+     "date": "2021-08-11",
+     "nav": 1129503.64,
+     "bh_nav": 1153748.27,
+     "dd_pct": 0.0,
+     "equity_pct": 81.7
+    },
+    {
+     "date": "2021-08-17",
+     "nav": 1122458.61,
+     "bh_nav": 1144937.66,
+     "dd_pct": 1.06,
+     "equity_pct": 81.59
+    },
+    {
+     "date": "2021-08-23",
+     "nav": 1125939.46,
+     "bh_nav": 1149287.23,
+     "dd_pct": 0.68,
+     "equity_pct": 81.64
+    },
+    {
+     "date": "2021-08-27",
+     "nav": 1134237.05,
+     "bh_nav": 1159659.13,
+     "dd_pct": 0.0,
+     "equity_pct": 81.78
+    },
+    {
+     "date": "2021-09-02",
+     "nav": 1143783.5,
+     "bh_nav": 1171592.62,
+     "dd_pct": 0.0,
+     "equity_pct": 81.93
+    },
+    {
+     "date": "2021-09-09",
+     "nav": 1137005.61,
+     "bh_nav": 1163116.62,
+     "dd_pct": 0.95,
+     "equity_pct": 81.82
+    },
+    {
+     "date": "2021-09-15",
+     "nav": 1134955.32,
+     "bh_nav": 1160551.31,
+     "dd_pct": 1.17,
+     "equity_pct": 81.79
+    },
+    {
+     "date": "2021-09-21",
+     "nav": 1109355.12,
+     "bh_nav": 1128543.13,
+     "dd_pct": 3.89,
+     "equity_pct": 81.37
+    },
+    {
+     "date": "2021-09-27",
+     "nav": 1124074.86,
+     "bh_nav": 1146945.14,
+     "dd_pct": 2.33,
+     "equity_pct": 81.61
+    },
+    {
+     "date": "2021-10-01",
+     "nav": 1105521.82,
+     "bh_nav": 1123747.57,
+     "dd_pct": 4.3,
+     "equity_pct": 81.3
+    },
+    {
+     "date": "2021-10-07",
+     "nav": 1112659.45,
+     "bh_nav": 1132669.66,
+     "dd_pct": 3.54,
+     "equity_pct": 81.42
+    },
+    {
+     "date": "2021-10-13",
+     "nav": 1111947.58,
+     "bh_nav": 1131777.48,
+     "dd_pct": 3.62,
+     "equity_pct": 81.41
+    },
+    {
+     "date": "2021-10-19",
+     "nav": 1139513.27,
+     "bh_nav": 1166239.31,
+     "dd_pct": 0.68,
+     "equity_pct": 81.86
+    },
+    {
+     "date": "2021-10-25",
+     "nav": 1145759.41,
+     "bh_nav": 1174046.18,
+     "dd_pct": 0.02,
+     "equity_pct": 81.96
+    },
+    {
+     "date": "2021-10-29",
+     "nav": 1146118.09,
+     "bh_nav": 1174492.27,
+     "dd_pct": 0.27,
+     "equity_pct": 81.96
+    },
+    {
+     "date": "2021-11-04",
+     "nav": 1159500.22,
+     "bh_nav": 1191221.32,
+     "dd_pct": 0.0,
+     "equity_pct": 82.17
+    },
+    {
+     "date": "2021-11-10",
+     "nav": 1152098.13,
+     "bh_nav": 1181964.81,
+     "dd_pct": 1.16,
+     "equity_pct": 82.06
+    },
+    {
+     "date": "2021-11-16",
+     "nav": 1163250.02,
+     "bh_nav": 1195905.4,
+     "dd_pct": 0.0,
+     "equity_pct": 82.23
+    },
+    {
+     "date": "2021-11-22",
+     "nav": 1151744.54,
+     "bh_nav": 1181518.63,
+     "dd_pct": 1.2,
+     "equity_pct": 82.05
+    },
+    {
+     "date": "2021-11-29",
+     "nav": 1137071.52,
+     "bh_nav": 1163228.1,
+     "dd_pct": 2.73,
+     "equity_pct": 85.82
+    },
+    {
+     "date": "2021-12-03",
+     "nav": 1118641.56,
+     "bh_nav": 1141257.31,
+     "dd_pct": 4.57,
+     "equity_pct": 85.59
+    },
+    {
+     "date": "2021-12-09",
+     "nav": 1144505.39,
+     "bh_nav": 1171704.19,
+     "dd_pct": 2.02,
+     "equity_pct": 81.88
+    },
+    {
+     "date": "2021-12-15",
+     "nav": 1146682.48,
+     "bh_nav": 1174423.96,
+     "dd_pct": 1.8,
+     "equity_pct": 81.92
+    },
+    {
+     "date": "2021-12-21",
+     "nav": 1139208.7,
+     "bh_nav": 1165076.95,
+     "dd_pct": 2.58,
+     "equity_pct": 81.8
+    },
+    {
+     "date": "2021-12-28",
+     "nav": 1163349.1,
+     "bh_nav": 1195257.06,
+     "dd_pct": 0.1,
+     "equity_pct": 82.17
+    },
+    {
+     "date": "2022-01-03",
+     "nav": 1165793.46,
+     "bh_nav": 1198310.7,
+     "dd_pct": 0.0,
+     "equity_pct": 82.21
+    },
+    {
+     "date": "2022-01-07",
+     "nav": 1147230.29,
+     "bh_nav": 1175097.17,
+     "dd_pct": 1.94,
+     "equity_pct": 81.92
+    },
+    {
+     "date": "2022-01-13",
+     "nav": 1148676.52,
+     "bh_nav": 1176900.35,
+     "dd_pct": 1.79,
+     "equity_pct": 81.95
+    },
+    {
+     "date": "2022-01-20",
+     "nav": 1119841.27,
+     "bh_nav": 1140840.65,
+     "dd_pct": 4.8,
+     "equity_pct": 81.48
+    },
+    {
+     "date": "2022-01-26",
+     "nav": 1089474.61,
+     "bh_nav": 1102865.08,
+     "dd_pct": 7.97,
+     "equity_pct": 80.96
+    },
+    {
+     "date": "2022-02-01",
+     "nav": 1124450.7,
+     "bh_nav": 1146587.51,
+     "dd_pct": 4.32,
+     "equity_pct": 81.55
+    },
+    {
+     "date": "2022-02-07",
+     "nav": 1114904.79,
+     "bh_nav": 1134642.7,
+     "dd_pct": 5.31,
+     "equity_pct": 81.4
+    },
+    {
+     "date": "2022-02-11",
+     "nav": 1105542.43,
+     "bh_nav": 1122923.25,
+     "dd_pct": 6.29,
+     "equity_pct": 81.24
+    },
+    {
+     "date": "2022-02-17",
+     "nav": 1102311.19,
+     "bh_nav": 1118866.53,
+     "dd_pct": 6.63,
+     "equity_pct": 81.18
+    },
+    {
+     "date": "2022-02-24",
+     "nav": 1076546.76,
+     "bh_nav": 1086638.28,
+     "dd_pct": 9.32,
+     "equity_pct": 80.73
+    },
+    {
+     "date": "2022-03-02",
+     "nav": 1087102.56,
+     "bh_nav": 1099822.4,
+     "dd_pct": 8.22,
+     "equity_pct": 80.92
+    },
+    {
+     "date": "2022-03-08",
+     "nav": 1033383.92,
+     "bh_nav": 1037957.4,
+     "dd_pct": 13.38,
+     "equity_pct": 92.29
+    },
+    {
+     "date": "2022-03-14",
+     "nav": 1034838.7,
+     "bh_nav": 1039535.13,
+     "dd_pct": 13.25,
+     "equity_pct": 92.3
+    },
+    {
+     "date": "2022-03-18",
+     "nav": 1104011.84,
+     "bh_nav": 1114809.89,
+     "dd_pct": 6.97,
+     "equity_pct": 92.79
+    },
+    {
+     "date": "2022-03-24",
+     "nav": 1112923.2,
+     "bh_nav": 1124500.98,
+     "dd_pct": 6.16,
+     "equity_pct": 92.84
+    },
+    {
+     "date": "2022-03-30",
+     "nav": 1129704.5,
+     "bh_nav": 1142756.24,
+     "dd_pct": 4.64,
+     "equity_pct": 92.95
+    },
+    {
+     "date": "2022-04-05",
+     "nav": 1114594.35,
+     "bh_nav": 1126303.89,
+     "dd_pct": 6.01,
+     "equity_pct": 92.85
+    },
+    {
+     "date": "2022-04-11",
+     "nav": 1089338.52,
+     "bh_nav": 1098808.45,
+     "dd_pct": 8.3,
+     "equity_pct": 92.69
+    },
+    {
+     "date": "2022-04-18",
+     "nav": 1083549.81,
+     "bh_nav": 1092498.0,
+     "dd_pct": 8.83,
+     "equity_pct": 92.65
+    },
+    {
+     "date": "2022-04-22",
+     "nav": 1056949.08,
+     "bh_nav": 1063537.34,
+     "dd_pct": 11.25,
+     "equity_pct": 92.46
+    },
+    {
+     "date": "2022-04-28",
+     "nav": 1055096.2,
+     "bh_nav": 1061509.16,
+     "dd_pct": 11.42,
+     "equity_pct": 92.45
+    },
+    {
+     "date": "2022-05-04",
+     "nav": 1062489.65,
+     "bh_nav": 1067932.2,
+     "dd_pct": 10.88,
+     "equity_pct": 97.36
+    },
+    {
+     "date": "2022-05-10",
+     "nav": 989363.55,
+     "bh_nav": 992432.07,
+     "dd_pct": 17.18,
+     "equity_pct": 97.16
+    },
+    {
+     "date": "2022-05-16",
+     "nav": 997881.55,
+     "bh_nav": 1001221.61,
+     "dd_pct": 16.45,
+     "equity_pct": 97.18
+    },
+    {
+     "date": "2022-05-20",
+     "nav": 988062.63,
+     "bh_nav": 991079.71,
+     "dd_pct": 17.29,
+     "equity_pct": 97.16
+    },
+    {
+     "date": "2022-05-26",
+     "nav": 1018192.6,
+     "bh_nav": 1022181.32,
+     "dd_pct": 14.7,
+     "equity_pct": 97.24
+    },
+    {
+     "date": "2022-06-02",
+     "nav": 1046467.45,
+     "bh_nav": 1051367.44,
+     "dd_pct": 12.26,
+     "equity_pct": 97.31
+    },
+    {
+     "date": "2022-06-08",
+     "nav": 1031300.95,
+     "bh_nav": 1035703.77,
+     "dd_pct": 13.57,
+     "equity_pct": 97.27
+    },
+    {
+     "date": "2022-06-14",
+     "nav": 944354.89,
+     "bh_nav": 945932.8,
+     "dd_pct": 21.06,
+     "equity_pct": 97.02
+    },
+    {
+     "date": "2022-06-21",
+     "nav": 950861.86,
+     "bh_nav": 952643.2,
+     "dd_pct": 20.5,
+     "equity_pct": 97.04
+    },
+    {
+     "date": "2022-06-27",
+     "nav": 976207.02,
+     "bh_nav": 978802.23,
+     "dd_pct": 18.32,
+     "equity_pct": 97.12
+    },
+    {
+     "date": "2022-07-01",
+     "nav": 958808.62,
+     "bh_nav": 960832.11,
+     "dd_pct": 19.82,
+     "equity_pct": 97.07
+    },
+    {
+     "date": "2022-07-08",
+     "nav": 969502.72,
+     "bh_nav": 971864.15,
+     "dd_pct": 18.9,
+     "equity_pct": 97.1
+    },
+    {
+     "date": "2022-07-14",
+     "nav": 940429.45,
+     "bh_nav": 941838.3,
+     "dd_pct": 21.4,
+     "equity_pct": 97.01
+    },
+    {
+     "date": "2022-07-20",
+     "nav": 979879.15,
+     "bh_nav": 982555.44,
+     "dd_pct": 18.0,
+     "equity_pct": 97.13
+    },
+    {
+     "date": "2022-07-26",
+     "nav": 972839.64,
+     "bh_nav": 975276.43,
+     "dd_pct": 18.61,
+     "equity_pct": 97.1
+    },
+    {
+     "date": "2022-08-01",
+     "nav": 1014492.45,
+     "bh_nav": 1018268.19,
+     "dd_pct": 15.02,
+     "equity_pct": 97.22
+    },
+    {
+     "date": "2022-08-05",
+     "nav": 1017808.5,
+     "bh_nav": 1021680.38,
+     "dd_pct": 14.74,
+     "equity_pct": 97.23
+    },
+    {
+     "date": "2022-08-11",
+     "nav": 1035005.41,
+     "bh_nav": 1039422.82,
+     "dd_pct": 13.26,
+     "equity_pct": 97.27
+    },
+    {
+     "date": "2022-08-17",
+     "nav": 1042067.6,
+     "bh_nav": 1046701.92,
+     "dd_pct": 12.65,
+     "equity_pct": 97.29
+    },
+    {
+     "date": "2022-08-23",
+     "nav": 1009250.63,
+     "bh_nav": 1012808.98,
+     "dd_pct": 15.48,
+     "equity_pct": 97.2
+    },
+    {
+     "date": "2022-08-29",
+     "nav": 990645.34,
+     "bh_nav": 993587.75,
+     "dd_pct": 17.08,
+     "equity_pct": 97.15
+    },
+    {
+     "date": "2022-09-02",
+     "nav": 964108.64,
+     "bh_nav": 966177.72,
+     "dd_pct": 19.37,
+     "equity_pct": 97.07
+    },
+    {
+     "date": "2022-09-09",
+     "nav": 994747.65,
+     "bh_nav": 997795.96,
+     "dd_pct": 16.73,
+     "equity_pct": 97.16
+    },
+    {
+     "date": "2022-09-15",
+     "nav": 961932.76,
+     "bh_nav": 963903.01,
+     "dd_pct": 19.56,
+     "equity_pct": 97.06
+    },
+    {
+     "date": "2022-09-21",
+     "nav": 933084.11,
+     "bh_nav": 934104.48,
+     "dd_pct": 22.05,
+     "equity_pct": 96.97
+    },
+    {
+     "date": "2022-09-27",
+     "nav": 894210.48,
+     "bh_nav": 893956.03,
+     "dd_pct": 25.4,
+     "equity_pct": 96.83
+    },
+    {
+     "date": "2022-10-03",
+     "nav": 906094.78,
+     "bh_nav": 906239.53,
+     "dd_pct": 24.37,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-10-07",
+     "nav": 898589.28,
+     "bh_nav": 898732.84,
+     "dd_pct": 25.0,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-10-13",
+     "nav": 901432.23,
+     "bh_nav": 901576.24,
+     "dd_pct": 24.76,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-10-19",
+     "nav": 904388.86,
+     "bh_nav": 904533.34,
+     "dd_pct": 24.52,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-10-25",
+     "nav": 938162.71,
+     "bh_nav": 938312.59,
+     "dd_pct": 21.7,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-10-31",
+     "nav": 941233.12,
+     "bh_nav": 941383.49,
+     "dd_pct": 21.44,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-11-04",
+     "nav": 936229.7,
+     "bh_nav": 936379.27,
+     "dd_pct": 21.86,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-11-10",
+     "nav": 981147.6,
+     "bh_nav": 981304.34,
+     "dd_pct": 18.11,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-11-16",
+     "nav": 989107.93,
+     "bh_nav": 989265.94,
+     "dd_pct": 17.44,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-11-22",
+     "nav": 995476.02,
+     "bh_nav": 995635.05,
+     "dd_pct": 16.91,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-11-29",
+     "nav": 991496.04,
+     "bh_nav": 991654.44,
+     "dd_pct": 17.25,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-12-05",
+     "nav": 1002867.55,
+     "bh_nav": 1003027.77,
+     "dd_pct": 16.3,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-12-09",
+     "nav": 993201.59,
+     "bh_nav": 993360.26,
+     "dd_pct": 17.1,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-12-15",
+     "nav": 982659.0,
+     "bh_nav": 982815.98,
+     "dd_pct": 17.98,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-12-21",
+     "nav": 982085.94,
+     "bh_nav": 982242.83,
+     "dd_pct": 18.03,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2022-12-28",
+     "nav": 961802.49,
+     "bh_nav": 961956.14,
+     "dd_pct": 19.72,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-01-04",
+     "nav": 985294.72,
+     "bh_nav": 985452.12,
+     "dd_pct": 17.69,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-01-10",
+     "nav": 1005578.07,
+     "bh_nav": 1005738.71,
+     "dd_pct": 15.69,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-01-17",
+     "nav": 1027122.16,
+     "bh_nav": 1027286.25,
+     "dd_pct": 12.74,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-01-23",
+     "nav": 1036633.51,
+     "bh_nav": 1036799.12,
+     "dd_pct": 10.73,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-01-27",
+     "nav": 1047061.86,
+     "bh_nav": 1047229.13,
+     "dd_pct": 9.84,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-02-02",
+     "nav": 1064938.81,
+     "bh_nav": 1065108.94,
+     "dd_pct": 8.3,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-02-08",
+     "nav": 1046030.44,
+     "bh_nav": 1046197.55,
+     "dd_pct": 9.92,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-02-14",
+     "nav": 1052103.88,
+     "bh_nav": 1052271.96,
+     "dd_pct": 8.43,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-02-21",
+     "nav": 1021736.11,
+     "bh_nav": 1021899.34,
+     "dd_pct": 11.08,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-02-27",
+     "nav": 1016235.64,
+     "bh_nav": 1016397.99,
+     "dd_pct": 11.55,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-03-03",
+     "nav": 1033997.98,
+     "bh_nav": 1034163.17,
+     "dd_pct": 10.01,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-03-09",
+     "nav": 1002827.83,
+     "bh_nav": 1002988.04,
+     "dd_pct": 12.72,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-03-15",
+     "nav": 986899.01,
+     "bh_nav": 987056.68,
+     "dd_pct": 14.11,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-03-21",
+     "nav": 1014975.18,
+     "bh_nav": 1015137.33,
+     "dd_pct": 11.66,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-03-27",
+     "nav": 1012683.12,
+     "bh_nav": 1012844.9,
+     "dd_pct": 11.86,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-03-31",
+     "nav": 1044655.27,
+     "bh_nav": 1044822.16,
+     "dd_pct": 8.56,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-04-06",
+     "nav": 1045801.31,
+     "bh_nav": 1045968.38,
+     "dd_pct": 6.25,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-04-13",
+     "nav": 1060813.41,
+     "bh_nav": 1060982.88,
+     "dd_pct": 4.06,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-04-19",
+     "nav": 1059438.06,
+     "bh_nav": 1059607.31,
+     "dd_pct": 4.12,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-04-25",
+     "nav": 1041648.32,
+     "bh_nav": 1039893.78,
+     "dd_pct": 2.63,
+     "equity_pct": 87.92
+    },
+    {
+     "date": "2023-05-01",
+     "nav": 1059311.38,
+     "bh_nav": 1059836.67,
+     "dd_pct": 0.76,
+     "equity_pct": 88.11
+    },
+    {
+     "date": "2023-05-05",
+     "nav": 1057798.2,
+     "bh_nav": 1058002.76,
+     "dd_pct": 0.67,
+     "equity_pct": 88.08
+    },
+    {
+     "date": "2023-05-11",
+     "nav": 1054367.61,
+     "bh_nav": 1053991.33,
+     "dd_pct": 1.04,
+     "equity_pct": 88.03
+    },
+    {
+     "date": "2023-05-17",
+     "nav": 1059415.05,
+     "bh_nav": 1059607.31,
+     "dd_pct": 0.52,
+     "equity_pct": 88.08
+    },
+    {
+     "date": "2023-05-23",
+     "nav": 1054371.08,
+     "bh_nav": 1053762.07,
+     "dd_pct": 1.26,
+     "equity_pct": 88.01
+    },
+    {
+     "date": "2023-05-30",
+     "nav": 1057907.44,
+     "bh_nav": 1057658.87,
+     "dd_pct": 0.89,
+     "equity_pct": 88.04
+    },
+    {
+     "date": "2023-06-05",
+     "nav": 1073758.41,
+     "bh_nav": 1075538.67,
+     "dd_pct": 0.27,
+     "equity_pct": 88.21
+    },
+    {
+     "date": "2023-06-09",
+     "nav": 1081493.5,
+     "bh_nav": 1084204.67,
+     "dd_pct": 0.0,
+     "equity_pct": 88.29
+    },
+    {
+     "date": "2023-06-15",
+     "nav": 1109330.91,
+     "bh_nav": 1115698.07,
+     "dd_pct": 0.0,
+     "equity_pct": 88.57
+    },
+    {
+     "date": "2023-06-22",
+     "nav": 1094445.18,
+     "bh_nav": 1098677.67,
+     "dd_pct": 1.53,
+     "equity_pct": 88.41
+    },
+    {
+     "date": "2023-06-28",
+     "nav": 1092918.37,
+     "bh_nav": 1096825.2,
+     "dd_pct": 1.69,
+     "equity_pct": 88.38
+    },
+    {
+     "date": "2023-07-05",
+     "nav": 1102913.73,
+     "bh_nav": 1108056.14,
+     "dd_pct": 0.68,
+     "equity_pct": 88.48
+    },
+    {
+     "date": "2023-07-11",
+     "nav": 1103019.42,
+     "bh_nav": 1108056.14,
+     "dd_pct": 0.68,
+     "equity_pct": 88.47
+    },
+    {
+     "date": "2023-07-17",
+     "nav": 1125863.82,
+     "bh_nav": 1133876.11,
+     "dd_pct": 0.02,
+     "equity_pct": 88.69
+    },
+    {
+     "date": "2023-07-21",
+     "nav": 1126581.9,
+     "bh_nav": 1134570.76,
+     "dd_pct": 0.62,
+     "equity_pct": 88.69
+    },
+    {
+     "date": "2023-07-27",
+     "nav": 1128524.21,
+     "bh_nav": 1136655.0,
+     "dd_pct": 0.63,
+     "equity_pct": 88.7
+    },
+    {
+     "date": "2023-08-02",
+     "nav": 1117414.63,
+     "bh_nav": 1123918.54,
+     "dd_pct": 2.33,
+     "equity_pct": 88.58
+    },
+    {
+     "date": "2023-08-08",
+     "nav": 1114055.11,
+     "bh_nav": 1119982.11,
+     "dd_pct": 2.68,
+     "equity_pct": 88.53
+    },
+    {
+     "date": "2023-08-14",
+     "nav": 1109777.68,
+     "bh_nav": 1115003.33,
+     "dd_pct": 3.11,
+     "equity_pct": 88.48
+    },
+    {
+     "date": "2023-08-18",
+     "nav": 1083679.9,
+     "bh_nav": 1085246.84,
+     "dd_pct": 5.69,
+     "equity_pct": 88.19
+    },
+    {
+     "date": "2023-08-24",
+     "nav": 1085622.88,
+     "bh_nav": 1087330.8,
+     "dd_pct": 5.51,
+     "equity_pct": 88.2
+    },
+    {
+     "date": "2023-08-30",
+     "nav": 1115199.43,
+     "bh_nav": 1120792.51,
+     "dd_pct": 2.61,
+     "equity_pct": 88.51
+    },
+    {
+     "date": "2023-09-06",
+     "nav": 1103581.5,
+     "bh_nav": 1107477.33,
+     "dd_pct": 3.76,
+     "equity_pct": 88.38
+    },
+    {
+     "date": "2023-09-12",
+     "nav": 1104097.59,
+     "bh_nav": 1107940.49,
+     "dd_pct": 3.72,
+     "equity_pct": 88.37
+    },
+    {
+     "date": "2023-09-18",
+     "nav": 1104511.85,
+     "bh_nav": 1108287.91,
+     "dd_pct": 3.69,
+     "equity_pct": 88.37
+    },
+    {
+     "date": "2023-09-22",
+     "nav": 1079536.89,
+     "bh_nav": 1079804.98,
+     "dd_pct": 6.17,
+     "equity_pct": 88.09
+    },
+    {
+     "date": "2023-09-28",
+     "nav": 1073221.96,
+     "bh_nav": 1072510.47,
+     "dd_pct": 6.8,
+     "equity_pct": 88.01
+    },
+    {
+     "date": "2023-10-04",
+     "nav": 1057934.16,
+     "bh_nav": 1055026.9,
+     "dd_pct": 8.32,
+     "equity_pct": 87.82
+    },
+    {
+     "date": "2023-10-10",
+     "nav": 1083229.23,
+     "bh_nav": 1083625.76,
+     "dd_pct": 5.84,
+     "equity_pct": 88.1
+    },
+    {
+     "date": "2023-10-16",
+     "nav": 1083644.53,
+     "bh_nav": 1083973.09,
+     "dd_pct": 5.81,
+     "equity_pct": 88.09
+    },
+    {
+     "date": "2023-10-20",
+     "nav": 1050920.8,
+     "bh_nav": 1046690.51,
+     "dd_pct": 9.05,
+     "equity_pct": 87.71
+    },
+    {
+     "date": "2023-10-26",
+     "nav": 1035707.76,
+     "bh_nav": 1029438.71,
+     "dd_pct": 10.54,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-11-01",
+     "nav": 1059122.14,
+     "bh_nav": 1052711.36,
+     "dd_pct": 8.52,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-11-07",
+     "nav": 1092903.98,
+     "bh_nav": 1086288.73,
+     "dd_pct": 5.6,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-11-13",
+     "nav": 1098845.05,
+     "bh_nav": 1092193.84,
+     "dd_pct": 5.09,
+     "equity_pct": 100.0
+    },
+    {
+     "date": "2023-11-17",
+     "nav": 1129224.33,
+     "bh_nav": 1122529.33,
+     "dd_pct": 2.45,
+     "equity_pct": 87.53
+    },
+    {
+     "date": "2023-11-24",
+     "nav": 1138823.55,
+     "bh_nav": 1133297.2,
+     "dd_pct": 1.52,
+     "equity_pct": 87.63
+    },
+    {
+     "date": "2023-11-30",
+     "nav": 1140368.62,
+     "bh_nav": 1134918.18,
+     "dd_pct": 1.38,
+     "equity_pct": 87.63
+    },
+    {
+     "date": "2023-12-06",
+     "nav": 1137835.34,
+     "bh_nav": 1131907.71,
+     "dd_pct": 1.64,
+     "equity_pct": 87.59
+    },
+    {
+     "date": "2023-12-12",
+     "nav": 1154469.16,
+     "bh_nav": 1150664.84,
+     "dd_pct": 0.01,
+     "equity_pct": 87.76
+    },
+    {
+     "date": "2023-12-18",
+     "nav": 1175384.86,
+     "bh_nav": 1174284.91,
+     "dd_pct": 0.0,
+     "equity_pct": 87.97
+    },
+    {
+     "date": "2023-12-22",
+     "nav": 1182862.36,
+     "bh_nav": 1182643.59,
+     "dd_pct": 0.01,
+     "equity_pct": 88.04
+    },
+    {
+     "date": "2023-12-29",
+     "nav": 1189052.3,
+     "bh_nav": 1189539.82,
+     "dd_pct": 0.19,
+     "equity_pct": 88.09
+    },
+    {
+     "date": "2024-01-05",
+     "nav": 1171776.6,
+     "bh_nav": 1169786.37,
+     "dd_pct": 1.84,
+     "equity_pct": 87.9
+    },
+    {
+     "date": "2024-01-11",
+     "nav": 1183833.14,
+     "bh_nav": 1183344.92,
+     "dd_pct": 0.71,
+     "equity_pct": 88.02
+    },
+    {
+     "date": "2024-01-18",
+     "nav": 1177981.51,
+     "bh_nav": 1176565.65,
+     "dd_pct": 1.28,
+     "equity_pct": 87.95
+    },
+    {
+     "date": "2024-01-24",
+     "nav": 1195801.28,
+     "bh_nav": 1196669.76,
+     "dd_pct": 0.0,
+     "equity_pct": 88.12
+    },
+    {
+     "date": "2024-01-25",
+     "nav": 1200050.49,
+     "bh_nav": 1201462.16,
+     "dd_pct": 0.0,
+     "equity_pct": 88.16
+    }
+   ]
+  }
+ }
+}

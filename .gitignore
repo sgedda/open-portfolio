@@ -7,4 +7,5 @@ site/.astro/
 # third-party raw market data is fetched at run time into a local cache, never committed
 .cache/
 data-cache/
+**/crash_lab/
 /open-portfolio/

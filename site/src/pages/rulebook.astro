@@ -14,6 +14,7 @@ const draftingHtml = drafting ? renderMarkdown(drafting) : "";
 
 <Layout title="Rulebook">
   <p class="lead">Public rules for the fictional paper-money portfolio (v2.2). Same text as the repository; formatted for reading.</p>
+  <p class="card muted">Educational backtests of §4 drop rules in past crashes: <a href="/crash-lab">Crash lab</a> (hypothetical, not the ledger).</p>
   <MarkdownToc items={toc} />
   <MarkdownArticle html={bodyHtml} />
   {draftingHtml && (
