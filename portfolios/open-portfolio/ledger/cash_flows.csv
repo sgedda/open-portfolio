@@ -1,0 +1,3 @@
+cash_flow_id,date,timestamp,applies_to,type,amount,currency,amount_base,fx_rate_to_base,fx_source,rule_id,changelog_ref,note,corrects_id
+CF-20261209-P,2026-12-09,2026-12-09T17:35:00+01:00,PORTFOLIO,initial_capital,1000000.0,SEK,1000000.0,,,R-LAUNCH,,"Launch capital SEK 1,000,000 (fictional).",
+CF-20261209-B,2026-12-09,2026-12-09T17:35:00+01:00,BENCHMARK,initial_capital,1000000.0,SEK,1000000.0,,,R-LAUNCH,,"Launch capital (benchmark, identical flow).",

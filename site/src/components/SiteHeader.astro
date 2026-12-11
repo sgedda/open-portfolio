@@ -1,0 +1,38 @@
+---
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/holdings", label: "Holdings" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/trades", label: "Trades" },
+  { href: "/adjust", label: "Adjust" },
+  { href: "/theses", label: "Theses" },
+  { href: "/rulebook", label: "Rulebook" },
+];
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand__mark">OP</span>
+      <span>
+        <strong>Open Portfolio</strong>
+        <small>Fictional paper-money education</small>
+      </span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+    <nav class="site-nav" id="site-nav">
+      {nav.map((n) => (
+        <a href={n.href}>{n.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.getElementById("nav-toggle");
+  const nav = document.getElementById("site-nav");
+  btn?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("is-open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+</script>

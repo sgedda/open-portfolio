@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "ai-infrastructure",
+    "title": "ai infrastructure",
+    "path": "theses/ai-infrastructure.md"
+  },
+  {
+    "slug": "bitcoin",
+    "title": "bitcoin",
+    "path": "theses/bitcoin.md"
+  },
+  {
+    "slug": "emerging-growth-india",
+    "title": "emerging growth india",
+    "path": "theses/emerging-growth-india.md"
+  },
+  {
+    "slug": "energy-transition-materials",
+    "title": "energy transition materials",
+    "path": "theses/energy-transition-materials.md"
+  },
+  {
+    "slug": "gold",
+    "title": "gold",
+    "path": "theses/gold.md"
+  },
+  {
+    "slug": "longevity-healthcare",
+    "title": "longevity healthcare",
+    "path": "theses/longevity-healthcare.md"
+  },
+  {
+    "slug": "value-regions-overflow",
+    "title": "value regions overflow",
+    "path": "theses/value-regions-overflow.md"
+  }
+]

@@ -1,0 +1,142 @@
+---
+import Layout from "../components/Layout.astro";
+import { loadJson } from "../lib/md";
+const meta = loadJson<any>("meta.json");
+const params = meta.adjustable?.params || [];
+---
+<Layout title="Adjust (what-if)">
+  <h1>Adjust (what-if)</h1>
+  <p class="lead">
+    Slide the rules in your browser only — the official ledger never changes. Hindsight numbers are pinned to the ledger snapshot date shown below.
+  </p>
+  <div class="card">
+  <p id="as-of" class="muted"></p>
+  <div id="sliders"></div>
+  <p>
+    <button type="button" class="btn" id="reset">Reset to official</button>
+    <button type="button" class="btn" id="copy">Copy share link</button>
+  </p>
+  </div>
+  <div class="two-col">
+    <div>
+      <h4>Official (default)</h4>
+      <pre id="official-out" class="muted">Loading…</pre>
+    </div>
+    <div id="whatif-col" hidden>
+      <h4>Your what-if</h4>
+      <p class="muted"><em>What-if / hindsight on past prices – not a track record, not the official portfolio</em></p>
+      <pre id="whatif-out"></pre>
+    </div>
+  </div>
+  <script define:vars={{ params }}>
+    const KEY = "op-adjust:open-portfolio";
+    const defaults = Object.fromEntries(params.map((p) => [p.id, p.default]));
+    const state = { ...defaults };
+
+    function fromUrl() {
+      const u = new URL(location.href);
+      for (const p of params) {
+        if (u.searchParams.has(p.id)) state[p.id] = Number(u.searchParams.get(p.id));
+      }
+    }
+    function fromStore() {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+        Object.assign(state, s);
+      } catch (_) {}
+    }
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      const u = new URL(location.href);
+      u.search = "";
+      for (const p of params) {
+        if (state[p.id] !== defaults[p.id]) u.searchParams.set(p.id, state[p.id]);
+      }
+      history.replaceState({}, "", u);
+    }
+    function changed() {
+      return params.some((p) => state[p.id] !== defaults[p.id]);
+    }
+    async function loadGrid() {
+      const r = await fetch("/data/adjust_grid.json");
+      return r.json();
+    }
+    function pick(grid, id, val) {
+      const g = grid[id];
+      if (!g) return null;
+      const k = String(Math.round(val));
+      return g[k] || g[String(val)] || Object.values(g)[0];
+    }
+    function renderOfficial(grid) {
+      const parts = params.map((p) => pick(grid, p.id, defaults[p.id]));
+      const off = parts[0]?.official || parts.find((x) => x?.official)?.official;
+      document.getElementById("official-out").textContent = JSON.stringify(off, null, 2);
+    }
+    function renderWhatIf(grid) {
+      const col = document.getElementById("whatif-col");
+      if (!changed()) {
+        col.hidden = true;
+        return;
+      }
+      col.hidden = false;
+      const merged = {};
+      for (const p of params) {
+        const pt = pick(grid, p.id, state[p.id]);
+        if (pt?.adjusted) merged[p.id] = pt.adjusted;
+      }
+      const any = Object.values(merged)[0];
+      document.getElementById("whatif-out").textContent = JSON.stringify(
+        { adjustments: state, adjusted: any, note: "Nearest single-slider grid point(s); combined moves are approximate." },
+        null,
+        2,
+      );
+    }
+    function buildSliders() {
+      const root = document.getElementById("sliders");
+      root.innerHTML = "";
+      for (const p of params) {
+        const row = document.createElement("div");
+        row.className = "slider-row";
+        const lab = document.createElement("label");
+        lab.textContent = `${p.label}: `;
+        const val = document.createElement("span");
+        const input = document.createElement("input");
+        input.type = "range";
+        input.min = p.min;
+        input.max = p.max;
+        input.step = p.step;
+        input.value = state[p.id];
+        const sync = () => {
+          state[p.id] = Number(input.value);
+          val.textContent = input.value + (p.unit === "percent_of_mix" ? " %" : "");
+          save();
+          renderWhatIf(window.__grid);
+        };
+        input.addEventListener("input", sync);
+        val.textContent = state[p.id];
+        lab.append(input, " ", val);
+        row.append(lab);
+        root.append(row);
+      }
+    }
+    document.getElementById("reset").onclick = () => {
+      Object.assign(state, defaults);
+      buildSliders();
+      save();
+      renderWhatIf(window.__grid);
+    };
+    document.getElementById("copy").onclick = async () => {
+      await navigator.clipboard.writeText(location.href);
+    };
+    fromUrl();
+    fromStore();
+    loadGrid().then((grid) => {
+      window.__grid = grid;
+      const el = document.getElementById("as-of");
+      if (el && grid.as_of_date) el.textContent = "Hindsight window end date (from ledger): " + grid.as_of_date;
+      buildSliders();
+      renderOfficial(grid);
+      renderWhatIf(grid);
+    });
+  </script>
+</Layout>

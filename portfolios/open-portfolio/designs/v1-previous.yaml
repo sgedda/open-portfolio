@@ -1,0 +1,27 @@
+# The PREVIOUS version (v1) of Open Portfolio, kept only for the hindsight comparison "(a) previous version".
+# Not the live design: the live design is ../portfolio.config.yaml (v2.1).
+name: "a) previous version (v1)"
+mix_total: 88
+xeon_cap: 0.50
+ai_theme: null
+inst:
+  - {id: IWDA, w: 20, cap: 0.32, kind: core, theme: null, grp: US}
+  - {id: CNDX, w: 10, cap: 0.16, kind: core, theme: null, grp: US}
+  - {id: EIMI, w: 8,  cap: 0.13, kind: core, theme: null, grp: US}
+  - {id: VVSM, w: 12, cap: 0.19, kind: sat, theme: AI, grp: US}
+  - {id: COPX, w: 5,  cap: 0.08, kind: sat, theme: ENERGY, grp: US}
+  - {id: REMX, w: 4,  cap: 0.06, kind: sat, theme: ENERGY, grp: US}
+  - {id: HEAL, w: 7,  cap: 0.11, kind: sat, theme: LONGEV, grp: US}
+  - {id: BTCW, w: 8,  cap: 0.12, kind: sat, theme: BTC, grp: US}
+  - {id: SGLD, w: 7,  cap: 0.11, kind: sat, theme: GOLD, grp: US}
+  - {id: NDIA, w: 7,  cap: 0.11, kind: sat, theme: INDIA, grp: US}
+theme_caps: {AI: 0.19, ENERGY: 0.12, LONGEV: 0.11, BTC: 0.12, GOLD: 0.11, INDIA: 0.11}
+group_caps:
+  - {members: [NDIA, EIMI], cap: 0.22}
+  - {members: [BTCW, SGLD], cap: 0.20}
+  - {members: [CNDX, VVSM], cap: 0.32}
+  - {members: SAT, cap: 0.60}
+regional_groups: false          # US-only dial
+legacy_price_series:            # instruments dropped in v2 (only needed for the comparison)
+  IWDA: {yahoo_symbol: EUNL.DE, currency: EUR}
+  REMX: {yahoo_symbol: VVMX.DE, currency: EUR}

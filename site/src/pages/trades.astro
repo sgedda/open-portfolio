@@ -1,0 +1,49 @@
+---
+import Layout from "../components/Layout.astro";
+import { loadJson } from "../lib/md";
+import { loadInstruments, getInstrument } from "../lib/instruments";
+import InstrumentDisplay from "../components/InstrumentDisplay.astro";
+
+const trades = loadJson<any[]>("trades.json");
+const meta = loadJson<any>("meta.json");
+const instruments = loadInstruments();
+const rows = (trades || []).filter((t) => !(t.instrument_id === "XEON" && t.side === "SELL"));
+---
+
+<Layout title="Trades">
+  <h1>Trade ledger</h1>
+  <p class="lead">Append-only paper trades with rule, reason, and price source. As of prices: {meta.as_of_date}.</p>
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>When</th><th>Instrument</th><th>Side</th><th>SEK</th><th>Rule</th><th>Price / source</th><th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((t: any) => {
+          const inst = getInstrument(t.instrument_id, instruments);
+          return (
+            <tr>
+              <td class="mono">{t.trade_id}</td>
+              <td>
+                <InstrumentDisplay id={t.instrument_id} inst={inst} compact={true} />
+              </td>
+              <td>{t.side}</td>
+              <td>{t.gross_value_base}</td>
+              <td class="mono">{t.rule_id}</td>
+              <td>
+                {t.price} {t.currency}
+                <br />
+                <span class="muted">{t.price_source}</span>
+                <br />
+                <span class="muted">{t.price_fetch_time}</span>
+              </td>
+              <td>{t.note}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</Layout>

@@ -1,0 +1,15 @@
+# PLANNED – manual only until approved. See docs/automation.md
+name: weekly-snapshot
+on:
+  workflow_dispatch:
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python engine/cli.py fetch-prices --portfolio open-portfolio
+      - run: python engine/cli.py snapshot --portfolio open-portfolio
+      - run: python engine/cli.py returns --portfolio open-portfolio

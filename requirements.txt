@@ -1,0 +1,3 @@
+pyyaml>=6
+xlrd>=2
+pytest>=8

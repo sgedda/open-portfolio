@@ -1,0 +1,112 @@
+---
+import Layout from "../components/Layout.astro";
+import { loadJson } from "../lib/md";
+import { loadInstruments, getInstrument } from "../lib/instruments";
+import Jargon from "../components/Jargon.astro";
+const snap = loadJson<any>("snapshot.json");
+const meta = loadJson<any>("meta.json");
+const trades = loadJson<any[]>("trades.json");
+const glossary = meta.glossary || {};
+const instruments = loadInstruments();
+const total = snap.total || {};
+const bench = snap.benchmark || {};
+const positions = (snap.positions || []).sort((a: any, b: any) => Number(b.weight_pct) - Number(a.weight_pct));
+const colors = ["#1d4ed8", "#0d9488", "#ca8a04", "#ea580c", "#dc2626", "#7c3aed", "#059669", "#0891b2", "#4f46e5", "#be185d"];
+const latestBuys = (trades || [])
+  .filter((t) => t.side === "BUY" && t.instrument_id !== "XEON")
+  .slice(-6)
+  .reverse();
+---
+
+<Layout title="Home">
+  <h1>What is Open Portfolio?</h1>
+  <p class="lead">
+    A <strong>fictional, paper-money</strong> teaching portfolio: clear rules, public ledger, and honest comparison to a global stock-market
+    benchmark. No real money, no advice — just an experiment you can read or fork.
+  </p>
+
+  {positions.length === 0 ? (
+    <p>Not launched yet.</p>
+  ) : (
+    <>
+      <section class="card-grid" aria-label="Performance at a glance">
+        <article class="card">
+          <div class="stat">{total.value_base} {meta.base_currency}</div>
+          <div class="stat-label">Portfolio value · {total.snapshot_date}</div>
+        </article>
+        <article class="card">
+          <div class="stat">{total.twr_cumulative_pct}%</div>
+          <div class="stat-label"><Jargon term="TWR" glossary={glossary} /> since launch vs benchmark {bench.twr_cumulative_pct}% ({total.excess_return_pp} pp)</div>
+        </article>
+        <article class="card">
+          <div class="stat">{total.invested_share_pct}%</div>
+          <div class="stat-label">In risk assets (rest in reserve / overflow)</div>
+        </article>
+        <article class="card">
+          <div class="stat">{bench.value_base} {meta.base_currency}</div>
+          <div class="stat-label">Benchmark ({meta.benchmark})</div>
+        </article>
+      </section>
+
+      <h2>What we hold</h2>
+      <div class="two-col">
+        <div class="card">
+          <svg viewBox="0 0 420 28" width="100%" role="img" aria-label="Allocation bar chart">
+            {
+              (() => {
+                let x = 0;
+                return positions.map((p: any, i: number) => {
+                  const w = Math.max(1.5, Number(p.weight_pct) * 4.2);
+                  const el = <rect x={x} y={0} width={w} height={28} fill={colors[i % colors.length]} rx={2} />;
+                  x += w;
+                  return el;
+                });
+              })()
+            }
+          </svg>
+          <div class="chart-legend">
+            {positions.map((p: any, i: number) => {
+              const inst = getInstrument(p.instrument_id, instruments);
+              return (
+                <div class="chart-legend__item">
+                  <span class="chart-legend__swatch" style={`background:${colors[i % colors.length]}`} />
+                  <span>
+                    <strong>{p.weight_pct}%</strong> — {inst?.name || p.instrument_id} <span class="mono">({inst?.ticker})</span>
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <p class="muted"><a href="/holdings">Full holdings list →</a></p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Latest trades</h3>
+          <ul class="muted" style="padding-left:1.1rem;margin:0">
+            {latestBuys.map((t: any) => {
+              const inst = getInstrument(t.instrument_id, instruments);
+              return (
+                <li style="margin-bottom:0.65rem">
+                  <strong>{t.rule_id}</strong> · {inst?.name} <span class="mono">({inst?.ticker})</span>
+                  <br />
+                  {t.gross_value_base} {meta.base_currency} · {t.note.length > 90 ? t.note.slice(0, 90) + "…" : t.note}
+                </li>
+              );
+            })}
+          </ul>
+          <p><a href="/trades">All trades →</a></p>
+        </div>
+      </div>
+
+      <section class="teaser card">
+        <h2 style="margin-top:0">How it works (60 seconds)</h2>
+        <p>
+          We follow a published <a href="/rulebook">rulebook</a>: diversified ETFs, a <Jargon term="valuation dial" glossary={glossary} /> that
+          holds cash when regions look expensive, <Jargon term="tranche" glossary={glossary} /> buys on big drops, and
+          <Jargon term="overflow" glossary={glossary} /> into cheaper small-cap regions. Scoreboard:
+          <Jargon term="TWR" glossary={glossary} /> and <Jargon term="XIRR" glossary={glossary} /> vs the same monthly flows in the benchmark.
+        </p>
+        <p><a href="/how-it-works">Read the beginner guide →</a></p>
+      </section>
+    </>
+  )}
+</Layout>

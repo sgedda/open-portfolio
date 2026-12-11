@@ -1,0 +1,12 @@
+---
+import Layout from "../components/Layout.astro";
+import { readPortfolioMd } from "../lib/md";
+import { renderMarkdown } from "../lib/markdown";
+import MarkdownArticle from "../components/MarkdownArticle.astro";
+
+const html = renderMarkdown(readPortfolioMd("ledger/changelog.md"));
+---
+<Layout title="Changelog">
+  <h1>Changelog</h1>
+  <MarkdownArticle html={html} />
+</Layout>

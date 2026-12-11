@@ -1,0 +1,25 @@
+---
+import Layout from "../../components/Layout.astro";
+import { readPortfolioMd } from "../../lib/md";
+import { renderMarkdown } from "../../lib/markdown";
+import MarkdownArticle from "../../components/MarkdownArticle.astro";
+
+export function getStaticPaths() {
+  const names = [
+    "ai-infrastructure",
+    "bitcoin",
+    "emerging-growth-india",
+    "energy-transition-materials",
+    "gold",
+    "longevity-healthcare",
+    "value-regions-overflow",
+  ];
+  return names.map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const html = renderMarkdown(readPortfolioMd(`theses/${slug}.md`));
+---
+<Layout title={slug}>
+  <p><a href="/theses">← All theses</a></p>
+  <MarkdownArticle html={html} />
+</Layout>

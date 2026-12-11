@@ -1,0 +1,779 @@
+{
+ "note": "HINDSIGHT on real past prices, NOT a track record. Rules applied with today's knowledge of the instrument list (look-ahead in the choice of instruments and, for v2, in the non-US valuation percentiles held constant at the 2026-11-30 reading).",
+ "runs": {
+  "a_v1": {
+   "design": "a) previous version (v1)",
+   "window": [
+    "2025-12-08",
+    "2026-12-08"
+   ],
+   "n_days": 250,
+   "contributions_made": 12,
+   "total_contributed_sek": 1120000.0,
+   "end_value_sek": 1199865,
+   "bench_end_value_sek": 1303797,
+   "twr": 0.07820761202081217,
+   "bench_twr": 0.17494630310114845,
+   "xirr": 0.07560396820190507,
+   "bench_xirr": 0.17413438709200435,
+   "max_drawdown_portfolio": -0.09848155544713455,
+   "max_drawdown_benchmark": -0.08782591233774995,
+   "risk_asset_share_end": 0.5054135266990825,
+   "final_weights": {
+    "IWDA": {
+     "sek": 133210,
+     "pct": 11.1
+    },
+    "CNDX": {
+     "sek": 74693,
+     "pct": 6.23
+    },
+    "EIMI": {
+     "sek": 61999,
+     "pct": 5.17
+    },
+    "VVSM": {
+     "sek": 88060,
+     "pct": 7.34
+    },
+    "COPX": {
+     "sek": 35228,
+     "pct": 2.94
+    },
+    "REMX": {
+     "sek": 22541,
+     "pct": 1.88
+    },
+    "HEAL": {
+     "sek": 55270,
+     "pct": 4.61
+    },
+    "BTCW": {
+     "sek": 46201,
+     "pct": 3.85
+    },
+    "SGLD": {
+     "sek": 45981,
+     "pct": 3.83
+    },
+    "NDIA": {
+     "sek": 43245,
+     "pct": 3.6
+    },
+    "XEON": {
+     "sek": 593437,
+     "pct": 49.46
+    }
+   },
+   "n_trades": 29,
+   "targets_last": {
+    "IWDA": 0.1136,
+    "CNDX": 0.0568,
+    "EIMI": 0.0455,
+    "VVSM": 0.0682,
+    "COPX": 0.0284,
+    "REMX": 0.0227,
+    "HEAL": 0.0398,
+    "BTCW": 0.0455,
+    "SGLD": 0.0398,
+    "NDIA": 0.0398
+   },
+   "xeon_target": 0.5,
+   "I_applied": 0.5,
+   "triggers": {
+    "IWDA": 0.0948,
+    "CNDX": 0.1491,
+    "EIMI": 0.1795,
+    "VVSM": 0.3,
+    "COPX": 0.3,
+    "REMX": 0.3,
+    "HEAL": 0.2285,
+    "BTCW": 0.3,
+    "SGLD": 0.2976,
+    "NDIA": 0.1407
+   },
+   "trend_variant": "A",
+   "pending_trend_tranches": [],
+   "pending_trend_fear": {}
+  },
+  "b_v2": {
+   "design": "b) v2 without edge additions",
+   "window": [
+    "2025-12-08",
+    "2026-12-08"
+   ],
+   "n_days": 250,
+   "contributions_made": 12,
+   "total_contributed_sek": 1120000.0,
+   "end_value_sek": 1226996,
+   "bench_end_value_sek": 1303797,
+   "twr": 0.1056568831957796,
+   "bench_twr": 0.17494630310114845,
+   "xirr": 0.10131001840088538,
+   "bench_xirr": 0.17413438709200435,
+   "max_drawdown_portfolio": -0.12115970296101908,
+   "max_drawdown_benchmark": -0.08782591233774995,
+   "risk_asset_share_end": 0.772324663756129,
+   "final_weights": {
+    "CSPX": {
+     "sek": 81513,
+     "pct": 6.64
+    },
+    "CNDX": {
+     "sek": 39595,
+     "pct": 3.23
+    },
+    "EUNK": {
+     "sek": 41709,
+     "pct": 3.4
+    },
+    "IJPA": {
+     "sek": 51815,
+     "pct": 4.22
+    },
+    "EIMI": {
+     "sek": 41078,
+     "pct": 3.35
+    },
+    "COPX": {
+     "sek": 37373,
+     "pct": 3.05
+    },
+    "HEAL": {
+     "sek": 41690,
+     "pct": 3.4
+    },
+    "NDIA": {
+     "sek": 27183,
+     "pct": 2.22
+    },
+    "BTCW": {
+     "sek": 82023,
+     "pct": 6.68
+    },
+    "SGLD": {
+     "sek": 115979,
+     "pct": 9.45
+    },
+    "VVSM": {
+     "sek": 98953,
+     "pct": 8.06
+    },
+    "GRID": {
+     "sek": 38763,
+     "pct": 3.16
+    },
+    "VPN": {
+     "sek": 23139,
+     "pct": 1.89
+    },
+    "ZPRV": {
+     "sek": 98876,
+     "pct": 8.06
+    },
+    "AVWS": {
+     "sek": 64955,
+     "pct": 5.29
+    },
+    "ZPRX": {
+     "sek": 62996,
+     "pct": 5.13
+    },
+    "XEON": {
+     "sek": 279357,
+     "pct": 22.77
+    }
+   },
+   "n_trades": 39,
+   "targets_last": {
+    "CSPX": 0.07,
+    "CNDX": 0.03,
+    "EUNK": 0.035,
+    "IJPA": 0.042,
+    "EIMI": 0.03,
+    "COPX": 0.03,
+    "HEAL": 0.03,
+    "NDIA": 0.025,
+    "BTCW": 0.08,
+    "SGLD": 0.1,
+    "VVSM": 0.075,
+    "GRID": 0.035,
+    "VPN": 0.02,
+    "ZPRV": 0.085,
+    "AVWS": 0.0565,
+    "ZPRX": 0.0565
+   },
+   "xeon_target": 0.2,
+   "I_applied": 0.602,
+   "triggers": {
+    "CSPX": 0.0984,
+    "CNDX": 0.1491,
+    "EUNK": 0.1097,
+    "IJPA": 0.1651,
+    "EIMI": 0.1795,
+    "COPX": 0.3,
+    "HEAL": 0.2285,
+    "NDIA": 0.1407,
+    "BTCW": 0.3,
+    "SGLD": 0.2976,
+    "VVSM": 0.3,
+    "GRID": 0.1874,
+    "VPN": 0.2185
+   },
+   "trend_variant": "A",
+   "pending_trend_tranches": [],
+   "pending_trend_fear": {}
+  },
+  "c_v3": {
+   "design": "b) new version v2.1 (config)",
+   "window": [
+    "2025-12-08",
+    "2026-12-08"
+   ],
+   "n_days": 250,
+   "contributions_made": 12,
+   "total_contributed_sek": 1120000.0,
+   "end_value_sek": 1226083,
+   "bench_end_value_sek": 1303797,
+   "twr": 0.10445071139740914,
+   "bench_twr": 0.17494630310114845,
+   "xirr": 0.10044470918604287,
+   "bench_xirr": 0.17413438709200435,
+   "max_drawdown_portfolio": -0.1213546178239795,
+   "max_drawdown_benchmark": -0.08782591233774995,
+   "risk_asset_share_end": 0.7830366261757101,
+   "final_weights": {
+    "CSPX": {
+     "sek": 81513,
+     "pct": 6.65
+    },
+    "CNDX": {
+     "sek": 39569,
+     "pct": 3.23
+    },
+    "EUNK": {
+     "sek": 41709,
+     "pct": 3.4
+    },
+    "IJPA": {
+     "sek": 51815,
+     "pct": 4.23
+    },
+    "EIMI": {
+     "sek": 44189,
+     "pct": 3.6
+    },
+    "VVSM": {
+     "sek": 83800,
+     "pct": 6.83
+    },
+    "GRID": {
+     "sek": 33353,
+     "pct": 2.72
+    },
+    "VPN": {
+     "sek": 17321,
+     "pct": 1.41
+    },
+    "NUKL": {
+     "sek": 15238,
+     "pct": 1.24
+    },
+    "COPX": {
+     "sek": 37345,
+     "pct": 3.05
+    },
+    "HEAL": {
+     "sek": 41690,
+     "pct": 3.4
+    },
+    "NDIA": {
+     "sek": 30645,
+     "pct": 2.5
+    },
+    "BTCW": {
+     "sek": 79031,
+     "pct": 6.45
+    },
+    "SGLD": {
+     "sek": 136024,
+     "pct": 11.09
+    },
+    "ZPRV": {
+     "sek": 98876,
+     "pct": 8.06
+    },
+    "AVWS": {
+     "sek": 64955,
+     "pct": 5.3
+    },
+    "ZPRX": {
+     "sek": 62996,
+     "pct": 5.14
+    },
+    "XEON": {
+     "sek": 266015,
+     "pct": 21.7
+    }
+   },
+   "n_trades": 115,
+   "targets_last": {
+    "CSPX": 0.07,
+    "CNDX": 0.03,
+    "EUNK": 0.035,
+    "IJPA": 0.042,
+    "EIMI": 0.03,
+    "VVSM": 0.065,
+    "GRID": 0.03,
+    "VPN": 0.015,
+    "NUKL": 0.02,
+    "COPX": 0.03,
+    "HEAL": 0.03,
+    "NDIA": 0.025,
+    "BTCW": 0.08,
+    "SGLD": 0.1,
+    "ZPRV": 0.085,
+    "AVWS": 0.0565,
+    "ZPRX": 0.0565
+   },
+   "xeon_target": 0.2,
+   "I_applied": 0.602,
+   "triggers": {
+    "CSPX": 0.0984,
+    "CNDX": 0.1491,
+    "EUNK": 0.1097,
+    "IJPA": 0.1651,
+    "EIMI": 0.1795,
+    "VVSM": 0.3,
+    "GRID": 0.1874,
+    "VPN": 0.2185,
+    "NUKL": 0.3,
+    "COPX": 0.3,
+    "HEAL": 0.2285,
+    "NDIA": 0.1407,
+    "BTCW": 0.3,
+    "SGLD": 0.2976
+   },
+   "trend_variant": "B",
+   "pending_trend_tranches": [
+    {
+     "id": "NUKL",
+     "level": "T2"
+    }
+   ],
+   "pending_trend_fear": {}
+  },
+  "c_v3_alt_rebal_only_winners": {
+   "design": "b) new version v2.1 (config)",
+   "window": [
+    "2025-12-08",
+    "2026-12-08"
+   ],
+   "n_days": 250,
+   "contributions_made": 12,
+   "total_contributed_sek": 1120000.0,
+   "end_value_sek": 1220749,
+   "bench_end_value_sek": 1303797,
+   "twr": 0.0996127038592094,
+   "bench_twr": 0.17494630310114845,
+   "xirr": 0.0953896684114689,
+   "bench_xirr": 0.17413438709200435,
+   "max_drawdown_portfolio": -0.12202335458275015,
+   "max_drawdown_benchmark": -0.08782591233774995,
+   "risk_asset_share_end": 0.7783344259291303,
+   "final_weights": {
+    "CSPX": {
+     "sek": 81513,
+     "pct": 6.68
+    },
+    "CNDX": {
+     "sek": 39560,
+     "pct": 3.24
+    },
+    "EUNK": {
+     "sek": 41709,
+     "pct": 3.42
+    },
+    "IJPA": {
+     "sek": 51815,
+     "pct": 4.24
+    },
+    "EIMI": {
+     "sek": 41043,
+     "pct": 3.36
+    },
+    "VVSM": {
+     "sek": 79856,
+     "pct": 6.54
+    },
+    "GRID": {
+     "sek": 31039,
+     "pct": 2.54
+    },
+    "VPN": {
+     "sek": 16176,
+     "pct": 1.33
+    },
+    "NUKL": {
+     "sek": 13850,
+     "pct": 1.13
+    },
+    "COPX": {
+     "sek": 37335,
+     "pct": 3.06
+    },
+    "HEAL": {
+     "sek": 41690,
+     "pct": 3.42
+    },
+    "NDIA": {
+     "sek": 27183,
+     "pct": 2.23
+    },
+    "BTCW": {
+     "sek": 88577,
+     "pct": 7.26
+    },
+    "SGLD": {
+     "sek": 131980,
+     "pct": 10.81
+    },
+    "ZPRV": {
+     "sek": 98876,
+     "pct": 8.1
+    },
+    "AVWS": {
+     "sek": 64955,
+     "pct": 5.32
+    },
+    "ZPRX": {
+     "sek": 62996,
+     "pct": 5.16
+    },
+    "XEON": {
+     "sek": 270598,
+     "pct": 22.17
+    }
+   },
+   "n_trades": 109,
+   "targets_last": {
+    "CSPX": 0.07,
+    "CNDX": 0.03,
+    "EUNK": 0.035,
+    "IJPA": 0.042,
+    "EIMI": 0.03,
+    "VVSM": 0.065,
+    "GRID": 0.03,
+    "VPN": 0.015,
+    "NUKL": 0.02,
+    "COPX": 0.03,
+    "HEAL": 0.03,
+    "NDIA": 0.025,
+    "BTCW": 0.08,
+    "SGLD": 0.1,
+    "ZPRV": 0.085,
+    "AVWS": 0.0565,
+    "ZPRX": 0.0565
+   },
+   "xeon_target": 0.2,
+   "I_applied": 0.602,
+   "triggers": {
+    "CSPX": 0.0984,
+    "CNDX": 0.1491,
+    "EUNK": 0.1097,
+    "IJPA": 0.1651,
+    "EIMI": 0.1795,
+    "VVSM": 0.3,
+    "GRID": 0.1874,
+    "VPN": 0.2185,
+    "NUKL": 0.3,
+    "COPX": 0.3,
+    "HEAL": 0.2285,
+    "NDIA": 0.1407,
+    "BTCW": 0.3,
+    "SGLD": 0.2976
+   },
+   "trend_variant": "B",
+   "pending_trend_tranches": [
+    {
+     "id": "NUKL",
+     "level": "T2"
+    }
+   ],
+   "pending_trend_fear": {}
+  },
+  "c_v3_oldrule_monthly_deploy": {
+   "design": "b) new version v2.1 (config)",
+   "window": [
+    "2025-12-08",
+    "2026-12-08"
+   ],
+   "n_days": 250,
+   "contributions_made": 12,
+   "total_contributed_sek": 1120000.0,
+   "end_value_sek": 1228244,
+   "bench_end_value_sek": 1303797,
+   "twr": 0.10645989307104387,
+   "bench_twr": 0.17494630310114845,
+   "xirr": 0.10249198279273009,
+   "bench_xirr": 0.17413438709200435,
+   "max_drawdown_portfolio": -0.12182157469327048,
+   "max_drawdown_benchmark": -0.08782591233774995,
+   "risk_asset_share_end": 0.7953483335786131,
+   "final_weights": {
+    "CSPX": {
+     "sek": 86523,
+     "pct": 7.04
+    },
+    "CNDX": {
+     "sek": 41968,
+     "pct": 3.42
+    },
+    "EUNK": {
+     "sek": 43200,
+     "pct": 3.52
+    },
+    "IJPA": {
+     "sek": 52762,
+     "pct": 4.3
+    },
+    "EIMI": {
+     "sek": 43898,
+     "pct": 3.57
+    },
+    "VVSM": {
+     "sek": 83701,
+     "pct": 6.81
+    },
+    "GRID": {
+     "sek": 33626,
+     "pct": 2.74
+    },
+    "VPN": {
+     "sek": 17353,
+     "pct": 1.41
+    },
+    "NUKL": {
+     "sek": 15719,
+     "pct": 1.28
+    },
+    "COPX": {
+     "sek": 37354,
+     "pct": 3.04
+    },
+    "HEAL": {
+     "sek": 46486,
+     "pct": 3.78
+    },
+    "NDIA": {
+     "sek": 32118,
+     "pct": 2.61
+    },
+    "BTCW": {
+     "sek": 79171,
+     "pct": 6.45
+    },
+    "SGLD": {
+     "sek": 136176,
+     "pct": 11.09
+    },
+    "ZPRV": {
+     "sek": 98876,
+     "pct": 8.05
+    },
+    "AVWS": {
+     "sek": 64955,
+     "pct": 5.29
+    },
+    "ZPRX": {
+     "sek": 62996,
+     "pct": 5.13
+    },
+    "XEON": {
+     "sek": 251362,
+     "pct": 20.47
+    }
+   },
+   "n_trades": 145,
+   "targets_last": {
+    "CSPX": 0.07,
+    "CNDX": 0.03,
+    "EUNK": 0.035,
+    "IJPA": 0.042,
+    "EIMI": 0.03,
+    "VVSM": 0.065,
+    "GRID": 0.03,
+    "VPN": 0.015,
+    "NUKL": 0.02,
+    "COPX": 0.03,
+    "HEAL": 0.03,
+    "NDIA": 0.025,
+    "BTCW": 0.08,
+    "SGLD": 0.1,
+    "ZPRV": 0.085,
+    "AVWS": 0.0565,
+    "ZPRX": 0.0565
+   },
+   "xeon_target": 0.2,
+   "I_applied": 0.602,
+   "triggers": {
+    "CSPX": 0.0984,
+    "CNDX": 0.1491,
+    "EUNK": 0.1097,
+    "IJPA": 0.1651,
+    "EIMI": 0.1795,
+    "VVSM": 0.3,
+    "GRID": 0.1874,
+    "VPN": 0.2185,
+    "NUKL": 0.3,
+    "COPX": 0.3,
+    "HEAL": 0.2285,
+    "NDIA": 0.1407,
+    "BTCW": 0.3,
+    "SGLD": 0.2976
+   },
+   "trend_variant": "B",
+   "pending_trend_tranches": [
+    {
+     "id": "NUKL",
+     "level": "T2"
+    }
+   ],
+   "pending_trend_fear": {}
+  },
+  "c_v3_reference_v21_no_trend_filter": {
+   "design": "b) new version v2.1 (config)",
+   "window": [
+    "2025-12-08",
+    "2026-12-08"
+   ],
+   "n_days": 250,
+   "contributions_made": 12,
+   "total_contributed_sek": 1120000.0,
+   "end_value_sek": 1228009,
+   "bench_end_value_sek": 1303797,
+   "twr": 0.10627047617114393,
+   "bench_twr": 0.17494630310114845,
+   "xirr": 0.10226969427442134,
+   "bench_xirr": 0.17413438709200435,
+   "max_drawdown_portfolio": -0.12420039873663358,
+   "max_drawdown_benchmark": -0.08782591233774995,
+   "risk_asset_share_end": 0.7825268425534193,
+   "final_weights": {
+    "CSPX": {
+     "sek": 81513,
+     "pct": 6.64
+    },
+    "CNDX": {
+     "sek": 39587,
+     "pct": 3.22
+    },
+    "EUNK": {
+     "sek": 41709,
+     "pct": 3.4
+    },
+    "IJPA": {
+     "sek": 51815,
+     "pct": 4.22
+    },
+    "EIMI": {
+     "sek": 42132,
+     "pct": 3.43
+    },
+    "VVSM": {
+     "sek": 81106,
+     "pct": 6.6
+    },
+    "GRID": {
+     "sek": 31802,
+     "pct": 2.59
+    },
+    "VPN": {
+     "sek": 16550,
+     "pct": 1.35
+    },
+    "NUKL": {
+     "sek": 19433,
+     "pct": 1.58
+    },
+    "COPX": {
+     "sek": 37359,
+     "pct": 3.04
+    },
+    "HEAL": {
+     "sek": 41690,
+     "pct": 3.39
+    },
+    "NDIA": {
+     "sek": 28355,
+     "pct": 2.31
+    },
+    "BTCW": {
+     "sek": 88923,
+     "pct": 7.24
+    },
+    "SGLD": {
+     "sek": 132150,
+     "pct": 10.76
+    },
+    "ZPRV": {
+     "sek": 98876,
+     "pct": 8.05
+    },
+    "AVWS": {
+     "sek": 64955,
+     "pct": 5.29
+    },
+    "ZPRX": {
+     "sek": 62996,
+     "pct": 5.13
+    },
+    "XEON": {
+     "sek": 267059,
+     "pct": 21.75
+    }
+   },
+   "n_trades": 152,
+   "targets_last": {
+    "CSPX": 0.07,
+    "CNDX": 0.03,
+    "EUNK": 0.035,
+    "IJPA": 0.042,
+    "EIMI": 0.03,
+    "VVSM": 0.065,
+    "GRID": 0.03,
+    "VPN": 0.015,
+    "NUKL": 0.02,
+    "COPX": 0.03,
+    "HEAL": 0.03,
+    "NDIA": 0.025,
+    "BTCW": 0.08,
+    "SGLD": 0.1,
+    "ZPRV": 0.085,
+    "AVWS": 0.0565,
+    "ZPRX": 0.0565
+   },
+   "xeon_target": 0.2,
+   "I_applied": 0.602,
+   "triggers": {
+    "CSPX": 0.0984,
+    "CNDX": 0.1491,
+    "EUNK": 0.1097,
+    "IJPA": 0.1651,
+    "EIMI": 0.1795,
+    "VVSM": 0.3,
+    "GRID": 0.1874,
+    "VPN": 0.2185,
+    "NUKL": 0.3,
+    "COPX": 0.3,
+    "HEAL": 0.2285,
+    "NDIA": 0.1407,
+    "BTCW": 0.3,
+    "SGLD": 0.2976
+   },
+   "trend_variant": "A",
+   "pending_trend_tranches": [],
+   "pending_trend_fear": {}
+  }
+ }
+}
