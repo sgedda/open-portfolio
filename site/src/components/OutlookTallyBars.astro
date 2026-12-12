@@ -1,0 +1,59 @@
+---
+interface Tally {
+  supportive?: unknown[];
+  neutral?: unknown[];
+  headwind?: unknown[];
+}
+interface Horizon {
+  id: string;
+  title: string;
+  tally: Tally;
+}
+interface Props {
+  horizons: Horizon[];
+  href: string;
+}
+const { horizons, href } = Astro.props;
+function counts(t: Tally) {
+  return {
+    s: t.supportive?.length ?? 0,
+    n: t.neutral?.length ?? 0,
+    h: t.headwind?.length ?? 0,
+  };
+}
+---
+<section class="outlook-tally-bars card" aria-labelledby="outlook-bars-heading">
+  <h2 id="outlook-bars-heading">Rule-generated outlook tallies</h2>
+  <p class="muted">
+    Counts of supportive / neutral / headwind measures per horizon — template-filled from pinned data, not advice.
+    <a href={href}>Full outlook →</a>
+  </p>
+  {horizons.map((h) => {
+    const { s, n, h: hd } = counts(h.tally);
+    const total = s + n + hd || 1;
+    return (
+      <div class="outlook-tally-bars__row">
+        <p class="outlook-tally-bars__label">
+          <strong>{h.title}</strong>
+          <span class="muted">
+            {" "}
+            — {s} supportive · {n} neutral · {hd} headwind
+          </span>
+        </p>
+        <div class="outlook-tally-bars__bar" role="img" aria-label={`${h.title}: ${s} supportive, ${n} neutral, ${hd} headwind`}>
+          <span class="outlook-tally-bars__seg outlook-tally-bars__seg--sup" style={`width:${(100 * s) / total}%`} title={`${s} supportive`} />
+          <span class="outlook-tally-bars__seg outlook-tally-bars__seg--neu" style={`width:${(100 * n) / total}%`} title={`${n} neutral`} />
+          <span class="outlook-tally-bars__seg outlook-tally-bars__seg--head" style={`width:${(100 * hd) / total}%`} title={`${hd} headwind`} />
+        </div>
+        <p class="visually-hidden">
+          Supportive {s}, neutral {n}, headwind {hd}
+        </p>
+      </div>
+    );
+  })}
+  <p class="muted outlook-tally-bars__legend">
+    <span class="outlook-tally-bars__key outlook-tally-bars__key--sup">Supportive</span>
+    <span class="outlook-tally-bars__key outlook-tally-bars__key--neu">Neutral</span>
+    <span class="outlook-tally-bars__key outlook-tally-bars__key--head">Headwind</span>
+  </p>
+</section>

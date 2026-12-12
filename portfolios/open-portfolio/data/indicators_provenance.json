@@ -23,7 +23,7 @@
     "cape": {
       "provider": "Shiller",
       "series_id": "CAPE",
-      "source_url": "https://www.shillerdata.com/ie_data.htm",
+      "source_url": "https://shillerdata.com/",
       "download_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
       "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1881-01",
@@ -32,7 +32,7 @@
     "sp500_trailing_pe": {
       "provider": "Shiller",
       "series_id": "P/E",
-      "source_url": "https://www.shillerdata.com/ie_data.htm",
+      "source_url": "https://shillerdata.com/",
       "download_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
       "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1871-01",
@@ -42,7 +42,7 @@
       "cape": {
         "provider": "Shiller",
         "series_id": "CAPE",
-        "source_url": "https://www.shillerdata.com/ie_data.htm",
+        "source_url": "https://shillerdata.com/",
         "download_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
         "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "1881-01",

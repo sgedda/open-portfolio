@@ -72,14 +72,14 @@
    "as_of": "2026-12",
    "source_provider": "Shiller",
    "source_name": "Robert Shiller (shillerdata.com)",
-   "source_url": "https://www.shillerdata.com/ie_data.htm",
+   "source_url": "https://shillerdata.com/",
    "series_id": "Shiller ie_data.xls col CAPE",
    "change_1m": -0.0403,
    "change_1y": -1.2594,
    "change_1m_label": "1 mo: -0.04 pts",
    "change_1y_label": "1 yr: -1.26 pts",
    "feeds_rules": true,
-   "rulebook_href": "/rulebook#5-the-invested-share-dial--per-region-valuation",
+   "rulebook_href": "/rulebook/#5-the-invested-share-dial--per-region-valuation",
    "info_only": false,
    "explanation": "CAPE compares the S&P 500 price to ten years of inflation-adjusted earnings \u2014 a slow, historical lens on how expensive US stocks look. Open Portfolio uses it in the valuation dial (rulebook \u00a75). It can mislead for years if profits shift or if markets simply stay expensive.",
    "percentile_since_1990": 91.4,
@@ -171,7 +171,7 @@
    "change_frequency": "monthly",
    "source_provider": "Shiller",
    "source_name": "Shiller ie_data.xls (price \u00f7 earnings)",
-   "source_url": "https://www.shillerdata.com/ie_data.htm",
+   "source_url": "https://shillerdata.com/",
    "series_id": "Shiller P/E",
    "feeds_rules": false,
    "info_only": true,
@@ -269,7 +269,7 @@
    "source_links": [
     {
      "label": "Shiller CAPE",
-     "url": "https://www.shillerdata.com/ie_data.htm",
+     "url": "https://shillerdata.com/",
      "provider": "Shiller"
     },
     {
@@ -2806,7 +2806,7 @@
    "change_1y": 10.46,
    "change_frequency": null,
    "feeds_rules": true,
-   "rulebook_href": "/rulebook#4a-the-fear-tranche-vix--extra-buy-when-measurable-panic-peaks",
+   "rulebook_href": "/rulebook/#4a-the-fear-tranche-vix--extra-buy-when-measurable-panic-peaks",
    "info_only": false,
    "explanation": "Equity volatility expectations.",
    "frequency_label": "Daily",

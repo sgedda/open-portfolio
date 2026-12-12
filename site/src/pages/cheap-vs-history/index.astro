@@ -1,0 +1,69 @@
+---
+import Layout from "../../components/Layout.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import { loadJson } from "../../lib/md";
+import { renderMarkdown } from "../../lib/markdown";
+import type { CheapVsHistoryPayload } from "../../lib/cheap_vs_history";
+import { formatPercentileLabel } from "../../lib/cheap_vs_history";
+
+const data = loadJson<CheapVsHistoryPayload>("cheap_vs_history.json");
+const items = [...(data.items || [])].filter((i) => i.percentile != null);
+items.sort((a, b) => (a.percentile as number) - (b.percentile as number));
+---
+
+<Layout title="Cheap vs history">
+  <p class="muted"><a href="/">Markets</a></p>
+  <h1>Cheap vs their own history</h1>
+  {data.section_explainer && (
+    <aside class="cheap-history__explainer card" role="note">
+      <p class="cheap-history__explainer-title"><strong>{data.section_explainer.title}</strong></p>
+      <div class="markdown-body" set:html={renderMarkdown(data.section_explainer.body)} />
+      <blockquote class="cheap-history__quote">
+        “{data.section_explainer.quote}”
+        <cite>— {data.section_explainer.quote_attribution}</cite>
+      </blockquote>
+      <div class="markdown-body" set:html={renderMarkdown(data.section_explainer.rules_wait)} />
+    </aside>
+  )}
+  <p class="lead">{data.disclaimer}</p>
+  <div class="muted markdown-body" set:html={renderMarkdown(data.method_note || "")} />
+  {data.source_terms_note && <p class="muted markdown-body">{data.source_terms_note}</p>}
+
+  <div class="cheap-history-table card">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Now</th>
+          <th scope="col">Percentile</th>
+          <th scope="col">History window</th>
+          <th scope="col">Vs history</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          items.map((item) => (
+            <tr>
+              <td><a href={`/cheap-vs-history/${item.id}/`}>{item.name}</a></td>
+              <td>{item.value_display} {item.unit}</td>
+              <td>{formatPercentileLabel(item.percentile)}</td>
+              <td class="muted cheap-history-table__window">{item.history_window}</td>
+              <td><span class:list={["cheap-history__band", `cheap-history__band--${item.band}`]}>{item.band_label}</span></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Not covered (no reliable data)</h2>
+  <ul>
+    {(data.not_covered || []).map((n) => (
+      <li>
+        <strong>{n.name}</strong> — {n.reason}
+      </li>
+    ))}
+  </ul>
+
+  <Disclaimer />
+</Layout>

@@ -4,13 +4,22 @@ import InShort from "../components/InShort.astro";
 import { GLOSSARY } from "../lib/glossary";
 ---
 
-<Layout title="Glossary">
-  <h1>Glossary</h1>
+<Layout title="Learn — glossary & essays">
+  <h1>Learn</h1>
   <InShort>
-    Short definitions for words we use on this site. Numbers and official rule wording stay in the
-    <a href="/rulebook">rulebook</a> and ledger — this page is only to help you read them.
+    Short definitions and reading that helps interpret the dashboards. Official numbers and rule wording stay in the
+    <a href="/rulebook">rulebook</a> and ledger.
   </InShort>
 
+  <nav class="learn-links card" aria-label="Learn">
+    <p class="learn-links__title"><strong>Start here</strong></p>
+    <ul>
+      <li><a href="/indicators/why-the-past-may-not-repeat/">Why the past may not repeat</a> — limits of long historical percentiles (essay)</li>
+      <li><a href="/indicators/">Indicators dashboard</a> — all pinned series with sources</li>
+    </ul>
+  </nav>
+
+  <h2 id="glossary">Glossary</h2>
   <p class="muted">Linked terms across the site point here.</p>
 
   <dl class="glossary-list">

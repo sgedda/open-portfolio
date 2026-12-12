@@ -110,7 +110,8 @@ def test_indicators_json_schema():
     feeds = [b["id"] for b in data["indicators"] if b.get("feeds_rules")]
     assert set(feeds) == {"cape", "vix"}
     vix = next(b for b in data["indicators"] if b["id"] == "vix")
-    assert href_for_subsection(rb, "fear tranche") == vix["rulebook_href"]
+    assert vix["rulebook_href"].startswith("/rulebook/#")
+    assert vix["rulebook_href"].endswith(href_for_subsection(rb, "fear tranche").split("#", 1)[1])
 
 
 def test_merge_content_attaches_yaml():

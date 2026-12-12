@@ -1,0 +1,52 @@
+---
+import type { CheapVsHistoryPayload } from "../lib/cheap_vs_history";
+import { formatPercentileLabel } from "../lib/cheap_vs_history";
+import { renderMarkdown } from "../lib/markdown";
+
+type Props = {
+  data: CheapVsHistoryPayload;
+};
+
+const { data } = Astro.props;
+const items = [...(data.items || [])].filter((i) => i.percentile != null);
+items.sort((a, b) => (a.percentile as number) - (b.percentile as number));
+const top = items.slice(0, 12);
+---
+
+<section class="card cheap-history" aria-labelledby="cheap-history-heading">
+  <h2 id="cheap-history-heading">Cheap vs their own history</h2>
+  {data.section_explainer && (
+    <aside class="cheap-history__explainer" role="note">
+      <p class="cheap-history__explainer-title"><strong>{data.section_explainer.title}</strong></p>
+      <div class="markdown-body" set:html={renderMarkdown(data.section_explainer.body)} />
+      <blockquote class="cheap-history__quote">
+        “{data.section_explainer.quote}”
+        <cite>— {data.section_explainer.quote_attribution}</cite>
+      </blockquote>
+      <div class="markdown-body" set:html={renderMarkdown(data.section_explainer.rules_wait)} />
+    </aside>
+  )}
+  <p class="muted cheap-history__lead">
+    {data.disclaimer}
+    <a href="/cheap-vs-history/">Full ranking &amp; context →</a>
+  </p>
+  <ol class="cheap-history__list">
+    {
+      top.map((item) => (
+        <li class="cheap-history__row">
+          <a class="cheap-history__name" href={`/cheap-vs-history/${item.id}/`}>
+            {item.name}
+          </a>
+          <span class:list={["cheap-history__band", `cheap-history__band--${item.band}`]}>{item.band_label}</span>
+          <div class="cheap-history__bar-wrap" aria-hidden="true">
+            <span class="cheap-history__bar" style={`width: ${Math.max(4, 100 - (item.percentile as number))}%`} />
+          </div>
+          <span class="cheap-history__pct muted">{formatPercentileLabel(item.percentile as number)}</span>
+          {item.cheap_episodes_compact && (
+            <span class="cheap-history__ep muted">{item.cheap_episodes_compact}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</section>

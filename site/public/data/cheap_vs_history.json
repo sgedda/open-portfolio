@@ -1,0 +1,4878 @@
+{
+  "disclaimer": "Cheap vs this item\u2019s own history is descriptive context only \u2014 not a recommendation to buy or sell. Some markets stay cheap for years when structural problems persist (value-trap risk).",
+  "section_explainer": {
+    "title": "Description, not a forecast",
+    "body": "Cheap vs its own past tells you where today sits in history \u2014 it does **not** predict when prices will rise. Cheap markets can get cheaper and stay cheap for years.",
+    "quote": "Markets can stay irrational longer than you can stay solvent",
+    "quote_attribution": "often attributed to John Maynard Keynes (attribution uncertain)",
+    "rules_wait": "Open Portfolio\u2019s fictional rules are built to **wait**: no leverage, staged [drop tranches](/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps) on deeper falls, and a [cash reserve](/rulebook/#6-the-reserve-and-the-overflow-sleeve) until signals fire \u2014 not a bet on immediate mean reversion."
+  },
+  "generated_at": "2026-12-12T14:05:57Z",
+  "items": [
+    {
+      "id": "copper-gold",
+      "name": "Copper \u00f7 gold ratio",
+      "kind": "commodity_wb",
+      "metric": "Copper \u00f7 gold ratio",
+      "value": 3.430777,
+      "value_display": "3.43",
+      "unit": "ratio",
+      "as_of": "2026-11",
+      "percentile": 5.9,
+      "history_window": "full history since 1960 (803 monthly points)",
+      "band": "cheap",
+      "band_label": "Cheap vs own history",
+      "source_provider": "World Bank",
+      "source_name": "World Bank Commodity Price Data (Pink Sheet)",
+      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "series_id": "copper_gold_ratio",
+      "indicator_href": "/indicators/copper_gold_ratio/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "1960-01",
+            "value": 20.428571
+          },
+          {
+            "date": "1960-07",
+            "value": 20.057143
+          },
+          {
+            "date": "1961-01",
+            "value": 17.342857
+          },
+          {
+            "date": "1961-07",
+            "value": 18.085714
+          },
+          {
+            "date": "1962-01",
+            "value": 18.142857
+          },
+          {
+            "date": "1962-07",
+            "value": 18.457143
+          },
+          {
+            "date": "1963-01",
+            "value": 18.457143
+          },
+          {
+            "date": "1963-07",
+            "value": 18.457143
+          },
+          {
+            "date": "1964-01",
+            "value": 18.742857
+          },
+          {
+            "date": "1964-07",
+            "value": 24.428571
+          },
+          {
+            "date": "1965-01",
+            "value": 28.6
+          },
+          {
+            "date": "1965-07",
+            "value": 32.4
+          },
+          {
+            "date": "1966-01",
+            "value": 47.971429
+          },
+          {
+            "date": "1966-07",
+            "value": 44.8
+          },
+          {
+            "date": "1967-01",
+            "value": 35.542857
+          },
+          {
+            "date": "1967-07",
+            "value": 28.485714
+          },
+          {
+            "date": "1968-01",
+            "value": 39.138889
+          },
+          {
+            "date": "1968-07",
+            "value": 27.025641
+          },
+          {
+            "date": "1969-01",
+            "value": 29.904762
+          },
+          {
+            "date": "1969-07",
+            "value": 34.619048
+          },
+          {
+            "date": "1970-01",
+            "value": 46.457143
+          },
+          {
+            "date": "1970-07",
+            "value": 39.057143
+          },
+          {
+            "date": "1971-01",
+            "value": 26.578947
+          },
+          {
+            "date": "1971-07",
+            "value": 27.195122
+          },
+          {
+            "date": "1972-01",
+            "value": 23.434783
+          },
+          {
+            "date": "1972-07",
+            "value": 15.681818
+          },
+          {
+            "date": "1973-01",
+            "value": 17.215385
+          },
+          {
+            "date": "1973-07",
+            "value": 16.841667
+          },
+          {
+            "date": "1974-01",
+            "value": 15.751938
+          },
+          {
+            "date": "1974-07",
+            "value": 13.41958
+          },
+          {
+            "date": "1975-01",
+            "value": 6.880682
+          },
+          {
+            "date": "1975-07",
+            "value": 7.406061
+          },
+          {
+            "date": "1976-01",
+            "value": 9.10687
+          },
+          {
+            "date": "1976-07",
+            "value": 13.957627
+          },
+          {
+            "date": "1977-01",
+            "value": 10.575758
+          },
+          {
+            "date": "1977-07",
+            "value": 8.727273
+          },
+          {
+            "date": "1978-01",
+            "value": 7.289017
+          },
+          {
+            "date": "1978-07",
+            "value": 7.074074
+          },
+          {
+            "date": "1979-01",
+            "value": 7.30837
+          },
+          {
+            "date": "1979-07",
+            "value": 6.149153
+          },
+          {
+            "date": "1980-01",
+            "value": 3.853333
+          },
+          {
+            "date": "1980-07",
+            "value": 3.384137
+          },
+          {
+            "date": "1981-01",
+            "value": 3.355476
+          },
+          {
+            "date": "1981-07",
+            "value": 4.112469
+          },
+          {
+            "date": "1982-01",
+            "value": 4.195312
+          },
+          {
+            "date": "1982-07",
+            "value": 4.250737
+          },
+          {
+            "date": "1983-01",
+            "value": 3.268191
+          },
+          {
+            "date": "1983-07",
+            "value": 4.228288
+          },
+          {
+            "date": "1984-01",
+            "value": 3.708895
+          },
+          {
+            "date": "1984-07",
+            "value": 3.824713
+          },
+          {
+            "date": "1985-01",
+            "value": 4.485149
+          },
+          {
+            "date": "1985-07",
+            "value": 4.652997
+          },
+          {
+            "date": "1986-01",
+            "value": 4.086455
+          },
+          {
+            "date": "1986-07",
+            "value": 3.862069
+          },
+          {
+            "date": "1987-01",
+            "value": 3.29902
+          },
+          {
+            "date": "1987-07",
+            "value": 3.758315
+          },
+          {
+            "date": "1988-01",
+            "value": 5.582809
+          },
+          {
+            "date": "1988-07",
+            "value": 5.054795
+          },
+          {
+            "date": "1989-01",
+            "value": 8.40099
+          },
+          {
+            "date": "1989-07",
+            "value": 6.68
+          },
+          {
+            "date": "1990-01",
+            "value": 5.773171
+          },
+          {
+            "date": "1990-07",
+            "value": 7.628099
+          },
+          {
+            "date": "1991-01",
+            "value": 6.377604
+          },
+          {
+            "date": "1991-07",
+            "value": 6.076087
+          },
+          {
+            "date": "1992-01",
+            "value": 6.042373
+          },
+          {
+            "date": "1992-07",
+            "value": 7.13881
+          },
+          {
+            "date": "1993-01",
+            "value": 6.860182
+          },
+          {
+            "date": "1993-07",
+            "value": 4.915816
+          },
+          {
+            "date": "1994-01",
+            "value": 4.664083
+          },
+          {
+            "date": "1994-07",
+            "value": 6.384416
+          },
+          {
+            "date": "1995-01",
+            "value": 7.939314
+          },
+          {
+            "date": "1995-07",
+            "value": 7.968912
+          },
+          {
+            "date": "1996-01",
+            "value": 6.556391
+          },
+          {
+            "date": "1996-07",
+            "value": 5.185379
+          },
+          {
+            "date": "1997-01",
+            "value": 6.859155
+          },
+          {
+            "date": "1997-07",
+            "value": 7.561728
+          },
+          {
+            "date": "1998-01",
+            "value": 5.84083
+          },
+          {
+            "date": "1998-07",
+            "value": 5.634812
+          },
+          {
+            "date": "1999-01",
+            "value": 4.986063
+          },
+          {
+            "date": "1999-07",
+            "value": 6.40625
+          },
+          {
+            "date": "2000-01",
+            "value": 6.492958
+          },
+          {
+            "date": "2000-07",
+            "value": 6.379433
+          },
+          {
+            "date": "2001-01",
+            "value": 6.74717
+          },
+          {
+            "date": "2001-07",
+            "value": 5.690299
+          },
+          {
+            "date": "2002-01",
+            "value": 5.333333
+          },
+          {
+            "date": "2002-07",
+            "value": 5.076677
+          },
+          {
+            "date": "2003-01",
+            "value": 4.616246
+          },
+          {
+            "date": "2003-07",
+            "value": 4.871795
+          },
+          {
+            "date": "2004-01",
+            "value": 5.855072
+          },
+          {
+            "date": "2004-07",
+            "value": 7.055276
+          },
+          {
+            "date": "2005-01",
+            "value": 7.476415
+          },
+          {
+            "date": "2005-07",
+            "value": 8.523585
+          },
+          {
+            "date": "2006-01",
+            "value": 8.607273
+          },
+          {
+            "date": "2006-07",
+            "value": 12.164038
+          },
+          {
+            "date": "2007-01",
+            "value": 8.985737
+          },
+          {
+            "date": "2007-07",
+            "value": 11.989474
+          },
+          {
+            "date": "2008-01",
+            "value": 7.933708
+          },
+          {
+            "date": "2008-07",
+            "value": 8.951064
+          },
+          {
+            "date": "2009-01",
+            "value": 3.749709
+          },
+          {
+            "date": "2009-07",
+            "value": 5.584582
+          },
+          {
+            "date": "2010-01",
+            "value": 6.60644
+          },
+          {
+            "date": "2010-07",
+            "value": 5.645432
+          },
+          {
+            "date": "2011-01",
+            "value": 7.026471
+          },
+          {
+            "date": "2011-07",
+            "value": 6.134774
+          },
+          {
+            "date": "2012-01",
+            "value": 4.860943
+          },
+          {
+            "date": "2012-07",
+            "value": 4.757842
+          },
+          {
+            "date": "2013-01",
+            "value": 4.812799
+          },
+          {
+            "date": "2013-07",
+            "value": 5.370918
+          },
+          {
+            "date": "2014-01",
+            "value": 5.860932
+          },
+          {
+            "date": "2014-07",
+            "value": 5.425629
+          },
+          {
+            "date": "2015-01",
+            "value": 4.661071
+          },
+          {
+            "date": "2015-07",
+            "value": 4.837766
+          },
+          {
+            "date": "2016-01",
+            "value": 4.07286
+          },
+          {
+            "date": "2016-07",
+            "value": 3.638743
+          },
+          {
+            "date": "2017-01",
+            "value": 4.82802
+          },
+          {
+            "date": "2017-07",
+            "value": 4.838319
+          },
+          {
+            "date": "2018-01",
+            "value": 5.30879
+          },
+          {
+            "date": "2018-07",
+            "value": 5.049273
+          },
+          {
+            "date": "2019-01",
+            "value": 4.596749
+          },
+          {
+            "date": "2019-07",
+            "value": 4.204529
+          },
+          {
+            "date": "2020-01",
+            "value": 3.863549
+          },
+          {
+            "date": "2020-07",
+            "value": 3.449919
+          },
+          {
+            "date": "2021-01",
+            "value": 4.269952
+          },
+          {
+            "date": "2021-07",
+            "value": 5.227323
+          },
+          {
+            "date": "2022-01",
+            "value": 5.386564
+          },
+          {
+            "date": "2022-07",
+            "value": 4.353722
+          },
+          {
+            "date": "2023-01",
+            "value": 4.761855
+          },
+          {
+            "date": "2023-07",
+            "value": 4.344951
+          },
+          {
+            "date": "2024-01",
+            "value": 4.099803
+          },
+          {
+            "date": "2024-07",
+            "value": 3.913678
+          },
+          {
+            "date": "2025-01",
+            "value": 3.317712
+          },
+          {
+            "date": "2025-07",
+            "value": 2.925449
+          },
+          {
+            "date": "2026-01",
+            "value": 2.737639
+          },
+          {
+            "date": "2026-07",
+            "value": 3.325068
+          },
+          {
+            "date": "2026-11",
+            "value": 3.430777
+          }
+        ],
+        "median": 6.1788,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "license_note": "Ratio computed by Open Portfolio from World Bank data (modified).",
+      "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 9.8.",
+      "percentile_source": "world_bank_pink_sheet",
+      "indicator_link_label": "Related indicator on the dashboard (different source: FRED PCOPPUSDM \u00f7 monthly avg Yahoo GC=F)",
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 12,
+        "longest_duration_months": 165,
+        "median_duration_months": 12,
+        "worst_further_change_pct_across_episodes": -80.6,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 165 mo (median 12 mo, 12 episodes)",
+      "portfolio_disclosure": {
+        "holdings": [
+          "COPX",
+          "SGLD"
+        ],
+        "thesis": "energy-transition-materials"
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "Copper loading is cyclical (construction, grid build-out); gold embeds real-rate and geopolitical premia \u2014 so the ratio can stay extreme during manufacturing slow-downs.",
+            "sources": [
+              {
+                "title": "World Bank \u2014 Commodity Price Data (Pink Sheet)",
+                "url": "https://www.worldbank.org/en/research/commodity-markets"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "Sustained industrial demand recovery without a simultaneous gold risk-premium spike.",
+        "opinions": []
+      }
+    },
+    {
+      "id": "wti-oil",
+      "name": "WTI crude oil",
+      "kind": "commodity_wb",
+      "metric": "WTI crude oil",
+      "value": 86.9,
+      "value_display": "86.90",
+      "unit": "$/bbl",
+      "as_of": "2026-11",
+      "percentile": 87.8,
+      "history_window": "full history since 1982 (539 monthly points)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "World Bank",
+      "source_name": "World Bank Commodity Price Data (Pink Sheet)",
+      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "series_id": "wti_oil",
+      "indicator_href": "/indicators/wti_oil/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "1982-01",
+            "value": 35.3
+          },
+          {
+            "date": "1982-05",
+            "value": 30.6
+          },
+          {
+            "date": "1982-09",
+            "value": 33.1
+          },
+          {
+            "date": "1983-01",
+            "value": 31.1
+          },
+          {
+            "date": "1983-05",
+            "value": 30.0
+          },
+          {
+            "date": "1983-09",
+            "value": 31.3
+          },
+          {
+            "date": "1984-01",
+            "value": 29.8
+          },
+          {
+            "date": "1984-05",
+            "value": 30.5
+          },
+          {
+            "date": "1984-09",
+            "value": 29.3
+          },
+          {
+            "date": "1985-01",
+            "value": 25.7
+          },
+          {
+            "date": "1985-05",
+            "value": 27.7
+          },
+          {
+            "date": "1985-09",
+            "value": 27.7
+          },
+          {
+            "date": "1986-01",
+            "value": 22.9
+          },
+          {
+            "date": "1986-05",
+            "value": 15.5
+          },
+          {
+            "date": "1986-09",
+            "value": 15.0
+          },
+          {
+            "date": "1987-01",
+            "value": 18.6
+          },
+          {
+            "date": "1987-05",
+            "value": 19.4
+          },
+          {
+            "date": "1987-09",
+            "value": 19.5
+          },
+          {
+            "date": "1988-01",
+            "value": 17.2
+          },
+          {
+            "date": "1988-05",
+            "value": 17.4
+          },
+          {
+            "date": "1988-09",
+            "value": 14.5
+          },
+          {
+            "date": "1989-01",
+            "value": 18.0
+          },
+          {
+            "date": "1989-05",
+            "value": 20.1
+          },
+          {
+            "date": "1989-09",
+            "value": 19.6
+          },
+          {
+            "date": "1990-01",
+            "value": 22.7
+          },
+          {
+            "date": "1990-05",
+            "value": 18.5
+          },
+          {
+            "date": "1990-09",
+            "value": 33.7
+          },
+          {
+            "date": "1991-01",
+            "value": 24.7
+          },
+          {
+            "date": "1991-05",
+            "value": 21.3
+          },
+          {
+            "date": "1991-09",
+            "value": 21.9
+          },
+          {
+            "date": "1992-01",
+            "value": 18.8
+          },
+          {
+            "date": "1992-05",
+            "value": 21.0
+          },
+          {
+            "date": "1992-09",
+            "value": 21.9
+          },
+          {
+            "date": "1993-01",
+            "value": 19.1
+          },
+          {
+            "date": "1993-05",
+            "value": 20.0
+          },
+          {
+            "date": "1993-09",
+            "value": 17.5
+          },
+          {
+            "date": "1994-01",
+            "value": 15.0
+          },
+          {
+            "date": "1994-05",
+            "value": 17.9
+          },
+          {
+            "date": "1994-09",
+            "value": 17.5
+          },
+          {
+            "date": "1995-01",
+            "value": 18.0
+          },
+          {
+            "date": "1995-05",
+            "value": 19.6
+          },
+          {
+            "date": "1995-09",
+            "value": 18.0
+          },
+          {
+            "date": "1996-01",
+            "value": 18.9
+          },
+          {
+            "date": "1996-05",
+            "value": 21.1
+          },
+          {
+            "date": "1996-09",
+            "value": 23.9
+          },
+          {
+            "date": "1997-01",
+            "value": 24.9
+          },
+          {
+            "date": "1997-05",
+            "value": 20.5
+          },
+          {
+            "date": "1997-09",
+            "value": 19.6
+          },
+          {
+            "date": "1998-01",
+            "value": 16.5
+          },
+          {
+            "date": "1998-05",
+            "value": 14.9
+          },
+          {
+            "date": "1998-09",
+            "value": 15.0
+          },
+          {
+            "date": "1999-01",
+            "value": 12.5
+          },
+          {
+            "date": "1999-05",
+            "value": 17.8
+          },
+          {
+            "date": "1999-09",
+            "value": 23.9
+          },
+          {
+            "date": "2000-01",
+            "value": 27.3
+          },
+          {
+            "date": "2000-05",
+            "value": 28.8
+          },
+          {
+            "date": "2000-09",
+            "value": 33.9
+          },
+          {
+            "date": "2001-01",
+            "value": 29.6
+          },
+          {
+            "date": "2001-05",
+            "value": 28.6
+          },
+          {
+            "date": "2001-09",
+            "value": 26.1
+          },
+          {
+            "date": "2002-01",
+            "value": 19.7
+          },
+          {
+            "date": "2002-05",
+            "value": 27.0
+          },
+          {
+            "date": "2002-09",
+            "value": 29.7
+          },
+          {
+            "date": "2003-01",
+            "value": 32.9
+          },
+          {
+            "date": "2003-05",
+            "value": 28.1
+          },
+          {
+            "date": "2003-09",
+            "value": 28.3
+          },
+          {
+            "date": "2004-01",
+            "value": 34.2
+          },
+          {
+            "date": "2004-05",
+            "value": 40.3
+          },
+          {
+            "date": "2004-09",
+            "value": 45.9
+          },
+          {
+            "date": "2005-01",
+            "value": 46.8
+          },
+          {
+            "date": "2005-05",
+            "value": 49.8
+          },
+          {
+            "date": "2005-09",
+            "value": 65.5
+          },
+          {
+            "date": "2006-01",
+            "value": 65.5
+          },
+          {
+            "date": "2006-05",
+            "value": 70.9
+          },
+          {
+            "date": "2006-09",
+            "value": 63.8
+          },
+          {
+            "date": "2007-01",
+            "value": 54.2
+          },
+          {
+            "date": "2007-05",
+            "value": 63.5
+          },
+          {
+            "date": "2007-09",
+            "value": 79.9
+          },
+          {
+            "date": "2008-01",
+            "value": 93.0
+          },
+          {
+            "date": "2008-05",
+            "value": 125.0
+          },
+          {
+            "date": "2008-09",
+            "value": 103.9
+          },
+          {
+            "date": "2009-01",
+            "value": 41.7
+          },
+          {
+            "date": "2009-05",
+            "value": 59.1
+          },
+          {
+            "date": "2009-09",
+            "value": 69.4
+          },
+          {
+            "date": "2010-01",
+            "value": 78.4
+          },
+          {
+            "date": "2010-05",
+            "value": 73.7
+          },
+          {
+            "date": "2010-09",
+            "value": 75.3
+          },
+          {
+            "date": "2011-01",
+            "value": 89.4
+          },
+          {
+            "date": "2011-05",
+            "value": 101.3
+          },
+          {
+            "date": "2011-09",
+            "value": 85.6
+          },
+          {
+            "date": "2012-01",
+            "value": 100.3
+          },
+          {
+            "date": "2012-05",
+            "value": 94.7
+          },
+          {
+            "date": "2012-09",
+            "value": 94.5
+          },
+          {
+            "date": "2013-01",
+            "value": 94.7
+          },
+          {
+            "date": "2013-05",
+            "value": 94.8
+          },
+          {
+            "date": "2013-09",
+            "value": 106.2
+          },
+          {
+            "date": "2014-01",
+            "value": 94.9
+          },
+          {
+            "date": "2014-05",
+            "value": 101.9
+          },
+          {
+            "date": "2014-09",
+            "value": 93.2
+          },
+          {
+            "date": "2015-01",
+            "value": 47.3
+          },
+          {
+            "date": "2015-05",
+            "value": 59.3
+          },
+          {
+            "date": "2015-09",
+            "value": 45.5
+          },
+          {
+            "date": "2016-01",
+            "value": 31.5
+          },
+          {
+            "date": "2016-05",
+            "value": 46.7
+          },
+          {
+            "date": "2016-09",
+            "value": 45.2
+          },
+          {
+            "date": "2017-01",
+            "value": 52.5
+          },
+          {
+            "date": "2017-05",
+            "value": 48.5
+          },
+          {
+            "date": "2017-09",
+            "value": 49.8
+          },
+          {
+            "date": "2018-01",
+            "value": 63.7
+          },
+          {
+            "date": "2018-05",
+            "value": 70.0
+          },
+          {
+            "date": "2018-09",
+            "value": 70.2
+          },
+          {
+            "date": "2019-01",
+            "value": 51.5
+          },
+          {
+            "date": "2019-05",
+            "value": 60.8
+          },
+          {
+            "date": "2019-09",
+            "value": 57.0
+          },
+          {
+            "date": "2020-01",
+            "value": 57.5
+          },
+          {
+            "date": "2020-05",
+            "value": 28.6
+          },
+          {
+            "date": "2020-09",
+            "value": 39.6
+          },
+          {
+            "date": "2021-01",
+            "value": 52.1
+          },
+          {
+            "date": "2021-05",
+            "value": 65.2
+          },
+          {
+            "date": "2021-09",
+            "value": 71.6
+          },
+          {
+            "date": "2022-01",
+            "value": 83.1
+          },
+          {
+            "date": "2022-05",
+            "value": 109.6
+          },
+          {
+            "date": "2022-09",
+            "value": 83.9
+          },
+          {
+            "date": "2023-01",
+            "value": 78.1
+          },
+          {
+            "date": "2023-05",
+            "value": 71.6
+          },
+          {
+            "date": "2023-09",
+            "value": 89.6
+          },
+          {
+            "date": "2024-01",
+            "value": 73.9
+          },
+          {
+            "date": "2024-05",
+            "value": 78.8
+          },
+          {
+            "date": "2024-09",
+            "value": 69.6
+          },
+          {
+            "date": "2025-01",
+            "value": 75.1
+          },
+          {
+            "date": "2025-05",
+            "value": 61.0
+          },
+          {
+            "date": "2025-09",
+            "value": 63.7
+          },
+          {
+            "date": "2026-01",
+            "value": 60.3
+          },
+          {
+            "date": "2026-05",
+            "value": 99.1
+          },
+          {
+            "date": "2026-09",
+            "value": 96.9
+          },
+          {
+            "date": "2026-11",
+            "value": 86.9
+          }
+        ],
+        "median": 35.8,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
+      "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 83.5.",
+      "percentile_source": "world_bank_pink_sheet",
+      "indicator_link_label": "Related indicator on the dashboard (different source: FRED DCOILWTICO)",
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 7,
+        "longest_duration_months": 32,
+        "median_duration_months": 8,
+        "worst_further_change_pct_across_episodes": -59.72,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 32 mo (median 8 mo, 7 episodes)",
+      "portfolio_disclosure": {
+        "holdings": [],
+        "thesis": null,
+        "note": "No direct crude-oil holding in the fictional portfolio; shown for macro context only."
+      },
+      "context": null
+    },
+    {
+      "id": "gold-silver",
+      "name": "Gold \u00f7 silver price ratio",
+      "kind": "commodity_wb",
+      "metric": "Gold \u00f7 silver price ratio",
+      "value": 80.611814,
+      "value_display": "80.61",
+      "unit": "ratio",
+      "as_of": "2026-11",
+      "percentile": 87.9,
+      "history_window": "full history since 1960 (803 monthly points)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "World Bank",
+      "source_name": "World Bank Commodity Price Data (Pink Sheet)",
+      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "series_id": "gold_silver_ratio",
+      "indicator_href": null,
+      "history_chart": {
+        "points": [
+          {
+            "date": "1960-01",
+            "value": 38.888889
+          },
+          {
+            "date": "1960-07",
+            "value": 38.888889
+          },
+          {
+            "date": "1961-01",
+            "value": 38.888889
+          },
+          {
+            "date": "1961-07",
+            "value": 38.888889
+          },
+          {
+            "date": "1962-01",
+            "value": 35.0
+          },
+          {
+            "date": "1962-07",
+            "value": 35.0
+          },
+          {
+            "date": "1963-01",
+            "value": 29.166667
+          },
+          {
+            "date": "1963-07",
+            "value": 26.923077
+          },
+          {
+            "date": "1964-01",
+            "value": 26.923077
+          },
+          {
+            "date": "1964-07",
+            "value": 26.923077
+          },
+          {
+            "date": "1965-01",
+            "value": 26.923077
+          },
+          {
+            "date": "1965-07",
+            "value": 26.923077
+          },
+          {
+            "date": "1966-01",
+            "value": 26.923077
+          },
+          {
+            "date": "1966-07",
+            "value": 26.923077
+          },
+          {
+            "date": "1967-01",
+            "value": 26.923077
+          },
+          {
+            "date": "1967-07",
+            "value": 21.875
+          },
+          {
+            "date": "1968-01",
+            "value": 18.0
+          },
+          {
+            "date": "1968-07",
+            "value": 16.956522
+          },
+          {
+            "date": "1969-01",
+            "value": 21.0
+          },
+          {
+            "date": "1969-07",
+            "value": 26.25
+          },
+          {
+            "date": "1970-01",
+            "value": 18.421053
+          },
+          {
+            "date": "1970-07",
+            "value": 20.588235
+          },
+          {
+            "date": "1971-01",
+            "value": 23.75
+          },
+          {
+            "date": "1971-07",
+            "value": 25.625
+          },
+          {
+            "date": "1972-01",
+            "value": 30.666667
+          },
+          {
+            "date": "1972-07",
+            "value": 38.823529
+          },
+          {
+            "date": "1973-01",
+            "value": 32.5
+          },
+          {
+            "date": "1973-07",
+            "value": 44.444444
+          },
+          {
+            "date": "1974-01",
+            "value": 35.833333
+          },
+          {
+            "date": "1974-07",
+            "value": 32.5
+          },
+          {
+            "date": "1975-01",
+            "value": 41.904762
+          },
+          {
+            "date": "1975-07",
+            "value": 35.106383
+          },
+          {
+            "date": "1976-01",
+            "value": 31.95122
+          },
+          {
+            "date": "1976-07",
+            "value": 24.583333
+          },
+          {
+            "date": "1977-01",
+            "value": 30.0
+          },
+          {
+            "date": "1977-07",
+            "value": 31.777778
+          },
+          {
+            "date": "1978-01",
+            "value": 35.306122
+          },
+          {
+            "date": "1978-07",
+            "value": 35.0
+          },
+          {
+            "date": "1979-01",
+            "value": 36.612903
+          },
+          {
+            "date": "1979-07",
+            "value": 32.417582
+          },
+          {
+            "date": "1980-01",
+            "value": 17.352185
+          },
+          {
+            "date": "1980-07",
+            "value": 39.447853
+          },
+          {
+            "date": "1981-01",
+            "value": 37.635135
+          },
+          {
+            "date": "1981-07",
+            "value": 47.55814
+          },
+          {
+            "date": "1982-01",
+            "value": 48.0
+          },
+          {
+            "date": "1982-07",
+            "value": 52.153846
+          },
+          {
+            "date": "1983-01",
+            "value": 39.105691
+          },
+          {
+            "date": "1983-07",
+            "value": 33.583333
+          },
+          {
+            "date": "1984-01",
+            "value": 44.698795
+          },
+          {
+            "date": "1984-07",
+            "value": 46.4
+          },
+          {
+            "date": "1985-01",
+            "value": 49.672131
+          },
+          {
+            "date": "1985-07",
+            "value": 52.833333
+          },
+          {
+            "date": "1986-01",
+            "value": 57.833333
+          },
+          {
+            "date": "1986-07",
+            "value": 69.6
+          },
+          {
+            "date": "1987-01",
+            "value": 74.181818
+          },
+          {
+            "date": "1987-07",
+            "value": 59.342105
+          },
+          {
+            "date": "1988-01",
+            "value": 71.19403
+          },
+          {
+            "date": "1988-07",
+            "value": 62.571429
+          },
+          {
+            "date": "1989-01",
+            "value": 67.333333
+          },
+          {
+            "date": "1989-07",
+            "value": 72.115385
+          },
+          {
+            "date": "1990-01",
+            "value": 78.846154
+          },
+          {
+            "date": "1990-07",
+            "value": 74.081633
+          },
+          {
+            "date": "1991-01",
+            "value": 93.658537
+          },
+          {
+            "date": "1991-07",
+            "value": 85.581395
+          },
+          {
+            "date": "1992-01",
+            "value": 86.341463
+          },
+          {
+            "date": "1992-07",
+            "value": 88.25
+          },
+          {
+            "date": "1993-01",
+            "value": 88.918919
+          },
+          {
+            "date": "1993-07",
+            "value": 78.4
+          },
+          {
+            "date": "1994-01",
+            "value": 75.882353
+          },
+          {
+            "date": "1994-07",
+            "value": 72.641509
+          },
+          {
+            "date": "1995-01",
+            "value": 78.958333
+          },
+          {
+            "date": "1995-07",
+            "value": 74.230769
+          },
+          {
+            "date": "1996-01",
+            "value": 72.545455
+          },
+          {
+            "date": "1996-07",
+            "value": 75.098039
+          },
+          {
+            "date": "1997-01",
+            "value": 73.958333
+          },
+          {
+            "date": "1997-07",
+            "value": 73.636364
+          },
+          {
+            "date": "1998-01",
+            "value": 48.983051
+          },
+          {
+            "date": "1998-07",
+            "value": 53.272727
+          },
+          {
+            "date": "1999-01",
+            "value": 56.27451
+          },
+          {
+            "date": "1999-07",
+            "value": 49.230769
+          },
+          {
+            "date": "2000-01",
+            "value": 54.615385
+          },
+          {
+            "date": "2000-07",
+            "value": 56.4
+          },
+          {
+            "date": "2001-01",
+            "value": 56.382979
+          },
+          {
+            "date": "2001-07",
+            "value": 62.325581
+          },
+          {
+            "date": "2002-01",
+            "value": 62.666667
+          },
+          {
+            "date": "2002-07",
+            "value": 63.877551
+          },
+          {
+            "date": "2003-01",
+            "value": 74.375
+          },
+          {
+            "date": "2003-07",
+            "value": 73.125
+          },
+          {
+            "date": "2004-01",
+            "value": 65.714286
+          },
+          {
+            "date": "2004-07",
+            "value": 63.174603
+          },
+          {
+            "date": "2005-01",
+            "value": 64.242424
+          },
+          {
+            "date": "2005-07",
+            "value": 60.571429
+          },
+          {
+            "date": "2006-01",
+            "value": 60.43956
+          },
+          {
+            "date": "2006-07",
+            "value": 56.607143
+          },
+          {
+            "date": "2007-01",
+            "value": 49.296875
+          },
+          {
+            "date": "2007-07",
+            "value": 51.550388
+          },
+          {
+            "date": "2008-01",
+            "value": 55.974843
+          },
+          {
+            "date": "2008-07",
+            "value": 52.222222
+          },
+          {
+            "date": "2009-01",
+            "value": 76.017699
+          },
+          {
+            "date": "2009-07",
+            "value": 69.701493
+          },
+          {
+            "date": "2010-01",
+            "value": 63.163842
+          },
+          {
+            "date": "2010-07",
+            "value": 66.277778
+          },
+          {
+            "date": "2011-01",
+            "value": 47.719298
+          },
+          {
+            "date": "2011-07",
+            "value": 41.503958
+          },
+          {
+            "date": "2012-01",
+            "value": 53.876221
+          },
+          {
+            "date": "2012-07",
+            "value": 58.175182
+          },
+          {
+            "date": "2013-01",
+            "value": 53.762058
+          },
+          {
+            "date": "2013-07",
+            "value": 65.279188
+          },
+          {
+            "date": "2014-01",
+            "value": 62.512563
+          },
+          {
+            "date": "2014-07",
+            "value": 62.727273
+          },
+          {
+            "date": "2015-01",
+            "value": 72.732558
+          },
+          {
+            "date": "2015-07",
+            "value": 74.701987
+          },
+          {
+            "date": "2016-01",
+            "value": 77.87234
+          },
+          {
+            "date": "2016-07",
+            "value": 66.85
+          },
+          {
+            "date": "2017-01",
+            "value": 70.532544
+          },
+          {
+            "date": "2017-07",
+            "value": 76.358025
+          },
+          {
+            "date": "2018-01",
+            "value": 77.836257
+          },
+          {
+            "date": "2018-07",
+            "value": 78.853503
+          },
+          {
+            "date": "2019-01",
+            "value": 82.820513
+          },
+          {
+            "date": "2019-07",
+            "value": 89.43038
+          },
+          {
+            "date": "2020-01",
+            "value": 86.722222
+          },
+          {
+            "date": "2020-07",
+            "value": 89.660194
+          },
+          {
+            "date": "2021-01",
+            "value": 72.084942
+          },
+          {
+            "date": "2021-07",
+            "value": 70.350195
+          },
+          {
+            "date": "2022-01",
+            "value": 78.275862
+          },
+          {
+            "date": "2022-07",
+            "value": 90.732984
+          },
+          {
+            "date": "2023-01",
+            "value": 80.084388
+          },
+          {
+            "date": "2023-07",
+            "value": 80.288066
+          },
+          {
+            "date": "2024-01",
+            "value": 88.820961
+          },
+          {
+            "date": "2024-07",
+            "value": 80.469799
+          },
+          {
+            "date": "2025-01",
+            "value": 89.144737
+          },
+          {
+            "date": "2025-07",
+            "value": 88.594164
+          },
+          {
+            "date": "2026-01",
+            "value": 51.606949
+          },
+          {
+            "date": "2026-07",
+            "value": 69.268707
+          },
+          {
+            "date": "2026-11",
+            "value": 80.611814
+          }
+        ],
+        "median": 56.7606,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "license_note": "Ratio computed by Open Portfolio from World Bank data (modified).",
+      "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ.",
+      "percentile_source": "world_bank_pink_sheet",
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 5,
+        "longest_duration_months": 22,
+        "median_duration_months": 15,
+        "worst_further_change_pct_across_episodes": -26.52,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 22 mo (median 15 mo, 5 episodes)",
+      "portfolio_disclosure": {
+        "holdings": [
+          "SGLD"
+        ],
+        "thesis": "gold"
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "Silver has a larger industrial share (solar, electronics) than gold; when PMIs weaken, silver can lag even if gold looks expensive on this ratio.",
+            "sources": [
+              {
+                "title": "Silver Institute \u2014 World Silver Survey summary",
+                "url": "https://www.silverinstitute.org/silver-supply-demand/"
+              }
+            ]
+          },
+          {
+            "text": "Gold often embeds real-rate and geopolitical risk premia that move on a different clock than industrial metals.",
+            "sources": [
+              {
+                "title": "World Gold Council \u2014 Gold Demand Trends archive",
+                "url": "https://www.gold.org/goldhub/research/gold-demand-trends"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster.",
+        "not_a_trap_signals": [
+          {
+            "text": "Silver industrial demand trends strengthen (e.g. photovoltaics) while exchange inventories draw down.",
+            "sources": [
+              {
+                "title": "Silver Institute \u2014 World Silver Survey / supply\u2013demand overview",
+                "url": "https://www.silverinstitute.org/silver-supply-demand/"
+              }
+            ]
+          }
+        ],
+        "opinions": [
+          {
+            "text": "We hold physical-gold ETC (SGLD) for diversification; the ratio is context only."
+          }
+        ]
+      }
+    },
+    {
+      "id": "brent-oil",
+      "name": "Brent crude oil",
+      "kind": "commodity_wb",
+      "metric": "Brent crude oil",
+      "value": 95.3,
+      "value_display": "95.30",
+      "unit": "$/bbl",
+      "as_of": "2026-11",
+      "percentile": 92.0,
+      "history_window": "full history since 1960 (803 monthly points)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "World Bank",
+      "source_name": "World Bank Commodity Price Data (Pink Sheet)",
+      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "series_id": "brent_oil",
+      "indicator_href": "/indicators/brent_oil/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "1960-01",
+            "value": 1.6
+          },
+          {
+            "date": "1960-07",
+            "value": 1.6
+          },
+          {
+            "date": "1961-01",
+            "value": 1.6
+          },
+          {
+            "date": "1961-07",
+            "value": 1.6
+          },
+          {
+            "date": "1962-01",
+            "value": 1.5
+          },
+          {
+            "date": "1962-07",
+            "value": 1.5
+          },
+          {
+            "date": "1963-01",
+            "value": 1.5
+          },
+          {
+            "date": "1963-07",
+            "value": 1.5
+          },
+          {
+            "date": "1964-01",
+            "value": 1.5
+          },
+          {
+            "date": "1964-07",
+            "value": 1.5
+          },
+          {
+            "date": "1965-01",
+            "value": 1.4
+          },
+          {
+            "date": "1965-07",
+            "value": 1.4
+          },
+          {
+            "date": "1966-01",
+            "value": 1.4
+          },
+          {
+            "date": "1966-07",
+            "value": 1.4
+          },
+          {
+            "date": "1967-01",
+            "value": 1.3
+          },
+          {
+            "date": "1967-07",
+            "value": 1.3
+          },
+          {
+            "date": "1968-01",
+            "value": 1.3
+          },
+          {
+            "date": "1968-07",
+            "value": 1.3
+          },
+          {
+            "date": "1969-01",
+            "value": 1.3
+          },
+          {
+            "date": "1969-07",
+            "value": 1.3
+          },
+          {
+            "date": "1970-01",
+            "value": 1.2
+          },
+          {
+            "date": "1970-07",
+            "value": 1.2
+          },
+          {
+            "date": "1971-01",
+            "value": 1.6
+          },
+          {
+            "date": "1971-07",
+            "value": 1.7
+          },
+          {
+            "date": "1972-01",
+            "value": 1.8
+          },
+          {
+            "date": "1972-07",
+            "value": 1.9
+          },
+          {
+            "date": "1973-01",
+            "value": 2.1
+          },
+          {
+            "date": "1973-07",
+            "value": 2.7
+          },
+          {
+            "date": "1974-01",
+            "value": 13.0
+          },
+          {
+            "date": "1974-07",
+            "value": 10.0
+          },
+          {
+            "date": "1975-01",
+            "value": 10.4
+          },
+          {
+            "date": "1975-07",
+            "value": 10.4
+          },
+          {
+            "date": "1976-01",
+            "value": 11.5
+          },
+          {
+            "date": "1976-07",
+            "value": 11.6
+          },
+          {
+            "date": "1977-01",
+            "value": 12.5
+          },
+          {
+            "date": "1977-07",
+            "value": 12.6
+          },
+          {
+            "date": "1978-01",
+            "value": 12.7
+          },
+          {
+            "date": "1978-07",
+            "value": 12.8
+          },
+          {
+            "date": "1979-01",
+            "value": 19.0
+          },
+          {
+            "date": "1979-07",
+            "value": 35.0
+          },
+          {
+            "date": "1980-01",
+            "value": 40.0
+          },
+          {
+            "date": "1980-07",
+            "value": 37.4
+          },
+          {
+            "date": "1981-01",
+            "value": 40.3
+          },
+          {
+            "date": "1981-07",
+            "value": 35.1
+          },
+          {
+            "date": "1982-01",
+            "value": 35.8
+          },
+          {
+            "date": "1982-07",
+            "value": 33.7
+          },
+          {
+            "date": "1983-01",
+            "value": 30.9
+          },
+          {
+            "date": "1983-07",
+            "value": 30.8
+          },
+          {
+            "date": "1984-01",
+            "value": 29.6
+          },
+          {
+            "date": "1984-07",
+            "value": 27.9
+          },
+          {
+            "date": "1985-01",
+            "value": 27.0
+          },
+          {
+            "date": "1985-07",
+            "value": 26.6
+          },
+          {
+            "date": "1986-01",
+            "value": 25.8
+          },
+          {
+            "date": "1986-07",
+            "value": 9.5
+          },
+          {
+            "date": "1987-01",
+            "value": 18.4
+          },
+          {
+            "date": "1987-07",
+            "value": 19.8
+          },
+          {
+            "date": "1988-01",
+            "value": 16.9
+          },
+          {
+            "date": "1988-07",
+            "value": 14.9
+          },
+          {
+            "date": "1989-01",
+            "value": 17.0
+          },
+          {
+            "date": "1989-07",
+            "value": 17.8
+          },
+          {
+            "date": "1990-01",
+            "value": 21.0
+          },
+          {
+            "date": "1990-07",
+            "value": 17.6
+          },
+          {
+            "date": "1991-01",
+            "value": 23.7
+          },
+          {
+            "date": "1991-07",
+            "value": 19.5
+          },
+          {
+            "date": "1992-01",
+            "value": 18.2
+          },
+          {
+            "date": "1992-07",
+            "value": 20.3
+          },
+          {
+            "date": "1993-01",
+            "value": 17.4
+          },
+          {
+            "date": "1993-07",
+            "value": 16.8
+          },
+          {
+            "date": "1994-01",
+            "value": 14.3
+          },
+          {
+            "date": "1994-07",
+            "value": 17.6
+          },
+          {
+            "date": "1995-01",
+            "value": 16.6
+          },
+          {
+            "date": "1995-07",
+            "value": 15.9
+          },
+          {
+            "date": "1996-01",
+            "value": 17.9
+          },
+          {
+            "date": "1996-07",
+            "value": 19.6
+          },
+          {
+            "date": "1997-01",
+            "value": 23.5
+          },
+          {
+            "date": "1997-07",
+            "value": 18.4
+          },
+          {
+            "date": "1998-01",
+            "value": 15.1
+          },
+          {
+            "date": "1998-07",
+            "value": 12.0
+          },
+          {
+            "date": "1999-01",
+            "value": 11.1
+          },
+          {
+            "date": "1999-07",
+            "value": 19.0
+          },
+          {
+            "date": "2000-01",
+            "value": 25.4
+          },
+          {
+            "date": "2000-07",
+            "value": 28.5
+          },
+          {
+            "date": "2001-01",
+            "value": 25.6
+          },
+          {
+            "date": "2001-07",
+            "value": 24.5
+          },
+          {
+            "date": "2002-01",
+            "value": 19.5
+          },
+          {
+            "date": "2002-07",
+            "value": 25.8
+          },
+          {
+            "date": "2003-01",
+            "value": 31.2
+          },
+          {
+            "date": "2003-07",
+            "value": 28.4
+          },
+          {
+            "date": "2004-01",
+            "value": 31.2
+          },
+          {
+            "date": "2004-07",
+            "value": 38.4
+          },
+          {
+            "date": "2005-01",
+            "value": 44.3
+          },
+          {
+            "date": "2005-07",
+            "value": 57.6
+          },
+          {
+            "date": "2006-01",
+            "value": 63.6
+          },
+          {
+            "date": "2006-07",
+            "value": 73.9
+          },
+          {
+            "date": "2007-01",
+            "value": 54.3
+          },
+          {
+            "date": "2007-07",
+            "value": 77.2
+          },
+          {
+            "date": "2008-01",
+            "value": 91.9
+          },
+          {
+            "date": "2008-07",
+            "value": 133.9
+          },
+          {
+            "date": "2009-01",
+            "value": 44.9
+          },
+          {
+            "date": "2009-07",
+            "value": 64.9
+          },
+          {
+            "date": "2010-01",
+            "value": 76.4
+          },
+          {
+            "date": "2010-07",
+            "value": 74.7
+          },
+          {
+            "date": "2011-01",
+            "value": 96.3
+          },
+          {
+            "date": "2011-07",
+            "value": 116.5
+          },
+          {
+            "date": "2012-01",
+            "value": 111.2
+          },
+          {
+            "date": "2012-07",
+            "value": 103.1
+          },
+          {
+            "date": "2013-01",
+            "value": 113.0
+          },
+          {
+            "date": "2013-07",
+            "value": 107.7
+          },
+          {
+            "date": "2014-01",
+            "value": 107.4
+          },
+          {
+            "date": "2014-07",
+            "value": 107.0
+          },
+          {
+            "date": "2015-01",
+            "value": 48.1
+          },
+          {
+            "date": "2015-07",
+            "value": 55.9
+          },
+          {
+            "date": "2016-01",
+            "value": 30.8
+          },
+          {
+            "date": "2016-07",
+            "value": 45.1
+          },
+          {
+            "date": "2017-01",
+            "value": 54.9
+          },
+          {
+            "date": "2017-07",
+            "value": 48.7
+          },
+          {
+            "date": "2018-01",
+            "value": 69.0
+          },
+          {
+            "date": "2018-07",
+            "value": 74.4
+          },
+          {
+            "date": "2019-01",
+            "value": 59.3
+          },
+          {
+            "date": "2019-07",
+            "value": 64.0
+          },
+          {
+            "date": "2020-01",
+            "value": 63.6
+          },
+          {
+            "date": "2020-07",
+            "value": 42.8
+          },
+          {
+            "date": "2021-01",
+            "value": 54.6
+          },
+          {
+            "date": "2021-07",
+            "value": 74.4
+          },
+          {
+            "date": "2022-01",
+            "value": 85.5
+          },
+          {
+            "date": "2022-07",
+            "value": 108.9
+          },
+          {
+            "date": "2023-01",
+            "value": 83.1
+          },
+          {
+            "date": "2023-07",
+            "value": 80.1
+          },
+          {
+            "date": "2024-01",
+            "value": 80.2
+          },
+          {
+            "date": "2024-07",
+            "value": 85.3
+          },
+          {
+            "date": "2025-01",
+            "value": 79.2
+          },
+          {
+            "date": "2025-07",
+            "value": 71.0
+          },
+          {
+            "date": "2026-01",
+            "value": 66.8
+          },
+          {
+            "date": "2026-07",
+            "value": 83.4
+          },
+          {
+            "date": "2026-11",
+            "value": 95.3
+          }
+        ],
+        "median": 24.2,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
+      "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 87.3.",
+      "percentile_source": "world_bank_pink_sheet",
+      "indicator_link_label": "Related indicator on the dashboard (different source: FRED DCOILBRENTEU)",
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 4,
+        "longest_duration_months": 21,
+        "median_duration_months": 13,
+        "worst_further_change_pct_across_episodes": 0.0,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 21 mo (median 13 mo, 4 episodes)",
+      "portfolio_disclosure": {
+        "holdings": [],
+        "thesis": "energy-transition-materials",
+        "note": "Energy theme; no direct Brent futures holding."
+      },
+      "context": null
+    },
+    {
+      "id": "us-trailing-pe",
+      "name": "US trailing P/E (S&P 500)",
+      "kind": "indicator",
+      "metric": "Trailing 12-month P/E (S&P 500)",
+      "value": 25.95,
+      "value_display": "25.95\u00d7",
+      "unit": "ratio",
+      "as_of": "2026-09",
+      "percentile": 92.8,
+      "history_window": "full history since 1871",
+      "percentile_source": "indicators_dashboard_full",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Shiller",
+      "source_name": "Shiller ie_data.xls (price \u00f7 earnings)",
+      "source_url": "https://shillerdata.com/",
+      "series_id": "Shiller P/E",
+      "indicator_id": "sp500_trailing_pe",
+      "indicator_href": "/indicators/sp500_trailing_pe/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "1871-01",
+            "value": 11.1
+          },
+          {
+            "date": "1872-04",
+            "value": 12.6341
+          },
+          {
+            "date": "1873-07",
+            "value": 11.1061
+          },
+          {
+            "date": "1874-10",
+            "value": 9.8478
+          },
+          {
+            "date": "1876-01",
+            "value": 12.6238
+          },
+          {
+            "date": "1877-04",
+            "value": 10.2546
+          },
+          {
+            "date": "1878-07",
+            "value": 11.38
+          },
+          {
+            "date": "1879-10",
+            "value": 12.707
+          },
+          {
+            "date": "1881-01",
+            "value": 12.7419
+          },
+          {
+            "date": "1882-04",
+            "value": 13.2356
+          },
+          {
+            "date": "1883-07",
+            "value": 13.8909
+          },
+          {
+            "date": "1884-10",
+            "value": 13.6615
+          },
+          {
+            "date": "1886-01",
+            "value": 18.9091
+          },
+          {
+            "date": "1887-04",
+            "value": 17.0588
+          },
+          {
+            "date": "1888-07",
+            "value": 17.0368
+          },
+          {
+            "date": "1889-10",
+            "value": 18.4112
+          },
+          {
+            "date": "1891-01",
+            "value": 16.4514
+          },
+          {
+            "date": "1892-04",
+            "value": 15.9143
+          },
+          {
+            "date": "1893-07",
+            "value": 13.6691
+          },
+          {
+            "date": "1894-10",
+            "value": 24.5614
+          },
+          {
+            "date": "1896-01",
+            "value": 17.3085
+          },
+          {
+            "date": "1897-04",
+            "value": 16.6872
+          },
+          {
+            "date": "1898-07",
+            "value": 15.2415
+          },
+          {
+            "date": "1899-10",
+            "value": 13.8337
+          },
+          {
+            "date": "1901-01",
+            "value": 14.6772
+          },
+          {
+            "date": "1902-04",
+            "value": 15.6083
+          },
+          {
+            "date": "1903-07",
+            "value": 11.9818
+          },
+          {
+            "date": "1904-10",
+            "value": 15.603
+          },
+          {
+            "date": "1906-01",
+            "value": 14.5683
+          },
+          {
+            "date": "1907-04",
+            "value": 11.5453
+          },
+          {
+            "date": "1908-07",
+            "value": 12.9137
+          },
+          {
+            "date": "1909-10",
+            "value": 14.0137
+          },
+          {
+            "date": "1911-01",
+            "value": 12.9055
+          },
+          {
+            "date": "1912-04",
+            "value": 15.3024
+          },
+          {
+            "date": "1913-07",
+            "value": 12.4848
+          },
+          {
+            "date": "1914-10",
+            "value": 14.2671
+          },
+          {
+            "date": "1916-01",
+            "value": 9.9872
+          },
+          {
+            "date": "1917-04",
+            "value": 6.3372
+          },
+          {
+            "date": "1918-07",
+            "value": 6.7597
+          },
+          {
+            "date": "1919-10",
+            "value": 10.0745
+          },
+          {
+            "date": "1921-01",
+            "value": 9.3861
+          },
+          {
+            "date": "1922-04",
+            "value": 19.3952
+          },
+          {
+            "date": "1923-07",
+            "value": 9.3808
+          },
+          {
+            "date": "1924-10",
+            "value": 9.7304
+          },
+          {
+            "date": "1926-01",
+            "value": 10.1281
+          },
+          {
+            "date": "1927-04",
+            "value": 11.8713
+          },
+          {
+            "date": "1928-07",
+            "value": 15.1104
+          },
+          {
+            "date": "1929-10",
+            "value": 17.8053
+          },
+          {
+            "date": "1931-01",
+            "value": 17.0
+          },
+          {
+            "date": "1932-04",
+            "value": 11.559
+          },
+          {
+            "date": "1933-07",
+            "value": 26.269
+          },
+          {
+            "date": "1934-10",
+            "value": 18.58
+          },
+          {
+            "date": "1936-01",
+            "value": 17.8701
+          },
+          {
+            "date": "1937-04",
+            "value": 15.0531
+          },
+          {
+            "date": "1938-07",
+            "value": 17.0
+          },
+          {
+            "date": "1939-10",
+            "value": 15.3571
+          },
+          {
+            "date": "1941-01",
+            "value": 10.0159
+          },
+          {
+            "date": "1942-04",
+            "value": 7.6863
+          },
+          {
+            "date": "1943-07",
+            "value": 11.2958
+          },
+          {
+            "date": "1944-10",
+            "value": 14.1868
+          },
+          {
+            "date": "1946-01",
+            "value": 19.1702
+          },
+          {
+            "date": "1947-04",
+            "value": 11.005
+          },
+          {
+            "date": "1948-07",
+            "value": 8.5078
+          },
+          {
+            "date": "1949-10",
+            "value": 6.7141
+          },
+          {
+            "date": "1951-01",
+            "value": 7.4771
+          },
+          {
+            "date": "1952-04",
+            "value": 9.9748
+          },
+          {
+            "date": "1953-07",
+            "value": 9.6262
+          },
+          {
+            "date": "1954-10",
+            "value": 12.0224
+          },
+          {
+            "date": "1956-01",
+            "value": 12.118
+          },
+          {
+            "date": "1957-04",
+            "value": 13.2241
+          },
+          {
+            "date": "1958-07",
+            "value": 15.7826
+          },
+          {
+            "date": "1959-10",
+            "value": 16.6829
+          },
+          {
+            "date": "1961-01",
+            "value": 18.6044
+          },
+          {
+            "date": "1962-04",
+            "value": 19.9951
+          },
+          {
+            "date": "1963-07",
+            "value": 17.8015
+          },
+          {
+            "date": "1964-10",
+            "value": 18.8695
+          },
+          {
+            "date": "1966-01",
+            "value": 17.8092
+          },
+          {
+            "date": "1967-04",
+            "value": 16.8133
+          },
+          {
+            "date": "1968-07",
+            "value": 17.9107
+          },
+          {
+            "date": "1969-10",
+            "value": 16.3189
+          },
+          {
+            "date": "1971-01",
+            "value": 18.1182
+          },
+          {
+            "date": "1972-04",
+            "value": 18.556
+          },
+          {
+            "date": "1973-07",
+            "value": 14.3296
+          },
+          {
+            "date": "1974-10",
+            "value": 7.6842
+          },
+          {
+            "date": "1976-01",
+            "value": 11.8218
+          },
+          {
+            "date": "1977-04",
+            "value": 9.7172
+          },
+          {
+            "date": "1978-07",
+            "value": 8.5681
+          },
+          {
+            "date": "1979-10",
+            "value": 7.1056
+          },
+          {
+            "date": "1981-01",
+            "value": 9.0231
+          },
+          {
+            "date": "1982-04",
+            "value": 7.9676
+          },
+          {
+            "date": "1983-07",
+            "value": 13.0197
+          },
+          {
+            "date": "1984-10",
+            "value": 9.9357
+          },
+          {
+            "date": "1986-01",
+            "value": 14.2798
+          },
+          {
+            "date": "1987-04",
+            "value": 19.451
+          },
+          {
+            "date": "1988-07",
+            "value": 12.2189
+          },
+          {
+            "date": "1989-10",
+            "value": 14.8292
+          },
+          {
+            "date": "1991-01",
+            "value": 15.3654
+          },
+          {
+            "date": "1992-04",
+            "value": 24.7165
+          },
+          {
+            "date": "1993-07",
+            "value": 22.7166
+          },
+          {
+            "date": "1994-10",
+            "value": 16.3198
+          },
+          {
+            "date": "1996-01",
+            "value": 18.0782
+          },
+          {
+            "date": "1997-04",
+            "value": 18.9357
+          },
+          {
+            "date": "1998-07",
+            "value": 29.9038
+          },
+          {
+            "date": "1999-10",
+            "value": 28.6577
+          },
+          {
+            "date": "2001-01",
+            "value": 27.5501
+          },
+          {
+            "date": "2002-04",
+            "value": 43.8113
+          },
+          {
+            "date": "2003-07",
+            "value": 27.6525
+          },
+          {
+            "date": "2004-10",
+            "value": 19.2523
+          },
+          {
+            "date": "2006-01",
+            "value": 18.0671
+          },
+          {
+            "date": "2007-04",
+            "value": 17.4784
+          },
+          {
+            "date": "2008-07",
+            "value": 25.3681
+          },
+          {
+            "date": "2009-10",
+            "value": 42.1168
+          },
+          {
+            "date": "2011-01",
+            "value": 16.3038
+          },
+          {
+            "date": "2012-04",
+            "value": 15.6954
+          },
+          {
+            "date": "2013-07",
+            "value": 18.1201
+          },
+          {
+            "date": "2014-10",
+            "value": 18.4954
+          },
+          {
+            "date": "2016-01",
+            "value": 22.1803
+          },
+          {
+            "date": "2017-04",
+            "value": 23.2368
+          },
+          {
+            "date": "2018-07",
+            "value": 22.3283
+          },
+          {
+            "date": "2019-10",
+            "value": 22.0422
+          },
+          {
+            "date": "2021-01",
+            "value": 35.9642
+          },
+          {
+            "date": "2022-04",
+            "value": 22.4015
+          },
+          {
+            "date": "2023-07",
+            "value": 24.7574
+          },
+          {
+            "date": "2024-10",
+            "value": 28.4537
+          },
+          {
+            "date": "2026-01",
+            "value": 29.1336
+          },
+          {
+            "date": "2026-09",
+            "value": 25.9524
+          }
+        ],
+        "median": 15.079,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "indicator_link_label": "Same series on the indicators dashboard",
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 13,
+        "longest_duration_months": 72,
+        "median_duration_months": 14,
+        "worst_further_change_pct_across_episodes": -55.23,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 72 mo (median 14 mo, 13 episodes)",
+      "portfolio_disclosure": {
+        "holdings": [
+          "CSPX",
+          "CNDX",
+          "EUNK",
+          "EIMI"
+        ],
+        "thesis": null,
+        "rulebook_href": "/rulebook/#5-the-invested-share-dial--per-region-valuation",
+        "note": "Relates to our US / global equity core sleeves."
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "Trailing P/E is sensitive to one-off write-downs and buyback-driven EPS; cheap readings can follow earnings collapses that later normalise.",
+            "sources": [
+              {
+                "title": "Robert Shiller \u2014 ie_data.xls (price \u00f7 earnings)",
+                "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "Twelve months of upward earnings revisions without a recession.",
+        "not_a_trap_signals": [
+          {
+            "text": "Trailing P/E falls because earnings recover while prices are flat (denominator in the Shiller series rises).",
+            "sources": [
+              {
+                "title": "Robert Shiller \u2014 ie_data.xls (price \u00f7 earnings)",
+                "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+              }
+            ]
+          }
+        ],
+        "opinions": []
+      }
+    },
+    {
+      "id": "us-shiller-cape",
+      "name": "US Shiller CAPE",
+      "kind": "indicator",
+      "metric": "Shiller CAPE (US)",
+      "value": 38.33,
+      "value_display": "38.33",
+      "unit": "ratio",
+      "as_of": "2026-12",
+      "percentile": 97.8,
+      "history_window": "full history since 1881",
+      "percentile_source": "indicators_dashboard_full",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Shiller",
+      "source_name": "Robert Shiller (shillerdata.com)",
+      "source_url": "https://shillerdata.com/",
+      "series_id": "Shiller ie_data.xls col CAPE",
+      "indicator_id": "cape",
+      "indicator_href": "/indicators/cape/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "1881-01",
+            "value": 18.473952301404942
+          },
+          {
+            "date": "1882-03",
+            "value": 15.091670299486744
+          },
+          {
+            "date": "1883-05",
+            "value": 15.335497637337065
+          },
+          {
+            "date": "1884-07",
+            "value": 13.043931585991668
+          },
+          {
+            "date": "1885-09",
+            "value": 15.116285028724246
+          },
+          {
+            "date": "1886-11",
+            "value": 18.968312634942844
+          },
+          {
+            "date": "1888-01",
+            "value": 15.358662514259906
+          },
+          {
+            "date": "1889-03",
+            "value": 16.065045360769286
+          },
+          {
+            "date": "1890-05",
+            "value": 17.786430487858606
+          },
+          {
+            "date": "1891-07",
+            "value": 15.617919238645987
+          },
+          {
+            "date": "1892-09",
+            "value": 18.6942718095882
+          },
+          {
+            "date": "1893-11",
+            "value": 15.942411400571679
+          },
+          {
+            "date": "1895-01",
+            "value": 16.52444393516272
+          },
+          {
+            "date": "1896-03",
+            "value": 17.23236271229861
+          },
+          {
+            "date": "1897-05",
+            "value": 17.04775512922938
+          },
+          {
+            "date": "1898-07",
+            "value": 19.85894301416731
+          },
+          {
+            "date": "1899-09",
+            "value": 20.59114051411379
+          },
+          {
+            "date": "1900-11",
+            "value": 19.41958460376076
+          },
+          {
+            "date": "1902-01",
+            "value": 22.34029079603357
+          },
+          {
+            "date": "1903-03",
+            "value": 19.88456038487283
+          },
+          {
+            "date": "1904-05",
+            "value": 15.52582089625463
+          },
+          {
+            "date": "1905-07",
+            "value": 19.205883309548057
+          },
+          {
+            "date": "1906-09",
+            "value": 19.200993682001357
+          },
+          {
+            "date": "1907-11",
+            "value": 10.59117755918978
+          },
+          {
+            "date": "1909-01",
+            "value": 14.764418456441357
+          },
+          {
+            "date": "1910-03",
+            "value": 14.050006965077825
+          },
+          {
+            "date": "1911-05",
+            "value": 15.04766059168504
+          },
+          {
+            "date": "1912-07",
+            "value": 13.802876645015782
+          },
+          {
+            "date": "1913-09",
+            "value": 11.843316826625971
+          },
+          {
+            "date": "1914-11",
+            "value": 10.516917642992121
+          },
+          {
+            "date": "1916-01",
+            "value": 12.543563692516177
+          },
+          {
+            "date": "1917-03",
+            "value": 10.32715708010788
+          },
+          {
+            "date": "1918-05",
+            "value": 6.582363231621084
+          },
+          {
+            "date": "1919-07",
+            "value": 7.052837165446313
+          },
+          {
+            "date": "1920-09",
+            "value": 5.297162770108061
+          },
+          {
+            "date": "1921-11",
+            "value": 5.838196993200895
+          },
+          {
+            "date": "1923-01",
+            "value": 8.154200483069161
+          },
+          {
+            "date": "1924-03",
+            "value": 8.058077044116095
+          },
+          {
+            "date": "1925-05",
+            "value": 9.729007694021327
+          },
+          {
+            "date": "1926-07",
+            "value": 11.869694058481278
+          },
+          {
+            "date": "1927-09",
+            "value": 17.818723713516416
+          },
+          {
+            "date": "1928-11",
+            "value": 25.121984571109586
+          },
+          {
+            "date": "1930-01",
+            "value": 22.310724294336847
+          },
+          {
+            "date": "1931-03",
+            "value": 18.579561032791286
+          },
+          {
+            "date": "1932-05",
+            "value": 6.390857289881443
+          },
+          {
+            "date": "1933-07",
+            "value": 13.754304493874535
+          },
+          {
+            "date": "1934-09",
+            "value": 10.909954083288854
+          },
+          {
+            "date": "1935-11",
+            "value": 16.129605163251142
+          },
+          {
+            "date": "1937-01",
+            "value": 21.618741582953504
+          },
+          {
+            "date": "1938-03",
+            "value": 12.377286234697683
+          },
+          {
+            "date": "1939-05",
+            "value": 14.502929499657771
+          },
+          {
+            "date": "1940-07",
+            "value": 13.369884763210061
+          },
+          {
+            "date": "1941-09",
+            "value": 12.279729272093078
+          },
+          {
+            "date": "1942-11",
+            "value": 9.661334152171653
+          },
+          {
+            "date": "1944-01",
+            "value": 11.052412763977468
+          },
+          {
+            "date": "1945-03",
+            "value": 12.323310311389331
+          },
+          {
+            "date": "1946-05",
+            "value": 16.013723170832186
+          },
+          {
+            "date": "1947-07",
+            "value": 11.696446553354368
+          },
+          {
+            "date": "1948-09",
+            "value": 10.553013689399164
+          },
+          {
+            "date": "1949-11",
+            "value": 10.215861011650642
+          },
+          {
+            "date": "1951-01",
+            "value": 11.895759839437057
+          },
+          {
+            "date": "1952-03",
+            "value": 12.36233908739037
+          },
+          {
+            "date": "1953-05",
+            "value": 12.141970791867788
+          },
+          {
+            "date": "1954-07",
+            "value": 13.833009564245339
+          },
+          {
+            "date": "1955-09",
+            "value": 18.843960654261327
+          },
+          {
+            "date": "1956-11",
+            "value": 17.120339736628257
+          },
+          {
+            "date": "1958-01",
+            "value": 13.788431552307634
+          },
+          {
+            "date": "1959-03",
+            "value": 18.200871845485626
+          },
+          {
+            "date": "1960-05",
+            "value": 17.256170578727918
+          },
+          {
+            "date": "1961-07",
+            "value": 20.14664373682733
+          },
+          {
+            "date": "1962-09",
+            "value": 17.321461147465474
+          },
+          {
+            "date": "1963-11",
+            "value": 20.720399335339703
+          },
+          {
+            "date": "1965-01",
+            "value": 23.269335081922463
+          },
+          {
+            "date": "1966-03",
+            "value": 22.61111258229
+          },
+          {
+            "date": "1967-05",
+            "value": 21.948477389658404
+          },
+          {
+            "date": "1968-07",
+            "value": 21.753537415670944
+          },
+          {
+            "date": "1969-09",
+            "value": 18.39804634467697
+          },
+          {
+            "date": "1970-11",
+            "value": 14.950761908791726
+          },
+          {
+            "date": "1972-01",
+            "value": 17.26299679703517
+          },
+          {
+            "date": "1973-03",
+            "value": 17.412142058290332
+          },
+          {
+            "date": "1974-05",
+            "value": 11.995436947329654
+          },
+          {
+            "date": "1975-07",
+            "value": 10.902767048238573
+          },
+          {
+            "date": "1976-09",
+            "value": 11.805990949539787
+          },
+          {
+            "date": "1977-11",
+            "value": 9.766299983660199
+          },
+          {
+            "date": "1979-01",
+            "value": 9.257636919139973
+          },
+          {
+            "date": "1980-03",
+            "value": 8.081150900785497
+          },
+          {
+            "date": "1981-05",
+            "value": 8.818483466548065
+          },
+          {
+            "date": "1982-07",
+            "value": 6.6386531002087565
+          },
+          {
+            "date": "1983-09",
+            "value": 9.984202458028774
+          },
+          {
+            "date": "1984-11",
+            "value": 9.691973221783087
+          },
+          {
+            "date": "1986-01",
+            "value": 11.715007584487985
+          },
+          {
+            "date": "1987-03",
+            "value": 16.43334397606992
+          },
+          {
+            "date": "1988-05",
+            "value": 14.03189134802777
+          },
+          {
+            "date": "1989-07",
+            "value": 17.013407650499126
+          },
+          {
+            "date": "1990-09",
+            "value": 15.301285443522625
+          },
+          {
+            "date": "1991-11",
+            "value": 18.28886816930134
+          },
+          {
+            "date": "1993-01",
+            "value": 20.32341080299571
+          },
+          {
+            "date": "1994-03",
+            "value": 20.833375889460406
+          },
+          {
+            "date": "1995-05",
+            "value": 22.195426698019947
+          },
+          {
+            "date": "1996-07",
+            "value": 24.85841133234839
+          },
+          {
+            "date": "1997-09",
+            "value": 32.666581341708614
+          },
+          {
+            "date": "1998-11",
+            "value": 37.36939188392096
+          },
+          {
+            "date": "2000-01",
+            "value": 43.77257814693803
+          },
+          {
+            "date": "2001-03",
+            "value": 32.32583723617874
+          },
+          {
+            "date": "2002-05",
+            "value": 28.128107508688345
+          },
+          {
+            "date": "2003-07",
+            "value": 24.867329101268776
+          },
+          {
+            "date": "2004-09",
+            "value": 25.66840677635769
+          },
+          {
+            "date": "2005-11",
+            "value": 25.931783309069033
+          },
+          {
+            "date": "2007-01",
+            "value": 27.207536656807147
+          },
+          {
+            "date": "2008-03",
+            "value": 22.606810842249345
+          },
+          {
+            "date": "2009-05",
+            "value": 15.996355755263153
+          },
+          {
+            "date": "2010-07",
+            "value": 19.6686604707177
+          },
+          {
+            "date": "2011-09",
+            "value": 19.69811456887771
+          },
+          {
+            "date": "2012-11",
+            "value": 20.898162059573693
+          },
+          {
+            "date": "2014-01",
+            "value": 24.8596090936327
+          },
+          {
+            "date": "2015-03",
+            "value": 26.728605452928473
+          },
+          {
+            "date": "2016-05",
+            "value": 25.694709923449974
+          },
+          {
+            "date": "2017-07",
+            "value": 30.00222074401857
+          },
+          {
+            "date": "2018-09",
+            "value": 32.6228911205002
+          },
+          {
+            "date": "2019-11",
+            "value": 29.83686765908344
+          },
+          {
+            "date": "2021-01",
+            "value": 34.51243229410691
+          },
+          {
+            "date": "2022-03",
+            "value": 34.27079869329175
+          },
+          {
+            "date": "2023-05",
+            "value": 28.76205134313123
+          },
+          {
+            "date": "2024-07",
+            "value": 35.44355307890723
+          },
+          {
+            "date": "2025-09",
+            "value": 38.58038732538844
+          },
+          {
+            "date": "2026-11",
+            "value": 38.3716630360165
+          },
+          {
+            "date": "2026-12",
+            "value": 38.33139198048194
+          }
+        ],
+        "median": 16.6237,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "indicator_link_label": "Same series on the indicators dashboard",
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 12,
+        "longest_duration_months": 170,
+        "median_duration_months": 17,
+        "worst_further_change_pct_across_episodes": -65.58,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 170 mo (median 17 mo, 12 episodes)",
+      "portfolio_disclosure": {
+        "holdings": [
+          "CSPX",
+          "CNDX"
+        ],
+        "thesis": null,
+        "rulebook_href": "/rulebook/#5-the-invested-share-dial--per-region-valuation",
+        "note": "Feeds the fictional portfolio valuation dial (\u00a75)."
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "CAPE smooths earnings over a decade but still embeds prior profit margins; a structural margin compression can keep multiples elevated while fair value falls.",
+            "sources": [
+              {
+                "title": "Robert Shiller \u2014 ie_data.xls",
+                "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "A sustained earnings down-cycle without a credit crisis, or structurally higher real rates that compress equity risk premia.",
+        "not_a_trap_signals": [
+          {
+            "text": "Earnings yields rise while high-yield spreads stay orderly (credit stress contained).",
+            "sources": [
+              {
+                "title": "ICE \u2014 US high-yield corporate bond indices (OAS series family)",
+                "url": "https://www.ice.com/market-data/indices/fixed-income-indices"
+              }
+            ]
+          }
+        ],
+        "opinions": []
+      }
+    },
+    {
+      "id": "gold-nominal",
+      "name": "Gold (nominal, World Bank)",
+      "kind": "commodity_wb",
+      "metric": "Gold (nominal, World Bank)",
+      "value": 3821.0,
+      "value_display": "3,821",
+      "unit": "$/troy oz",
+      "as_of": "2026-11",
+      "percentile": 98.4,
+      "history_window": "full history since 1960 (803 monthly points)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "World Bank",
+      "source_name": "World Bank Commodity Price Data (Pink Sheet)",
+      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "series_id": "gold",
+      "indicator_href": "/indicators/gold/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "1960-01",
+            "value": 35.0
+          },
+          {
+            "date": "1960-07",
+            "value": 35.0
+          },
+          {
+            "date": "1961-01",
+            "value": 35.0
+          },
+          {
+            "date": "1961-07",
+            "value": 35.0
+          },
+          {
+            "date": "1962-01",
+            "value": 35.0
+          },
+          {
+            "date": "1962-07",
+            "value": 35.0
+          },
+          {
+            "date": "1963-01",
+            "value": 35.0
+          },
+          {
+            "date": "1963-07",
+            "value": 35.0
+          },
+          {
+            "date": "1964-01",
+            "value": 35.0
+          },
+          {
+            "date": "1964-07",
+            "value": 35.0
+          },
+          {
+            "date": "1965-01",
+            "value": 35.0
+          },
+          {
+            "date": "1965-07",
+            "value": 35.0
+          },
+          {
+            "date": "1966-01",
+            "value": 35.0
+          },
+          {
+            "date": "1966-07",
+            "value": 35.0
+          },
+          {
+            "date": "1967-01",
+            "value": 35.0
+          },
+          {
+            "date": "1967-07",
+            "value": 35.0
+          },
+          {
+            "date": "1968-01",
+            "value": 36.0
+          },
+          {
+            "date": "1968-07",
+            "value": 39.0
+          },
+          {
+            "date": "1969-01",
+            "value": 42.0
+          },
+          {
+            "date": "1969-07",
+            "value": 42.0
+          },
+          {
+            "date": "1970-01",
+            "value": 35.0
+          },
+          {
+            "date": "1970-07",
+            "value": 35.0
+          },
+          {
+            "date": "1971-01",
+            "value": 38.0
+          },
+          {
+            "date": "1971-07",
+            "value": 41.0
+          },
+          {
+            "date": "1972-01",
+            "value": 46.0
+          },
+          {
+            "date": "1972-07",
+            "value": 66.0
+          },
+          {
+            "date": "1973-01",
+            "value": 65.0
+          },
+          {
+            "date": "1973-07",
+            "value": 120.0
+          },
+          {
+            "date": "1974-01",
+            "value": 129.0
+          },
+          {
+            "date": "1974-07",
+            "value": 143.0
+          },
+          {
+            "date": "1975-01",
+            "value": 176.0
+          },
+          {
+            "date": "1975-07",
+            "value": 165.0
+          },
+          {
+            "date": "1976-01",
+            "value": 131.0
+          },
+          {
+            "date": "1976-07",
+            "value": 118.0
+          },
+          {
+            "date": "1977-01",
+            "value": 132.0
+          },
+          {
+            "date": "1977-07",
+            "value": 143.0
+          },
+          {
+            "date": "1978-01",
+            "value": 173.0
+          },
+          {
+            "date": "1978-07",
+            "value": 189.0
+          },
+          {
+            "date": "1979-01",
+            "value": 227.0
+          },
+          {
+            "date": "1979-07",
+            "value": 295.0
+          },
+          {
+            "date": "1980-01",
+            "value": 675.0
+          },
+          {
+            "date": "1980-07",
+            "value": 643.0
+          },
+          {
+            "date": "1981-01",
+            "value": 557.0
+          },
+          {
+            "date": "1981-07",
+            "value": 409.0
+          },
+          {
+            "date": "1982-01",
+            "value": 384.0
+          },
+          {
+            "date": "1982-07",
+            "value": 339.0
+          },
+          {
+            "date": "1983-01",
+            "value": 481.0
+          },
+          {
+            "date": "1983-07",
+            "value": 403.0
+          },
+          {
+            "date": "1984-01",
+            "value": 371.0
+          },
+          {
+            "date": "1984-07",
+            "value": 348.0
+          },
+          {
+            "date": "1985-01",
+            "value": 303.0
+          },
+          {
+            "date": "1985-07",
+            "value": 317.0
+          },
+          {
+            "date": "1986-01",
+            "value": 347.0
+          },
+          {
+            "date": "1986-07",
+            "value": 348.0
+          },
+          {
+            "date": "1987-01",
+            "value": 408.0
+          },
+          {
+            "date": "1987-07",
+            "value": 451.0
+          },
+          {
+            "date": "1988-01",
+            "value": 477.0
+          },
+          {
+            "date": "1988-07",
+            "value": 438.0
+          },
+          {
+            "date": "1989-01",
+            "value": 404.0
+          },
+          {
+            "date": "1989-07",
+            "value": 375.0
+          },
+          {
+            "date": "1990-01",
+            "value": 410.0
+          },
+          {
+            "date": "1990-07",
+            "value": 363.0
+          },
+          {
+            "date": "1991-01",
+            "value": 384.0
+          },
+          {
+            "date": "1991-07",
+            "value": 368.0
+          },
+          {
+            "date": "1992-01",
+            "value": 354.0
+          },
+          {
+            "date": "1992-07",
+            "value": 353.0
+          },
+          {
+            "date": "1993-01",
+            "value": 329.0
+          },
+          {
+            "date": "1993-07",
+            "value": 392.0
+          },
+          {
+            "date": "1994-01",
+            "value": 387.0
+          },
+          {
+            "date": "1994-07",
+            "value": 385.0
+          },
+          {
+            "date": "1995-01",
+            "value": 379.0
+          },
+          {
+            "date": "1995-07",
+            "value": 386.0
+          },
+          {
+            "date": "1996-01",
+            "value": 399.0
+          },
+          {
+            "date": "1996-07",
+            "value": 383.0
+          },
+          {
+            "date": "1997-01",
+            "value": 355.0
+          },
+          {
+            "date": "1997-07",
+            "value": 324.0
+          },
+          {
+            "date": "1998-01",
+            "value": 289.0
+          },
+          {
+            "date": "1998-07",
+            "value": 293.0
+          },
+          {
+            "date": "1999-01",
+            "value": 287.0
+          },
+          {
+            "date": "1999-07",
+            "value": 256.0
+          },
+          {
+            "date": "2000-01",
+            "value": 284.0
+          },
+          {
+            "date": "2000-07",
+            "value": 282.0
+          },
+          {
+            "date": "2001-01",
+            "value": 265.0
+          },
+          {
+            "date": "2001-07",
+            "value": 268.0
+          },
+          {
+            "date": "2002-01",
+            "value": 282.0
+          },
+          {
+            "date": "2002-07",
+            "value": 313.0
+          },
+          {
+            "date": "2003-01",
+            "value": 357.0
+          },
+          {
+            "date": "2003-07",
+            "value": 351.0
+          },
+          {
+            "date": "2004-01",
+            "value": 414.0
+          },
+          {
+            "date": "2004-07",
+            "value": 398.0
+          },
+          {
+            "date": "2005-01",
+            "value": 424.0
+          },
+          {
+            "date": "2005-07",
+            "value": 424.0
+          },
+          {
+            "date": "2006-01",
+            "value": 550.0
+          },
+          {
+            "date": "2006-07",
+            "value": 634.0
+          },
+          {
+            "date": "2007-01",
+            "value": 631.0
+          },
+          {
+            "date": "2007-07",
+            "value": 665.0
+          },
+          {
+            "date": "2008-01",
+            "value": 890.0
+          },
+          {
+            "date": "2008-07",
+            "value": 940.0
+          },
+          {
+            "date": "2009-01",
+            "value": 859.0
+          },
+          {
+            "date": "2009-07",
+            "value": 934.0
+          },
+          {
+            "date": "2010-01",
+            "value": 1118.0
+          },
+          {
+            "date": "2010-07",
+            "value": 1193.0
+          },
+          {
+            "date": "2011-01",
+            "value": 1360.0
+          },
+          {
+            "date": "2011-07",
+            "value": 1573.0
+          },
+          {
+            "date": "2012-01",
+            "value": 1654.0
+          },
+          {
+            "date": "2012-07",
+            "value": 1594.0
+          },
+          {
+            "date": "2013-01",
+            "value": 1672.0
+          },
+          {
+            "date": "2013-07",
+            "value": 1286.0
+          },
+          {
+            "date": "2014-01",
+            "value": 1244.0
+          },
+          {
+            "date": "2014-07",
+            "value": 1311.0
+          },
+          {
+            "date": "2015-01",
+            "value": 1251.0
+          },
+          {
+            "date": "2015-07",
+            "value": 1128.0
+          },
+          {
+            "date": "2016-01",
+            "value": 1098.0
+          },
+          {
+            "date": "2016-07",
+            "value": 1337.0
+          },
+          {
+            "date": "2017-01",
+            "value": 1192.0
+          },
+          {
+            "date": "2017-07",
+            "value": 1237.0
+          },
+          {
+            "date": "2018-01",
+            "value": 1331.0
+          },
+          {
+            "date": "2018-07",
+            "value": 1238.0
+          },
+          {
+            "date": "2019-01",
+            "value": 1292.0
+          },
+          {
+            "date": "2019-07",
+            "value": 1413.0
+          },
+          {
+            "date": "2020-01",
+            "value": 1561.0
+          },
+          {
+            "date": "2020-07",
+            "value": 1847.0
+          },
+          {
+            "date": "2021-01",
+            "value": 1867.0
+          },
+          {
+            "date": "2021-07",
+            "value": 1808.0
+          },
+          {
+            "date": "2022-01",
+            "value": 1816.0
+          },
+          {
+            "date": "2022-07",
+            "value": 1733.0
+          },
+          {
+            "date": "2023-01",
+            "value": 1898.0
+          },
+          {
+            "date": "2023-07",
+            "value": 1951.0
+          },
+          {
+            "date": "2024-01",
+            "value": 2034.0
+          },
+          {
+            "date": "2024-07",
+            "value": 2398.0
+          },
+          {
+            "date": "2025-01",
+            "value": 2710.0
+          },
+          {
+            "date": "2025-07",
+            "value": 3340.0
+          },
+          {
+            "date": "2026-01",
+            "value": 4753.0
+          },
+          {
+            "date": "2026-07",
+            "value": 4073.0
+          },
+          {
+            "date": "2026-11",
+            "value": 3821.0
+          }
+        ],
+        "median": 379.0,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
+      "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 95.5.",
+      "percentile_source": "world_bank_pink_sheet",
+      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance GC=F)",
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 0,
+        "longest_duration_months": 0,
+        "median_duration_months": 0,
+        "worst_further_change_pct_across_episodes": null,
+        "note": "No past episodes in the cheap band for this series (expanding percentile)."
+      },
+      "cheap_episodes_compact": "No past cheap-band episodes in history",
+      "portfolio_disclosure": {
+        "holdings": [
+          "SGLD"
+        ],
+        "thesis": "gold"
+      },
+      "context": null
+    },
+    {
+      "id": "us-buffett",
+      "name": "Buffett indicator (US)",
+      "kind": "indicator",
+      "metric": "US nonfinancial corporate equity value \u00f7 GDP",
+      "value": 254.7,
+      "value_display": "254.7% of GDP",
+      "unit": "",
+      "as_of": "2026-Q3",
+      "percentile": 99.7,
+      "history_window": "full history since 1947",
+      "percentile_source": "indicators_dashboard_full",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "FRED",
+      "source_name": "FRED NCBEILQ027S \u00f7 GDP",
+      "source_url": "https://fred.stlouisfed.org/series/GDP",
+      "series_id": "NCBEILQ027S/GDP",
+      "indicator_id": "buffett_indicator",
+      "indicator_href": "/indicators/buffett_indicator/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "1947-10-01",
+            "value": 36.619
+          },
+          {
+            "date": "1949-10-01",
+            "value": 38.3635
+          },
+          {
+            "date": "1951-10-01",
+            "value": 41.4481
+          },
+          {
+            "date": "1952-04-01",
+            "value": 43.6548
+          },
+          {
+            "date": "1952-10-01",
+            "value": 38.504
+          },
+          {
+            "date": "1953-04-01",
+            "value": 34.1586
+          },
+          {
+            "date": "1953-10-01",
+            "value": 37.3298
+          },
+          {
+            "date": "1954-04-01",
+            "value": 44.6881
+          },
+          {
+            "date": "1954-10-01",
+            "value": 48.7424
+          },
+          {
+            "date": "1955-04-01",
+            "value": 53.5032
+          },
+          {
+            "date": "1955-10-01",
+            "value": 55.8743
+          },
+          {
+            "date": "1956-04-01",
+            "value": 56.6588
+          },
+          {
+            "date": "1956-10-01",
+            "value": 58.2833
+          },
+          {
+            "date": "1957-04-01",
+            "value": 57.852
+          },
+          {
+            "date": "1957-10-01",
+            "value": 51.751
+          },
+          {
+            "date": "1958-04-01",
+            "value": 59.0208
+          },
+          {
+            "date": "1958-10-01",
+            "value": 64.9918
+          },
+          {
+            "date": "1959-04-01",
+            "value": 66.287
+          },
+          {
+            "date": "1959-10-01",
+            "value": 68.5125
+          },
+          {
+            "date": "1960-04-01",
+            "value": 64.2397
+          },
+          {
+            "date": "1960-10-01",
+            "value": 67.5987
+          },
+          {
+            "date": "1961-04-01",
+            "value": 74.0813
+          },
+          {
+            "date": "1961-10-01",
+            "value": 75.3815
+          },
+          {
+            "date": "1962-04-01",
+            "value": 54.3972
+          },
+          {
+            "date": "1962-10-01",
+            "value": 69.3006
+          },
+          {
+            "date": "1963-04-01",
+            "value": 74.4779
+          },
+          {
+            "date": "1963-10-01",
+            "value": 71.2268
+          },
+          {
+            "date": "1964-04-01",
+            "value": 75.3077
+          },
+          {
+            "date": "1964-10-01",
+            "value": 78.2934
+          },
+          {
+            "date": "1965-04-01",
+            "value": 73.8781
+          },
+          {
+            "date": "1965-10-01",
+            "value": 80.8196
+          },
+          {
+            "date": "1966-04-01",
+            "value": 72.1818
+          },
+          {
+            "date": "1966-10-01",
+            "value": 65.7494
+          },
+          {
+            "date": "1967-04-01",
+            "value": 75.5389
+          },
+          {
+            "date": "1967-10-01",
+            "value": 80.8021
+          },
+          {
+            "date": "1968-04-01",
+            "value": 78.2489
+          },
+          {
+            "date": "1968-10-01",
+            "value": 87.0996
+          },
+          {
+            "date": "1969-04-01",
+            "value": 76.7562
+          },
+          {
+            "date": "1969-10-01",
+            "value": 67.9167
+          },
+          {
+            "date": "1970-04-01",
+            "value": 50.7644
+          },
+          {
+            "date": "1970-10-01",
+            "value": 64.5303
+          },
+          {
+            "date": "1971-04-01",
+            "value": 67.3425
+          },
+          {
+            "date": "1971-10-01",
+            "value": 69.2296
+          },
+          {
+            "date": "1972-04-01",
+            "value": 69.1106
+          },
+          {
+            "date": "1972-10-01",
+            "value": 77.7293
+          },
+          {
+            "date": "1973-04-01",
+            "value": 63.9255
+          },
+          {
+            "date": "1973-10-01",
+            "value": 54.8379
+          },
+          {
+            "date": "1974-04-01",
+            "value": 47.2811
+          },
+          {
+            "date": "1974-10-01",
+            "value": 34.8605
+          },
+          {
+            "date": "1975-04-01",
+            "value": 47.928
+          },
+          {
+            "date": "1975-10-01",
+            "value": 42.8473
+          },
+          {
+            "date": "1976-04-01",
+            "value": 47.9261
+          },
+          {
+            "date": "1976-10-01",
+            "value": 47.9463
+          },
+          {
+            "date": "1977-04-01",
+            "value": 42.9043
+          },
+          {
+            "date": "1977-10-01",
+            "value": 37.85
+          },
+          {
+            "date": "1978-04-01",
+            "value": 35.735
+          },
+          {
+            "date": "1978-10-01",
+            "value": 34.5722
+          },
+          {
+            "date": "1979-04-01",
+            "value": 35.5483
+          },
+          {
+            "date": "1979-10-01",
+            "value": 37.255
+          },
+          {
+            "date": "1980-04-01",
+            "value": 38.4867
+          },
+          {
+            "date": "1980-10-01",
+            "value": 45.1012
+          },
+          {
+            "date": "1981-04-01",
+            "value": 41.6079
+          },
+          {
+            "date": "1981-10-01",
+            "value": 37.3577
+          },
+          {
+            "date": "1982-04-01",
+            "value": 32.2228
+          },
+          {
+            "date": "1982-10-01",
+            "value": 40.7481
+          },
+          {
+            "date": "1983-04-01",
+            "value": 48.5272
+          },
+          {
+            "date": "1983-10-01",
+            "value": 42.9681
+          },
+          {
+            "date": "1984-04-01",
+            "value": 36.3131
+          },
+          {
+            "date": "1984-10-01",
+            "value": 37.4505
+          },
+          {
+            "date": "1985-04-01",
+            "value": 40.6077
+          },
+          {
+            "date": "1985-10-01",
+            "value": 43.1501
+          },
+          {
+            "date": "1986-04-01",
+            "value": 49.4006
+          },
+          {
+            "date": "1986-10-01",
+            "value": 48.1339
+          },
+          {
+            "date": "1987-04-01",
+            "value": 57.9427
+          },
+          {
+            "date": "1987-10-01",
+            "value": 45.6805
+          },
+          {
+            "date": "1988-04-01",
+            "value": 48.4793
+          },
+          {
+            "date": "1988-10-01",
+            "value": 47.3994
+          },
+          {
+            "date": "1989-04-01",
+            "value": 50.5526
+          },
+          {
+            "date": "1989-10-01",
+            "value": 54.6351
+          },
+          {
+            "date": "1990-04-01",
+            "value": 52.6214
+          },
+          {
+            "date": "1990-10-01",
+            "value": 49.2444
+          },
+          {
+            "date": "1991-04-01",
+            "value": 54.7749
+          },
+          {
+            "date": "1991-10-01",
+            "value": 63.8581
+          },
+          {
+            "date": "1992-04-01",
+            "value": 59.9096
+          },
+          {
+            "date": "1992-10-01",
+            "value": 65.4002
+          },
+          {
+            "date": "1993-04-01",
+            "value": 66.3133
+          },
+          {
+            "date": "1993-10-01",
+            "value": 69.3687
+          },
+          {
+            "date": "1994-04-01",
+            "value": 63.1039
+          },
+          {
+            "date": "1994-10-01",
+            "value": 64.8074
+          },
+          {
+            "date": "1995-04-01",
+            "value": 74.3055
+          },
+          {
+            "date": "1995-10-01",
+            "value": 82.9836
+          },
+          {
+            "date": "1996-04-01",
+            "value": 87.5861
+          },
+          {
+            "date": "1996-10-01",
+            "value": 89.633
+          },
+          {
+            "date": "1997-04-01",
+            "value": 100.9195
+          },
+          {
+            "date": "1997-10-01",
+            "value": 107.5935
+          },
+          {
+            "date": "1998-04-01",
+            "value": 122.4728
+          },
+          {
+            "date": "1998-10-01",
+            "value": 127.8779
+          },
+          {
+            "date": "1999-04-01",
+            "value": 138.6726
+          },
+          {
+            "date": "1999-10-01",
+            "value": 155.4298
+          },
+          {
+            "date": "2000-04-01",
+            "value": 152.4036
+          },
+          {
+            "date": "2000-10-01",
+            "value": 128.0518
+          },
+          {
+            "date": "2001-04-01",
+            "value": 119.4414
+          },
+          {
+            "date": "2001-10-01",
+            "value": 112.0545
+          },
+          {
+            "date": "2002-04-01",
+            "value": 95.6953
+          },
+          {
+            "date": "2002-10-01",
+            "value": 83.8053
+          },
+          {
+            "date": "2003-04-01",
+            "value": 91.6598
+          },
+          {
+            "date": "2003-10-01",
+            "value": 101.3542
+          },
+          {
+            "date": "2004-04-01",
+            "value": 104.3359
+          },
+          {
+            "date": "2004-10-01",
+            "value": 108.1715
+          },
+          {
+            "date": "2005-04-01",
+            "value": 106.5487
+          },
+          {
+            "date": "2005-10-01",
+            "value": 107.0065
+          },
+          {
+            "date": "2006-04-01",
+            "value": 107.4845
+          },
+          {
+            "date": "2006-10-01",
+            "value": 114.4007
+          },
+          {
+            "date": "2007-04-01",
+            "value": 121.0535
+          },
+          {
+            "date": "2007-10-01",
+            "value": 115.312
+          },
+          {
+            "date": "2008-04-01",
+            "value": 104.1587
+          },
+          {
+            "date": "2008-10-01",
+            "value": 75.7245
+          },
+          {
+            "date": "2009-04-01",
+            "value": 79.1528
+          },
+          {
+            "date": "2009-10-01",
+            "value": 93.6467
+          },
+          {
+            "date": "2010-04-01",
+            "value": 85.4951
+          },
+          {
+            "date": "2010-10-01",
+            "value": 101.971
+          },
+          {
+            "date": "2011-04-01",
+            "value": 106.3574
+          },
+          {
+            "date": "2011-10-01",
+            "value": 98.7003
+          },
+          {
+            "date": "2012-04-01",
+            "value": 102.5924
+          },
+          {
+            "date": "2012-10-01",
+            "value": 106.8434
+          },
+          {
+            "date": "2013-04-01",
+            "value": 119.9369
+          },
+          {
+            "date": "2013-10-01",
+            "value": 132.4741
+          },
+          {
+            "date": "2014-04-01",
+            "value": 140.3147
+          },
+          {
+            "date": "2014-10-01",
+            "value": 141.763
+          },
+          {
+            "date": "2015-04-01",
+            "value": 138.2259
+          },
+          {
+            "date": "2015-10-01",
+            "value": 132.6602
+          },
+          {
+            "date": "2016-04-01",
+            "value": 135.5041
+          },
+          {
+            "date": "2016-10-01",
+            "value": 136.0064
+          },
+          {
+            "date": "2017-04-01",
+            "value": 143.16
+          },
+          {
+            "date": "2017-10-01",
+            "value": 150.5664
+          },
+          {
+            "date": "2018-04-01",
+            "value": 150.6066
+          },
+          {
+            "date": "2018-10-01",
+            "value": 134.0724
+          },
+          {
+            "date": "2019-04-01",
+            "value": 153.1584
+          },
+          {
+            "date": "2019-10-01",
+            "value": 160.6208
+          },
+          {
+            "date": "2020-04-01",
+            "value": 174.0168
+          },
+          {
+            "date": "2020-10-01",
+            "value": 199.2267
+          },
+          {
+            "date": "2021-04-01",
+            "value": 216.5192
+          },
+          {
+            "date": "2021-10-01",
+            "value": 219.8199
+          },
+          {
+            "date": "2022-04-01",
+            "value": 164.406
+          },
+          {
+            "date": "2022-10-01",
+            "value": 157.6274
+          },
+          {
+            "date": "2023-04-01",
+            "value": 178.0374
+          },
+          {
+            "date": "2023-10-01",
+            "value": 181.7422
+          },
+          {
+            "date": "2024-04-01",
+            "value": 199.2454
+          },
+          {
+            "date": "2024-10-01",
+            "value": 209.8771
+          },
+          {
+            "date": "2025-04-01",
+            "value": 213.5195
+          },
+          {
+            "date": "2025-10-01",
+            "value": 229.4054
+          },
+          {
+            "date": "2026-04-01",
+            "value": 258.9495
+          },
+          {
+            "date": "2026-07-01",
+            "value": 254.6617
+          }
+        ],
+        "median": 72.1213,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "indicator_link_label": "Same series on the indicators dashboard",
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 6,
+        "longest_duration_months": 40,
+        "median_duration_months": 8,
+        "worst_further_change_pct_across_episodes": -26.72,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 40 mo (median 8 mo, 6 episodes)",
+      "portfolio_disclosure": {
+        "holdings": [
+          "CSPX",
+          "CNDX",
+          "EUNK",
+          "EIMI"
+        ],
+        "thesis": null,
+        "rulebook_href": "/rulebook/#5-the-invested-share-dial--per-region-valuation",
+        "note": "Relates to our US / global equity core (market cap vs GDP proxy)."
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "The FRED equity-liabilities-to-GDP ratio mixes financial structures unlike the classic Wilshire/GDP chart, but still captures how elevated aggregate equity claims are versus output.",
+            "sources": [
+              {
+                "title": "Federal Reserve \u2014 Financial Accounts of the United States (Z.1)",
+                "url": "https://www.federalreserve.gov/releases/z1/"
+              }
+            ]
+          },
+          {
+            "text": "High ratios persisted in the 2020s partly because nominal GDP grew slowly while asset prices rebounded quickly after crises.",
+            "sources": [
+              {
+                "title": "US Bureau of Economic Analysis \u2014 Gross Domestic Product",
+                "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "A deep earnings recession that cuts market value faster than GDP, or a long period of GDP outpacing equity issuance.",
+        "opinions": []
+      }
+    }
+  ],
+  "not_covered": [
+    {
+      "name": "Regional CAPE (US large/small, Europe, Japan, EM, China, India, \u2026)",
+      "reason": "Not covered: data licence does not allow republishing (Research Affiliates / Portfolio Lab tables and Siblis cross-check rows were removed from this repo)."
+    },
+    {
+      "name": "Frontier markets (aggregate)",
+      "reason": "No reliable free published CAPE or P/E history for a frontier aggregate in our pinned sources."
+    },
+    {
+      "name": "Global sector P/E (e.g. tech, utilities)",
+      "reason": "No free, citable long history series in the indicator pipeline; MSCI sector forward P/E is proprietary."
+    }
+  ],
+  "method_note": "Each row ranks within that item\u2019s **full available monthly history** (window shown on the item). Percentile = empirical share of past readings **less than or equal to** today\u2019s value (same \u2264 rule as the indicators dashboard). Lower percentile \u21d2 cheaper vs own past. Cheap episodes use expanding-window percentiles on the same full series; see each item for the episode rule.",
+  "source_terms_note": "Shiller ie_data.xls: academic redistribution via shillerdata.com direct download (personal/research use). FRED series: public-domain US government data via fred.stlouisfed.org. Commodity prices: World Bank Pink Sheet (CC BY 4.0 (World Bank Data Access and Licensing); https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx). Copper/gold and gold/silver ratios are computed by Open Portfolio from those series (modified). This page does not fetch or republish Yahoo-derived price history."
+}

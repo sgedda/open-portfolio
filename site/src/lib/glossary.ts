@@ -24,6 +24,13 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: "overflow", term: "Overflow sleeve", short: "Extra small-cap funds when the cash reserve is full and regions still look cheap.", detail: "XEON capped at 20%; excess to ZPRV, AVWS, ZPRX per rulebook §6." },
   { id: "drop-trigger", term: "Drop trigger", short: "How far an ETF must fall from its 52-week high before a buy step fires.", detail: "Base drop scaled by recent volatility (rulebook §4)." },
   { id: "fear-tranche", term: "Fear tranche", short: "An extra small buy when the VIX panic index hits high closing levels.", detail: "Thresholds 28, 35, 45 (§4a); variant B may wait for price above 200-day average." },
+  {
+    id: "rule-stance",
+    term: "Rule stance",
+    short: "A −100…+100 dial on the Markets home page showing how much our v2.2 rules currently lean toward staged buying vs trims — for this fictional portfolio only.",
+    detail:
+      "Computed at site build from pinned volatility triggers, VIX, snapshot weights/caps, and the invested-share dial target. Labels run Taking profit → Trimming → Holding → Buying → Buying hard. It is descriptive state, not investment advice; formula is in the home page “How this is calculated” block and matches engine/rule_stance_build.py.",
+  },
   { id: "reserve", term: "Reserve (XEON)", short: "Cash-like sleeve that holds dry powder until a rule says to buy.", detail: "Target up to 20% of NAV; monthly contributions park here first (§6, §6a)." },
   { id: "ucits", term: "UCITS", short: "EU retail fund rules — the funds we use are UCITS ETFs for diversification and liquidity.", detail: "No single stocks; exchange-traded funds only (§2)." },
 ];

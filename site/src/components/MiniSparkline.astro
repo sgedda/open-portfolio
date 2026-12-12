@@ -1,0 +1,44 @@
+---
+interface Pt {
+  date: string;
+  value: number;
+}
+interface Props {
+  points: Pt[];
+  width?: number;
+  height?: number;
+  ariaLabel?: string;
+}
+const { points, width = 120, height = 36, ariaLabel = "Recent trend" } = Astro.props;
+function path(pts: Pt[]) {
+  if (pts.length < 2) return "";
+  const vals = pts.map((p) => p.value);
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const pad = 2;
+  const innerW = width - pad * 2;
+  const innerH = height - pad * 2;
+  return pts
+    .map((p, i) => {
+      const x = pad + (i / (pts.length - 1)) * innerW;
+      const y = pad + innerH - ((p.value - lo) / (hi - lo || 1)) * innerH;
+      return `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join(" ");
+}
+const d = path(points);
+---
+{d ? (
+  <svg
+    class="mini-sparkline"
+    width={width}
+    height={height}
+    viewBox={`0 0 ${width} ${height}`}
+    role="img"
+    aria-label={ariaLabel}
+  >
+    <path d={d} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+  </svg>
+) : (
+  <span class="mini-sparkline--empty" role="img" aria-label="History not available">History not available</span>
+)}

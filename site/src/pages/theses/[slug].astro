@@ -1,5 +1,6 @@
 ---
 import Layout from "../../components/Layout.astro";
+import PortfolioSubnav from "../../components/PortfolioSubnav.astro";
 import { readPortfolioMd } from "../../lib/md";
 import { renderMarkdown } from "../../lib/markdown";
 import MarkdownArticle from "../../components/MarkdownArticle.astro";
@@ -20,7 +21,8 @@ const { slug } = Astro.params;
 const html = renderMarkdown(readPortfolioMd(`theses/${slug}.md`));
 ---
 <Layout title={slug}>
-  <p><a href="/theses">← All theses</a></p>
+  <PortfolioSubnav />
+  <p><a href="/theses/">← All theses</a></p>
   {slug === "ai-infrastructure" && (
     <p class="card muted">
       For slow-moving macro evidence on productivity, power use, semiconductors, and software investment versus hype, see the{" "}

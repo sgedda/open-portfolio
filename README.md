@@ -10,7 +10,7 @@ engine/                      small CLI + engine (reads only the portfolio config
   cli.py                     fetch-prices | triggers | dial | dayone | snapshot | returns | hindsight | crash-playbook
   engine.py                  unified simulation engine (launch allocation, hindsight)
   config.py                  loads portfolios/<name>/portfolio.config.yaml; data cache = $OP_DATA_DIR or ~/.cache/open-portfolio/<name>
-  fetch_vol.py, fetch_cape.py, fetch_regional_valuation.py   fetch scripts for third-party data (not bundled)
+  fetch_vol.py, fetch_cape.py   fetch scripts for third-party data (not bundled)
   liveday.py                 dayone / snapshot / returns (TWR, XIRR) from the ledger
   run_hindsight.py, ablation.py, correlation.py, crash_playbook.py, make_volatility_md.py, adjust.py (site what-if)
   longrun.py, fetch_longrun.py, longrun_report.py   multi-decade robustness test of the trend-filter variants (proxy histories fetched into the cache, not bundled)

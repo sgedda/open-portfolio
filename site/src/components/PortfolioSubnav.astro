@@ -1,0 +1,23 @@
+---
+const links = [
+  { href: "/portfolio/", label: "Overview" },
+  { href: "/holdings/", label: "Holdings" },
+  { href: "/trades/", label: "Trades" },
+  { href: "/how-it-works/", label: "How it works" },
+  { href: "/adjust/", label: "Adjust" },
+  { href: "/theses/", label: "Theses" },
+];
+const path = Astro.url.pathname;
+function active(href: string) {
+  const norm = href.endsWith("/") ? href.slice(0, -1) : href;
+  if (norm === "/portfolio") return path === "/portfolio" || path === "/portfolio/";
+  return path === href || path === norm || path === `${norm}/` || path.startsWith(`${norm}/`);
+}
+---
+<nav class="portfolio-subnav" aria-label="Portfolio section">
+  {links.map((l) => (
+    <a href={l.href} class:list={["portfolio-subnav__link", active(l.href) && "is-active"]}>
+      {l.label}
+    </a>
+  ))}
+</nav>

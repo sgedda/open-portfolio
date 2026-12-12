@@ -28,8 +28,20 @@ _dl = CFG["dial"]
 fc.BANDS = [(0 if n == 0 else _dl["bands"][n-1]["below"], b["below"], b["dial"]) for n, b in enumerate(_dl["bands"])]
 fc.DD_BOOST = sorted([(b["at_least"], b["boost"]) for b in _dl["drawdown_boost"]], reverse=True)
 fc.MIN_INV, fc.MAX_INV = _dl["min_invested"], _dl["max_invested"]
-reg = json.load(open(os.path.join(D, "valuation", "regional", "regional_reading.json")))["portfoliolab"]
-def pl(name): return reg[name]["percentile"]
+def _regional_percentiles():
+    rp = os.path.join(D, "valuation", "regional", "regional_reading.json")
+    if os.path.isfile(rp):
+        return json.load(open(rp))["portfoliolab"]
+    dial_p = 50.0
+    dp = os.path.join(D, "valuation", "dial_reading.json")
+    if os.path.isfile(dp):
+        dial_p = float(json.load(open(dp)).get("percentile", 50))
+    markets = {g.get("market") for g in CFG.get("dial", {}).get("groups", []) if g.get("market")}
+    return {m: {"percentile": dial_p} for m in markets if m}
+
+
+reg = _regional_percentiles()
+def pl(name): return reg.get(name, {}).get("percentile", 50.0)
 
 def load_px(i):
     f = os.path.join(D, f"prices_{vj[i]['symbol']}.csv")

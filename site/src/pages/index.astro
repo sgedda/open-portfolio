@@ -1,158 +1,164 @@
 ---
 import Layout from "../components/Layout.astro";
-import { loadJson } from "../lib/md";
-import { loadInstruments, getInstrument } from "../lib/instruments";
-import Jargon from "../components/Jargon.astro";
 import InShort from "../components/InShort.astro";
-import IndicatorBox from "../components/IndicatorBox.astro";
-import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
-import FearGreedPanel from "../components/FearGreedPanel.astro";
-const snap = loadJson<any>("snapshot.json");
-const indicatorsData = loadJson<any>("indicators.json");
-const stripIds = indicatorsData.home_strip_ids || ["cape", "vix", "us10y", "brent_oil", "gold", "bitcoin"];
-const byId = Object.fromEntries((indicatorsData.indicators || []).map((i: any) => [i.id, i]));
-const homeIndicators = stripIds.map((id: string) => byId[id]).filter(Boolean);
-const meta = loadJson<any>("meta.json");
-const trades = loadJson<any[]>("trades.json");
-const glossary = meta.glossary || {};
-const instruments = loadInstruments();
-const total = snap.total || {};
-const bench = snap.benchmark || {};
-const positions = (snap.positions || []).sort((a: any, b: any) => Number(b.weight_pct) - Number(a.weight_pct));
-const colors = ["#1d4ed8", "#0d9488", "#ca8a04", "#ea580c", "#dc2626", "#7c3aed", "#059669", "#0891b2", "#4f46e5", "#be185d"];
-const latestBuys = (trades || [])
-  .filter((t) => t.side === "BUY" && t.instrument_id !== "XEON")
-  .slice(-6)
-  .reverse();
+import FearGreedGauge from "../components/FearGreedGauge.astro";
+import MiniSparkline from "../components/MiniSparkline.astro";
+import CapeThermometer from "../components/CapeThermometer.astro";
+import MarketMetricCard from "../components/MarketMetricCard.astro";
+import OutlookTallyBars from "../components/OutlookTallyBars.astro";
+import RuleStanceDial from "../components/RuleStanceDial.astro";
+import CheapVsHistorySection from "../components/CheapVsHistorySection.astro";
+import { loadJson } from "../lib/md";
+import { formatDataAsOfStockholm } from "../lib/format_datetimes";
+import { loadAllSparklines, sparklineForIndicator } from "../lib/market_sparklines";
+import {
+  MARKET_SECTIONS,
+  fearGreedBand,
+  resolveMarketBand,
+} from "../lib/market_dashboard";
+
+const data = loadJson<any>("indicators.json");
+const ruleStance = loadJson<any>("rule_stance.json");
+const cheapVsHistory = loadJson<any>("cheap_vs_history.json");
+const indicators = data.indicators || [];
+const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
+const fg = data.fear_greed;
+const outlook = data.outlook;
+const allSpark = loadAllSparklines();
+const generated = data.generated_at || outlook?.generated_at || "";
+const asOfLine = formatDataAsOfStockholm(generated);
+const summary = outlook?.summary_blurb || "";
+const fgBand = fg ? fearGreedBand(fg.composite, fg.label) : null;
+const fgSpark: { date: string; value: number }[] = (fg?.composite_sparkline || []).map((p: any) => ({
+  date: p.date,
+  value: p.value,
+}));
+
+const horizons = outlook?.horizons
+  ? [
+      outlook.horizons.six_twelve_months,
+      outlook.horizons.one_to_three_years,
+      outlook.horizons.five_to_ten_years,
+    ].filter(Boolean)
+  : [];
+
+const cape = byId.cape;
+const capePane = cape?.windows?.[cape.default_window || "5y"];
+const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
 ---
 
-<Layout title="Home">
-  <h1>What is Open Portfolio?</h1>
-  <InShort>
-    A fictional, paper-money portfolio with public rules and trades so you can see how a systematic strategy behaves — compared honestly to a global stock-market <Jargon term="benchmark" glossary={glossary} />.
-  </InShort>
-  <p class="lead">
-    A <strong>fictional, paper-money</strong> teaching portfolio: clear rules, public ledger, and honest comparison to a global stock-market
-    benchmark. No real money, no advice — just an experiment you can read or fork.
-  </p>
-
-  {positions.length === 0 ? (
-    <p>Not launched yet.</p>
-  ) : (
-    <>
-      <section class="card-grid" aria-label="Performance at a glance">
-        <article class="card">
-          <div class="stat">{total.value_base} {meta.base_currency}</div>
-          <div class="stat-label">Portfolio value · {total.snapshot_date}</div>
-        </article>
-        <article class="card">
-          <div class="stat">{total.twr_cumulative_pct}%</div>
-          <div class="stat-label">
-            <Jargon term="TWR" glossary={glossary} /> since launch vs benchmark {bench.twr_cumulative_pct}% ({total.excess_return_pp} percentage points)
-          </div>
-        </article>
-        <article class="card">
-          <div class="stat">{total.invested_share_pct}%</div>
-          <div class="stat-label">In risk assets (rest in reserve / overflow)</div>
-        </article>
-        <article class="card">
-          <div class="stat">{bench.value_base} {meta.base_currency}</div>
-          <div class="stat-label">Benchmark ({meta.benchmark})</div>
-        </article>
-      </section>
-
-      <h2>What we hold</h2>
-      <div class="two-col">
-        <div class="card">
-          <svg viewBox="0 0 420 28" width="100%" role="img" aria-label="Allocation bar chart">
-            {
-              (() => {
-                let x = 0;
-                return positions.map((p: any, i: number) => {
-                  const w = Math.max(1.5, Number(p.weight_pct) * 4.2);
-                  const el = <rect x={x} y={0} width={w} height={28} fill={colors[i % colors.length]} rx={2} />;
-                  x += w;
-                  return el;
-                });
-              })()
-            }
-          </svg>
-          <div class="chart-legend">
-            {positions.map((p: any, i: number) => {
-              const inst = getInstrument(p.instrument_id, instruments);
-              return (
-                <div class="chart-legend__item">
-                  <span class="chart-legend__swatch" style={`background:${colors[i % colors.length]}`} />
-                  <span>
-                    <strong>{p.weight_pct}%</strong> — {inst?.name || p.instrument_id} <span class="mono">({inst?.ticker})</span>
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-          <p class="muted"><a href="/holdings">Full holdings list →</a></p>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0">Latest trades</h3>
-          <ul class="muted" style="padding-left:1.1rem;margin:0">
-            {latestBuys.map((t: any) => {
-              const inst = getInstrument(t.instrument_id, instruments);
-              return (
-                <li style="margin-bottom:0.65rem">
-                  <strong>{t.rule_id}</strong> · {inst?.name} <span class="mono">({inst?.ticker})</span>
-                  <br />
-                  {t.gross_value_base} {meta.base_currency} · {t.note.length > 90 ? t.note.slice(0, 90) + "…" : t.note}
-                </li>
-              );
-            })}
-          </ul>
-          <p><a href="/trades">All trades →</a></p>
-        </div>
-      </div>
-
-      {homeIndicators.length > 0 && (
-        <section class="indicator-strip" aria-label="Economic indicators">
-          <div class="indicator-strip__head">
-            <h2 style="margin:0">Economic context</h2>
-            <p class="muted" style="margin:0.35rem 0 0">
-              Not advice — only <strong>CAPE</strong> and <strong>VIX</strong> feed our rules. <a href="/indicators/">See all indicators →</a>
-            </p>
-          </div>
-          {indicatorsData.next_12_months && (
-            <p class="muted" style="margin-bottom:0.75rem">
-              <a href="/indicators/next-12-months/">What history says about the next 6–12 months</a> (base rates, not a forecast)
-            </p>
-          )}
-          {indicatorsData.fear_greed && (
-            <FearGreedPanel data={indicatorsData.fear_greed} compact showHistory={false} showNote={false} />
-          )}
-          <IndicatorPeriodShell scopeId="home-indicators">
-            <div class="indicator-grid indicator-grid--strip">
-              {homeIndicators.map((ind: any) => (
-                <IndicatorBox ind={ind} compact />
-              ))}
-            </div>
-          </IndicatorPeriodShell>
-          {indicatorsData.home_sparklines && (
-            <script id="home-indicator-sparklines" type="application/json" set:html={JSON.stringify(indicatorsData.home_sparklines)} />
-          )}
-          <script src="/scripts/indicator-sparklines.js" defer></script>
-        </section>
+<Layout title="Markets today">
+  <header class="market-hero card">
+    <div class="market-hero__copy">
+      <h1>Market conditions today</h1>
+      <InShort>
+        A visual snapshot from public data we already pin — rule-generated labels, not investment advice. Dig into any card for sources and history.
+      </InShort>
+      {summary && (
+        <p class="market-hero__summary" role="note">
+          <strong>What the pinned rules say (6–12 month horizon):</strong> {summary}
+        </p>
       )}
+      <p class="muted market-hero__meta">
+        {asOfLine}. <a href="/indicators/">All indicators →</a> · <a href="/indicators/outlook/">Full outlook →</a>
+      </p>
+    </div>
+    {fg && (
+      <div class="market-hero__gauge">
+        <h2 class="visually-hidden">Fear and greed</h2>
+        <FearGreedGauge score={fg.composite} label={fg.label} compact relaxedCaption />
+        <p class="muted market-hero__gauge-meta">
+          Open Portfolio composite (not CNN). As of {fg.as_of}. <a href="/indicators/fear-greed/">Detail →</a>
+        </p>
+      </div>
+    )}
+  </header>
 
-      <section class="teaser card">
-        <h2 style="margin-top:0">How it works (60 seconds)</h2>
-        <p>
-          We follow a published <a href="/rulebook">rulebook</a>: diversified ETFs, a <Jargon term="valuation dial" glossary={glossary} /> that
-          holds cash when regions look expensive, <Jargon term="tranche" glossary={glossary} /> buys on big drops, and
-          <Jargon term="overflow" glossary={glossary} /> into cheaper small-cap regions. Scoreboard:
-          <Jargon term="TWR" glossary={glossary} /> and <Jargon term="XIRR" glossary={glossary} /> vs the same monthly flows in the benchmark.
+  {ruleStance?.score != null && <RuleStanceDial stance={ruleStance} />}
+
+  {cheapVsHistory?.items?.length > 0 && <CheapVsHistorySection data={cheapVsHistory} />}
+
+  <div class="market-home-grid">
+    {cape && (
+      <CapeThermometer
+        percentile={Number(capePct)}
+        valueDisplay={cape.value_display}
+        asOf={cape.as_of}
+        href={cape.read_more_href || "/indicators/cape/"}
+      />
+    )}
+    {horizons.length > 0 && (
+      <OutlookTallyBars horizons={horizons} href={outlook?.outlook_href || "/indicators/outlook/"} />
+    )}
+  </div>
+
+  {MARKET_SECTIONS.map((section) => (
+    <section class="market-section" id={`market-${section.id}`} aria-labelledby={`market-h-${section.id}`}>
+      <h2 id={`market-h-${section.id}`}>{section.title}</h2>
+      <p class="muted market-section__intro">{section.intro}</p>
+      <div class="market-metric-grid">
+        {section.id === "sentiment" && fg && fgBand && (
+          <article class="market-metric-card card">
+            <div class="market-metric-card__top">
+              <MiniSparkline points={fgSpark} ariaLabel="Fear and greed composite recent trend" />
+              <span
+                class:list={[
+                  "market-band",
+                  fgBand.tone === "high"
+                    ? "market-band--high"
+                    : fgBand.tone === "low"
+                      ? "market-band--low"
+                      : "market-band--typical",
+                ]}
+              >
+                {fgBand.label}
+              </span>
+            </div>
+            <h3 class="market-metric-card__name">
+              <a href="/indicators/fear-greed/">Fear &amp; Greed composite</a>
+            </h3>
+            <p class="market-metric-card__value">{fg.composite} / 100</p>
+            <p class="muted market-metric-card__meta">As of {fg.as_of} · pinned composite</p>
+            <p class="market-metric-card__dig"><a href="/indicators/fear-greed/">Dig in →</a></p>
+          </article>
+        )}
+        {section.indicatorIds.map((id) => {
+          const ind = byId[id];
+          if (!ind) return null;
+          const w = ind.windows?.[ind.default_window || "5y"];
+          const rawState = w?.state || ind.state;
+          const band = resolveMarketBand(id, rawState);
+          const spark = sparklineForIndicator(allSpark, id, ind.default_window || "5y");
+          return (
+            <MarketMetricCard
+              name={ind.name}
+              tagline={ind.tagline}
+              valueDisplay={ind.value_display}
+              asOf={ind.as_of}
+              sourceName={ind.source_name}
+              sourceUrl={ind.source_url}
+              bandText={band.label}
+              bandTone={band.tone}
+              href={ind.read_more_href || `/indicators/${id}/`}
+              sparkPoints={spark}
+              percentile={w?.percentile}
+            />
+          );
+        })}
+      </div>
+      {section.id === "valuation" && data.next_12_months && (
+        <p class="muted">
+          <a href="/indicators/next-12-months/">Historical 6–12 month base rates (not a forecast) →</a>
         </p>
-        <p><a href="/how-it-works">Read the beginner guide →</a></p>
-        <p>
-          <a href="/crash-lab">Crash lab →</a> Hypothetical backtests of drop rules in 2000, 2008, COVID and 2022 (not the live ledger).
-        </p>
-      </section>
-    </>
-  )}
+      )}
+    </section>
+  ))}
+
+  <section class="card market-portfolio-teaser">
+    <h2>Our portfolio (paper money)</h2>
+    <p class="muted">
+      Allocation, trades, performance vs benchmark, and theses live in a separate section — same public rules, no real-money claims.
+    </p>
+    <p><a href="/portfolio/">Go to portfolio →</a></p>
+  </section>
 </Layout>
