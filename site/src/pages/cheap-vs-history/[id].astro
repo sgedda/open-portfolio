@@ -2,6 +2,7 @@
 import Layout from "../../components/Layout.astro";
 import Disclaimer from "../../components/Disclaimer.astro";
 import CheapVsHistoryChart from "../../components/CheapVsHistoryChart.astro";
+import CheapEpisodeStats from "../../components/CheapEpisodeStats.astro";
 import { loadJson } from "../../lib/md";
 import type { CheapVsHistoryItem, CheapVsHistoryPayload, ValueContextBullet } from "../../lib/cheap_vs_history";
 
@@ -62,6 +63,8 @@ function renderBullets(bullets: ValueContextBullet[] | undefined) {
     ariaLabel={`History of ${item.name}`}
   />
   {chart.note && <p class="muted">{chart.note}</p>}
+
+  <CheapEpisodeStats stats={item.cheap_episodes} />
 
   {
     disc && (disc.holdings?.length || disc.thesis || disc.note) && (

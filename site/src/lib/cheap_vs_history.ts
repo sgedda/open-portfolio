@@ -45,10 +45,30 @@ export type CheapVsHistoryItem = {
   };
   context?: ValueContext | null;
   note?: string;
+  cheap_episodes?: CheapEpisodeStats;
+  cheap_episodes_compact?: string | null;
+};
+
+export type CheapEpisodeStats = {
+  available: boolean;
+  reason?: string;
+  cheap_band_max_percentile?: number;
+  episode_count?: number;
+  longest_duration_months?: number;
+  median_duration_months?: number;
+  worst_further_change_pct_across_episodes?: number | null;
+  note?: string;
 };
 
 export type CheapVsHistoryPayload = {
   disclaimer: string;
+  section_explainer?: {
+    title: string;
+    body: string;
+    quote: string;
+    quote_attribution: string;
+    rules_wait: string;
+  };
   generated_at?: string;
   regional_source_as_of?: string;
   method_note?: string;

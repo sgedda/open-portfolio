@@ -1,0 +1,49 @@
+---
+import type { CheapEpisodeStats as Stats } from "../lib/cheap_vs_history";
+
+type Props = {
+  stats: Stats | undefined;
+  compact?: boolean;
+};
+
+const { stats, compact = false } = Astro.props;
+---
+
+{
+  !stats ? null : !stats.available ? (
+    <p class="muted cheap-episodes">{stats.reason}</p>
+  ) : compact ? (
+    <p class="muted cheap-episodes cheap-episodes--compact">
+      {stats.episode_count === 0
+        ? stats.note
+        : `History: cheap band lasted up to ${stats.longest_duration_months} mo (median ${stats.median_duration_months} mo, ${stats.episode_count} episodes)`}
+    </p>
+  ) : (
+    <section class="card cheap-episodes" aria-labelledby="cheap-episodes-heading">
+      <h2 id="cheap-episodes-heading">History says cheap can last</h2>
+      {stats.episode_count === 0 ? (
+        <p>{stats.note}</p>
+      ) : (
+        <ul>
+          <li>
+            <strong>Episodes:</strong> {stats.episode_count} past spell(s) in the cheap band (≤ {stats.cheap_band_max_percentile}th
+            percentile, expanding window).
+          </li>
+          <li>
+            <strong>Longest spell:</strong> {stats.longest_duration_months} calendar months.
+          </li>
+          <li>
+            <strong>Median spell:</strong> {stats.median_duration_months} calendar months.
+          </li>
+          {stats.worst_further_change_pct_across_episodes != null && (
+            <li>
+              <strong>Worst further move while cheap:</strong> {stats.worst_further_change_pct_across_episodes}% from first month
+              of an episode to its trough (negative = got cheaper still).
+            </li>
+          )}
+        </ul>
+      )}
+      {stats.note && stats.episode_count !== 0 && <p class="muted">{stats.note}</p>}
+    </section>
+  )
+}

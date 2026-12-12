@@ -86,7 +86,7 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 
 ## [2026-12-12] Cheap vs history (Markets home)
 - **Type:** feature (site / information only)
-- **What changed:** **Cheap vs their own history** section on the Markets home page and `/cheap-vs-history/` hub with per-item detail pages: valuation percentiles from pinned indicators and Research Affiliates CAPE (Portfolio Lab), history charts, MAR-safe disclaimers, portfolio conflict notes, and versioned structural context in `data/value_context.yaml` (citations required per bullet). Does not change rulebook v2.2 or trading logic.
+- **What changed:** **Cheap vs their own history** section on the Markets home page and `/cheap-vs-history/` hub with per-item detail pages: valuation percentiles from pinned indicators and Research Affiliates CAPE (Portfolio Lab), history charts, prominent “not a forecast” explainer (Keynes quote, rulebook links on patience), **cheap-band episode** stats from each item’s own series where history exists, MAR-safe disclaimers, portfolio conflict notes, and versioned structural context in `data/value_context.yaml` (citations required per bullet). Rule-stance dial note: current rule state, not a forecast. Does not change rulebook v2.2 or trading logic.
 - **Requested by:** Sebastian Gedda (2026-12-12)
 - **Proposed by:** AI agent
 - **Effective:** 2026-12-12

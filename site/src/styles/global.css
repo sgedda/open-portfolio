@@ -1204,8 +1204,34 @@ tr:last-child td {
   line-height: 1.4;
 }
 
+.cheap-history__explainer {
+  margin: 0.75rem 0 1rem;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid #2d6a4f;
+  background: rgba(45, 106, 79, 0.06);
+  max-width: 44rem;
+}
+.cheap-history__explainer-title {
+  margin: 0 0 0.35rem;
+}
+.cheap-history__quote {
+  margin: 0.65rem 0;
+  font-style: italic;
+  font-size: 1.02rem;
+}
+.cheap-history__quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  color: var(--muted, #555);
+}
 .cheap-history__lead {
   max-width: 42rem;
+}
+.cheap-history__ep {
+  grid-column: 1 / -1;
+  font-size: 0.78rem;
 }
 .cheap-history__list {
   list-style: none;

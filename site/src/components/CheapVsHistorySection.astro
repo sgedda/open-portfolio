@@ -13,6 +13,17 @@ const top = items.slice(0, 12);
 
 <section class="card cheap-history" aria-labelledby="cheap-history-heading">
   <h2 id="cheap-history-heading">Cheap vs their own history</h2>
+  {data.section_explainer && (
+    <aside class="cheap-history__explainer" role="note">
+      <p class="cheap-history__explainer-title"><strong>{data.section_explainer.title}</strong></p>
+      <p>{data.section_explainer.body}</p>
+      <blockquote class="cheap-history__quote">
+        “{data.section_explainer.quote}”
+        <cite>— {data.section_explainer.quote_attribution}</cite>
+      </blockquote>
+      <p set:html={data.section_explainer.rules_wait} />
+    </aside>
+  )}
   <p class="muted cheap-history__lead">
     {data.disclaimer}
     <a href="/cheap-vs-history/">Full ranking &amp; context →</a>
@@ -29,6 +40,9 @@ const top = items.slice(0, 12);
             <span class="cheap-history__bar" style={`width: ${Math.max(4, 100 - (item.percentile as number))}%`} />
           </div>
           <span class="cheap-history__pct muted">{item.percentile}th pct</span>
+          {item.cheap_episodes_compact && (
+            <span class="cheap-history__ep muted">{item.cheap_episodes_compact}</span>
+          )}
         </li>
       ))
     }

@@ -9,7 +9,23 @@ from typing import Any
 
 import yaml
 
+from cheap_episodes import compute_cheap_episodes
 from indicator_math import percentile_in_history, state_band
+
+SECTION_EXPLAINER = {
+    "title": "Description, not a forecast",
+    "body": (
+        "Cheap vs its own past tells you where today sits in history — it does **not** predict when prices will rise. "
+        "Cheap markets can get cheaper and stay cheap for years."
+    ),
+    "quote": "Markets can stay irrational longer than you can stay solvent",
+    "quote_attribution": "often attributed to John Maynard Keynes (attribution uncertain)",
+    "rules_wait": (
+        "Open Portfolio’s fictional rules are built to **wait**: no leverage, staged "
+        "[drop tranches](/rulebook/#4-drop-buying-tranches) on deeper falls, and a "
+        "[cash reserve](/rulebook/#6-the-reserve-and-the-overflow-sleeve) until signals fire — not a bet on immediate mean reversion."
+    ),
+}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DISCLAIMER = (
@@ -96,6 +112,20 @@ def _median_history(points: list[dict]) -> float | None:
     if not vals:
         return None
     return round(statistics.median(vals), 4)
+
+
+def _attach_episodes(item: dict, episode_points: list[dict]) -> None:
+    item["cheap_episodes"] = compute_cheap_episodes(episode_points)
+    ep = item["cheap_episodes"]
+    if ep.get("available") and ep.get("episode_count", 0) > 0:
+        item["cheap_episodes_compact"] = (
+            f"Cheap lasted up to {ep['longest_duration_months']} mo (median {ep['median_duration_months']} mo, "
+            f"{ep['episode_count']} episodes)"
+        )
+    elif ep.get("available") is False:
+        item["cheap_episodes_compact"] = None
+    else:
+        item["cheap_episodes_compact"] = "No past cheap-band episodes in history"
 
 
 def _load_spark(indicators_dir: str, group_id: str, ind_id: str, window: str) -> list[dict]:
@@ -266,10 +296,16 @@ def build_cheap_vs_history(site_data_dir: str, cfg: dict, *, fetch_allowed: bool
         box = by_id.get(ind_id)
         if not box:
             continue
-        spark = _load_spark(indicators_sub, box.get("group_id", "valuation"), ind_id, window)
+        gid = box.get("group_id", "valuation")
+        spark = _load_spark(indicators_sub, gid, ind_id, window)
+        episode_pts = _load_spark(indicators_sub, gid, ind_id, "full")
         if len(spark) < 8:
-            spark = _load_spark(indicators_sub, box.get("group_id", "commodities_fx"), ind_id, "full") or spark
+            episode_pts = _load_spark(indicators_sub, gid, ind_id, "full") or episode_pts
+            spark = episode_pts or spark
+        if len(episode_pts) < len(spark):
+            episode_pts = spark
         item = _item_from_indicator(box, slug, title, window, spark)
+        _attach_episodes(item, episode_pts)
         attach_portfolio(item)
         items.append(item)
 
@@ -278,6 +314,10 @@ def build_cheap_vs_history(site_data_dir: str, cfg: dict, *, fetch_allowed: bool
         if not row:
             continue
         item = _item_from_regional(slug, title, market, row, regional)
+        item["cheap_episodes"] = {
+            "available": False,
+            "reason": "No dated history series pinned for this market; percentile comes from the provider’s table only.",
+        }
         attach_portfolio(item)
         items.append(item)
 
@@ -288,12 +328,17 @@ def build_cheap_vs_history(site_data_dir: str, cfg: dict, *, fetch_allowed: bool
         row = pl.get(market)
         if row:
             item = _item_from_regional(slug, title, market, row, regional)
+            item["cheap_episodes"] = {
+                "available": False,
+                "reason": "No dated history series pinned for this market; percentile comes from the provider’s table only.",
+            }
             attach_portfolio(item)
             items.append(item)
 
     gs_hist, gs_prov = _load_gold_silver(cfg["_data"], site_data_dir, fetch_allowed)
     gs_item = _item_gold_silver(gs_hist, gs_prov, regional)
     if gs_item:
+        _attach_episodes(gs_item, gs_hist)
         attach_portfolio(gs_item)
         items.append(gs_item)
 
@@ -305,6 +350,7 @@ def build_cheap_vs_history(site_data_dir: str, cfg: dict, *, fetch_allowed: bool
 
     return {
         "disclaimer": DISCLAIMER,
+        "section_explainer": SECTION_EXPLAINER,
         "generated_at": regional.get("fetched_at") or indicators.get("generated_at"),
         "regional_source_as_of": regional.get("portfoliolab_as_of"),
         "items": items,

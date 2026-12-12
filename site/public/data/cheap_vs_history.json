@@ -1,5 +1,12 @@
 {
   "disclaimer": "Cheap vs this item\u2019s own history is descriptive context only \u2014 not a recommendation to buy or sell. Some markets stay cheap for years when structural problems persist (value-trap risk).",
+  "section_explainer": {
+    "title": "Description, not a forecast",
+    "body": "Cheap vs its own past tells you where today sits in history \u2014 it does **not** predict when prices will rise. Cheap markets can get cheaper and stay cheap for years.",
+    "quote": "Markets can stay irrational longer than you can stay solvent",
+    "quote_attribution": "often attributed to John Maynard Keynes (attribution uncertain)",
+    "rules_wait": "Open Portfolio\u2019s fictional rules are built to **wait**: no leverage, staged [drop tranches](/rulebook/#4-drop-buying-tranches) on deeper falls, and a [cash reserve](/rulebook/#6-the-reserve-and-the-overflow-sleeve) until signals fire \u2014 not a bet on immediate mean reversion."
+  },
   "generated_at": "2026-12-12T16:48:24+01:00",
   "regional_source_as_of": "NOVEMBER 30, 2026",
   "items": [
@@ -30,6 +37,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [
           "ZPRV"
@@ -122,6 +133,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [],
         "thesis": null,
@@ -213,6 +228,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [
           "AVWS"
@@ -248,6 +267,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [
           "ZPRX"
@@ -561,6 +584,16 @@
         "window": "5y"
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 7,
+        "longest_duration_months": 40,
+        "median_duration_months": 1,
+        "worst_further_change_pct_across_episodes": -36.83,
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 40 mo (median 1 mo, 7 episodes)",
       "portfolio_disclosure": {
         "holdings": [
           "COPX",
@@ -597,6 +630,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [
           "IJPA"
@@ -915,6 +952,16 @@
         "window": "5y"
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 6,
+        "longest_duration_months": 63,
+        "median_duration_months": 32,
+        "worst_further_change_pct_across_episodes": -8.73,
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 63 mo (median 32 mo, 6 episodes)",
       "context": null
     },
     {
@@ -1199,6 +1246,16 @@
         "window": "5y"
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 8,
+        "longest_duration_months": 8,
+        "median_duration_months": 2,
+        "worst_further_change_pct_across_episodes": -15.76,
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 8 mo (median 2 mo, 8 episodes)",
       "portfolio_disclosure": {
         "holdings": [],
         "thesis": null
@@ -1232,6 +1289,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [],
         "thesis": null
@@ -1520,6 +1581,16 @@
         "window": "5y"
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 1,
+        "longest_duration_months": 4,
+        "median_duration_months": 4,
+        "worst_further_change_pct_across_episodes": -4.08,
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 4 mo (median 4 mo, 1 episodes)",
       "portfolio_disclosure": {
         "holdings": [
           "SGLD"
@@ -1794,6 +1865,16 @@
         "window": "5y"
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 2,
+        "longest_duration_months": 204,
+        "median_duration_months": 160,
+        "worst_further_change_pct_across_episodes": -48.37,
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 204 mo (median 160 mo, 2 episodes)",
       "portfolio_disclosure": {
         "holdings": [
           "CSPX",
@@ -1831,6 +1912,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [
           "EUNK"
@@ -1866,6 +1951,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [
           "NDIA"
@@ -1901,6 +1990,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [
           "EIMI"
@@ -2218,6 +2311,16 @@
         "window": "5y"
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 2,
+        "longest_duration_months": 11,
+        "median_duration_months": 6,
+        "worst_further_change_pct_across_episodes": -32.21,
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 11 mo (median 6 mo, 2 episodes)",
       "portfolio_disclosure": {
         "holdings": [],
         "thesis": "energy-transition-materials",
@@ -2730,6 +2833,16 @@
       },
       "lower_is_cheaper": true,
       "note": "High ratio means gold is expensive relative to silver vs this history (not inflation-adjusted).",
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 14,
+        "longest_duration_months": 20,
+        "median_duration_months": 1,
+        "worst_further_change_pct_across_episodes": -34.82,
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 20 mo (median 1 mo, 14 episodes)",
       "portfolio_disclosure": {
         "holdings": [
           "SGLD"
@@ -2883,6 +2996,16 @@
         "window": "5y"
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 3,
+        "longest_duration_months": 1,
+        "median_duration_months": 1,
+        "worst_further_change_pct_across_episodes": 0.0,
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 1 mo (median 1 mo, 3 episodes)",
       "context": null
     },
     {
@@ -2912,6 +3035,10 @@
         "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
       },
       "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": false,
+        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
+      },
       "portfolio_disclosure": {
         "holdings": [
           "CSPX"

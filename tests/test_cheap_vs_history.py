@@ -15,6 +15,7 @@ def test_cheap_vs_history_json_present():
     d = json.load(open(DATA))
     assert d.get("items")
     assert d.get("disclaimer")
+    assert d.get("section_explainer")
     for it in d["items"]:
         assert "source_url" in it and it["source_url"].startswith("http")
         if it.get("percentile") is not None:
