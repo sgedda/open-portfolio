@@ -1,0 +1,143 @@
+---
+import Layout from "../../components/Layout.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import CheapVsHistoryChart from "../../components/CheapVsHistoryChart.astro";
+import CheapEpisodeStats from "../../components/CheapEpisodeStats.astro";
+import { loadJson } from "../../lib/md";
+import type { CheapVsHistoryItem, ValueContextBullet } from "../../lib/cheap_vs_history";
+import { formatPercentileLabel, opinionText } from "../../lib/cheap_vs_history";
+
+export function getStaticPaths() {
+  const data = loadJson<CheapVsHistoryPayload>("cheap_vs_history.json");
+  return (data.items || []).map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: CheapVsHistoryItem };
+const ctx = item.context;
+const chart = item.history_chart || { points: [] };
+const disc = item.portfolio_disclosure;
+
+function renderBullets(bullets: ValueContextBullet[] | undefined) {
+  return bullets || [];
+}
+---
+
+<Layout title={item.name}>
+  <p class="muted">
+    <a href="/">Markets</a> · <a href="/cheap-vs-history/">Cheap vs history</a>
+  </p>
+  <h1>{item.name}</h1>
+  <p class="lead">
+    <span class:list={["cheap-history__band", `cheap-history__band--${item.band}`]}>{item.band_label}</span>
+    — {formatPercentileLabel(item.percentile)} within {item.history_window}.
+  </p>
+
+  <div class="card cheap-detail__stats">
+    <p>
+      <strong>Current:</strong> {item.value_display} {item.unit} (as of {item.as_of})
+    </p>
+    <p>
+      <strong>Metric:</strong> {item.metric}
+    </p>
+    <p class="muted">
+      Source: <a href={item.source_url} rel="noopener noreferrer">{item.source_name}</a>
+      {item.series_id && <> · {item.series_id}</>}
+    </p>
+    {item.indicator_href && (
+      <p>
+        <a href={item.indicator_href}>{item.indicator_link_label || "Same series on the indicators dashboard"} →</a>
+      </p>
+    )}
+    {item.license_note?.includes("modified") && (
+      <p class="muted"><em>{item.license_note}</em></p>
+    )}
+    {item.note && <p class="muted">{item.note}</p>}
+  </div>
+
+  <CheapVsHistoryChart
+    points={chart.points}
+    median={chart.median}
+    histMin={item.hist_min}
+    histMax={item.hist_max}
+    histMedian={item.hist_median}
+    valueDisplay={item.value_display}
+    ariaLabel={`History of ${item.name}`}
+  />
+  {chart.note && <p class="muted">{chart.note}</p>}
+
+  <CheapEpisodeStats stats={item.cheap_episodes} />
+
+  {
+    disc && (
+      <aside class="card cheap-detail__conflict" role="note">
+        <h2>Our fictional portfolio disclosure</h2>
+        {disc.holdings && disc.holdings.length > 0 ? (
+          <p>We hold (paper): {disc.holdings.join(", ")}.</p>
+        ) : (
+          <p>We do not hold a dedicated sleeve mapped to this reading.</p>
+        )}
+        {disc.thesis ? (
+          <p>
+            Related theme write-up: <a href={`/theses/${disc.thesis}/`}>{disc.thesis.replace(/-/g, " ")}</a>.
+          </p>
+        ) : disc.rulebook_href ? (
+          <p>
+            Related: <a href={disc.rulebook_href}>core equity sleeves in the rulebook</a>.
+          </p>
+        ) : (
+          <p class="muted">No separate theme write-up for this item.</p>
+        )}
+        {disc.note && <p>{disc.note}</p>}
+      </aside>
+    )
+  }
+
+  {
+    ctx && (
+      <section class="cheap-detail__context">
+        <h2>Why it might stay cheap (structural context)</h2>
+        {ctx.last_reviewed && <p class="muted">Context last reviewed: {ctx.last_reviewed}.</p>}
+        <ul>
+          {renderBullets(ctx.structural_bullets).map((b) => (
+            <li>
+              {b.text}{" "}
+              {b.sources?.map((s) => (
+                <a href={s.url} rel="noopener noreferrer">[{s.title}]</a>
+              ))}
+            </li>
+          ))}
+        </ul>
+        {ctx.what_would_change && (
+          <p>
+            <strong>What would have to change:</strong> {ctx.what_would_change}
+          </p>
+        )}
+        {ctx.not_a_trap_signals && ctx.not_a_trap_signals.length > 0 && (
+          <>
+            <h3>What would show it is not a trap</h3>
+            <ul>
+              {ctx.not_a_trap_signals.map((b) => (
+                <li>
+                  {b.text}{" "}
+                  {b.sources?.map((s) => (
+                    <a href={s.url} rel="noopener noreferrer">[{s.title}]</a>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {ctx.opinions?.map((o) => (
+          <p class="cheap-detail__opinion" role="note">
+            <strong>Our read (opinion):</strong> <em>{opinionText(o)}</em>
+          </p>
+        ))}
+      </section>
+    )
+  }
+
+  <Disclaimer />
+</Layout>

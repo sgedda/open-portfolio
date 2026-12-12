@@ -72,7 +72,7 @@
    "as_of": "2026-12",
    "source_provider": "Shiller",
    "source_name": "Robert Shiller (shillerdata.com)",
-   "source_url": "https://www.shillerdata.com/ie_data.htm",
+   "source_url": "https://shillerdata.com/",
    "series_id": "Shiller ie_data.xls col CAPE",
    "change_1m": -0.0403,
    "change_1y": -1.2594,
@@ -171,7 +171,7 @@
    "change_frequency": "monthly",
    "source_provider": "Shiller",
    "source_name": "Shiller ie_data.xls (price \u00f7 earnings)",
-   "source_url": "https://www.shillerdata.com/ie_data.htm",
+   "source_url": "https://shillerdata.com/",
    "series_id": "Shiller P/E",
    "feeds_rules": false,
    "info_only": true,
@@ -269,7 +269,7 @@
    "source_links": [
     {
      "label": "Shiller CAPE",
-     "url": "https://www.shillerdata.com/ie_data.htm",
+     "url": "https://shillerdata.com/",
      "provider": "Shiller"
     },
     {

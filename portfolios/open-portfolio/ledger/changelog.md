@@ -84,9 +84,18 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Affects past results?** No (rulebook v2.2 unchanged)
 - **Commit:** (set on merge)
 
+## [2026-12-12] Cheap vs history (Markets home)
+- **Type:** feature (site / information only)
+- **What changed:** **Cheap vs their own history** on Markets home and `/cheap-vs-history/`: CAPE / trailing P/E / Buffett percentiles match indicators **full** windows (true history start dates); commodities use pinned **World Bank Pink Sheet** (CC BY 4.0) monthly series — Yahoo/IMF bulk history removed. Full-resolution episode stats on pinned Shiller/FRED/WB series. `fetch_regional_valuation.py` removed (no Research Affiliates fetches). Method note rendered as markdown; portfolio disclosures link core rulebook sections; citations refreshed. `adjust_grid.json` noise reverted. **rulebook.md unchanged**.
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-12
+- **Affects past results?** No
+- **Commit:** (set on merge)
+
 ## [2026-12-12] Market home review fixes (stance dial, gauge, rulebook)
 - **Type:** correction (site / information only)
-- **What changed:** Fear &amp; Greed gauge label moved outside clipped SVG; CAPE badge ≥12px; rule-stance dial shows component breakdown, per-input dates, all tranche drivers, rulebook hrefs from slugs, “rule triggered” wording, method markdown, forecast subline; horizontal overflow uses wrap on markdown pages; **rulebook.md unchanged**.
+- **What changed:** Fear &amp; Greed gauge label and score moved outside clipped SVG; CAPE badge ≥12px; rule-stance dial transparency and `/rulebook/#…` links (no 308); `html/body` `overflow-x: clip` restored for sticky nav; `/adjust/` JSON `pre` wraps; **rulebook.md unchanged**.
 - **Effective:** 2026-12-12
 - **Affects past results?** No
 
@@ -102,6 +111,15 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 ## [2026-12-12] Indicators review fixes (pinned data regen)
 - **Type:** maintenance
 - **What changed:** Daily-series change windows, outlook stance vs unconditional base rates (n≥10), meta.json build idempotence, mobile nav/table layout, compact `/indicators/` dashboard — see PR on `cursor/indicators-dashboard-7d71`. Pinned count: **48** series in `indicators.json` (excluding skipped placeholders).
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-12
+- **Affects past results?** No (information only)
+- **Commit:** (set on merge)
+
+## [2026-12-12] Cheap vs history review (round 4 — citations & UI)
+- **Type:** maintenance
+- **What changed:** Dead Shiller landing URL replaced with `https://shillerdata.com/` in engine defaults, provenance, pinned `indicators.json`, and essays; value-context citations re-curled (BEA / Fed Z.1 / ICE replace FRED pages that bot-check; Silver Institute replaces blocked IEA solar link). Trailing P/E “not a trap” cites Shiller xls only (removed dead S&P market-structure URL). Commodity levels use comma formatting. Markdown explainer blocks use `<div>` to avoid nested `<p>` blank cards. Derived World Bank ratios note “computed … (modified)”; dashboard links flag different vendors for gold and oil.
 - **Requested by:** Sebastian Gedda (2026-12-12)
 - **Proposed by:** AI agent
 - **Effective:** 2026-12-12

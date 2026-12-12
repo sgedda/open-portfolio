@@ -22,7 +22,7 @@ SHILLER_URL = (
 )
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
 FRED_PAGE = "https://fred.stlouisfed.org/series/{series_id}"
-SHILLER_PAGE = "https://www.shillerdata.com/ie_data.htm"
+SHILLER_PAGE = "https://shillerdata.com/"
 YAHOO_QUOTE = "https://finance.yahoo.com/quote/{symbol}/"
 YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={range}&interval=1d"
 YAHOO_CHART_PERIOD = (

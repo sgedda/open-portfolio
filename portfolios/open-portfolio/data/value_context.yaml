@@ -1,0 +1,75 @@
+# Structural / value-trap context for "Cheap vs history" (reviewed copy + citations).
+items:
+  us-shiller-cape:
+    last_reviewed: "2026-12-12"
+    structural_bullets:
+      - text: "CAPE smooths earnings over a decade but still embeds prior profit margins; a structural margin compression can keep multiples elevated while fair value falls."
+        sources:
+          - title: Robert Shiller — ie_data.xls
+            url: https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls
+    what_would_change: "A sustained earnings down-cycle without a credit crisis, or structurally higher real rates that compress equity risk premia."
+    not_a_trap_signals:
+      - text: "Earnings yields rise while high-yield spreads stay orderly (credit stress contained)."
+        sources:
+          - title: ICE — US high-yield corporate bond indices (OAS series family)
+            url: https://www.ice.com/market-data/indices/fixed-income-indices
+    opinions: []
+
+  us-trailing-pe:
+    last_reviewed: "2026-12-12"
+    structural_bullets:
+      - text: "Trailing P/E is sensitive to one-off write-downs and buyback-driven EPS; cheap readings can follow earnings collapses that later normalise."
+        sources:
+          - title: Robert Shiller — ie_data.xls (price ÷ earnings)
+            url: https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls
+    what_would_change: "Twelve months of upward earnings revisions without a recession."
+    not_a_trap_signals:
+      - text: "Trailing P/E falls because earnings recover while prices are flat (denominator in the Shiller series rises)."
+        sources:
+          - title: Robert Shiller — ie_data.xls (price ÷ earnings)
+            url: https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls
+    opinions: []
+
+  us-buffett:
+    last_reviewed: "2026-12-12"
+    structural_bullets:
+      - text: "The FRED equity-liabilities-to-GDP ratio mixes financial structures unlike the classic Wilshire/GDP chart, but still captures how elevated aggregate equity claims are versus output."
+        sources:
+          - title: Federal Reserve — Financial Accounts of the United States (Z.1)
+            url: https://www.federalreserve.gov/releases/z1/
+      - text: "High ratios persisted in the 2020s partly because nominal GDP grew slowly while asset prices rebounded quickly after crises."
+        sources:
+          - title: US Bureau of Economic Analysis — Gross Domestic Product
+            url: https://www.bea.gov/data/gdp/gross-domestic-product
+    what_would_change: "A deep earnings recession that cuts market value faster than GDP, or a long period of GDP outpacing equity issuance."
+    opinions: []
+
+  copper-gold:
+    last_reviewed: "2026-12-12"
+    structural_bullets:
+      - text: "Copper loading is cyclical (construction, grid build-out); gold embeds real-rate and geopolitical premia — so the ratio can stay extreme during manufacturing slow-downs."
+        sources:
+          - title: World Bank — Commodity Price Data (Pink Sheet)
+            url: https://www.worldbank.org/en/research/commodity-markets
+    what_would_change: "Sustained industrial demand recovery without a simultaneous gold risk-premium spike."
+    opinions: []
+
+  gold-silver:
+    last_reviewed: "2026-12-12"
+    structural_bullets:
+      - text: "Silver has a larger industrial share (solar, electronics) than gold; when PMIs weaken, silver can lag even if gold looks expensive on this ratio."
+        sources:
+          - title: Silver Institute — World Silver Survey summary
+            url: https://www.silverinstitute.org/silver-supply-demand/
+      - text: "Gold often embeds real-rate and geopolitical risk premia that move on a different clock than industrial metals."
+        sources:
+          - title: World Gold Council — Gold Demand Trends archive
+            url: https://www.gold.org/goldhub/research/gold-demand-trends
+    what_would_change: "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster."
+    not_a_trap_signals:
+      - text: "Silver industrial demand trends strengthen (e.g. photovoltaics) while exchange inventories draw down."
+        sources:
+          - title: Silver Institute — World Silver Survey / supply–demand overview
+            url: https://www.silverinstitute.org/silver-supply-demand/
+    opinions:
+      - text: "We hold physical-gold ETC (SGLD) for diversification; the ratio is context only."
