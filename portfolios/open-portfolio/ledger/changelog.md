@@ -125,3 +125,13 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Effective:** 2026-12-12
 - **Affects past results?** No (information only)
 - **Commit:** (set on merge)
+
+## [2026-12-12] Crash lab correction (fear tranche wait under trend filter B)
+- **Type:** correction
+- **What changed:** Crash lab engine (`engine/crash_lab.py`): when variant **B** blocks a VIX fear tranche below the 200-day average, the order **waits** and is re-checked each close (rulebook §4) instead of being dropped. Regenerated pinned `crash_lab.json` and `crash_lab_grid.json`. Official scenario totals (hypothetical backtest, not the ledger): **COVID** period return **3.96 % → 1.71 %**, max drawdown **−29.51 % → −32.08 %**; replaced **2020-04-01** dial-boost buy and **2020-06-01** T2 with **2020-03-04** F1 and F2 fear buys when fear-wait logic applies. **GFC** **2.19 % → 1.93 %**, max drawdown **−56.84 % → −56.86 %**; **2012-01-18** is an **F1 fear buy replacing** the prior **T2** buy that day (not an extra buy); **2010-05-10** **F2** became **F1** after relabelling; deferred fear on **2007-11-13**. **Fear-unwind sells** now recorded where VIX drops below unwind: **2007-12-21**, **2012-01-19**, **2022-02-09**. **2022 bear** **3.55 % → 3.60 %**, max drawdown **−23.83 % → −23.79 %**, fear buy **2022-02-01**; **dot-com** unchanged. Crash-lab takeaway text: max-drawdown comparison wording fixed to match signed numbers (rules often **less far** than buy-and-hold when parentheses show a shallower fall). Calculator grid `trend=1` cells for COVID, GFC and 2022 updated (27 cells). **rulebook.md unchanged** — no rule change.
+- **Why:** Sebastian Gedda approved correcting published crash-lab numbers to match the written rulebook (fear tranches wait like T2/T3, cancelled only on §8b unwind or VIX &lt; 20).
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-12
+- **Affects past results?** No (educational backtest only; live rules were already documented correctly)
+- **Commit:** (set on merge)

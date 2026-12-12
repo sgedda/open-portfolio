@@ -61,6 +61,30 @@ def test_gross_buys_explainable_with_sells():
             assert m["gross_sells_sek"] > 0
 
 
+def test_fear_tranche_waits_below_ma_covid_episode():
+    """Variant B: fear signals during COVID must still execute after price > 200-day MA (not dropped)."""
+    cfg = load_portfolio("open-portfolio")
+    cdir = cache_dir(cfg)
+    if not os.path.exists(os.path.join(cdir, "yahoo_ACWI.csv")):
+        return
+    r = run_crash(cfg, "covid", cdir)
+    fear_signals = [m for m in r["markers"] if m.get("kind") == "fear_signal"]
+    fear_buys = [t for t in r["trades"] if t["rule"].startswith("F")]
+    assert fear_signals, "expected VIX fear signals in COVID window"
+    assert fear_buys, "blocked fear tranches must wait and buy when trend allows (rulebook §4)"
+    assert min(t["date"] for t in fear_buys) > min(m["date"] for m in fear_signals)
+
+
+def test_pinned_crash_lab_metrics_after_fear_wait_fix():
+    path = os.path.join(HERE, "site", "public", "data", "crash_lab.json")
+    data = json.load(open(path))
+    m = data["crashes"]
+    assert abs(m["covid"]["metrics"]["total_return"] - 0.0171) < 1e-4
+    assert abs(m["covid"]["metrics"]["max_drawdown"] + 0.3208) < 1e-4
+    assert abs(m["gfc"]["metrics"]["total_return"] - 0.0193) < 1e-4
+    assert abs(m["dotcom"]["metrics"]["total_return"] - 0.0178) < 1e-4
+
+
 def test_simulate_runs_on_synthetic_prices():
     px = {}
     p = 100.0
@@ -78,3 +102,16 @@ def test_simulate_runs_on_synthetic_prices():
     trade = [d for d in dates if d >= peak]
     out = simulate(px, vix, dates, tbill, dates, trade, cfg, params, nav_start=1_000_000)
     assert "static_8020_total_return" in out["metrics"]
+
+
+def test_crash_takeaway_drawdown_wording():
+    import subprocess
+
+    site = os.path.join(HERE, "site")
+    r = subprocess.run(
+        ["npx", "tsx", "scripts/crash-takeaway-selftest.ts"],
+        cwd=site,
+        capture_output=True,
+        text=True,
+    )
+    assert r.returncode == 0, r.stdout + r.stderr

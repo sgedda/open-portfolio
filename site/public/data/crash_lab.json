@@ -2058,22 +2058,22 @@
    "volatile_example_note": "Example high-vol satellite (e.g. semiconductors ~45 % above global vol)",
    "story_peak_note": "Blended index peak around 9 Oct 2007",
    "metrics": {
-    "total_return": 0.0219,
+    "total_return": 0.0193,
     "bh_total_return": 0.0025,
     "static_8020_total_return": 0.0354,
-    "max_drawdown": -0.5684,
+    "max_drawdown": -0.5686,
     "bh_max_drawdown": -0.5786,
     "static_8020_max_drawdown": -0.4819,
-    "gross_buys_sek": 731843,
-    "gross_sells_sek": 699520,
-    "net_cash_into_equity_sek": 32323,
+    "gross_buys_sek": 768690,
+    "gross_sells_sek": 734077,
+    "net_cash_into_equity_sek": 34613,
     "starting_reserve_sek": 200000,
-    "n_buys": 10,
-    "n_sells": 7,
-    "end_nav_sek": 1021853,
+    "n_buys": 11,
+    "n_sells": 9,
+    "end_nav_sek": 1019324,
     "end_bh_nav_sek": 1002482,
     "end_static_8020_nav_sek": 1035444,
-    "recovery_days_calendar_rules": 1977,
+    "recovery_days_calendar_rules": 1980,
     "recovery_days_calendar_bh": 2011,
     "recovery_days_calendar_static_8020": 1942,
     "peak_to_trough_pct": 57.68,
@@ -2081,105 +2081,123 @@
    },
    "trades": [
     {
+     "date": "2007-11-13",
+     "side": "BUY",
+     "amount": 38794,
+     "rule": "F1"
+    },
+    {
+     "date": "2007-12-21",
+     "side": "SELL",
+     "amount": 38362,
+     "rule": "fear unwind (\u00a74a)"
+    },
+    {
      "date": "2008-01-15",
      "side": "BUY",
-     "amount": 109850,
+     "amount": 109774,
      "rule": "T1"
     },
     {
      "date": "2008-02-01",
      "side": "BUY",
-     "amount": 45890,
+     "amount": 45859,
      "rule": "dial drawdown boost (\u00a75.2)"
     },
     {
      "date": "2008-05-06",
      "side": "BUY",
-     "amount": 46353,
+     "amount": 45861,
      "rule": "T2"
     },
     {
      "date": "2009-10-06",
      "side": "SELL",
-     "amount": 121315,
+     "amount": 120884,
      "rule": "tranche unwind (\u00a78b)"
     },
     {
      "date": "2010-02-08",
      "side": "BUY",
-     "amount": 100018,
+     "amount": 99949,
      "rule": "T1"
     },
     {
      "date": "2010-03-10",
      "side": "SELL",
-     "amount": 108868,
+     "amount": 108794,
      "rule": "tranche unwind (\u00a78b)"
     },
     {
      "date": "2010-05-06",
      "side": "BUY",
-     "amount": 103471,
+     "amount": 103401,
      "rule": "T1"
     },
     {
      "date": "2010-05-10",
      "side": "BUY",
-     "amount": 26525,
-     "rule": "F2"
+     "amount": 26158,
+     "rule": "F1"
     },
     {
      "date": "2010-10-05",
      "side": "SELL",
-     "amount": 113061,
+     "amount": 112985,
      "rule": "tranche unwind (\u00a78b)"
     },
     {
      "date": "2010-10-11",
      "side": "SELL",
-     "amount": 27981,
+     "amount": 27594,
      "rule": "fear unwind (\u00a74a)"
     },
     {
      "date": "2011-03-17",
      "side": "BUY",
-     "amount": 39750,
+     "amount": 39725,
      "rule": "F1"
     },
     {
      "date": "2011-03-23",
      "side": "SELL",
-     "amount": 40826,
+     "amount": 40800,
      "rule": "fear unwind (\u00a74a)"
     },
     {
      "date": "2011-08-04",
      "side": "BUY",
-     "amount": 114059,
+     "amount": 113985,
      "rule": "T1"
     },
     {
      "date": "2012-01-18",
      "side": "BUY",
-     "amount": 27991,
-     "rule": "T2"
+     "amount": 27601,
+     "rule": "F1"
+    },
+    {
+     "date": "2012-01-19",
+     "side": "SELL",
+     "amount": 27830,
+     "rule": "fear unwind (\u00a74a)"
     },
     {
      "date": "2012-03-15",
      "side": "SELL",
-     "amount": 158562,
+     "amount": 128307,
      "rule": "tranche unwind (\u00a78b)"
     },
     {
      "date": "2012-05-18",
      "side": "BUY",
-     "amount": 117936,
+     "amount": 117583,
      "rule": "T1"
     },
     {
      "date": "2012-08-07",
      "side": "SELL",
-     "amount": 128907,
+     "amount": 128521,
      "rule": "tranche unwind (\u00a78b)"
     }
    ],
@@ -2189,6 +2207,18 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 28.5
+    },
+    {
+     "date": "2007-11-13",
+     "kind": "fear",
+     "level": "F1",
+     "amount_sek": 38794
+    },
+    {
+     "date": "2007-12-21",
+     "kind": "sell",
+     "level": "fear unwind (\u00a74a)",
+     "amount_sek": 38362
     },
     {
      "date": "2008-01-15",
@@ -2202,7 +2232,7 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 11.1,
-     "amount_sek": 109850
+     "amount_sek": 109774
     },
     {
      "date": "2008-01-17",
@@ -2220,14 +2250,14 @@
     {
      "date": "2008-02-01",
      "kind": "dial",
-     "amount_sek": 45890
+     "amount_sek": 45859
     },
     {
      "date": "2008-05-06",
      "kind": "tranche",
      "level": "T2",
      "dd_pct": 7.64,
-     "amount_sek": 46353
+     "amount_sek": 45861
     },
     {
      "date": "2008-07-14",
@@ -2264,7 +2294,7 @@
      "date": "2009-10-06",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 121315
+     "amount_sek": 120884
     },
     {
      "date": "2010-02-08",
@@ -2278,13 +2308,13 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.33,
-     "amount_sek": 100018
+     "amount_sek": 99949
     },
     {
      "date": "2010-03-10",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 108868
+     "amount_sek": 108794
     },
     {
      "date": "2010-05-06",
@@ -2304,7 +2334,7 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.7,
-     "amount_sek": 103471
+     "amount_sek": 103401
     },
     {
      "date": "2010-05-07",
@@ -2315,8 +2345,8 @@
     {
      "date": "2010-05-10",
      "kind": "fear",
-     "level": "F2",
-     "amount_sek": 26525
+     "level": "F1",
+     "amount_sek": 26158
     },
     {
      "date": "2010-05-20",
@@ -2335,13 +2365,13 @@
      "date": "2010-10-05",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 113061
+     "amount_sek": 112985
     },
     {
      "date": "2010-10-11",
      "kind": "sell",
      "level": "fear unwind (\u00a74a)",
-     "amount_sek": 27981
+     "amount_sek": 27594
     },
     {
      "date": "2011-03-16",
@@ -2353,13 +2383,13 @@
      "date": "2011-03-17",
      "kind": "fear",
      "level": "F1",
-     "amount_sek": 39750
+     "amount_sek": 39725
     },
     {
      "date": "2011-03-23",
      "kind": "sell",
      "level": "fear unwind (\u00a74a)",
-     "amount_sek": 40826
+     "amount_sek": 40800
     },
     {
      "date": "2011-08-04",
@@ -2379,7 +2409,7 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 13.36,
-     "amount_sek": 114059
+     "amount_sek": 113985
     },
     {
      "date": "2011-08-08",
@@ -2409,16 +2439,21 @@
     },
     {
      "date": "2012-01-18",
-     "kind": "tranche",
-     "level": "T2",
-     "dd_pct": 9.52,
-     "amount_sek": 27991
+     "kind": "fear",
+     "level": "F1",
+     "amount_sek": 27601
+    },
+    {
+     "date": "2012-01-19",
+     "kind": "sell",
+     "level": "fear unwind (\u00a74a)",
+     "amount_sek": 27830
     },
     {
      "date": "2012-03-15",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 158562
+     "amount_sek": 128307
     },
     {
      "date": "2012-05-18",
@@ -2432,13 +2467,13 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.59,
-     "amount_sek": 117936
+     "amount_sek": 117583
     },
     {
      "date": "2012-08-07",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 128907
+     "amount_sek": 128521
     }
    ],
    "plot_markers": [
@@ -2451,12 +2486,28 @@
      "plot_date": "2007-11-09"
     },
     {
+     "date": "2007-11-13",
+     "kind": "fear",
+     "level": "F1",
+     "amount_sek": 38794,
+     "plot_index": 6,
+     "plot_date": "2007-11-13"
+    },
+    {
+     "date": "2007-12-21",
+     "kind": "sell",
+     "level": "fear unwind (\u00a74a)",
+     "amount_sek": 38362,
+     "plot_index": 11,
+     "plot_date": "2007-12-21"
+    },
+    {
      "date": "2008-01-15",
      "kind": "trigger",
      "level": "T1 signal",
      "dd_pct": 11.1,
      "threshold_pct": 10.0,
-     "plot_index": 13,
+     "plot_index": 15,
      "plot_date": "2008-01-15"
     },
     {
@@ -2464,8 +2515,8 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 11.1,
-     "amount_sek": 109850,
-     "plot_index": 13,
+     "amount_sek": 109774,
+     "plot_index": 15,
      "plot_date": "2008-01-15"
     },
     {
@@ -2473,7 +2524,7 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 28.5,
-     "plot_index": 14,
+     "plot_index": 16,
      "plot_date": "2008-01-17"
     },
     {
@@ -2482,14 +2533,14 @@
      "level": "T2 signal",
      "dd_pct": 16.0,
      "threshold_pct": 15.0,
-     "plot_index": 15,
+     "plot_index": 17,
      "plot_date": "2008-01-22"
     },
     {
      "date": "2008-02-01",
      "kind": "dial",
-     "amount_sek": 45890,
-     "plot_index": 18,
+     "amount_sek": 45859,
+     "plot_index": 20,
      "plot_date": "2008-02-01"
     },
     {
@@ -2497,8 +2548,8 @@
      "kind": "tranche",
      "level": "T2",
      "dd_pct": 7.64,
-     "amount_sek": 46353,
-     "plot_index": 29,
+     "amount_sek": 45861,
+     "plot_index": 31,
      "plot_date": "2008-05-06"
     },
     {
@@ -2506,7 +2557,7 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 28.5,
-     "plot_index": 37,
+     "plot_index": 39,
      "plot_date": "2008-07-14"
     },
     {
@@ -2515,7 +2566,7 @@
      "level": "T3 signal",
      "dd_pct": 21.14,
      "threshold_pct": 20.0,
-     "plot_index": 38,
+     "plot_index": 40,
      "plot_date": "2008-07-15"
     },
     {
@@ -2523,7 +2574,7 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 31.7,
-     "plot_index": 46,
+     "plot_index": 48,
      "plot_date": "2008-09-15"
     },
     {
@@ -2531,7 +2582,7 @@
      "kind": "fear_signal",
      "level": "F2",
      "vix_max": 36.2,
-     "plot_index": 47,
+     "plot_index": 49,
      "plot_date": "2008-09-17"
     },
     {
@@ -2539,15 +2590,15 @@
      "kind": "fear_signal",
      "level": "F3",
      "vix_max": 46.7,
-     "plot_index": 49,
+     "plot_index": 51,
      "plot_date": "2008-09-29"
     },
     {
      "date": "2009-10-06",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 121315,
-     "plot_index": 93,
+     "amount_sek": 120884,
+     "plot_index": 95,
      "plot_date": "2009-10-06"
     },
     {
@@ -2556,7 +2607,7 @@
      "level": "T1 signal",
      "dd_pct": 10.33,
      "threshold_pct": 10.0,
-     "plot_index": 108,
+     "plot_index": 110,
      "plot_date": "2010-02-08"
     },
     {
@@ -2564,16 +2615,16 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.33,
-     "amount_sek": 100018,
-     "plot_index": 108,
+     "amount_sek": 99949,
+     "plot_index": 110,
      "plot_date": "2010-02-08"
     },
     {
      "date": "2010-03-10",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 108868,
-     "plot_index": 113,
+     "amount_sek": 108794,
+     "plot_index": 115,
      "plot_date": "2010-03-10"
     },
     {
@@ -2582,7 +2633,7 @@
      "level": "T1 signal",
      "dd_pct": 10.7,
      "threshold_pct": 10.0,
-     "plot_index": 120,
+     "plot_index": 122,
      "plot_date": "2010-05-06"
     },
     {
@@ -2590,7 +2641,7 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 32.8,
-     "plot_index": 120,
+     "plot_index": 122,
      "plot_date": "2010-05-06"
     },
     {
@@ -2598,8 +2649,8 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.7,
-     "amount_sek": 103471,
-     "plot_index": 120,
+     "amount_sek": 103401,
+     "plot_index": 122,
      "plot_date": "2010-05-06"
     },
     {
@@ -2607,15 +2658,15 @@
      "kind": "fear_signal",
      "level": "F2",
      "vix_max": 41.0,
-     "plot_index": 121,
+     "plot_index": 123,
      "plot_date": "2010-05-07"
     },
     {
      "date": "2010-05-10",
      "kind": "fear",
-     "level": "F2",
-     "amount_sek": 26525,
-     "plot_index": 122,
+     "level": "F1",
+     "amount_sek": 26158,
+     "plot_index": 124,
      "plot_date": "2010-05-10"
     },
     {
@@ -2623,7 +2674,7 @@
      "kind": "fear_signal",
      "level": "F3",
      "vix_max": 45.8,
-     "plot_index": 124,
+     "plot_index": 126,
      "plot_date": "2010-05-20"
     },
     {
@@ -2632,23 +2683,23 @@
      "level": "T2 signal",
      "dd_pct": 15.41,
      "threshold_pct": 15.0,
-     "plot_index": 126,
+     "plot_index": 128,
      "plot_date": "2010-05-26"
     },
     {
      "date": "2010-10-05",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 113061,
-     "plot_index": 142,
+     "amount_sek": 112985,
+     "plot_index": 144,
      "plot_date": "2010-10-05"
     },
     {
      "date": "2010-10-11",
      "kind": "sell",
      "level": "fear unwind (\u00a74a)",
-     "amount_sek": 27981,
-     "plot_index": 144,
+     "amount_sek": 27594,
+     "plot_index": 146,
      "plot_date": "2010-10-11"
     },
     {
@@ -2656,23 +2707,23 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 29.4,
-     "plot_index": 163,
+     "plot_index": 165,
      "plot_date": "2011-03-16"
     },
     {
      "date": "2011-03-17",
      "kind": "fear",
      "level": "F1",
-     "amount_sek": 39750,
-     "plot_index": 164,
+     "amount_sek": 39725,
+     "plot_index": 166,
      "plot_date": "2011-03-17"
     },
     {
      "date": "2011-03-23",
      "kind": "sell",
      "level": "fear unwind (\u00a74a)",
-     "amount_sek": 40826,
-     "plot_index": 165,
+     "amount_sek": 40800,
+     "plot_index": 167,
      "plot_date": "2011-03-23"
     },
     {
@@ -2681,7 +2732,7 @@
      "level": "T1 signal",
      "dd_pct": 13.36,
      "threshold_pct": 10.0,
-     "plot_index": 181,
+     "plot_index": 183,
      "plot_date": "2011-08-04"
     },
     {
@@ -2689,7 +2740,7 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 31.7,
-     "plot_index": 181,
+     "plot_index": 183,
      "plot_date": "2011-08-04"
     },
     {
@@ -2697,8 +2748,8 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 13.36,
-     "amount_sek": 114059,
-     "plot_index": 181,
+     "amount_sek": 113985,
+     "plot_index": 183,
      "plot_date": "2011-08-04"
     },
     {
@@ -2707,7 +2758,7 @@
      "level": "T2 signal",
      "dd_pct": 18.8,
      "threshold_pct": 15.0,
-     "plot_index": 182,
+     "plot_index": 184,
      "plot_date": "2011-08-08"
     },
     {
@@ -2715,7 +2766,7 @@
      "kind": "fear_signal",
      "level": "F2",
      "vix_max": 48.0,
-     "plot_index": 182,
+     "plot_index": 184,
      "plot_date": "2011-08-08"
     },
     {
@@ -2723,7 +2774,7 @@
      "kind": "fear_signal",
      "level": "F3",
      "vix_max": 48.0,
-     "plot_index": 182,
+     "plot_index": 184,
      "plot_date": "2011-08-08"
     },
     {
@@ -2732,24 +2783,31 @@
      "level": "T3 signal",
      "dd_pct": 20.63,
      "threshold_pct": 20.0,
-     "plot_index": 189,
+     "plot_index": 191,
      "plot_date": "2011-09-22"
     },
     {
      "date": "2012-01-18",
-     "kind": "tranche",
-     "level": "T2",
-     "dd_pct": 9.52,
-     "amount_sek": 27991,
-     "plot_index": 203,
+     "kind": "fear",
+     "level": "F1",
+     "amount_sek": 27601,
+     "plot_index": 205,
      "plot_date": "2012-01-18"
+    },
+    {
+     "date": "2012-01-19",
+     "kind": "sell",
+     "level": "fear unwind (\u00a74a)",
+     "amount_sek": 27830,
+     "plot_index": 206,
+     "plot_date": "2012-01-19"
     },
     {
      "date": "2012-03-15",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 158562,
-     "plot_index": 211,
+     "amount_sek": 128307,
+     "plot_index": 214,
      "plot_date": "2012-03-15"
     },
     {
@@ -2758,7 +2816,7 @@
      "level": "T1 signal",
      "dd_pct": 10.59,
      "threshold_pct": 10.0,
-     "plot_index": 219,
+     "plot_index": 222,
      "plot_date": "2012-05-18"
     },
     {
@@ -2766,16 +2824,16 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.59,
-     "amount_sek": 117936,
-     "plot_index": 219,
+     "amount_sek": 117583,
+     "plot_index": 222,
      "plot_date": "2012-05-18"
     },
     {
      "date": "2012-08-07",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 128907,
-     "plot_index": 229,
+     "amount_sek": 128521,
+     "plot_index": 232,
      "plot_date": "2012-08-07"
     }
    ],
@@ -2823,1772 +2881,1793 @@
      "rule_dd_pct": 6.86
     },
     {
+     "date": "2007-11-13",
+     "nav": 969808.45,
+     "bh_nav": 961339.99,
+     "static_8020_nav": 969839.4,
+     "rule_dd_pct": 4.19
+    },
+    {
      "date": "2007-11-20",
-     "nav": 953552.47,
+     "nav": 952660.79,
      "bh_nav": 940808.55,
      "static_8020_nav": 953540.7,
      "rule_dd_pct": 6.23
     },
     {
      "date": "2007-11-29",
-     "nav": 967704.34,
+     "nav": 967490.42,
      "bh_nav": 958316.86,
      "static_8020_nav": 967695.68,
      "rule_dd_pct": 4.49
     },
     {
      "date": "2007-12-07",
-     "nav": 982307.51,
+     "nav": 982794.23,
      "bh_nav": 976389.97,
      "static_8020_nav": 982302.06,
      "rule_dd_pct": 2.69
     },
     {
      "date": "2007-12-17",
-     "nav": 942448.12,
+     "nav": 940892.62,
      "bh_nav": 926393.22,
      "static_8020_nav": 942433.28,
      "rule_dd_pct": 7.67
     },
     {
+     "date": "2007-12-21",
+     "nav": 961300.7,
+     "bh_nav": 950636.15,
+     "static_8020_nav": 961924.72,
+     "rule_dd_pct": 5.25
+    },
+    {
      "date": "2007-12-26",
-     "nav": 968268.12,
+     "nav": 967633.2,
      "bh_nav": 958487.41,
      "static_8020_nav": 968259.09,
      "rule_dd_pct": 4.47
     },
     {
      "date": "2008-01-04",
-     "nav": 936311.7,
+     "nav": 935677.95,
      "bh_nav": 918352.53,
      "static_8020_nav": 936036.0,
      "rule_dd_pct": 8.47
     },
     {
      "date": "2008-01-14",
-     "nav": 935375.83,
+     "nav": 934741.69,
      "bh_nav": 916994.71,
      "static_8020_nav": 935076.37,
      "rule_dd_pct": 8.61
     },
     {
      "date": "2008-01-15",
-     "nav": 915304.54,
+     "nav": 914671.41,
      "bh_nav": 892011.99,
      "static_8020_nav": 914825.47,
      "rule_dd_pct": 11.1
     },
     {
      "date": "2008-01-17",
-     "nav": 886829.15,
+     "nav": 886199.77,
      "bh_nav": 861137.96,
      "static_8020_nav": 889816.07,
      "rule_dd_pct": 14.17
     },
     {
      "date": "2008-01-22",
-     "nav": 869917.93,
+     "nav": 869290.75,
      "bh_nav": 842796.32,
      "static_8020_nav": 874969.79,
      "rule_dd_pct": 16.0
     },
     {
      "date": "2008-01-23",
-     "nav": 877062.48,
+     "nav": 876434.28,
      "bh_nav": 850528.13,
      "static_8020_nav": 881260.79,
      "rule_dd_pct": 15.23
     },
     {
      "date": "2008-01-31",
-     "nav": 904471.36,
+     "nav": 903839.17,
      "bh_nav": 880170.65,
      "static_8020_nav": 905416.54,
      "rule_dd_pct": 12.28
     },
     {
      "date": "2008-02-01",
-     "nav": 917759.09,
+     "nav": 917125.08,
      "bh_nav": 894608.06,
      "static_8020_nav": 917148.61,
      "rule_dd_pct": 10.84
     },
     {
      "date": "2008-02-08",
-     "nav": 866719.94,
+     "nav": 866094.15,
      "bh_nav": 842200.86,
      "static_8020_nav": 874699.67,
      "rule_dd_pct": 16.06
     },
     {
      "date": "2008-02-19",
-     "nav": 891745.58,
+     "nav": 891115.4,
      "bh_nav": 867862.25,
      "static_8020_nav": 895626.22,
      "rule_dd_pct": 13.5
     },
     {
      "date": "2008-02-27",
-     "nav": 917034.41,
+     "nav": 916399.81,
      "bh_nav": 893795.07,
      "static_8020_nav": 916767.86,
      "rule_dd_pct": 10.92
     },
     {
      "date": "2008-03-06",
-     "nav": 873353.67,
+     "nav": 872726.09,
      "bh_nav": 848942.22,
      "static_8020_nav": 880443.03,
      "rule_dd_pct": 15.39
     },
     {
      "date": "2008-03-14",
-     "nav": 865273.91,
+     "nav": 864647.51,
      "bh_nav": 840633.75,
      "static_8020_nav": 873762.29,
      "rule_dd_pct": 16.22
     },
     {
      "date": "2008-03-25",
-     "nav": 894553.71,
+     "nav": 893922.37,
      "bh_nav": 870676.03,
      "static_8020_nav": 898186.09,
      "rule_dd_pct": 13.22
     },
     {
      "date": "2008-04-02",
-     "nav": 915478.57,
+     "nav": 914843.62,
      "bh_nav": 892138.43,
      "static_8020_nav": 915664.31,
      "rule_dd_pct": 11.08
     },
     {
      "date": "2008-04-10",
-     "nav": 909238.48,
+     "nav": 908604.41,
      "bh_nav": 885718.33,
      "static_8020_nav": 910515.57,
      "rule_dd_pct": 11.72
     },
     {
      "date": "2008-04-18",
-     "nav": 926894.67,
+     "nav": 926257.55,
      "bh_nav": 903827.65,
      "static_8020_nav": 925264.92,
      "rule_dd_pct": 9.92
     },
     {
      "date": "2008-04-28",
-     "nav": 935009.13,
+     "nav": 934370.52,
      "bh_nav": 912141.69,
      "static_8020_nav": 932071.41,
      "rule_dd_pct": 9.09
     },
     {
      "date": "2008-05-06",
-     "nav": 949162.32,
+     "nav": 948521.69,
      "bh_nav": 926699.53,
      "static_8020_nav": 943952.96,
      "rule_dd_pct": 7.64
     },
     {
      "date": "2008-05-14",
-     "nav": 939966.63,
+     "nav": 939332.21,
      "bh_nav": 917721.46,
      "static_8020_nav": 936745.11,
      "rule_dd_pct": 8.53
     },
     {
      "date": "2008-05-22",
-     "nav": 942581.17,
+     "nav": 941944.97,
      "bh_nav": 920274.12,
      "static_8020_nav": 938899.65,
      "rule_dd_pct": 8.28
     },
     {
      "date": "2008-06-02",
-     "nav": 930828.87,
+     "nav": 930200.61,
      "bh_nav": 908799.95,
      "static_8020_nav": 929672.45,
      "rule_dd_pct": 9.42
     },
     {
      "date": "2008-06-10",
-     "nav": 903046.71,
+     "nav": 902437.2,
      "bh_nav": 881675.29,
      "static_8020_nav": 907744.53,
      "rule_dd_pct": 12.13
     },
     {
      "date": "2008-06-18",
-     "nav": 894141.16,
+     "nav": 893537.66,
      "bh_nav": 872980.49,
      "static_8020_nav": 900777.83,
      "rule_dd_pct": 12.99
     },
     {
      "date": "2008-06-26",
-     "nav": 857100.33,
+     "nav": 856521.84,
      "bh_nav": 836816.27,
      "static_8020_nav": 871512.03,
      "rule_dd_pct": 16.6
     },
     {
      "date": "2008-07-07",
-     "nav": 837675.85,
+     "nav": 837110.47,
      "bh_nav": 817851.49,
      "static_8020_nav": 856203.88,
      "rule_dd_pct": 18.49
     },
     {
      "date": "2008-07-14",
-     "nav": 822810.57,
+     "nav": 822255.21,
      "bh_nav": 803338.0,
      "static_8020_nav": 844489.41,
      "rule_dd_pct": 19.93
     },
     {
      "date": "2008-07-15",
-     "nav": 810423.32,
+     "nav": 809876.33,
      "bh_nav": 791243.91,
      "static_8020_nav": 834685.12,
      "rule_dd_pct": 21.14
     },
     {
      "date": "2008-07-23",
-     "nav": 856397.59,
+     "nav": 855819.56,
      "bh_nav": 836130.15,
      "static_8020_nav": 871178.6,
      "rule_dd_pct": 16.66
     },
     {
      "date": "2008-07-31",
-     "nav": 841811.86,
+     "nav": 841243.68,
      "bh_nav": 821889.61,
      "static_8020_nav": 859698.69,
      "rule_dd_pct": 18.08
     },
     {
      "date": "2008-08-08",
-     "nav": 844013.87,
+     "nav": 843444.2,
      "bh_nav": 824039.51,
      "static_8020_nav": 861519.73,
      "rule_dd_pct": 17.87
     },
     {
      "date": "2008-08-18",
-     "nav": 824810.68,
+     "nav": 824253.98,
      "bh_nav": 805290.78,
      "static_8020_nav": 846388.22,
      "rule_dd_pct": 19.74
     },
     {
      "date": "2008-08-26",
-     "nav": 818445.83,
+     "nav": 817893.42,
      "bh_nav": 799076.56,
      "static_8020_nav": 841423.25,
      "rule_dd_pct": 20.36
     },
     {
      "date": "2008-09-04",
-     "nav": 790248.06,
+     "nav": 789714.69,
      "bh_nav": 771546.12,
      "static_8020_nav": 819158.41,
      "rule_dd_pct": 23.1
     },
     {
      "date": "2008-09-12",
-     "nav": 801801.4,
+     "nav": 801260.22,
      "bh_nav": 782826.03,
      "static_8020_nav": 828386.22,
      "rule_dd_pct": 21.98
     },
     {
      "date": "2008-09-15",
-     "nav": 765552.96,
+     "nav": 765036.25,
      "bh_nav": 747435.45,
      "static_8020_nav": 799673.47,
      "rule_dd_pct": 25.5
     },
     {
      "date": "2008-09-17",
-     "nav": 737453.58,
+     "nav": 736955.84,
      "bh_nav": 720001.07,
      "static_8020_nav": 777416.22,
      "rule_dd_pct": 28.24
     },
     {
      "date": "2008-09-22",
-     "nav": 783722.73,
+     "nav": 783193.76,
      "bh_nav": 765175.22,
      "static_8020_nav": 814095.63,
      "rule_dd_pct": 23.74
     },
     {
      "date": "2008-09-29",
-     "nav": 708712.12,
+     "nav": 708233.78,
      "bh_nav": 691939.8,
      "static_8020_nav": 754692.38,
      "rule_dd_pct": 31.04
     },
     {
      "date": "2008-09-30",
-     "nav": 744454.44,
+     "nav": 743951.98,
      "bh_nav": 726836.25,
      "static_8020_nav": 783018.91,
      "rule_dd_pct": 27.56
     },
     {
      "date": "2008-10-08",
-     "nav": 622524.54,
+     "nav": 622104.37,
      "bh_nav": 607791.93,
      "static_8020_nav": 686440.98,
      "rule_dd_pct": 39.42
     },
     {
      "date": "2008-10-16",
-     "nav": 601623.39,
+     "nav": 601217.33,
      "bh_nav": 587385.42,
      "static_8020_nav": 669896.29,
      "rule_dd_pct": 41.46
     },
     {
      "date": "2008-10-24",
-     "nav": 541994.0,
+     "nav": 541628.18,
      "bh_nav": 529167.22,
      "static_8020_nav": 622696.13,
      "rule_dd_pct": 47.26
     },
     {
      "date": "2008-11-03",
-     "nav": 608330.9,
+     "nav": 607920.3,
      "bh_nav": 593934.19,
      "static_8020_nav": 675283.84,
      "rule_dd_pct": 39.8
     },
     {
      "date": "2008-11-11",
-     "nav": 569883.34,
+     "nav": 569498.7,
      "bh_nav": 556396.53,
      "static_8020_nav": 644836.58,
      "rule_dd_pct": 43.52
     },
     {
      "date": "2008-11-19",
-     "nav": 512131.64,
+     "nav": 511785.98,
      "bh_nav": 500011.58,
      "static_8020_nav": 599084.75,
      "rule_dd_pct": 49.25
     },
     {
      "date": "2008-11-28",
-     "nav": 565701.7,
+     "nav": 565319.88,
      "bh_nav": 552313.85,
      "static_8020_nav": 641532.39,
      "rule_dd_pct": 43.94
     },
     {
      "date": "2008-12-08",
-     "nav": 571030.51,
+     "nav": 570645.09,
      "bh_nav": 557516.55,
      "static_8020_nav": 645756.25,
      "rule_dd_pct": 43.41
     },
     {
      "date": "2008-12-16",
-     "nav": 596116.9,
+     "nav": 595714.55,
      "bh_nav": 582009.25,
      "static_8020_nav": 665633.97,
      "rule_dd_pct": 39.28
     },
     {
      "date": "2008-12-24",
-     "nav": 566354.01,
+     "nav": 565971.75,
      "bh_nav": 552950.72,
      "static_8020_nav": 642052.77,
      "rule_dd_pct": 41.94
     },
     {
      "date": "2009-01-05",
-     "nav": 599801.74,
+     "nav": 599396.9,
      "bh_nav": 585606.88,
      "static_8020_nav": 668012.87,
      "rule_dd_pct": 37.48
     },
     {
      "date": "2009-01-13",
-     "nav": 561034.31,
+     "nav": 560655.64,
      "bh_nav": 547756.92,
      "static_8020_nav": 633533.71,
      "rule_dd_pct": 41.52
     },
     {
      "date": "2009-01-22",
-     "nav": 526140.55,
+     "nav": 525785.44,
      "bh_nav": 513688.96,
      "static_8020_nav": 602500.35,
      "rule_dd_pct": 45.16
     },
     {
      "date": "2009-01-30",
-     "nav": 527555.07,
+     "nav": 527199.0,
      "bh_nav": 515070.0,
      "static_8020_nav": 603764.13,
      "rule_dd_pct": 45.01
     },
     {
      "date": "2009-02-09",
-     "nav": 554719.27,
+     "nav": 554344.86,
      "bh_nav": 541591.33,
      "static_8020_nav": 627935.45,
      "rule_dd_pct": 42.18
     },
     {
      "date": "2009-02-18",
-     "nav": 500468.47,
+     "nav": 500130.68,
      "bh_nav": 488624.42,
      "static_8020_nav": 579690.54,
      "rule_dd_pct": 47.84
     },
     {
      "date": "2009-02-26",
-     "nav": 477501.35,
+     "nav": 477179.07,
      "bh_nav": 466200.85,
      "static_8020_nav": 559271.31,
      "rule_dd_pct": 50.23
     },
     {
      "date": "2009-03-06",
-     "nav": 441365.4,
+     "nav": 441067.5,
      "bh_nav": 430920.08,
      "static_8020_nav": 527137.21,
      "rule_dd_pct": 54.0
     },
     {
      "date": "2009-03-16",
-     "nav": 482886.55,
+     "nav": 482560.63,
      "bh_nav": 471458.6,
      "static_8020_nav": 564076.3,
      "rule_dd_pct": 49.67
     },
     {
      "date": "2009-03-24",
-     "nav": 519008.03,
+     "nav": 518657.72,
      "bh_nav": 506725.23,
      "static_8020_nav": 596212.27,
      "rule_dd_pct": 45.91
     },
     {
      "date": "2009-04-01",
-     "nav": 522679.01,
+     "nav": 522326.23,
      "bh_nav": 510309.33,
      "static_8020_nav": 599483.27,
      "rule_dd_pct": 45.52
     },
     {
      "date": "2009-04-09",
-     "nav": 550007.24,
+     "nav": 549636.02,
      "bh_nav": 536990.82,
      "static_8020_nav": 623797.35,
      "rule_dd_pct": 42.67
     },
     {
      "date": "2009-04-20",
-     "nav": 535374.4,
+     "nav": 535013.05,
      "bh_nav": 522704.27,
      "static_8020_nav": 610786.69,
      "rule_dd_pct": 44.2
     },
     {
      "date": "2009-04-28",
-     "nav": 551151.1,
+     "nav": 550779.1,
      "bh_nav": 538107.61,
      "static_8020_nav": 624823.65,
      "rule_dd_pct": 42.55
     },
     {
      "date": "2009-05-06",
-     "nav": 600137.55,
+     "nav": 599732.49,
      "bh_nav": 585934.75,
      "static_8020_nav": 668400.95,
      "rule_dd_pct": 37.45
     },
     {
      "date": "2009-05-14",
-     "nav": 586818.03,
+     "nav": 586421.96,
      "bh_nav": 572930.44,
      "static_8020_nav": 656559.31,
      "rule_dd_pct": 38.84
     },
     {
      "date": "2009-05-22",
-     "nav": 597368.6,
+     "nav": 596965.41,
      "bh_nav": 583231.33,
      "static_8020_nav": 665949.58,
      "rule_dd_pct": 36.52
     },
     {
      "date": "2009-06-02",
-     "nav": 636394.3,
+     "nav": 635964.77,
      "bh_nav": 621333.45,
      "static_8020_nav": 700666.75,
      "rule_dd_pct": 32.38
     },
     {
      "date": "2009-06-10",
-     "nav": 627364.88,
+     "nav": 626941.44,
      "bh_nav": 612517.72,
      "static_8020_nav": 692640.82,
      "rule_dd_pct": 30.53
     },
     {
      "date": "2009-06-18",
-     "nav": 609357.37,
+     "nav": 608946.09,
      "bh_nav": 594936.37,
      "static_8020_nav": 676629.29,
      "rule_dd_pct": 31.83
     },
     {
      "date": "2009-06-26",
-     "nav": 614506.15,
+     "nav": 614091.39,
      "bh_nav": 599963.3,
      "static_8020_nav": 681215.08,
      "rule_dd_pct": 28.54
     },
     {
      "date": "2009-07-07",
-     "nav": 590002.16,
+     "nav": 589603.94,
      "bh_nav": 576039.21,
      "static_8020_nav": 659425.37,
      "rule_dd_pct": 31.11
     },
     {
      "date": "2009-07-15",
-     "nav": 623420.42,
+     "nav": 622999.64,
      "bh_nav": 608666.6,
      "static_8020_nav": 689155.84,
      "rule_dd_pct": 27.2
     },
     {
      "date": "2009-07-23",
-     "nav": 654015.1,
+     "nav": 653573.67,
      "bh_nav": 638537.23,
      "static_8020_nav": 716374.96,
      "rule_dd_pct": 23.21
     },
     {
      "date": "2009-07-31",
-     "nav": 667375.73,
+     "nav": 666925.29,
      "bh_nav": 651581.67,
      "static_8020_nav": 728264.81,
      "rule_dd_pct": 21.41
     },
     {
      "date": "2009-08-10",
-     "nav": 676189.37,
+     "nav": 675732.97,
      "bh_nav": 660186.72,
      "static_8020_nav": 736110.13,
      "rule_dd_pct": 20.27
     },
     {
      "date": "2009-08-18",
-     "nav": 668535.56,
+     "nav": 668084.34,
      "bh_nav": 652714.06,
      "static_8020_nav": 729307.94,
      "rule_dd_pct": 20.09
     },
     {
      "date": "2009-08-26",
-     "nav": 696860.48,
+     "nav": 696390.14,
      "bh_nav": 680368.64,
      "static_8020_nav": 754507.54,
      "rule_dd_pct": 16.71
     },
     {
      "date": "2009-09-03",
-     "nav": 682143.96,
+     "nav": 681683.55,
      "bh_nav": 666000.4,
      "static_8020_nav": 741422.29,
      "rule_dd_pct": 15.49
     },
     {
      "date": "2009-09-14",
-     "nav": 717613.64,
+     "nav": 717129.29,
      "bh_nav": 700630.66,
      "static_8020_nav": 772976.1,
      "rule_dd_pct": 11.01
     },
     {
      "date": "2009-09-22",
-     "nav": 732348.63,
+     "nav": 731854.33,
      "bh_nav": 715016.93,
      "static_8020_nav": 786085.84,
      "rule_dd_pct": 6.86
     },
     {
      "date": "2009-09-30",
-     "nav": 720157.74,
+     "nav": 719671.67,
      "bh_nav": 703114.55,
      "static_8020_nav": 775246.06,
      "rule_dd_pct": 2.95
     },
     {
      "date": "2009-10-06",
-     "nav": 717426.87,
+     "nav": 716943.0,
      "bh_nav": 700566.75,
      "static_8020_nav": 772926.86,
      "rule_dd_pct": 2.02
     },
     {
      "date": "2009-10-08",
-     "nav": 725924.79,
+     "nav": 725440.16,
      "bh_nav": 710550.86,
      "static_8020_nav": 782023.51,
      "rule_dd_pct": 0.62
     },
     {
      "date": "2009-10-16",
-     "nav": 736798.46,
+     "nav": 736312.87,
      "bh_nav": 723324.93,
      "static_8020_nav": 793663.36,
      "rule_dd_pct": 1.12
     },
     {
      "date": "2009-10-26",
-     "nav": 726846.37,
+     "nav": 726361.65,
      "bh_nav": 711628.85,
      "static_8020_nav": 783010.2,
      "rule_dd_pct": 2.79
     },
     {
      "date": "2009-11-03",
-     "nav": 711134.97,
+     "nav": 710651.63,
      "bh_nav": 693165.99,
      "static_8020_nav": 766191.94,
      "rule_dd_pct": 5.31
     },
     {
      "date": "2009-11-11",
-     "nav": 742100.83,
+     "nav": 741614.75,
      "bh_nav": 729548.49,
      "static_8020_nav": 799339.54,
      "rule_dd_pct": 0.34
     },
     {
      "date": "2009-11-19",
-     "nav": 737006.85,
+     "nav": 736521.21,
      "bh_nav": 723561.31,
      "static_8020_nav": 793886.73,
      "rule_dd_pct": 2.03
     },
     {
      "date": "2009-11-30",
-     "nav": 735953.8,
+     "nav": 735468.25,
      "bh_nav": 722322.51,
      "static_8020_nav": 792759.54,
      "rule_dd_pct": 2.2
     },
     {
      "date": "2009-12-08",
-     "nav": 734951.32,
+     "nav": 734465.85,
      "bh_nav": 721142.91,
      "static_8020_nav": 791686.48,
      "rule_dd_pct": 2.36
     },
     {
      "date": "2009-12-16",
-     "nav": 743951.02,
+     "nav": 743464.76,
      "bh_nav": 731716.28,
      "static_8020_nav": 801320.29,
      "rule_dd_pct": 0.93
     },
     {
      "date": "2009-12-24",
-     "nav": 748706.29,
+     "nav": 748219.6,
      "bh_nav": 737301.58,
      "static_8020_nav": 806410.66,
      "rule_dd_pct": 0.17
     },
     {
      "date": "2010-01-05",
-     "nav": 758611.07,
+     "nav": 758123.5,
      "bh_nav": 748936.93,
      "static_8020_nav": 816934.03,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2010-01-13",
-     "nav": 765498.84,
+     "nav": 765010.65,
      "bh_nav": 757028.22,
      "static_8020_nav": 823999.53,
      "rule_dd_pct": 0.22
     },
     {
      "date": "2010-01-22",
-     "nav": 730010.5,
+     "nav": 729525.44,
      "bh_nav": 715327.91,
      "static_8020_nav": 787598.39,
      "rule_dd_pct": 5.99
     },
     {
      "date": "2010-02-01",
-     "nav": 727242.32,
+     "nav": 726757.5,
      "bh_nav": 712072.67,
      "static_8020_nav": 784759.69,
      "rule_dd_pct": 6.42
     },
     {
      "date": "2010-02-08",
-     "nav": 701778.77,
+     "nav": 701296.25,
      "bh_nav": 682267.92,
      "static_8020_nav": 758744.19,
      "rule_dd_pct": 10.33
     },
     {
      "date": "2010-02-09",
-     "nav": 716415.82,
+     "nav": 715930.71,
      "bh_nav": 696941.23,
      "static_8020_nav": 771554.4,
      "rule_dd_pct": 8.4
     },
     {
      "date": "2010-02-18",
-     "nav": 736704.6,
+     "nav": 736215.91,
      "bh_nav": 717279.91,
      "static_8020_nav": 789313.58,
      "rule_dd_pct": 5.73
     },
     {
      "date": "2010-02-26",
-     "nav": 731989.57,
+     "nav": 731501.7,
      "bh_nav": 712552.55,
      "static_8020_nav": 785191.37,
      "rule_dd_pct": 6.35
     },
     {
      "date": "2010-03-08",
-     "nav": 758994.4,
+     "nav": 758501.76,
      "bh_nav": 739623.76,
      "static_8020_nav": 808829.44,
      "rule_dd_pct": 2.8
     },
     {
      "date": "2010-03-10",
-     "nav": 761897.55,
+     "nav": 761404.45,
      "bh_nav": 742643.0,
      "static_8020_nav": 811467.17,
      "rule_dd_pct": 2.4
     },
     {
      "date": "2010-03-16",
-     "nav": 770902.82,
+     "nav": 770408.92,
      "bh_nav": 753222.04,
      "static_8020_nav": 820706.55,
      "rule_dd_pct": 1.01
     },
     {
      "date": "2010-03-24",
-     "nav": 768275.83,
+     "nav": 767782.14,
      "bh_nav": 750129.37,
      "static_8020_nav": 818012.55,
      "rule_dd_pct": 1.41
     },
     {
      "date": "2010-04-01",
-     "nav": 781770.91,
+     "nav": 781276.01,
      "bh_nav": 765983.14,
      "static_8020_nav": 831858.4,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2010-04-12",
-     "nav": 789369.69,
+     "nav": 788874.11,
      "bh_nav": 774907.05,
      "static_8020_nav": 839655.29,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2010-04-20",
-     "nav": 790460.61,
+     "nav": 789964.92,
      "bh_nav": 776183.27,
      "static_8020_nav": 840775.61,
      "rule_dd_pct": 1.06
     },
     {
      "date": "2010-04-28",
-     "nav": 771657.54,
+     "nav": 771163.49,
      "bh_nav": 754080.3,
      "static_8020_nav": 821486.42,
      "rule_dd_pct": 3.87
     },
     {
      "date": "2010-05-06",
-     "nav": 726010.1,
+     "nav": 725520.12,
      "bh_nav": 700551.86,
      "static_8020_nav": 774763.37,
      "rule_dd_pct": 10.7
     },
     {
      "date": "2010-05-07",
-     "nav": 719580.18,
+     "nav": 719091.32,
      "bh_nav": 694112.0,
      "static_8020_nav": 769142.37,
      "rule_dd_pct": 11.52
     },
     {
      "date": "2010-05-10",
-     "nav": 756595.29,
+     "nav": 756100.31,
      "bh_nav": 731209.95,
      "static_8020_nav": 801529.0,
      "rule_dd_pct": 6.79
     },
     {
      "date": "2010-05-14",
-     "nav": 732655.41,
+     "nav": 732176.1,
      "bh_nav": 708073.31,
      "static_8020_nav": 781335.43,
      "rule_dd_pct": 9.74
     },
     {
      "date": "2010-05-20",
-     "nav": 693504.92,
+     "nav": 693051.22,
      "bh_nav": 670236.4,
      "static_8020_nav": 748309.08,
      "rule_dd_pct": 14.56
     },
     {
      "date": "2010-05-24",
-     "nav": 694369.68,
+     "nav": 693915.42,
      "bh_nav": 671072.15,
      "static_8020_nav": 749040.87,
      "rule_dd_pct": 14.46
     },
     {
      "date": "2010-05-26",
-     "nav": 686649.06,
+     "nav": 686199.84,
      "bh_nav": 663610.56,
      "static_8020_nav": 742529.3,
      "rule_dd_pct": 15.41
     },
     {
      "date": "2010-06-02",
-     "nav": 714328.6,
+     "nav": 713861.28,
      "bh_nav": 690361.4,
      "static_8020_nav": 765886.33,
      "rule_dd_pct": 12.0
     },
     {
      "date": "2010-06-10",
-     "nav": 708309.14,
+     "nav": 707845.76,
      "bh_nav": 684543.9,
      "static_8020_nav": 760812.46,
      "rule_dd_pct": 12.74
     },
     {
      "date": "2010-06-18",
-     "nav": 730995.95,
+     "nav": 730517.73,
      "bh_nav": 706469.53,
      "static_8020_nav": 779956.48,
      "rule_dd_pct": 9.94
     },
     {
      "date": "2010-06-28",
-     "nav": 707683.57,
+     "nav": 707220.6,
      "bh_nav": 683939.32,
      "static_8020_nav": 760293.42,
      "rule_dd_pct": 12.82
     },
     {
      "date": "2010-07-07",
-     "nav": 709631.07,
+     "nav": 709166.82,
      "bh_nav": 685821.48,
      "static_8020_nav": 761942.97,
      "rule_dd_pct": 12.58
     },
     {
      "date": "2010-07-15",
-     "nav": 733664.56,
+     "nav": 733184.59,
      "bh_nav": 709048.6,
      "static_8020_nav": 782225.63,
      "rule_dd_pct": 9.62
     },
     {
      "date": "2010-07-23",
-     "nav": 738743.23,
+     "nav": 738259.94,
      "bh_nav": 713956.87,
      "static_8020_nav": 786516.65,
      "rule_dd_pct": 8.99
     },
     {
      "date": "2010-08-02",
-     "nav": 760998.82,
+     "nav": 760500.97,
      "bh_nav": 735465.74,
      "static_8020_nav": 805299.32,
      "rule_dd_pct": 6.25
     },
     {
      "date": "2010-08-10",
-     "nav": 757767.78,
+     "nav": 757272.04,
      "bh_nav": 732343.1,
      "static_8020_nav": 802579.3,
      "rule_dd_pct": 6.65
     },
     {
      "date": "2010-08-18",
-     "nav": 737079.37,
+     "nav": 736597.16,
      "bh_nav": 712348.83,
      "static_8020_nav": 785130.95,
      "rule_dd_pct": 9.19
     },
     {
      "date": "2010-08-26",
-     "nav": 706640.78,
+     "nav": 706178.49,
      "bh_nav": 682931.52,
      "static_8020_nav": 759456.52,
      "rule_dd_pct": 12.94
     },
     {
      "date": "2010-09-03",
-     "nav": 746496.06,
+     "nav": 746007.7,
      "bh_nav": 721449.58,
      "static_8020_nav": 793087.27,
      "rule_dd_pct": 8.03
     },
     {
      "date": "2010-09-14",
-     "nav": 763766.92,
+     "nav": 763267.25,
      "bh_nav": 738140.96,
      "static_8020_nav": 807664.01,
      "rule_dd_pct": 5.91
     },
     {
      "date": "2010-09-22",
-     "nav": 770942.07,
+     "nav": 770437.71,
      "bh_nav": 745075.37,
      "static_8020_nav": 813723.86,
      "rule_dd_pct": 5.02
     },
     {
      "date": "2010-09-30",
-     "nav": 776500.67,
+     "nav": 775992.67,
      "bh_nav": 750447.47,
      "static_8020_nav": 818419.73,
      "rule_dd_pct": 4.34
     },
     {
      "date": "2010-10-05",
-     "nav": 791942.53,
+     "nav": 791424.43,
      "bh_nav": 765480.49,
      "static_8020_nav": 831545.84,
      "rule_dd_pct": 2.42
     },
     {
      "date": "2010-10-08",
-     "nav": 797219.1,
+     "nav": 796697.58,
      "bh_nav": 771427.24,
      "static_8020_nav": 836739.67,
      "rule_dd_pct": 1.66
     },
     {
      "date": "2010-10-11",
-     "nav": 797124.97,
+     "nav": 796603.88,
      "bh_nav": 771352.06,
      "static_8020_nav": 836674.82,
      "rule_dd_pct": 1.67
     },
     {
      "date": "2010-10-18",
-     "nav": 806664.84,
+     "nav": 806142.9,
      "bh_nav": 782561.12,
      "static_8020_nav": 846464.52,
      "rule_dd_pct": 0.24
     },
     {
      "date": "2010-10-26",
-     "nav": 805087.45,
+     "nav": 804565.63,
      "bh_nav": 780701.59,
      "static_8020_nav": 844846.51,
      "rule_dd_pct": 0.48
     },
     {
      "date": "2010-11-03",
-     "nav": 814227.58,
+     "nav": 813704.95,
      "bh_nav": 791440.19,
      "static_8020_nav": 854226.1,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2010-11-11",
-     "nav": 817976.32,
+     "nav": 817453.35,
      "bh_nav": 795841.5,
      "static_8020_nav": 858073.39,
      "rule_dd_pct": 1.5
     },
     {
      "date": "2010-11-19",
-     "nav": 813190.05,
+     "nav": 812667.48,
      "bh_nav": 790209.92,
      "static_8020_nav": 853162.67,
      "rule_dd_pct": 2.2
     },
     {
      "date": "2010-11-30",
-     "nav": 788517.35,
+     "nav": 787996.91,
      "bh_nav": 761202.12,
      "static_8020_nav": 827845.86,
      "rule_dd_pct": 5.79
     },
     {
      "date": "2010-12-08",
-     "nav": 819655.34,
+     "nav": 819132.17,
      "bh_nav": 797797.22,
      "static_8020_nav": 859798.31,
      "rule_dd_pct": 1.26
     },
     {
      "date": "2010-12-16",
-     "nav": 827163.73,
+     "nav": 826639.89,
      "bh_nav": 806617.39,
      "static_8020_nav": 867503.55,
      "rule_dd_pct": 0.3
     },
     {
      "date": "2010-12-27",
-     "nav": 832937.07,
+     "nav": 832412.71,
      "bh_nav": 813398.12,
      "static_8020_nav": 873428.41,
      "rule_dd_pct": 0.18
     },
     {
      "date": "2011-01-04",
-     "nav": 841997.05,
+     "nav": 841471.88,
      "bh_nav": 824042.3,
      "static_8020_nav": 882735.56,
      "rule_dd_pct": 0.17
     },
     {
      "date": "2011-01-12",
-     "nav": 849009.45,
+     "nav": 848483.65,
      "bh_nav": 832279.21,
      "static_8020_nav": 889798.27,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2011-01-21",
-     "nav": 850124.15,
+     "nav": 849598.23,
      "bh_nav": 833583.29,
      "static_8020_nav": 890922.07,
      "rule_dd_pct": 0.94
     },
     {
      "date": "2011-01-31",
-     "nav": 852159.41,
+     "nav": 851633.3,
      "bh_nav": 835969.52,
      "static_8020_nav": 892972.87,
      "rule_dd_pct": 1.18
     },
     {
      "date": "2011-02-08",
-     "nav": 874462.37,
+     "nav": 873934.29,
      "bh_nav": 862179.44,
      "static_8020_nav": 915433.21,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2011-02-16",
-     "nav": 878912.33,
+     "nav": 878383.85,
      "bh_nav": 867405.13,
      "static_8020_nav": 919915.38,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2011-02-25",
-     "nav": 871642.86,
+     "nav": 871115.0,
      "bh_nav": 858855.73,
      "static_8020_nav": 912595.97,
      "rule_dd_pct": 1.57
     },
     {
      "date": "2011-03-07",
-     "nav": 866983.9,
+     "nav": 866456.43,
      "bh_nav": 853374.24,
      "static_8020_nav": 907905.47,
      "rule_dd_pct": 2.19
     },
     {
      "date": "2011-03-15",
-     "nav": 838551.34,
+     "nav": 838026.35,
      "bh_nav": 819949.64,
      "static_8020_nav": 879274.65,
      "rule_dd_pct": 6.02
     },
     {
      "date": "2011-03-16",
-     "nav": 821657.46,
+     "nav": 821133.95,
      "bh_nav": 800091.16,
      "static_8020_nav": 862262.64,
      "rule_dd_pct": 8.3
     },
     {
      "date": "2011-03-17",
-     "nav": 836808.44,
+     "nav": 836283.62,
      "bh_nav": 817946.5,
      "static_8020_nav": 877559.82,
      "rule_dd_pct": 6.25
     },
     {
      "date": "2011-03-23",
-     "nav": 856669.99,
+     "nav": 856142.87,
      "bh_nav": 840076.09,
      "static_8020_nav": 896520.7,
      "rule_dd_pct": 3.72
     },
     {
      "date": "2011-03-31",
-     "nav": 869984.07,
+     "nav": 869455.78,
      "bh_nav": 855723.11,
      "static_8020_nav": 909929.53,
      "rule_dd_pct": 1.92
     },
     {
      "date": "2011-04-08",
-     "nav": 877478.93,
+     "nav": 876949.98,
      "bh_nav": 864531.17,
      "static_8020_nav": 917477.75,
      "rule_dd_pct": 0.92
     },
     {
      "date": "2011-04-18",
-     "nav": 861853.74,
+     "nav": 861326.15,
      "bh_nav": 846161.11,
      "static_8020_nav": 901742.78,
      "rule_dd_pct": 3.02
     },
     {
      "date": "2011-04-27",
-     "nav": 897242.77,
+     "nav": 896712.07,
      "bh_nav": 887758.83,
      "static_8020_nav": 937382.09,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2011-05-05",
-     "nav": 881323.92,
+     "nav": 880794.61,
      "bh_nav": 869044.64,
      "static_8020_nav": 921351.17,
      "rule_dd_pct": 2.71
     },
     {
      "date": "2011-05-13",
-     "nav": 877244.82,
+     "nav": 876715.87,
      "bh_nav": 864248.55,
      "static_8020_nav": 917243.49,
      "rule_dd_pct": 3.24
     },
     {
      "date": "2011-05-23",
-     "nav": 862846.27,
+     "nav": 862318.57,
      "bh_nav": 847320.95,
      "static_8020_nav": 902743.7,
      "rule_dd_pct": 5.14
     },
     {
      "date": "2011-06-01",
-     "nav": 870707.18,
+     "nav": 870178.79,
      "bh_nav": 856559.36,
      "static_8020_nav": 910660.54,
      "rule_dd_pct": 4.1
     },
     {
      "date": "2011-06-09",
-     "nav": 863055.05,
+     "nav": 862527.32,
      "bh_nav": 847562.4,
      "static_8020_nav": 902954.76,
      "rule_dd_pct": 5.11
     },
     {
      "date": "2011-06-17",
-     "nav": 847530.25,
+     "nav": 847003.87,
      "bh_nav": 829310.88,
      "static_8020_nav": 887320.78,
      "rule_dd_pct": 7.15
     },
     {
      "date": "2011-06-27",
-     "nav": 850341.1,
+     "nav": 849814.48,
      "bh_nav": 832614.21,
      "static_8020_nav": 890151.64,
      "rule_dd_pct": 6.78
     },
     {
      "date": "2011-07-06",
-     "nav": 882455.14,
+     "nav": 881925.71,
      "bh_nav": 870363.8,
      "static_8020_nav": 922492.52,
      "rule_dd_pct": 2.56
     },
     {
      "date": "2011-07-14",
-     "nav": 861577.29,
+     "nav": 861049.68,
      "bh_nav": 845820.7,
      "static_8020_nav": 901467.5,
      "rule_dd_pct": 5.31
     },
     {
      "date": "2011-07-22",
-     "nav": 884955.77,
+     "nav": 884426.11,
      "bh_nav": 873301.13,
      "static_8020_nav": 925011.24,
      "rule_dd_pct": 2.23
     },
     {
      "date": "2011-08-01",
-     "nav": 855121.98,
+     "nav": 854594.92,
      "bh_nav": 838228.02,
      "static_8020_nav": 894967.51,
      "rule_dd_pct": 6.16
     },
     {
      "date": "2011-08-04",
-     "nav": 800299.83,
+     "nav": 799777.63,
      "bh_nav": 773917.33,
      "static_8020_nav": 839873.43,
      "rule_dd_pct": 13.36
     },
     {
      "date": "2011-08-08",
-     "nav": 751812.12,
+     "nav": 751298.2,
      "bh_nav": 725328.69,
      "static_8020_nav": 798248.1,
      "rule_dd_pct": 18.8
     },
     {
      "date": "2011-08-09",
-     "nav": 792389.76,
+     "nav": 791868.91,
      "bh_nav": 765990.7,
      "static_8020_nav": 833083.34,
      "rule_dd_pct": 14.24
     },
     {
      "date": "2011-08-17",
-     "nav": 803841.73,
+     "nav": 803318.92,
      "bh_nav": 777466.35,
      "static_8020_nav": 842915.41,
      "rule_dd_pct": 12.96
     },
     {
      "date": "2011-08-25",
-     "nav": 773591.54,
+     "nav": 773073.89,
      "bh_nav": 747153.14,
      "static_8020_nav": 816946.73,
      "rule_dd_pct": 16.35
     },
     {
      "date": "2011-09-02",
-     "nav": 784678.52,
+     "nav": 784158.98,
      "bh_nav": 758263.08,
      "static_8020_nav": 826465.28,
      "rule_dd_pct": 15.11
     },
     {
      "date": "2011-09-13",
-     "nav": 766486.14,
+     "nav": 765969.71,
      "bh_nav": 740032.76,
      "static_8020_nav": 810848.05,
      "rule_dd_pct": 17.15
     },
     {
      "date": "2011-09-21",
-     "nav": 759113.96,
+     "nav": 758598.79,
      "bh_nav": 732645.18,
      "static_8020_nav": 804519.55,
      "rule_dd_pct": 17.98
     },
     {
      "date": "2011-09-22",
-     "nav": 735472.23,
+     "nav": 734961.1,
      "bh_nav": 708954.27,
      "static_8020_nav": 784223.62,
      "rule_dd_pct": 20.63
     },
     {
      "date": "2011-09-29",
-     "nav": 765348.13,
+     "nav": 764831.89,
      "bh_nav": 738892.22,
      "static_8020_nav": 809871.94,
      "rule_dd_pct": 17.28
     },
     {
      "date": "2011-10-07",
-     "nav": 760952.98,
+     "nav": 760437.49,
      "bh_nav": 734487.85,
      "static_8020_nav": 806099.22,
      "rule_dd_pct": 17.77
     },
     {
      "date": "2011-10-17",
-     "nav": 789762.93,
+     "nav": 789242.52,
      "bh_nav": 763357.59,
      "static_8020_nav": 830832.75,
      "rule_dd_pct": 14.54
     },
     {
      "date": "2011-10-25",
-     "nav": 806534.52,
+     "nav": 806011.23,
      "bh_nav": 780163.89,
      "static_8020_nav": 845231.71,
      "rule_dd_pct": 12.66
     },
     {
      "date": "2011-11-02",
-     "nav": 804632.75,
+     "nav": 804109.79,
      "bh_nav": 778258.08,
      "static_8020_nav": 843599.57,
      "rule_dd_pct": 12.87
     },
     {
      "date": "2011-11-10",
-     "nav": 801589.57,
+     "nav": 801067.14,
      "bh_nav": 775208.51,
      "static_8020_nav": 840987.43,
      "rule_dd_pct": 13.21
     },
     {
      "date": "2011-11-18",
-     "nav": 785770.06,
+     "nav": 785250.32,
      "bh_nav": 759356.01,
      "static_8020_nav": 827407.13,
      "rule_dd_pct": 14.99
     },
     {
      "date": "2011-11-29",
-     "nav": 774658.31,
+     "nav": 774140.46,
      "bh_nav": 748221.0,
      "static_8020_nav": 817868.72,
      "rule_dd_pct": 16.23
     },
     {
      "date": "2011-12-07",
-     "nav": 816387.91,
+     "nav": 815862.94,
      "bh_nav": 790037.32,
      "static_8020_nav": 853693.2,
      "rule_dd_pct": 11.55
     },
     {
      "date": "2011-12-15",
-     "nav": 780736.42,
+     "nav": 780217.54,
      "bh_nav": 754311.61,
      "static_8020_nav": 823087.44,
      "rule_dd_pct": 15.55
     },
     {
      "date": "2011-12-23",
-     "nav": 808773.37,
+     "nav": 808249.7,
      "bh_nav": 782406.83,
      "static_8020_nav": 847156.88,
      "rule_dd_pct": 12.41
     },
     {
      "date": "2012-01-04",
-     "nav": 820624.75,
+     "nav": 820099.05,
      "bh_nav": 794282.73,
      "static_8020_nav": 857317.93,
      "rule_dd_pct": 11.08
     },
     {
      "date": "2012-01-12",
-     "nav": 824050.55,
+     "nav": 823524.26,
      "bh_nav": 797715.52,
      "static_8020_nav": 860281.93,
      "rule_dd_pct": 10.69
     },
     {
      "date": "2012-01-18",
-     "nav": 834482.17,
+     "nav": 833954.49,
      "bh_nav": 808196.79,
      "static_8020_nav": 869329.99,
      "rule_dd_pct": 9.52
     },
     {
+     "date": "2012-01-19",
+     "nav": 840844.83,
+     "bh_nav": 814901.29,
+     "static_8020_nav": 875117.65,
+     "rule_dd_pct": 8.77
+    },
+    {
      "date": "2012-01-23",
-     "nav": 845235.63,
+     "nav": 844546.71,
      "bh_nav": 818611.53,
      "static_8020_nav": 878320.94,
      "rule_dd_pct": 8.35
     },
     {
      "date": "2012-01-31",
-     "nav": 844245.26,
+     "nav": 843590.05,
      "bh_nav": 817652.36,
      "static_8020_nav": 877495.03,
      "rule_dd_pct": 8.46
     },
     {
      "date": "2012-02-08",
-     "nav": 872501.34,
+     "nav": 870894.21,
      "bh_nav": 845018.4,
      "static_8020_nav": 901120.61,
      "rule_dd_pct": 5.4
     },
     {
      "date": "2012-02-16",
-     "nav": 876483.6,
+     "nav": 874742.91,
      "bh_nav": 848875.22,
      "static_8020_nav": 904454.04,
      "rule_dd_pct": 4.96
     },
     {
      "date": "2012-02-27",
-     "nav": 884662.27,
+     "nav": 882646.54,
      "bh_nav": 856796.27,
      "static_8020_nav": 911295.38,
      "rule_dd_pct": 4.08
     },
     {
      "date": "2012-03-06",
-     "nav": 860975.68,
+     "nav": 859758.91,
      "bh_nav": 833855.79,
      "static_8020_nav": 891496.48,
      "rule_dd_pct": 6.65
     },
     {
      "date": "2012-03-14",
-     "nav": 892900.47,
+     "nav": 890608.15,
      "bh_nav": 864774.97,
      "static_8020_nav": 918189.41,
      "rule_dd_pct": 3.18
     },
     {
      "date": "2012-03-15",
-     "nav": 899334.71,
+     "nav": 896850.51,
      "bh_nav": 871160.11,
      "static_8020_nav": 923701.61,
      "rule_dd_pct": 2.47
     },
     {
      "date": "2012-03-22",
-     "nav": 892397.72,
+     "nav": 889914.08,
      "bh_nav": 863000.45,
      "static_8020_nav": 916661.32,
      "rule_dd_pct": 3.38
     },
     {
      "date": "2012-03-30",
-     "nav": 900089.47,
+     "nav": 897605.11,
      "bh_nav": 872040.51,
      "static_8020_nav": 924468.05,
      "rule_dd_pct": 2.37
     },
     {
      "date": "2012-04-10",
-     "nav": 866659.58,
+     "nav": 864178.08,
      "bh_nav": 832731.16,
      "static_8020_nav": 890539.6,
      "rule_dd_pct": 6.77
     },
     {
      "date": "2012-04-18",
-     "nav": 884064.24,
+     "nav": 881581.17,
      "bh_nav": 853191.22,
      "static_8020_nav": 908204.15,
      "rule_dd_pct": 4.48
     },
     {
      "date": "2012-04-26",
-     "nav": 892092.34,
+     "nav": 889608.53,
      "bh_nav": 862626.68,
      "static_8020_nav": 916352.25,
      "rule_dd_pct": 3.42
     },
     {
      "date": "2012-05-04",
-     "nav": 873505.71,
+     "nav": 871023.46,
      "bh_nav": 840769.35,
      "static_8020_nav": 897488.54,
      "rule_dd_pct": 4.88
     },
     {
      "date": "2012-05-14",
-     "nav": 852744.34,
+     "nav": 850263.84,
      "bh_nav": 816354.59,
      "static_8020_nav": 876417.66,
      "rule_dd_pct": 7.24
     },
     {
      "date": "2012-05-18",
-     "nav": 827502.64,
+     "nav": 825024.64,
      "bh_nav": 786812.24,
      "static_8020_nav": 850919.21,
      "rule_dd_pct": 10.59
     },
     {
      "date": "2012-05-22",
-     "nav": 842207.46,
+     "nav": 839721.77,
      "bh_nav": 801513.07,
      "static_8020_nav": 863610.2,
      "rule_dd_pct": 8.92
     },
     {
      "date": "2012-05-31",
-     "nav": 831289.74,
+     "nav": 828809.71,
      "bh_nav": 790597.28,
      "static_8020_nav": 854191.16,
      "rule_dd_pct": 10.16
     },
     {
      "date": "2012-06-08",
-     "nav": 842163.01,
+     "nav": 839677.25,
      "bh_nav": 801467.0,
      "static_8020_nav": 863577.32,
      "rule_dd_pct": 8.93
     },
     {
      "date": "2012-06-18",
-     "nav": 855016.3,
+     "nav": 852523.79,
      "bh_nav": 814316.11,
      "static_8020_nav": 874672.7,
      "rule_dd_pct": 7.47
     },
     {
      "date": "2012-06-26",
-     "nav": 842443.8,
+     "nav": 839957.8,
      "bh_nav": 801745.88,
      "static_8020_nav": 863825.88,
      "rule_dd_pct": 8.9
     },
     {
      "date": "2012-07-05",
-     "nav": 875151.73,
+     "nav": 872648.62,
      "bh_nav": 834444.71,
      "static_8020_nav": 892055.21,
      "rule_dd_pct": 5.18
     },
     {
      "date": "2012-07-13",
-     "nav": 867556.88,
+     "nav": 865057.68,
      "bh_nav": 826850.87,
      "static_8020_nav": 885504.02,
      "rule_dd_pct": 6.04
     },
     {
      "date": "2012-07-23",
-     "nav": 856820.67,
+     "nav": 854327.04,
      "bh_nav": 816116.45,
      "static_8020_nav": 876241.95,
      "rule_dd_pct": 7.26
     },
     {
      "date": "2012-07-31",
-     "nav": 879067.28,
+     "nav": 876561.98,
      "bh_nav": 838356.43,
      "static_8020_nav": 895443.87,
      "rule_dd_pct": 4.74
     },
     {
      "date": "2012-08-07",
-     "nav": 900595.22,
+     "nav": 898078.96,
      "bh_nav": 860007.04,
      "static_8020_nav": 914136.02,
      "rule_dd_pct": 2.28
     },
     {
      "date": "2012-08-08",
-     "nav": 900936.05,
+     "nav": 898419.75,
      "bh_nav": 860406.97,
      "static_8020_nav": 914482.0,
      "rule_dd_pct": 2.23
     },
     {
      "date": "2012-08-16",
-     "nav": 908325.05,
+     "nav": 905808.05,
      "bh_nav": 869091.41,
      "static_8020_nav": 921982.56,
      "rule_dd_pct": 1.24
     },
     {
      "date": "2012-08-24",
-     "nav": 906104.94,
+     "nav": 903588.07,
      "bh_nav": 866475.64,
      "static_8020_nav": 919728.93,
      "rule_dd_pct": 1.54
     },
     {
      "date": "2012-09-04",
-     "nav": 900176.82,
+     "nav": 897660.4,
      "bh_nav": 859499.44,
      "static_8020_nav": 913711.3,
      "rule_dd_pct": 2.33
     },
     {
      "date": "2012-09-12",
-     "nav": 924815.16,
+     "nav": 922296.55,
      "bh_nav": 888468.45,
      "static_8020_nav": 938721.64,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2012-09-20",
-     "nav": 936109.64,
+     "nav": 933590.0,
      "bh_nav": 901745.38,
      "static_8020_nav": 950186.66,
      "rule_dd_pct": 0.7
     },
     {
      "date": "2012-09-28",
-     "nav": 921233.33,
+     "nav": 918714.92,
      "bh_nav": 884246.29,
      "static_8020_nav": 935085.74,
      "rule_dd_pct": 2.62
     },
     {
      "date": "2012-10-08",
-     "nav": 931167.21,
+     "nav": 928647.87,
      "bh_nav": 895923.58,
      "static_8020_nav": 945169.6,
      "rule_dd_pct": 1.34
     },
     {
      "date": "2012-10-16",
-     "nav": 935339.0,
+     "nav": 932819.25,
      "bh_nav": 900824.67,
      "static_8020_nav": 949404.38,
      "rule_dd_pct": 0.8
     },
     {
      "date": "2012-10-24",
-     "nav": 914467.06,
+     "nav": 911949.05,
      "bh_nav": 876274.89,
      "static_8020_nav": 928217.3,
      "rule_dd_pct": 3.5
     },
     {
      "date": "2012-11-05",
-     "nav": 918067.05,
+     "nav": 915548.66,
      "bh_nav": 880503.4,
      "static_8020_nav": 931871.64,
      "rule_dd_pct": 3.04
     },
     {
      "date": "2012-11-13",
-     "nav": 899424.52,
+     "nav": 896907.69,
      "bh_nav": 858575.65,
      "static_8020_nav": 912947.63,
      "rule_dd_pct": 5.45
     },
     {
      "date": "2012-11-21",
-     "nav": 909739.3,
+     "nav": 907221.53,
      "bh_nav": 870701.51,
      "static_8020_nav": 923418.15,
      "rule_dd_pct": 4.12
     },
     {
      "date": "2012-11-30",
-     "nav": 927882.87,
+     "nav": 925363.47,
      "bh_nav": 892033.32,
      "static_8020_nav": 941835.66,
      "rule_dd_pct": 1.77
     },
     {
      "date": "2012-12-10",
-     "nav": 931689.58,
+     "nav": 929169.81,
      "bh_nav": 896505.33,
      "static_8020_nav": 945699.85,
      "rule_dd_pct": 1.27
     },
     {
      "date": "2012-12-18",
-     "nav": 948479.03,
+     "nav": 945957.77,
      "bh_nav": 916246.39,
      "static_8020_nav": 962742.8,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2012-12-27",
-     "nav": 941870.05,
+     "nav": 939349.32,
      "bh_nav": 908471.26,
      "static_8020_nav": 956034.03,
      "rule_dd_pct": 1.19
     },
     {
      "date": "2013-01-07",
-     "nav": 959075.07,
+     "nav": 956552.82,
      "bh_nav": 928701.02,
      "static_8020_nav": 973575.55,
      "rule_dd_pct": 0.43
     },
     {
      "date": "2013-01-15",
-     "nav": 967223.72,
+     "nav": 964700.73,
      "bh_nav": 938280.2,
      "static_8020_nav": 981605.85,
      "rule_dd_pct": 0.03
     },
     {
      "date": "2013-01-24",
-     "nav": 976689.84,
+     "nav": 974165.99,
      "bh_nav": 949408.38,
      "static_8020_nav": 990934.45,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2013-02-01",
-     "nav": 988572.52,
+     "nav": 986047.6,
      "bh_nav": 963378.74,
      "static_8020_nav": 1002644.3,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2013-02-11",
-     "nav": 984375.58,
+     "nav": 981850.98,
      "bh_nav": 958439.78,
      "static_8020_nav": 998509.07,
      "rule_dd_pct": 0.51
     },
     {
      "date": "2013-02-20",
-     "nav": 983472.83,
+     "nav": 980948.24,
      "bh_nav": 957373.11,
      "static_8020_nav": 997620.2,
      "rule_dd_pct": 1.13
     },
     {
      "date": "2013-02-28",
-     "nav": 982404.58,
+     "nav": 979880.01,
      "bh_nav": 956111.04,
      "static_8020_nav": 996568.37,
      "rule_dd_pct": 1.26
     },
     {
      "date": "2013-03-08",
-     "nav": 1001098.91,
+     "nav": 998572.68,
      "bh_nav": 978090.29,
      "static_8020_nav": 1014990.74,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2013-03-18",
-     "nav": 1000765.87,
+     "nav": 998239.61,
      "bh_nav": 977694.3,
      "static_8020_nav": 1014663.18,
      "rule_dd_pct": 0.79
     },
     {
      "date": "2013-03-26",
-     "nav": 1003230.95,
+     "nav": 1000704.44,
      "bh_nav": 980589.76,
      "static_8020_nav": 1017092.79,
      "rule_dd_pct": 0.49
     },
     {
      "date": "2013-04-04",
-     "nav": 1002511.4,
+     "nav": 999984.91,
      "bh_nav": 979740.11,
      "static_8020_nav": 1016384.24,
      "rule_dd_pct": 0.58
     },
     {
      "date": "2013-04-11",
-     "nav": 1021852.62,
+     "nav": 1019324.42,
      "bh_nav": 1002482.14,
      "static_8020_nav": 1035443.76,
      "rule_dd_pct": 0.0
@@ -4611,22 +4690,22 @@
    "volatile_example_note": "Example high-vol satellite (e.g. semiconductors ~45 % above global vol)",
    "story_peak_note": "ACWI peak around 19 Feb 2020",
    "metrics": {
-    "total_return": 0.0396,
+    "total_return": 0.0171,
     "bh_total_return": -0.0001,
     "static_8020_total_return": 0.0002,
-    "max_drawdown": -0.2951,
+    "max_drawdown": -0.3208,
     "bh_max_drawdown": -0.3337,
     "static_8020_max_drawdown": -0.2669,
-    "gross_buys_sek": 200114,
-    "gross_sells_sek": 135507,
-    "net_cash_into_equity_sek": 64607,
+    "gross_buys_sek": 200098,
+    "gross_sells_sek": 120655,
+    "net_cash_into_equity_sek": 79443,
     "starting_reserve_sek": 200000,
     "n_buys": 3,
     "n_sells": 1,
-    "end_nav_sek": 1039628,
+    "end_nav_sek": 1017094,
     "end_bh_nav_sek": 999907,
     "end_static_8020_nav_sek": 1000172,
-    "recovery_days_calendar_rules": 152,
+    "recovery_days_calendar_rules": 168,
     "recovery_days_calendar_bh": 181,
     "recovery_days_calendar_static_8020": 180,
     "peak_to_trough_pct": 33.3,
@@ -4640,21 +4719,21 @@
      "rule": "T1"
     },
     {
-     "date": "2020-04-01",
+     "date": "2020-03-04",
      "side": "BUY",
-     "amount": 76566,
-     "rule": "dial drawdown boost (\u00a75.2)"
+     "amount": 37940,
+     "rule": "F1"
     },
     {
-     "date": "2020-06-01",
+     "date": "2020-03-04",
      "side": "BUY",
-     "amount": 13559,
-     "rule": "T2"
+     "amount": 52169,
+     "rule": "F2"
     },
     {
      "date": "2020-08-05",
      "side": "SELL",
-     "amount": 135507,
+     "amount": 120655,
      "rule": "tranche unwind (\u00a78b)"
     }
    ],
@@ -4686,6 +4765,18 @@
      "amount_sek": 109989
     },
     {
+     "date": "2020-03-04",
+     "kind": "fear",
+     "level": "F1",
+     "amount_sek": 37940
+    },
+    {
+     "date": "2020-03-04",
+     "kind": "fear",
+     "level": "F2",
+     "amount_sek": 52169
+    },
+    {
      "date": "2020-03-09",
      "kind": "trigger",
      "level": "T2 signal",
@@ -4706,22 +4797,10 @@
      "threshold_pct": 20.0
     },
     {
-     "date": "2020-04-01",
-     "kind": "dial",
-     "amount_sek": 76566
-    },
-    {
-     "date": "2020-06-01",
-     "kind": "tranche",
-     "level": "T2",
-     "dd_pct": 10.51,
-     "amount_sek": 13559
-    },
-    {
      "date": "2020-08-05",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 135507
+     "amount_sek": 120655
     }
    ],
    "plot_markers": [
@@ -4760,6 +4839,22 @@
      "plot_date": "2020-02-27"
     },
     {
+     "date": "2020-03-04",
+     "kind": "fear",
+     "level": "F1",
+     "amount_sek": 37940,
+     "plot_index": 10,
+     "plot_date": "2020-03-04"
+    },
+    {
+     "date": "2020-03-04",
+     "kind": "fear",
+     "level": "F2",
+     "amount_sek": 52169,
+     "plot_index": 10,
+     "plot_date": "2020-03-04"
+    },
+    {
      "date": "2020-03-09",
      "kind": "trigger",
      "level": "T2 signal",
@@ -4786,26 +4881,10 @@
      "plot_date": "2020-03-12"
     },
     {
-     "date": "2020-04-01",
-     "kind": "dial",
-     "amount_sek": 76566,
-     "plot_index": 30,
-     "plot_date": "2020-04-01"
-    },
-    {
-     "date": "2020-06-01",
-     "kind": "tranche",
-     "level": "T2",
-     "dd_pct": 10.51,
-     "amount_sek": 13559,
-     "plot_index": 71,
-     "plot_date": "2020-06-01"
-    },
-    {
      "date": "2020-08-05",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 135507,
+     "amount_sek": 120655,
      "plot_index": 117,
      "plot_date": "2020-08-05"
     }
@@ -4883,819 +4962,819 @@
     },
     {
      "date": "2020-03-04",
-     "nav": 948504.65,
+     "nav": 948414.55,
      "bh_nav": 930323.34,
      "static_8020_nav": 944362.18,
      "rule_dd_pct": 7.18
     },
     {
      "date": "2020-03-05",
-     "nav": 922254.79,
+     "nav": 919409.49,
      "bh_nav": 901871.57,
      "static_8020_nav": 921600.77,
      "rule_dd_pct": 10.02
     },
     {
      "date": "2020-03-06",
-     "nav": 907433.09,
+     "nav": 903031.68,
      "bh_nav": 885806.16,
      "static_8020_nav": 908749.28,
      "rule_dd_pct": 11.62
     },
     {
      "date": "2020-03-09",
-     "nav": 845877.68,
+     "nav": 835019.79,
      "bh_nav": 819091.62,
      "static_8020_nav": 855368.86,
      "rule_dd_pct": 18.28
     },
     {
      "date": "2020-03-10",
-     "nav": 880618.03,
+     "nav": 873401.6,
      "bh_nav": 856741.29,
      "static_8020_nav": 885498.4,
      "rule_dd_pct": 14.52
     },
     {
      "date": "2020-03-11",
-     "nav": 839770.47,
+     "nav": 828268.81,
      "bh_nav": 812469.41,
      "static_8020_nav": 850076.63,
      "rule_dd_pct": 18.94
     },
     {
      "date": "2020-03-12",
-     "nav": 766107.41,
+     "nav": 746879.52,
      "bh_nav": 732632.64,
      "static_8020_nav": 786196.27,
      "rule_dd_pct": 26.91
     },
     {
      "date": "2020-03-13",
-     "nav": 814538.86,
+     "nav": 800388.83,
      "bh_nav": 785121.24,
      "static_8020_nav": 828198.21,
      "rule_dd_pct": 21.67
     },
     {
      "date": "2020-03-16",
-     "nav": 733294.26,
+     "nav": 710623.29,
      "bh_nav": 697068.0,
      "static_8020_nav": 757742.57,
      "rule_dd_pct": 30.45
     },
     {
      "date": "2020-03-17",
-     "nav": 773465.04,
+     "nav": 755005.96,
      "bh_nav": 740604.07,
      "static_8020_nav": 792580.32,
      "rule_dd_pct": 26.11
     },
     {
      "date": "2020-03-18",
-     "nav": 732389.7,
+     "nav": 709623.04,
      "bh_nav": 696086.84,
      "static_8020_nav": 756959.14,
      "rule_dd_pct": 30.55
     },
     {
      "date": "2020-03-19",
-     "nav": 736463.55,
+     "nav": 714123.95,
      "bh_nav": 700501.88,
      "static_8020_nav": 760492.24,
      "rule_dd_pct": 30.11
     },
     {
      "date": "2020-03-20",
-     "nav": 715982.58,
+     "nav": 691494.98,
      "bh_nav": 678304.57,
      "static_8020_nav": 742731.02,
      "rule_dd_pct": 32.33
     },
     {
      "date": "2020-03-23",
-     "nav": 704893.53,
+     "nav": 679242.96,
      "bh_nav": 666286.26,
      "static_8020_nav": 733114.49,
      "rule_dd_pct": 33.53
     },
     {
      "date": "2020-03-24",
-     "nav": 754908.13,
+     "nav": 734502.46,
      "bh_nav": 720491.67,
      "static_8020_nav": 776488.11,
      "rule_dd_pct": 28.12
     },
     {
      "date": "2020-03-25",
-     "nav": 773125.94,
+     "nav": 754630.9,
      "bh_nav": 740236.16,
      "static_8020_nav": 792286.73,
      "rule_dd_pct": 26.15
     },
     {
      "date": "2020-03-26",
-     "nav": 809109.18,
+     "nav": 794387.85,
      "bh_nav": 779234.74,
      "static_8020_nav": 823491.82,
      "rule_dd_pct": 22.26
     },
     {
      "date": "2020-03-27",
-     "nav": 788062.25,
+     "nav": 771133.65,
      "bh_nav": 756424.11,
      "static_8020_nav": 805239.68,
      "rule_dd_pct": 24.53
     },
     {
      "date": "2020-03-30",
-     "nav": 803451.94,
+     "nav": 788136.75,
      "bh_nav": 773102.88,
      "static_8020_nav": 818586.48,
      "rule_dd_pct": 22.87
     },
     {
      "date": "2020-03-31",
-     "nav": 798134.06,
+     "nav": 782260.76,
      "bh_nav": 767338.98,
      "static_8020_nav": 813975.25,
      "rule_dd_pct": 23.44
     },
     {
      "date": "2020-04-01",
-     "nav": 765582.2,
+     "nav": 746379.48,
      "bh_nav": 732142.13,
      "static_8020_nav": 785812.52,
      "rule_dd_pct": 26.95
     },
     {
      "date": "2020-04-02",
-     "nav": 780698.37,
+     "nav": 761382.1,
      "bh_nav": 746858.58,
      "static_8020_nav": 797588.88,
      "rule_dd_pct": 25.49
     },
     {
      "date": "2020-04-03",
-     "nav": 769235.32,
+     "nav": 750005.07,
      "bh_nav": 735698.57,
      "static_8020_nav": 788659.77,
      "rule_dd_pct": 26.6
     },
     {
      "date": "2020-04-06",
-     "nav": 815843.45,
+     "nav": 796263.14,
      "bh_nav": 781074.26,
      "static_8020_nav": 824969.22,
      "rule_dd_pct": 22.07
     },
     {
      "date": "2020-04-07",
-     "nav": 816725.29,
+     "nav": 797138.29,
      "bh_nav": 781932.71,
      "static_8020_nav": 825657.24,
      "rule_dd_pct": 21.99
     },
     {
      "date": "2020-04-08",
-     "nav": 836124.47,
+     "nav": 816391.69,
      "bh_nav": 800818.85,
      "static_8020_nav": 840771.11,
      "rule_dd_pct": 20.1
     },
     {
      "date": "2020-04-09",
-     "nav": 848091.59,
+     "nav": 828268.81,
      "bh_nav": 812469.41,
      "static_8020_nav": 850095.52,
      "rule_dd_pct": 18.94
     },
     {
      "date": "2020-04-13",
-     "nav": 841415.22,
+     "nav": 821642.44,
      "bh_nav": 805969.44,
      "static_8020_nav": 844896.5,
      "rule_dd_pct": 19.59
     },
     {
      "date": "2020-04-14",
-     "nav": 862704.03,
+     "nav": 842771.29,
      "bh_nav": 826695.25,
      "static_8020_nav": 861482.25,
      "rule_dd_pct": 17.52
     },
     {
      "date": "2020-04-15",
-     "nav": 841541.5,
+     "nav": 821767.58,
      "bh_nav": 806092.2,
      "static_8020_nav": 844997.43,
      "rule_dd_pct": 19.58
     },
     {
      "date": "2020-04-16",
-     "nav": 845068.67,
+     "nav": 825268.19,
      "bh_nav": 809526.03,
      "static_8020_nav": 847746.19,
      "rule_dd_pct": 19.23
     },
     {
      "date": "2020-04-17",
-     "nav": 867742.92,
+     "nav": 847772.12,
      "bh_nav": 831600.69,
      "static_8020_nav": 865410.62,
      "rule_dd_pct": 17.03
     },
     {
      "date": "2020-04-20",
-     "nav": 855272.07,
+     "nav": 835394.85,
      "bh_nav": 819459.52,
      "static_8020_nav": 855696.57,
      "rule_dd_pct": 18.24
     },
     {
      "date": "2020-04-21",
-     "nav": 829448.74,
+     "nav": 809765.37,
      "bh_nav": 794318.93,
      "static_8020_nav": 835580.7,
      "rule_dd_pct": 20.75
     },
     {
      "date": "2020-04-22",
-     "nav": 848596.01,
+     "nav": 828768.8,
      "bh_nav": 812959.86,
      "static_8020_nav": 850497.57,
      "rule_dd_pct": 18.89
     },
     {
      "date": "2020-04-23",
-     "nav": 847714.35,
+     "nav": 827893.7,
      "bh_nav": 812101.46,
      "static_8020_nav": 849811.57,
      "rule_dd_pct": 18.98
     },
     {
      "date": "2020-04-24",
-     "nav": 856280.07,
+     "nav": 836395.04,
      "bh_nav": 820440.63,
      "static_8020_nav": 856485.28,
      "rule_dd_pct": 18.15
     },
     {
      "date": "2020-04-27",
-     "nav": 870010.61,
+     "nav": 850022.42,
      "bh_nav": 833808.06,
      "static_8020_nav": 867182.44,
      "rule_dd_pct": 16.81
     },
     {
      "date": "2020-04-28",
-     "nav": 870136.6,
+     "nav": 850147.4,
      "bh_nav": 833930.66,
      "static_8020_nav": 867281.42,
      "rule_dd_pct": 16.8
     },
     {
      "date": "2020-04-29",
-     "nav": 892811.0,
+     "nav": 872651.49,
      "bh_nav": 856005.48,
      "static_8020_nav": 884945.81,
      "rule_dd_pct": 14.6
     },
     {
      "date": "2020-04-30",
-     "nav": 879206.56,
+     "nav": 859149.15,
      "bh_nav": 842760.7,
      "static_8020_nav": 874348.46,
      "rule_dd_pct": 15.92
     },
     {
      "date": "2020-05-01",
-     "nav": 856406.4,
+     "nav": 836520.13,
      "bh_nav": 820563.33,
      "static_8020_nav": 856587.75,
      "rule_dd_pct": 18.13
     },
     {
      "date": "2020-05-04",
-     "nav": 859177.61,
+     "nav": 839270.46,
      "bh_nav": 823261.2,
      "static_8020_nav": 858747.53,
      "rule_dd_pct": 17.86
     },
     {
      "date": "2020-05-05",
-     "nav": 865098.23,
+     "nav": 845146.56,
      "bh_nav": 829025.21,
      "static_8020_nav": 863360.75,
      "rule_dd_pct": 17.29
     },
     {
      "date": "2020-05-06",
-     "nav": 860563.45,
+     "nav": 840645.76,
      "bh_nav": 824610.27,
      "static_8020_nav": 859829.0,
      "rule_dd_pct": 17.73
     },
     {
      "date": "2020-05-07",
-     "nav": 871774.75,
+     "nav": 851772.83,
      "bh_nav": 835525.08,
      "static_8020_nav": 868563.57,
      "rule_dd_pct": 16.64
     },
     {
      "date": "2020-05-08",
-     "nav": 886009.01,
+     "nav": 865900.13,
      "bh_nav": 849382.91,
      "static_8020_nav": 879653.14,
      "rule_dd_pct": 15.26
     },
     {
      "date": "2020-05-11",
-     "nav": 886891.01,
+     "nav": 866775.45,
      "bh_nav": 850241.52,
      "static_8020_nav": 880341.13,
      "rule_dd_pct": 15.17
     },
     {
      "date": "2020-05-12",
-     "nav": 872152.79,
+     "nav": 852147.83,
      "bh_nav": 835892.93,
      "static_8020_nav": 868860.85,
      "rule_dd_pct": 16.6
     },
     {
      "date": "2020-05-13",
-     "nav": 860815.8,
+     "nav": 840895.89,
      "bh_nav": 824855.63,
      "static_8020_nav": 860030.17,
      "rule_dd_pct": 17.7
     },
     {
      "date": "2020-05-14",
-     "nav": 866106.5,
+     "nav": 846146.8,
      "bh_nav": 830006.38,
      "static_8020_nav": 864152.59,
      "rule_dd_pct": 17.19
     },
     {
      "date": "2020-05-15",
-     "nav": 866862.41,
+     "nav": 846896.97,
      "bh_nav": 830742.23,
      "static_8020_nav": 864742.36,
      "rule_dd_pct": 17.12
     },
     {
      "date": "2020-05-18",
-     "nav": 895834.95,
+     "nav": 875651.9,
      "bh_nav": 858948.65,
      "static_8020_nav": 887313.31,
      "rule_dd_pct": 14.3
     },
     {
      "date": "2020-05-19",
-     "nav": 886891.41,
+     "nav": 866775.45,
      "bh_nav": 850241.52,
      "static_8020_nav": 880347.16,
      "rule_dd_pct": 15.17
     },
     {
      "date": "2020-05-20",
-     "nav": 901503.62,
+     "nav": 881277.87,
      "bh_nav": 864467.31,
      "static_8020_nav": 891731.16,
      "rule_dd_pct": 13.75
     },
     {
      "date": "2020-05-21",
-     "nav": 893693.6,
+     "nav": 873526.43,
      "bh_nav": 856863.73,
      "static_8020_nav": 885647.96,
      "rule_dd_pct": 14.51
     },
     {
      "date": "2020-05-22",
-     "nav": 892686.07,
+     "nav": 872526.4,
      "bh_nav": 855882.78,
      "static_8020_nav": 884863.98,
      "rule_dd_pct": 14.61
     },
     {
      "date": "2020-05-26",
-     "nav": 909187.87,
+     "nav": 888904.21,
      "bh_nav": 871948.18,
      "static_8020_nav": 897720.14,
      "rule_dd_pct": 13.01
     },
     {
      "date": "2020-05-27",
-     "nav": 920399.03,
+     "nav": 900031.11,
      "bh_nav": 882862.83,
      "static_8020_nav": 906454.91,
      "rule_dd_pct": 11.92
     },
     {
      "date": "2020-05-28",
-     "nav": 921155.12,
+     "nav": 900781.44,
      "bh_nav": 883598.85,
      "static_8020_nav": 907045.04,
      "rule_dd_pct": 11.84
     },
     {
      "date": "2020-05-29",
-     "nav": 923296.37,
+     "nav": 902906.54,
      "bh_nav": 885683.41,
      "static_8020_nav": 908714.15,
      "rule_dd_pct": 11.64
     },
     {
      "date": "2020-06-01",
-     "nav": 934872.24,
+     "nav": 914408.87,
      "bh_nav": 896966.33,
      "static_8020_nav": 917743.51,
      "rule_dd_pct": 10.51
     },
     {
      "date": "2020-06-02",
-     "nav": 945097.52,
+     "nav": 924410.33,
      "bh_nav": 906777.01,
      "static_8020_nav": 925594.92,
      "rule_dd_pct": 9.53
     },
     {
      "date": "2020-06-03",
-     "nav": 960563.61,
+     "nav": 939537.88,
      "bh_nav": 921616.0,
      "static_8020_nav": 937469.9,
      "rule_dd_pct": 8.05
     },
     {
      "date": "2020-06-04",
-     "nav": 955323.13,
+     "nav": 934412.11,
      "bh_nav": 916588.01,
      "static_8020_nav": 933447.84,
      "rule_dd_pct": 8.55
     },
     {
      "date": "2020-06-05",
-     "nav": 977180.21,
+     "nav": 955790.77,
      "bh_nav": 937558.86,
      "static_8020_nav": 950229.27,
      "rule_dd_pct": 6.46
     },
     {
      "date": "2020-06-08",
-     "nav": 988556.12,
+     "nav": 966917.67,
      "bh_nav": 948473.51,
      "static_8020_nav": 958964.2,
      "rule_dd_pct": 5.37
     },
     {
      "date": "2020-06-09",
-     "nav": 979864.42,
+     "nav": 958416.22,
      "bh_nav": 940134.23,
      "static_8020_nav": 952292.87,
      "rule_dd_pct": 6.2
     },
     {
      "date": "2020-06-10",
-     "nav": 977180.21,
+     "nav": 955790.77,
      "bh_nav": 937558.86,
      "static_8020_nav": 950233.48,
      "rule_dd_pct": 6.46
     },
     {
      "date": "2020-06-11",
-     "nav": 922218.09,
+     "nav": 902031.7,
      "bh_nav": 884825.26,
      "static_8020_nav": 908039.0,
      "rule_dd_pct": 11.72
     },
     {
      "date": "2020-06-12",
-     "nav": 935510.98,
+     "nav": 915033.63,
      "bh_nav": 897579.17,
      "static_8020_nav": 918245.56,
      "rule_dd_pct": 10.45
     },
     {
      "date": "2020-06-15",
-     "nav": 941878.67,
+     "nav": 921261.94,
      "bh_nav": 903688.67,
      "static_8020_nav": 923135.63,
      "rule_dd_pct": 9.84
     },
     {
      "date": "2020-06-16",
-     "nav": 957475.64,
+     "nav": 936517.51,
      "bh_nav": 918653.24,
      "static_8020_nav": 935111.17,
      "rule_dd_pct": 8.35
     },
     {
      "date": "2020-06-17",
-     "nav": 956959.94,
+     "nav": 936013.1,
      "bh_nav": 918158.45,
      "static_8020_nav": 934716.61,
      "rule_dd_pct": 8.4
     },
     {
      "date": "2020-06-18",
-     "nav": 955800.06,
+     "nav": 934878.61,
      "bh_nav": 917045.6,
      "static_8020_nav": 933827.41,
      "rule_dd_pct": 8.51
     },
     {
      "date": "2020-06-19",
-     "nav": 950386.23,
+     "nav": 929583.28,
      "bh_nav": 911851.29,
      "static_8020_nav": 929672.27,
      "rule_dd_pct": 9.03
     },
     {
      "date": "2020-06-22",
-     "nav": 959924.76,
+     "nav": 938913.02,
      "bh_nav": 921003.06,
      "static_8020_nav": 936996.51,
      "rule_dd_pct": 8.11
     },
     {
      "date": "2020-06-23",
-     "nav": 964436.34,
+     "nav": 943325.84,
      "bh_nav": 925331.7,
      "static_8020_nav": 940461.43,
      "rule_dd_pct": 7.68
     },
     {
      "date": "2020-06-24",
-     "nav": 941749.74,
+     "nav": 921135.83,
      "bh_nav": 903564.98,
      "static_8020_nav": 923045.54,
      "rule_dd_pct": 9.85
     },
     {
      "date": "2020-06-25",
-     "nav": 951804.18,
+     "nav": 930970.19,
      "bh_nav": 913211.74,
      "static_8020_nav": 930765.86,
      "rule_dd_pct": 8.89
     },
     {
      "date": "2020-06-26",
-     "nav": 933371.32,
+     "nav": 912940.8,
      "bh_nav": 895526.27,
      "static_8020_nav": 916615.59,
      "rule_dd_pct": 10.65
     },
     {
      "date": "2020-06-29",
-     "nav": 944070.16,
+     "nav": 923405.46,
      "bh_nav": 905791.3,
      "static_8020_nav": 924830.47,
      "rule_dd_pct": 9.63
     },
     {
      "date": "2020-06-30",
-     "nav": 950257.31,
+     "nav": 929457.18,
      "bh_nav": 911727.59,
      "static_8020_nav": 929581.78,
      "rule_dd_pct": 9.04
     },
     {
      "date": "2020-07-01",
-     "nav": 957346.93,
+     "nav": 936391.62,
      "bh_nav": 918529.75,
      "static_8020_nav": 935025.78,
      "rule_dd_pct": 8.36
     },
     {
      "date": "2020-07-02",
-     "nav": 966240.94,
+     "nav": 945090.95,
      "bh_nav": 927063.14,
      "static_8020_nav": 941855.05,
      "rule_dd_pct": 7.51
     },
     {
      "date": "2020-07-06",
-     "nav": 984802.62,
+     "nav": 963246.33,
      "bh_nav": 944872.21,
      "static_8020_nav": 956106.52,
      "rule_dd_pct": 5.73
     },
     {
      "date": "2020-07-07",
-     "nav": 973330.57,
+     "nav": 952025.39,
      "bh_nav": 933865.3,
      "static_8020_nav": 947300.32,
      "rule_dd_pct": 6.83
     },
     {
      "date": "2020-07-08",
-     "nav": 983384.89,
+     "nav": 961859.64,
      "bh_nav": 943511.96,
      "static_8020_nav": 955020.47,
      "rule_dd_pct": 5.87
     },
     {
      "date": "2020-07-09",
-     "nav": 977326.56,
+     "nav": 955933.91,
      "bh_nav": 937699.27,
      "static_8020_nav": 950370.36,
      "rule_dd_pct": 6.45
     },
     {
      "date": "2020-07-10",
-     "nav": 985189.5,
+     "nav": 963624.74,
      "bh_nav": 945243.4,
      "static_8020_nav": 956407.98,
      "rule_dd_pct": 5.69
     },
     {
      "date": "2020-07-13",
-     "nav": 976552.79,
+     "nav": 955177.08,
      "bh_nav": 936956.88,
      "static_8020_nav": 949778.47,
      "rule_dd_pct": 6.52
     },
     {
      "date": "2020-07-14",
-     "nav": 988669.58,
+     "nav": 967028.65,
      "bh_nav": 948582.37,
      "static_8020_nav": 959082.03,
      "rule_dd_pct": 5.36
     },
     {
      "date": "2020-07-15",
-     "nav": 998465.95,
+     "nav": 976610.58,
      "bh_nav": 957981.53,
      "static_8020_nav": 966604.22,
      "rule_dd_pct": 4.42
     },
     {
      "date": "2020-07-16",
-     "nav": 992407.72,
+     "nav": 970684.96,
      "bh_nav": 952168.94,
      "static_8020_nav": 961954.04,
      "rule_dd_pct": 5.0
     },
     {
      "date": "2020-07-17",
-     "nav": 995888.34,
+     "nav": 974089.4,
      "bh_nav": 955508.44,
      "static_8020_nav": 964627.07,
      "rule_dd_pct": 4.67
     },
     {
      "date": "2020-07-20",
-     "nav": 1004653.54,
+     "nav": 982662.73,
      "bh_nav": 963918.24,
      "static_8020_nav": 971357.37,
      "rule_dd_pct": 3.83
     },
     {
      "date": "2020-07-21",
-     "nav": 1007747.06,
+     "nav": 985688.54,
      "bh_nav": 966886.33,
      "static_8020_nav": 973733.38,
      "rule_dd_pct": 3.53
     },
     {
      "date": "2020-07-22",
-     "nav": 1010969.4,
+     "nav": 988840.35,
      "bh_nav": 969978.01,
      "static_8020_nav": 976208.28,
      "rule_dd_pct": 3.23
     },
     {
      "date": "2020-07-23",
-     "nav": 1000528.84,
+     "nav": 978628.32,
      "bh_nav": 959960.78,
      "static_8020_nav": 968193.75,
      "rule_dd_pct": 4.23
     },
     {
      "date": "2020-07-24",
-     "nav": 994599.54,
+     "nav": 972828.8,
      "bh_nav": 954271.89,
      "static_8020_nav": 963642.55,
      "rule_dd_pct": 4.79
     },
     {
      "date": "2020-07-27",
-     "nav": 1005684.61,
+     "nav": 983671.23,
      "bh_nav": 964907.5,
      "static_8020_nav": 972153.71,
      "rule_dd_pct": 3.73
     },
     {
      "date": "2020-07-28",
-     "nav": 998853.05,
+     "nav": 976989.21,
      "bh_nav": 958352.94,
      "static_8020_nav": 966909.82,
      "rule_dd_pct": 4.39
     },
     {
      "date": "2020-07-29",
-     "nav": 1010711.88,
+     "nav": 988588.46,
      "bh_nav": 969730.93,
      "static_8020_nav": 976015.02,
      "rule_dd_pct": 3.25
     },
     {
      "date": "2020-07-30",
-     "nav": 1004137.84,
+     "nav": 982158.33,
      "bh_nav": 963423.45,
      "static_8020_nav": 970968.68,
      "rule_dd_pct": 3.88
     },
     {
      "date": "2020-07-31",
-     "nav": 1001173.14,
+     "nav": 979258.51,
      "bh_nav": 960578.95,
      "static_8020_nav": 968693.32,
      "rule_dd_pct": 4.16
     },
     {
      "date": "2020-08-03",
-     "nav": 1011743.05,
+     "nav": 989597.06,
      "bh_nav": 970720.29,
      "static_8020_nav": 976808.91,
      "rule_dd_pct": 3.15
     },
     {
      "date": "2020-08-04",
-     "nav": 1017027.96,
+     "nav": 994766.29,
      "bh_nav": 975790.91,
      "static_8020_nav": 980866.98,
      "rule_dd_pct": 2.65
     },
     {
      "date": "2020-08-05",
-     "nav": 1023852.93,
+     "nav": 1001453.75,
      "bh_nav": 982469.17,
      "static_8020_nav": 986211.51,
      "rule_dd_pct": 1.98
     },
     {
      "date": "2020-08-06",
-     "nav": 1026985.26,
+     "nav": 1004559.37,
      "bh_nav": 985932.25,
      "static_8020_nav": 988983.36,
      "rule_dd_pct": 1.63
     },
     {
      "date": "2020-08-07",
-     "nav": 1022959.48,
+     "nav": 1000567.8,
      "bh_nav": 981480.01,
      "static_8020_nav": 985421.61,
      "rule_dd_pct": 2.08
     },
     {
      "date": "2020-08-10",
-     "nav": 1025196.86,
+     "nav": 1002786.07,
      "bh_nav": 983953.42,
      "static_8020_nav": 987401.63,
      "rule_dd_pct": 1.83
     },
     {
      "date": "2020-08-11",
-     "nav": 1022066.04,
+     "nav": 999681.84,
      "bh_nav": 980490.75,
      "static_8020_nav": 984631.78,
      "rule_dd_pct": 2.18
     },
     {
      "date": "2020-08-12",
-     "nav": 1036046.88,
+     "nav": 1013543.62,
      "bh_nav": 995949.9,
      "static_8020_nav": 997002.59,
      "rule_dd_pct": 0.63
     },
     {
      "date": "2020-08-13",
-     "nav": 1034146.02,
+     "nav": 1011658.89,
      "bh_nav": 993847.37,
      "static_8020_nav": 995321.01,
      "rule_dd_pct": 0.84
     },
     {
      "date": "2020-08-14",
-     "nav": 1032133.4,
+     "nav": 1009663.35,
      "bh_nav": 991621.25,
      "static_8020_nav": 993540.53,
      "rule_dd_pct": 1.07
     },
     {
      "date": "2020-08-17",
-     "nav": 1038620.87,
+     "nav": 1016095.54,
      "bh_nav": 998794.4,
      "static_8020_nav": 999281.05,
      "rule_dd_pct": 0.35
     },
     {
      "date": "2020-08-18",
-     "nav": 1039627.93,
+     "nav": 1017093.98,
      "bh_nav": 999907.46,
      "static_8020_nav": 1000172.41,
      "rule_dd_pct": 0.24
@@ -5718,19 +5797,19 @@
    "volatile_example_note": "Example high-vol satellite (e.g. semiconductors ~45 % above global vol)",
    "story_peak_note": "ACWI peak around 4 Jan 2022",
    "metrics": {
-    "total_return": 0.0355,
+    "total_return": 0.036,
     "bh_total_return": 0.0025,
     "static_8020_total_return": 0.0229,
-    "max_drawdown": -0.2383,
+    "max_drawdown": -0.2379,
     "bh_max_drawdown": -0.2644,
     "static_8020_max_drawdown": -0.2093,
-    "gross_buys_sek": 319366,
-    "gross_sells_sek": 245184,
-    "net_cash_into_equity_sek": 74182,
+    "gross_buys_sek": 358896,
+    "gross_sells_sek": 285226,
+    "net_cash_into_equity_sek": 73670,
     "starting_reserve_sek": 200000,
-    "n_buys": 5,
-    "n_sells": 2,
-    "end_nav_sek": 1035530,
+    "n_buys": 6,
+    "n_sells": 3,
+    "end_nav_sek": 1036034,
     "end_bh_nav_sek": 1002476,
     "end_static_8020_nav_sek": 1022931,
     "recovery_days_calendar_rules": 708,
@@ -5741,45 +5820,57 @@
    },
    "trades": [
     {
+     "date": "2022-02-01",
+     "side": "BUY",
+     "amount": 38615,
+     "rule": "F1"
+    },
+    {
+     "date": "2022-02-09",
+     "side": "SELL",
+     "amount": 39116,
+     "rule": "fear unwind (\u00a74a)"
+    },
+    {
      "date": "2022-03-04",
      "side": "BUY",
-     "amount": 109922,
+     "amount": 109973,
      "rule": "T1"
     },
     {
      "date": "2022-05-02",
      "side": "BUY",
-     "amount": 44433,
+     "amount": 44455,
      "rule": "dial drawdown boost (\u00a75.2)"
     },
     {
      "date": "2022-10-03",
      "side": "BUY",
-     "amount": 39136,
+     "amount": 39157,
      "rule": "dial drawdown boost (\u00a75.2)"
     },
     {
      "date": "2022-11-30",
      "side": "BUY",
-     "amount": 7138,
+     "amount": 7511,
      "rule": "T2"
     },
     {
      "date": "2023-04-24",
      "side": "SELL",
-     "amount": 115710,
+     "amount": 116147,
      "rule": "tranche unwind (\u00a78b)"
     },
     {
      "date": "2023-10-26",
      "side": "BUY",
-     "amount": 118737,
+     "amount": 119185,
      "rule": "T1"
     },
     {
      "date": "2023-11-17",
      "side": "SELL",
-     "amount": 129474,
+     "amount": 129963,
      "rule": "tranche unwind (\u00a78b)"
     }
    ],
@@ -5789,6 +5880,18 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 28.9
+    },
+    {
+     "date": "2022-02-01",
+     "kind": "fear",
+     "level": "F1",
+     "amount_sek": 38615
+    },
+    {
+     "date": "2022-02-09",
+     "kind": "sell",
+     "level": "fear unwind (\u00a74a)",
+     "amount_sek": 39116
     },
     {
      "date": "2022-02-14",
@@ -5808,7 +5911,7 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.49,
-     "amount_sek": 109922
+     "amount_sek": 109973
     },
     {
      "date": "2022-03-07",
@@ -5825,7 +5928,7 @@
     {
      "date": "2022-05-02",
      "kind": "dial",
-     "amount_sek": 44433
+     "amount_sek": 44455
     },
     {
      "date": "2022-05-09",
@@ -5850,20 +5953,20 @@
     {
      "date": "2022-10-03",
      "kind": "dial",
-     "amount_sek": 39136
+     "amount_sek": 39157
     },
     {
      "date": "2022-11-30",
      "kind": "tranche",
      "level": "T2",
      "dd_pct": 14.89,
-     "amount_sek": 7138
+     "amount_sek": 7511
     },
     {
      "date": "2023-04-24",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 115710
+     "amount_sek": 116147
     },
     {
      "date": "2023-10-26",
@@ -5877,13 +5980,13 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.54,
-     "amount_sek": 118737
+     "amount_sek": 119185
     },
     {
      "date": "2023-11-17",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 129474
+     "amount_sek": 129963
     }
    ],
    "plot_markers": [
@@ -5896,11 +5999,27 @@
      "plot_date": "2022-01-21"
     },
     {
+     "date": "2022-02-01",
+     "kind": "fear",
+     "level": "F1",
+     "amount_sek": 38615,
+     "plot_index": 10,
+     "plot_date": "2022-02-01"
+    },
+    {
+     "date": "2022-02-09",
+     "kind": "sell",
+     "level": "fear unwind (\u00a74a)",
+     "amount_sek": 39116,
+     "plot_index": 14,
+     "plot_date": "2022-02-09"
+    },
+    {
      "date": "2022-02-14",
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 28.3,
-     "plot_index": 14,
+     "plot_index": 16,
      "plot_date": "2022-02-14"
     },
     {
@@ -5909,7 +6028,7 @@
      "level": "T1 signal",
      "dd_pct": 10.49,
      "threshold_pct": 10.0,
-     "plot_index": 21,
+     "plot_index": 23,
      "plot_date": "2022-03-04"
     },
     {
@@ -5917,8 +6036,8 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.49,
-     "amount_sek": 109922,
-     "plot_index": 21,
+     "amount_sek": 109973,
+     "plot_index": 23,
      "plot_date": "2022-03-04"
     },
     {
@@ -5926,7 +6045,7 @@
      "kind": "fear_signal",
      "level": "F2",
      "vix_max": 36.5,
-     "plot_index": 22,
+     "plot_index": 24,
      "plot_date": "2022-03-07"
     },
     {
@@ -5934,14 +6053,14 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 28.2,
-     "plot_index": 39,
+     "plot_index": 41,
      "plot_date": "2022-04-22"
     },
     {
      "date": "2022-05-02",
      "kind": "dial",
-     "amount_sek": 44433,
-     "plot_index": 43,
+     "amount_sek": 44455,
+     "plot_index": 45,
      "plot_date": "2022-05-02"
     },
     {
@@ -5950,7 +6069,7 @@
      "level": "T2 signal",
      "dd_pct": 17.47,
      "threshold_pct": 15.0,
-     "plot_index": 46,
+     "plot_index": 48,
      "plot_date": "2022-05-09"
     },
     {
@@ -5959,7 +6078,7 @@
      "level": "T3 signal",
      "dd_pct": 20.82,
      "threshold_pct": 20.0,
-     "plot_index": 58,
+     "plot_index": 60,
      "plot_date": "2022-06-13"
     },
     {
@@ -5967,14 +6086,14 @@
      "kind": "fear_signal",
      "level": "F1",
      "vix_max": 29.9,
-     "plot_index": 94,
+     "plot_index": 96,
      "plot_date": "2022-09-23"
     },
     {
      "date": "2022-10-03",
      "kind": "dial",
-     "amount_sek": 39136,
-     "plot_index": 98,
+     "amount_sek": 39157,
+     "plot_index": 100,
      "plot_date": "2022-10-03"
     },
     {
@@ -5982,16 +6101,16 @@
      "kind": "tranche",
      "level": "T2",
      "dd_pct": 14.89,
-     "amount_sek": 7138,
-     "plot_index": 119,
+     "amount_sek": 7511,
+     "plot_index": 121,
      "plot_date": "2022-11-30"
     },
     {
      "date": "2023-04-24",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 115710,
-     "plot_index": 168,
+     "amount_sek": 116147,
+     "plot_index": 170,
      "plot_date": "2023-04-24"
     },
     {
@@ -6000,7 +6119,7 @@
      "level": "T1 signal",
      "dd_pct": 10.54,
      "threshold_pct": 10.0,
-     "plot_index": 233,
+     "plot_index": 235,
      "plot_date": "2023-10-26"
     },
     {
@@ -6008,16 +6127,16 @@
      "kind": "tranche",
      "level": "T1",
      "dd_pct": 10.54,
-     "amount_sek": 118737,
-     "plot_index": 233,
+     "amount_sek": 119185,
+     "plot_index": 235,
      "plot_date": "2023-10-26"
     },
     {
      "date": "2023-11-17",
      "kind": "sell",
      "level": "tranche unwind (\u00a78b)",
-     "amount_sek": 129474,
-     "plot_index": 242,
+     "amount_sek": 129963,
+     "plot_index": 244,
      "plot_date": "2023-11-17"
     }
    ],
@@ -6093,1793 +6212,1807 @@
      "rule_dd_pct": 5.05
     },
     {
+     "date": "2022-02-01",
+     "nav": 965337.5,
+     "bh_nav": 956689.39,
+     "static_8020_nav": 965369.15,
+     "rule_dd_pct": 4.32
+    },
+    {
      "date": "2022-02-02",
-     "nav": 970266.96,
+     "nav": 970474.47,
      "bh_nav": 962800.95,
      "static_8020_nav": 970260.96,
      "rule_dd_pct": 3.71
     },
     {
      "date": "2022-02-04",
-     "nav": 958912.3,
+     "nav": 958546.65,
      "bh_nav": 948603.27,
      "static_8020_nav": 958904.03,
      "rule_dd_pct": 5.13
     },
     {
      "date": "2022-02-08",
-     "nav": 963279.47,
+     "nav": 963132.88,
      "bh_nav": 954056.77,
      "static_8020_nav": 963272.07,
      "rule_dd_pct": 4.58
     },
     {
+     "date": "2022-02-09",
+     "nav": 975737.06,
+     "bh_nav": 969100.48,
+     "static_8020_nav": 975311.59,
+     "rule_dd_pct": 3.08
+    },
+    {
      "date": "2022-02-10",
-     "nav": 964112.18,
+     "nav": 964533.23,
      "bh_nav": 955090.91,
      "static_8020_nav": 964104.94,
      "rule_dd_pct": 4.48
     },
     {
      "date": "2022-02-14",
-     "nav": 946818.33,
+     "nav": 947240.28,
      "bh_nav": 933465.47,
      "static_8020_nav": 946807.62,
      "rule_dd_pct": 6.64
     },
     {
      "date": "2022-02-16",
-     "nav": 961642.93,
+     "nav": 962064.14,
      "bh_nav": 951988.27,
      "static_8020_nav": 961635.18,
      "rule_dd_pct": 4.79
     },
     {
      "date": "2022-02-18",
-     "nav": 941339.55,
+     "nav": 941761.8,
      "bh_nav": 926601.91,
      "static_8020_nav": 941327.72,
      "rule_dd_pct": 7.33
     },
     {
      "date": "2022-02-23",
-     "nav": 922390.29,
+     "nav": 922813.51,
      "bh_nav": 902907.89,
      "static_8020_nav": 922374.65,
      "rule_dd_pct": 9.7
     },
     {
      "date": "2022-02-25",
-     "nav": 941501.17,
+     "nav": 941923.44,
      "bh_nav": 926789.95,
      "static_8020_nav": 941489.37,
      "rule_dd_pct": 7.31
     },
     {
      "date": "2022-03-01",
-     "nav": 923830.16,
+     "nav": 924253.33,
      "bh_nav": 904694.33,
      "static_8020_nav": 923814.81,
      "rule_dd_pct": 9.52
     },
     {
      "date": "2022-03-03",
-     "nav": 926769.37,
+     "nav": 927192.4,
      "bh_nav": 908361.39,
      "static_8020_nav": 926754.6,
      "rule_dd_pct": 9.15
     },
     {
      "date": "2022-03-04",
-     "nav": 915905.7,
+     "nav": 916329.24,
      "bh_nav": 894915.94,
      "static_8020_nav": 915998.69,
      "rule_dd_pct": 10.49
     },
     {
      "date": "2022-03-07",
-     "nav": 890227.2,
+     "nav": 890650.28,
      "bh_nav": 867084.92,
      "static_8020_nav": 893732.42,
      "rule_dd_pct": 13.28
     },
     {
      "date": "2022-03-09",
-     "nav": 913480.65,
+     "nav": 913904.16,
      "bh_nav": 892283.4,
      "static_8020_nav": 913901.13,
      "rule_dd_pct": 10.76
     },
     {
      "date": "2022-03-11",
-     "nav": 895698.35,
+     "nav": 896121.55,
      "bh_nav": 873008.52,
      "static_8020_nav": 898484.24,
      "rule_dd_pct": 12.69
     },
     {
      "date": "2022-03-15",
-     "nav": 902989.08,
+     "nav": 903412.42,
      "bh_nav": 880906.45,
      "static_8020_nav": 904811.07,
      "rule_dd_pct": 11.9
     },
     {
      "date": "2022-03-17",
-     "nav": 939082.46,
+     "nav": 939506.46,
      "bh_nav": 920020.09,
      "static_8020_nav": 936114.85,
      "rule_dd_pct": 7.98
     },
     {
      "date": "2022-03-21",
-     "nav": 945419.3,
+     "nav": 945843.43,
      "bh_nav": 926884.04,
      "static_8020_nav": 941614.72,
      "rule_dd_pct": 7.3
     },
     {
      "date": "2022-03-23",
-     "nav": 946030.11,
+     "nav": 946454.27,
      "bh_nav": 927542.1,
      "static_8020_nav": 942149.29,
      "rule_dd_pct": 7.23
     },
     {
      "date": "2022-03-25",
-     "nav": 957572.34,
+     "nav": 957996.72,
      "bh_nav": 940047.21,
      "static_8020_nav": 952163.55,
      "rule_dd_pct": 5.98
     },
     {
      "date": "2022-03-29",
-     "nav": 974927.71,
+     "nav": 975352.42,
      "bh_nav": 958851.91,
      "static_8020_nav": 967219.54,
      "rule_dd_pct": 4.1
     },
     {
      "date": "2022-03-31",
-     "nav": 955845.24,
+     "nav": 956269.62,
      "bh_nav": 938166.82,
      "static_8020_nav": 950676.56,
      "rule_dd_pct": 6.17
     },
     {
      "date": "2022-04-04",
-     "nav": 969904.07,
+     "nav": 970328.72,
      "bh_nav": 953398.72,
      "static_8020_nav": 962873.97,
      "rule_dd_pct": 4.65
     },
     {
      "date": "2022-04-06",
-     "nav": 947352.08,
+     "nav": 947776.35,
      "bh_nav": 928952.47,
      "static_8020_nav": 943323.52,
      "rule_dd_pct": 7.09
     },
     {
      "date": "2022-04-08",
-     "nav": 948398.01,
+     "nav": 948822.32,
      "bh_nav": 930080.7,
      "static_8020_nav": 944237.16,
      "rule_dd_pct": 6.98
     },
     {
      "date": "2022-04-12",
-     "nav": 931485.92,
+     "nav": 931909.96,
      "bh_nav": 911746.01,
      "static_8020_nav": 929578.53,
      "rule_dd_pct": 8.81
     },
     {
      "date": "2022-04-14",
-     "nav": 932706.14,
+     "nav": 933130.22,
      "bh_nav": 913062.51,
      "static_8020_nav": 930644.09,
      "rule_dd_pct": 8.68
     },
     {
      "date": "2022-04-19",
-     "nav": 940259.88,
+     "nav": 940684.13,
      "bh_nav": 921242.65,
      "static_8020_nav": 937202.54,
      "rule_dd_pct": 7.86
     },
     {
      "date": "2022-04-21",
-     "nav": 927859.47,
+     "nav": 928283.53,
      "bh_nav": 907797.12,
      "static_8020_nav": 926456.97,
      "rule_dd_pct": 9.21
     },
     {
      "date": "2022-04-22",
-     "nav": 909036.33,
+     "nav": 909460.06,
      "bh_nav": 887394.01,
      "static_8020_nav": 910137.72,
      "rule_dd_pct": 11.25
     },
     {
      "date": "2022-04-25",
-     "nav": 910341.08,
+     "nav": 910764.85,
      "bh_nav": 888804.46,
      "static_8020_nav": 911273.69,
      "rule_dd_pct": 11.11
     },
     {
      "date": "2022-04-27",
-     "nav": 890740.1,
+     "nav": 891163.55,
      "bh_nav": 867555.09,
      "static_8020_nav": 894283.97,
      "rule_dd_pct": 13.23
     },
     {
      "date": "2022-04-29",
-     "nav": 886061.21,
+     "nav": 886484.61,
      "bh_nav": 862477.9,
      "static_8020_nav": 890234.42,
      "rule_dd_pct": 13.74
     },
     {
      "date": "2022-05-02",
-     "nav": 888622.57,
+     "nav": 889046.0,
      "bh_nav": 865298.48,
      "static_8020_nav": 892498.48,
      "rule_dd_pct": 13.46
     },
     {
      "date": "2022-05-03",
-     "nav": 893752.72,
+     "nav": 894176.39,
      "bh_nav": 870563.87,
      "static_8020_nav": 896718.78,
      "rule_dd_pct": 12.93
     },
     {
      "date": "2022-05-05",
-     "nav": 884139.99,
+     "nav": 884563.28,
      "bh_nav": 860691.38,
      "static_8020_nav": 888832.87,
      "rule_dd_pct": 13.92
     },
     {
      "date": "2022-05-09",
-     "nav": 849526.15,
+     "nav": 849948.02,
      "bh_nav": 825150.47,
      "static_8020_nav": 860408.41,
      "rule_dd_pct": 17.47
     },
     {
      "date": "2022-05-11",
-     "nav": 842294.59,
+     "nav": 842716.17,
      "bh_nav": 817722.56,
      "static_8020_nav": 854479.11,
      "rule_dd_pct": 18.22
     },
     {
      "date": "2022-05-13",
-     "nav": 862170.89,
+     "nav": 862593.34,
      "bh_nav": 838125.67,
      "static_8020_nav": 870820.44,
      "rule_dd_pct": 16.17
     },
     {
      "date": "2022-05-17",
-     "nav": 876003.31,
+     "nav": 876426.37,
      "bh_nav": 852323.27,
      "static_8020_nav": 882197.73,
      "rule_dd_pct": 14.75
     },
     {
      "date": "2022-05-19",
-     "nav": 848991.07,
+     "nav": 849413.03,
      "bh_nav": 824586.27,
      "static_8020_nav": 860020.04,
      "rule_dd_pct": 17.53
     },
     {
      "date": "2022-05-23",
-     "nav": 864288.75,
+     "nav": 864711.39,
      "bh_nav": 840288.34,
      "static_8020_nav": 872600.74,
      "rule_dd_pct": 15.96
     },
     {
      "date": "2022-05-25",
-     "nav": 863101.87,
+     "nav": 863524.48,
      "bh_nav": 839065.86,
      "static_8020_nav": 871639.25,
      "rule_dd_pct": 16.08
     },
     {
      "date": "2022-05-27",
-     "nav": 893510.08,
+     "nav": 893934.0,
      "bh_nav": 870281.65,
      "static_8020_nav": 896633.74,
      "rule_dd_pct": 12.96
     },
     {
      "date": "2022-06-01",
-     "nav": 883440.59,
+     "nav": 883864.12,
      "bh_nav": 859939.22,
      "static_8020_nav": 888376.02,
      "rule_dd_pct": 13.99
     },
     {
      "date": "2022-06-03",
-     "nav": 886100.61,
+     "nav": 886524.29,
      "bh_nav": 862665.94,
      "static_8020_nav": 890576.11,
      "rule_dd_pct": 13.72
     },
     {
      "date": "2022-06-07",
-     "nav": 895537.73,
+     "nav": 895961.85,
      "bh_nav": 872350.31,
      "static_8020_nav": 898344.79,
      "rule_dd_pct": 12.75
     },
     {
      "date": "2022-06-09",
-     "nav": 867951.89,
+     "nav": 868374.89,
      "bh_nav": 844023.56,
      "static_8020_nav": 875698.8,
      "rule_dd_pct": 15.58
     },
     {
      "date": "2022-06-13",
-     "nav": 816935.27,
+     "nav": 817356.17,
      "bh_nav": 791639.72,
      "static_8020_nav": 833807.41,
      "rule_dd_pct": 20.82
     },
     {
      "date": "2022-06-15",
-     "nav": 826369.54,
+     "nav": 826790.89,
      "bh_nav": 801319.29,
      "static_8020_nav": 841580.21,
      "rule_dd_pct": 19.86
     },
     {
      "date": "2022-06-17",
-     "nav": 803174.92,
+     "nav": 803595.35,
      "bh_nav": 777499.81,
      "static_8020_nav": 822545.61,
      "rule_dd_pct": 22.24
     },
     {
      "date": "2022-06-22",
-     "nav": 815658.95,
+     "nav": 816079.95,
      "bh_nav": 790310.98,
      "static_8020_nav": 832822.3,
      "rule_dd_pct": 20.96
     },
     {
      "date": "2022-06-24",
-     "nav": 843671.74,
+     "nav": 844093.97,
      "bh_nav": 819065.31,
      "static_8020_nav": 855856.23,
      "rule_dd_pct": 18.08
     },
     {
      "date": "2022-06-28",
-     "nav": 829628.4,
+     "nav": 830050.09,
      "bh_nav": 804640.63,
      "static_8020_nav": 844342.02,
      "rule_dd_pct": 19.52
     },
     {
      "date": "2022-06-30",
-     "nav": 821315.78,
+     "nav": 821737.18,
      "bh_nav": 796099.83,
      "static_8020_nav": 837534.97,
      "rule_dd_pct": 20.38
     },
     {
      "date": "2022-07-05",
-     "nav": 822801.2,
+     "nav": 823222.72,
      "bh_nav": 797618.31,
      "static_8020_nav": 838778.01,
      "rule_dd_pct": 20.23
     },
     {
      "date": "2022-07-07",
-     "nav": 836302.85,
+     "nav": 836724.99,
      "bh_nav": 811473.29,
      "static_8020_nav": 849893.99,
      "rule_dd_pct": 18.84
     },
     {
      "date": "2022-07-11",
-     "nav": 824571.46,
+     "nav": 824993.16,
      "bh_nav": 799421.25,
      "static_8020_nav": 840282.58,
      "rule_dd_pct": 20.05
     },
     {
      "date": "2022-07-13",
-     "nav": 816630.62,
+     "nav": 817052.06,
      "bh_nav": 791260.08,
      "static_8020_nav": 833788.08,
      "rule_dd_pct": 20.86
     },
     {
      "date": "2022-07-15",
-     "nav": 824403.33,
+     "nav": 824825.17,
      "bh_nav": 799231.58,
      "static_8020_nav": 840203.35,
      "rule_dd_pct": 20.06
     },
     {
      "date": "2022-07-19",
-     "nav": 841974.05,
+     "nav": 842396.7,
      "bh_nav": 817262.06,
      "static_8020_nav": 854669.65,
      "rule_dd_pct": 18.26
     },
     {
      "date": "2022-07-21",
-     "nav": 852612.62,
+     "nav": 853035.79,
      "bh_nav": 828175.5,
      "static_8020_nav": 863440.71,
      "rule_dd_pct": 17.17
     },
     {
      "date": "2022-07-25",
-     "nav": 848277.27,
+     "nav": 848700.34,
      "bh_nav": 823715.16,
      "static_8020_nav": 859911.24,
      "rule_dd_pct": 17.62
     },
     {
      "date": "2022-07-27",
-     "nav": 857991.44,
+     "nav": 858414.99,
      "bh_nav": 833679.5,
      "static_8020_nav": 867922.96,
      "rule_dd_pct": 16.62
     },
     {
      "date": "2022-07-29",
-     "nav": 876208.92,
+     "nav": 876633.31,
      "bh_nav": 852374.39,
      "static_8020_nav": 882919.25,
      "rule_dd_pct": 14.75
     },
     {
      "date": "2022-08-02",
-     "nav": 867067.46,
+     "nav": 867491.54,
      "bh_nav": 842979.66,
      "static_8020_nav": 875441.51,
      "rule_dd_pct": 15.69
     },
     {
      "date": "2022-08-04",
-     "nav": 878907.41,
+     "nav": 879332.05,
      "bh_nav": 855126.5,
      "static_8020_nav": 885199.6,
      "rule_dd_pct": 14.47
     },
     {
      "date": "2022-08-08",
-     "nav": 876698.23,
+     "nav": 877122.86,
      "bh_nav": 852848.9,
      "static_8020_nav": 883417.42,
      "rule_dd_pct": 14.7
     },
     {
      "date": "2022-08-10",
-     "nav": 890017.64,
+     "nav": 890442.91,
      "bh_nav": 866514.14,
      "static_8020_nav": 894392.81,
      "rule_dd_pct": 13.34
     },
     {
      "date": "2022-08-12",
-     "nav": 902412.83,
+     "nav": 902838.7,
      "bh_nav": 879230.68,
      "static_8020_nav": 904608.37,
      "rule_dd_pct": 12.06
     },
     {
      "date": "2022-08-16",
-     "nav": 902884.51,
+     "nav": 903310.47,
      "bh_nav": 879705.11,
      "static_8020_nav": 905029.81,
      "rule_dd_pct": 12.02
     },
     {
      "date": "2022-08-18",
-     "nav": 896423.85,
+     "nav": 896849.62,
      "bh_nav": 873062.27,
      "static_8020_nav": 899755.97,
      "rule_dd_pct": 12.68
     },
     {
      "date": "2022-08-22",
-     "nav": 869258.68,
+     "nav": 869683.4,
      "bh_nav": 845162.01,
      "static_8020_nav": 877474.24,
      "rule_dd_pct": 15.47
     },
     {
      "date": "2022-08-24",
-     "nav": 871302.29,
+     "nav": 871727.18,
      "bh_nav": 847249.95,
      "static_8020_nav": 879188.36,
      "rule_dd_pct": 15.26
     },
     {
      "date": "2022-08-26",
-     "nav": 858556.94,
+     "nav": 858981.38,
      "bh_nav": 834154.01,
      "static_8020_nav": 868753.91,
      "rule_dd_pct": 16.57
     },
     {
      "date": "2022-08-30",
-     "nav": 845257.32,
+     "nav": 845681.29,
      "bh_nav": 820488.61,
      "static_8020_nav": 857865.5,
      "rule_dd_pct": 17.94
     },
     {
      "date": "2022-09-01",
-     "nav": 838150.69,
+     "nav": 838574.45,
      "bh_nav": 813181.52,
      "static_8020_nav": 852064.59,
      "rule_dd_pct": 18.67
     },
     {
      "date": "2022-09-06",
-     "nav": 826977.14,
+     "nav": 827400.52,
      "bh_nav": 801698.85,
      "static_8020_nav": 842923.05,
      "rule_dd_pct": 19.82
     },
     {
      "date": "2022-09-08",
-     "nav": 842331.49,
+     "nav": 842755.61,
      "bh_nav": 817451.8,
      "static_8020_nav": 855575.5,
      "rule_dd_pct": 18.24
     },
     {
      "date": "2022-09-12",
-     "nav": 867021.84,
+     "nav": 867447.09,
      "bh_nav": 842789.69,
      "static_8020_nav": 875898.41,
      "rule_dd_pct": 15.71
     },
     {
      "date": "2022-09-14",
-     "nav": 837732.81,
+     "nav": 838156.93,
      "bh_nav": 812707.08,
      "static_8020_nav": 851878.13,
      "rule_dd_pct": 18.72
     },
     {
      "date": "2022-09-16",
-     "nav": 822492.92,
+     "nav": 822916.5,
      "bh_nav": 797048.77,
      "static_8020_nav": 839398.72,
      "rule_dd_pct": 20.28
     },
     {
      "date": "2022-09-20",
-     "nav": 817975.86,
+     "nav": 818399.35,
      "bh_nav": 792398.84,
      "static_8020_nav": 835730.45,
      "rule_dd_pct": 20.75
     },
     {
      "date": "2022-09-22",
-     "nav": 799686.11,
+     "nav": 800108.93,
      "bh_nav": 773608.93,
      "static_8020_nav": 820746.72,
      "rule_dd_pct": 22.63
     },
     {
      "date": "2022-09-23",
-     "nav": 783886.27,
+     "nav": 784308.48,
      "bh_nav": 757381.54,
      "static_8020_nav": 807787.19,
      "rule_dd_pct": 24.25
     },
     {
      "date": "2022-09-26",
-     "nav": 775111.2,
+     "nav": 775533.09,
      "bh_nav": 748366.07,
      "static_8020_nav": 800599.78,
      "rule_dd_pct": 25.15
     },
     {
      "date": "2022-09-28",
-     "nav": 787601.59,
+     "nav": 788024.1,
      "bh_nav": 761177.48,
      "static_8020_nav": 810903.41,
      "rule_dd_pct": 23.87
     },
     {
      "date": "2022-09-30",
-     "nav": 765614.73,
+     "nav": 766036.43,
      "bh_nav": 738591.63,
      "static_8020_nav": 792883.02,
      "rule_dd_pct": 26.13
     },
     {
      "date": "2022-10-03",
-     "nav": 782681.64,
+     "nav": 783104.08,
      "bh_nav": 756147.91,
      "static_8020_nav": 806957.62,
      "rule_dd_pct": 24.37
     },
     {
      "date": "2022-10-04",
-     "nav": 809158.38,
+     "nav": 809582.65,
      "bh_nav": 781960.07,
      "static_8020_nav": 827638.09,
      "rule_dd_pct": 21.79
     },
     {
      "date": "2022-10-06",
-     "nav": 796311.55,
+     "nav": 796735.05,
      "bh_nav": 769433.44,
      "static_8020_nav": 817668.07,
      "rule_dd_pct": 23.04
     },
     {
      "date": "2022-10-10",
-     "nav": 770129.69,
+     "nav": 770551.53,
      "bh_nav": 743906.04,
      "static_8020_nav": 797295.12,
      "rule_dd_pct": 25.6
     },
     {
      "date": "2022-10-12",
-     "nav": 761663.22,
+     "nav": 762084.6,
      "bh_nav": 735649.85,
      "static_8020_nav": 790745.69,
      "rule_dd_pct": 26.42
     },
     {
      "date": "2022-10-14",
-     "nav": 762346.53,
+     "nav": 762768.06,
      "bh_nav": 736314.02,
      "static_8020_nav": 791335.61,
      "rule_dd_pct": 26.36
     },
     {
      "date": "2022-10-18",
-     "nav": 789213.99,
+     "nav": 789637.44,
      "bh_nav": 762505.9,
      "static_8020_nav": 812355.18,
      "rule_dd_pct": 23.74
     },
     {
      "date": "2022-10-20",
-     "nav": 777535.69,
+     "nav": 777958.47,
      "bh_nav": 751118.19,
      "static_8020_nav": 803305.94,
      "rule_dd_pct": 24.88
     },
     {
      "date": "2022-10-24",
-     "nav": 796226.84,
+     "nav": 796650.99,
      "bh_nav": 769338.64,
      "static_8020_nav": 817948.65,
      "rule_dd_pct": 23.05
     },
     {
      "date": "2022-10-26",
-     "nav": 810245.66,
+     "nav": 810670.86,
      "bh_nav": 783003.89,
      "static_8020_nav": 828946.56,
      "rule_dd_pct": 21.69
     },
     {
      "date": "2022-10-28",
-     "nav": 818132.34,
+     "nav": 818558.19,
      "bh_nav": 790690.7,
      "static_8020_nav": 835161.02,
      "rule_dd_pct": 20.92
     },
     {
      "date": "2022-11-01",
-     "nav": 813559.7,
+     "nav": 813985.36,
      "bh_nav": 786230.44,
      "static_8020_nav": 831657.35,
      "rule_dd_pct": 21.36
     },
     {
      "date": "2022-11-03",
-     "nav": 790103.59,
+     "nav": 790527.8,
      "bh_nav": 763360.05,
      "static_8020_nav": 813422.48,
      "rule_dd_pct": 23.65
     },
     {
      "date": "2022-11-07",
-     "nav": 813564.28,
+     "nav": 813990.19,
      "bh_nav": 786230.44,
      "static_8020_nav": 831787.91,
      "rule_dd_pct": 21.36
     },
     {
      "date": "2022-11-09",
-     "nav": 804222.18,
+     "nav": 804647.58,
      "bh_nav": 777120.25,
      "static_8020_nav": 824564.33,
      "rule_dd_pct": 22.28
     },
     {
      "date": "2022-11-11",
-     "nav": 859707.15,
+     "nav": 860136.38,
      "bh_nav": 831212.15,
      "static_8020_nav": 867912.35,
      "rule_dd_pct": 16.87
     },
     {
      "date": "2022-11-15",
-     "nav": 860196.28,
+     "nav": 860625.67,
      "bh_nav": 831686.74,
      "static_8020_nav": 868358.9,
      "rule_dd_pct": 16.82
     },
     {
      "date": "2022-11-17",
-     "nav": 851729.92,
+     "nav": 852158.86,
      "bh_nav": 823430.32,
      "static_8020_nav": 861819.02,
      "rule_dd_pct": 17.64
     },
     {
      "date": "2022-11-21",
-     "nav": 848714.95,
+     "nav": 849143.82,
      "bh_nav": 820488.61,
      "static_8020_nav": 859532.68,
      "rule_dd_pct": 17.94
     },
     {
      "date": "2022-11-23",
-     "nav": 865848.97,
+     "nav": 866279.11,
      "bh_nav": 837190.82,
      "static_8020_nav": 872964.96,
      "rule_dd_pct": 16.27
     },
     {
      "date": "2022-11-28",
-     "nav": 854073.49,
+     "nav": 854502.96,
      "bh_nav": 825708.15,
      "static_8020_nav": 863845.65,
      "rule_dd_pct": 17.42
     },
     {
      "date": "2022-11-30",
-     "nav": 879960.48,
+     "nav": 880391.44,
      "bh_nav": 850950.86,
      "static_8020_nav": 884112.72,
      "rule_dd_pct": 14.89
     },
     {
      "date": "2022-12-02",
-     "nav": 880451.17,
+     "nav": 880882.37,
      "bh_nav": 851425.37,
      "static_8020_nav": 884560.47,
      "rule_dd_pct": 14.84
     },
     {
      "date": "2022-12-06",
-     "nav": 856212.32,
+     "nav": 856631.65,
      "bh_nav": 827985.6,
      "static_8020_nav": 865873.79,
      "rule_dd_pct": 17.19
     },
     {
      "date": "2022-12-08",
-     "nav": 861217.06,
+     "nav": 861638.84,
      "bh_nav": 832825.35,
      "static_8020_nav": 869813.91,
      "rule_dd_pct": 16.7
     },
     {
      "date": "2022-12-12",
-     "nav": 864749.89,
+     "nav": 865173.41,
      "bh_nav": 836241.72,
      "static_8020_nav": 872616.02,
      "rule_dd_pct": 16.36
     },
     {
      "date": "2022-12-14",
-     "nav": 869358.29,
+     "nav": 869784.06,
      "bh_nav": 840698.19,
      "static_8020_nav": 876250.47,
      "rule_dd_pct": 15.92
     },
     {
      "date": "2022-12-16",
-     "nav": 839789.55,
+     "nav": 840200.85,
      "bh_nav": 812104.25,
      "static_8020_nav": 853438.74,
      "rule_dd_pct": 18.78
     },
     {
      "date": "2022-12-20",
-     "nav": 836526.05,
+     "nav": 836935.74,
      "bh_nav": 808948.33,
      "static_8020_nav": 850982.43,
      "rule_dd_pct": 19.09
     },
     {
      "date": "2022-12-22",
-     "nav": 837317.3,
+     "nav": 837727.38,
      "bh_nav": 809713.49,
      "static_8020_nav": 851663.08,
      "rule_dd_pct": 19.02
     },
     {
      "date": "2022-12-27",
-     "nav": 840877.44,
+     "nav": 841289.27,
      "bh_nav": 813156.27,
      "static_8020_nav": 854487.23,
      "rule_dd_pct": 18.67
     },
     {
      "date": "2022-12-29",
-     "nav": 844437.59,
+     "nav": 844851.16,
      "bh_nav": 816599.05,
      "static_8020_nav": 857312.31,
      "rule_dd_pct": 18.33
     },
     {
      "date": "2023-01-03",
-     "nav": 839591.82,
+     "nav": 840003.02,
      "bh_nav": 811913.03,
      "static_8020_nav": 853599.89,
      "rule_dd_pct": 18.8
     },
     {
      "date": "2023-01-05",
-     "nav": 841569.63,
+     "nav": 841981.79,
      "bh_nav": 813825.63,
      "static_8020_nav": 855268.96,
      "rule_dd_pct": 18.24
     },
     {
      "date": "2023-01-09",
-     "nav": 862930.26,
+     "nav": 863352.88,
      "bh_nav": 834482.07,
      "static_8020_nav": 872703.81,
      "rule_dd_pct": 16.16
     },
     {
      "date": "2023-01-11",
-     "nav": 876873.96,
+     "nav": 877303.41,
      "bh_nav": 847966.09,
      "static_8020_nav": 884106.75,
      "rule_dd_pct": 14.81
     },
     {
      "date": "2023-01-13",
-     "nav": 886961.12,
+     "nav": 887395.51,
      "bh_nav": 857720.71,
      "static_8020_nav": 892372.15,
      "rule_dd_pct": 12.68
     },
     {
      "date": "2023-01-18",
-     "nav": 876676.23,
+     "nav": 877105.59,
      "bh_nav": 847774.88,
      "static_8020_nav": 884068.79,
      "rule_dd_pct": 12.52
     },
     {
      "date": "2023-01-20",
-     "nav": 886763.23,
+     "nav": 887197.52,
      "bh_nav": 857529.34,
      "static_8020_nav": 892334.84,
      "rule_dd_pct": 11.51
     },
     {
      "date": "2023-01-24",
-     "nav": 893389.07,
+     "nav": 893826.61,
      "bh_nav": 863936.75,
      "static_8020_nav": 897786.03,
      "rule_dd_pct": 10.85
     },
     {
      "date": "2023-01-26",
-     "nav": 903080.36,
+     "nav": 903522.65,
      "bh_nav": 873308.55,
      "static_8020_nav": 905730.22,
      "rule_dd_pct": 9.88
     },
     {
      "date": "2023-01-30",
-     "nav": 892696.8,
+     "nav": 893134.01,
      "bh_nav": 863267.3,
      "static_8020_nav": 897347.11,
      "rule_dd_pct": 10.92
     },
     {
      "date": "2023-02-01",
-     "nav": 911585.1,
+     "nav": 912031.55,
      "bh_nav": 881532.91,
      "static_8020_nav": 912771.7,
      "rule_dd_pct": 9.04
     },
     {
      "date": "2023-02-03",
-     "nav": 908420.58,
+     "nav": 908865.48,
      "bh_nav": 878472.71,
      "static_8020_nav": 910259.75,
      "rule_dd_pct": 9.35
     },
     {
      "date": "2023-02-07",
-     "nav": 910497.29,
+     "nav": 910943.21,
      "bh_nav": 880480.96,
      "static_8020_nav": 912011.27,
      "rule_dd_pct": 9.14
     },
     {
      "date": "2023-02-09",
-     "nav": 898729.21,
+     "nav": 899169.36,
      "bh_nav": 869100.84,
      "static_8020_nav": 902502.63,
      "rule_dd_pct": 10.32
     },
     {
      "date": "2023-02-13",
-     "nav": 907431.6,
+     "nav": 907876.01,
      "bh_nav": 877516.33,
      "static_8020_nav": 909644.21,
      "rule_dd_pct": 8.48
     },
     {
      "date": "2023-02-15",
-     "nav": 908519.49,
+     "nav": 908964.44,
      "bh_nav": 878568.36,
      "static_8020_nav": 910592.57,
      "rule_dd_pct": 8.37
     },
     {
      "date": "2023-02-17",
-     "nav": 897047.96,
+     "nav": 897487.29,
      "bh_nav": 867475.01,
      "static_8020_nav": 901326.36,
      "rule_dd_pct": 9.53
     },
     {
      "date": "2023-02-22",
-     "nav": 879346.38,
+     "nav": 879777.04,
      "bh_nav": 850357.0,
      "static_8020_nav": 886993.23,
      "rule_dd_pct": 11.32
     },
     {
      "date": "2023-02-24",
-     "nav": 871830.54,
+     "nav": 872257.53,
      "bh_nav": 843088.94,
      "static_8020_nav": 880944.59,
      "rule_dd_pct": 12.07
     },
     {
      "date": "2023-02-28",
-     "nav": 872423.9,
+     "nav": 872851.17,
      "bh_nav": 843662.74,
      "static_8020_nav": 881491.71,
      "rule_dd_pct": 12.01
     },
     {
      "date": "2023-03-02",
-     "nav": 879049.66,
+     "nav": 879480.18,
      "bh_nav": 850070.06,
      "static_8020_nav": 886945.31,
      "rule_dd_pct": 11.35
     },
     {
      "date": "2023-03-06",
-     "nav": 891707.82,
+     "nav": 892144.54,
      "bh_nav": 862310.92,
      "static_8020_nav": 897305.54,
      "rule_dd_pct": 10.07
     },
     {
      "date": "2023-03-08",
-     "nav": 879544.19,
+     "nav": 879974.95,
      "bh_nav": 850548.29,
      "static_8020_nav": 887479.01,
      "rule_dd_pct": 11.3
     },
     {
      "date": "2023-03-10",
-     "nav": 854030.14,
+     "nav": 854448.4,
      "bh_nav": 825875.36,
      "static_8020_nav": 866793.68,
      "rule_dd_pct": 13.87
     },
     {
      "date": "2023-03-14",
-     "nav": 863622.52,
+     "nav": 864045.49,
      "bh_nav": 835151.51,
      "static_8020_nav": 874659.85,
      "rule_dd_pct": 12.9
     },
     {
      "date": "2023-03-16",
-     "nav": 865501.42,
+     "nav": 865925.31,
      "bh_nav": 836968.47,
      "static_8020_nav": 876250.64,
      "rule_dd_pct": 12.71
     },
     {
      "date": "2023-03-20",
-     "nav": 864413.69,
+     "nav": 864837.04,
      "bh_nav": 835916.6,
      "static_8020_nav": 875427.56,
      "rule_dd_pct": 12.82
     },
     {
      "date": "2023-03-22",
-     "nav": 866490.48,
+     "nav": 866914.85,
      "bh_nav": 837924.93,
      "static_8020_nav": 877179.97,
      "rule_dd_pct": 12.61
     },
     {
      "date": "2023-03-24",
-     "nav": 870841.56,
+     "nav": 871268.06,
      "bh_nav": 842132.56,
      "static_8020_nav": 880781.42,
      "rule_dd_pct": 12.17
     },
     {
      "date": "2023-03-28",
-     "nav": 874698.42,
+     "nav": 875126.81,
      "bh_nav": 845862.28,
      "static_8020_nav": 883982.64,
      "rule_dd_pct": 11.78
     },
     {
      "date": "2023-03-30",
-     "nav": 892597.9,
+     "nav": 893035.05,
      "bh_nav": 863171.66,
      "static_8020_nav": 898605.64,
      "rule_dd_pct": 9.47
     },
     {
      "date": "2023-04-03",
-     "nav": 906739.41,
+     "nav": 907183.49,
      "bh_nav": 876846.97,
      "static_8020_nav": 910172.23,
      "rule_dd_pct": 8.03
     },
     {
      "date": "2023-04-05",
-     "nav": 898926.94,
+     "nav": 899367.19,
      "bh_nav": 869292.05,
      "static_8020_nav": 903882.87,
      "rule_dd_pct": 7.5
     },
     {
      "date": "2023-04-10",
-     "nav": 903080.36,
+     "nav": 903522.65,
      "bh_nav": 873308.55,
      "static_8020_nav": 907327.58,
      "rule_dd_pct": 6.19
     },
     {
      "date": "2023-04-12",
-     "nav": 903377.08,
+     "nav": 903819.51,
      "bh_nav": 873595.48,
      "static_8020_nav": 907635.85,
      "rule_dd_pct": 5.33
     },
     {
      "date": "2023-04-14",
-     "nav": 912771.89,
+     "nav": 913218.93,
      "bh_nav": 882680.58,
      "static_8020_nav": 915345.16,
      "rule_dd_pct": 4.34
     },
     {
      "date": "2023-04-18",
-     "nav": 916134.07,
+     "nav": 916582.75,
      "bh_nav": 885931.91,
      "static_8020_nav": 918149.07,
      "rule_dd_pct": 3.92
     },
     {
      "date": "2023-04-20",
-     "nav": 910893.0,
+     "nav": 911339.11,
      "bh_nav": 880863.62,
      "static_8020_nav": 913954.83,
      "rule_dd_pct": 4.47
     },
     {
      "date": "2023-04-24",
-     "nav": 911766.11,
+     "nav": 912212.27,
      "bh_nav": 881819.85,
      "static_8020_nav": 914827.91,
      "rule_dd_pct": 1.04
     },
     {
      "date": "2023-04-26",
-     "nav": 897047.09,
+     "nav": 897493.23,
      "bh_nav": 865466.77,
      "static_8020_nav": 901142.38,
      "rule_dd_pct": 2.87
     },
     {
      "date": "2023-04-28",
-     "nav": 915138.68,
+     "nav": 915585.23,
      "bh_nav": 885453.84,
      "static_8020_nav": 918021.46,
      "rule_dd_pct": 0.63
     },
     {
      "date": "2023-05-02",
-     "nav": 905169.61,
+     "nav": 905616.2,
      "bh_nav": 874360.57,
      "static_8020_nav": 908761.29,
      "rule_dd_pct": 1.87
     },
     {
      "date": "2023-05-04",
-     "nav": 899517.69,
+     "nav": 899964.39,
      "bh_nav": 868048.81,
      "static_8020_nav": 903522.79,
      "rule_dd_pct": 2.58
     },
     {
      "date": "2023-05-08",
-     "nav": 913206.99,
+     "nav": 913654.04,
      "bh_nav": 883158.58,
      "static_8020_nav": 916301.67,
      "rule_dd_pct": 0.62
     },
     {
      "date": "2023-05-10",
-     "nav": 911872.51,
+     "nav": 912319.72,
      "bh_nav": 881628.56,
      "static_8020_nav": 915085.12,
      "rule_dd_pct": 0.8
     },
     {
      "date": "2023-05-12",
-     "nav": 907688.17,
+     "nav": 908135.5,
      "bh_nav": 876942.54,
      "static_8020_nav": 911213.58,
      "rule_dd_pct": 1.32
     },
     {
      "date": "2023-05-16",
-     "nav": 906785.07,
+     "nav": 907232.56,
      "bh_nav": 875890.67,
      "static_8020_nav": 910398.7,
      "rule_dd_pct": 1.44
     },
     {
      "date": "2023-05-18",
-     "nav": 918229.63,
+     "nav": 918677.45,
      "bh_nav": 888514.19,
      "static_8020_nav": 921086.52,
      "rule_dd_pct": 0.02
     },
     {
      "date": "2023-05-22",
-     "nav": 920004.03,
+     "nav": 920452.05,
      "bh_nav": 890426.64,
      "static_8020_nav": 922766.47,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-05-24",
-     "nav": 902610.52,
+     "nav": 903058.5,
      "bh_nav": 871109.01,
      "static_8020_nav": 906590.74,
      "rule_dd_pct": 2.17
     },
     {
      "date": "2023-05-26",
-     "nav": 916214.28,
+     "nav": 916662.62,
      "bh_nav": 886123.28,
      "static_8020_nav": 919290.33,
      "rule_dd_pct": 0.48
     },
     {
      "date": "2023-05-31",
-     "nav": 907283.19,
+     "nav": 907731.59,
      "bh_nav": 876177.61,
      "static_8020_nav": 910998.13,
      "rule_dd_pct": 1.6
     },
     {
      "date": "2023-06-02",
-     "nav": 928658.23,
+     "nav": 929107.09,
      "bh_nav": 899798.59,
      "static_8020_nav": 930937.3,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-06-06",
-     "nav": 930432.96,
+     "nav": 930882.02,
      "bh_nav": 901711.2,
      "static_8020_nav": 932617.66,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-06-08",
-     "nav": 931989.43,
+     "nav": 932438.69,
      "bh_nav": 903382.55,
      "static_8020_nav": 934094.47,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-06-12",
-     "nav": 939101.93,
+     "nav": 939551.46,
      "bh_nav": 911207.76,
      "static_8020_nav": 940746.89,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-06-14",
-     "nav": 947522.68,
+     "nav": 947972.49,
      "bh_nav": 920482.14,
      "static_8020_nav": 948617.91,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-06-16",
-     "nav": 954547.67,
+     "nav": 954997.75,
      "bh_nav": 928210.85,
      "static_8020_nav": 955188.6,
      "rule_dd_pct": 0.29
     },
     {
      "date": "2023-06-21",
-     "nav": 944041.02,
+     "nav": 944491.14,
      "bh_nav": 916521.24,
      "static_8020_nav": 945428.13,
      "rule_dd_pct": 1.55
     },
     {
      "date": "2023-06-23",
-     "nav": 935715.01,
+     "nav": 936165.2,
      "bh_nav": 907246.79,
      "static_8020_nav": 937699.05,
      "rule_dd_pct": 2.54
     },
     {
      "date": "2023-06-27",
-     "nav": 943002.96,
+     "nav": 943453.43,
      "bh_nav": 915265.31,
      "static_8020_nav": 944515.45,
      "rule_dd_pct": 1.68
     },
     {
      "date": "2023-06-29",
-     "nav": 944359.35,
+     "nav": 944810.02,
      "bh_nav": 916714.39,
      "static_8020_nav": 945806.21,
      "rule_dd_pct": 1.53
     },
     {
      "date": "2023-07-03",
-     "nav": 955572.22,
+     "nav": 956023.21,
      "bh_nav": 929080.25,
      "static_8020_nav": 956278.72,
      "rule_dd_pct": 0.2
     },
     {
      "date": "2023-07-06",
-     "nav": 941228.45,
+     "nav": 941679.44,
      "bh_nav": 913139.88,
      "static_8020_nav": 942944.25,
      "rule_dd_pct": 1.91
     },
     {
      "date": "2023-07-10",
-     "nav": 945027.69,
+     "nav": 945478.91,
      "bh_nav": 917294.08,
      "static_8020_nav": 946510.9,
      "rule_dd_pct": 1.46
     },
     {
      "date": "2023-07-12",
-     "nav": 961649.03,
+     "nav": 962100.65,
      "bh_nav": 935649.6,
      "static_8020_nav": 962021.98,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-07-14",
-     "nav": 968937.39,
+     "nav": 969389.28,
      "bh_nav": 943668.11,
      "static_8020_nav": 968838.97,
      "rule_dd_pct": 0.28
     },
     {
      "date": "2023-07-18",
-     "nav": 975964.2,
+     "nav": 976416.36,
      "bh_nav": 951396.82,
      "static_8020_nav": 975412.39,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-07-20",
-     "nav": 971302.83,
+     "nav": 971755.12,
      "bh_nav": 946179.91,
      "static_8020_nav": 971097.78,
      "rule_dd_pct": 0.67
     },
     {
      "date": "2023-07-24",
-     "nav": 974840.82,
+     "nav": 975293.33,
      "bh_nav": 950044.23,
      "static_8020_nav": 974421.32,
      "rule_dd_pct": 0.26
     },
     {
      "date": "2023-07-26",
-     "nav": 978814.98,
+     "nav": 979267.73,
      "bh_nav": 954391.57,
      "static_8020_nav": 978151.23,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-07-28",
-     "nav": 982440.25,
+     "nav": 982893.23,
      "bh_nav": 958352.46,
      "static_8020_nav": 981556.13,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-08-01",
-     "nav": 978128.02,
+     "nav": 978581.13,
      "bh_nav": 953522.01,
      "static_8020_nav": 977566.88,
      "rule_dd_pct": 0.69
     },
     {
      "date": "2023-08-03",
-     "nav": 961953.34,
+     "nav": 962406.43,
      "bh_nav": 935553.02,
      "static_8020_nav": 962527.21,
      "rule_dd_pct": 2.57
     },
     {
      "date": "2023-08-07",
-     "nav": 965927.56,
+     "nav": 966380.89,
      "bh_nav": 939900.29,
      "static_8020_nav": 966257.24,
      "rule_dd_pct": 2.11
     },
     {
      "date": "2023-08-09",
-     "nav": 957516.04,
+     "nav": 957969.45,
      "bh_nav": 930529.34,
      "static_8020_nav": 958449.44,
      "rule_dd_pct": 3.09
     },
     {
      "date": "2023-08-11",
-     "nav": 955733.58,
+     "nav": 956187.14,
      "bh_nav": 928500.65,
      "static_8020_nav": 956816.85,
      "rule_dd_pct": 3.3
     },
     {
      "date": "2023-08-15",
-     "nav": 947147.64,
+     "nav": 947601.28,
      "bh_nav": 918936.47,
      "static_8020_nav": 948846.59,
      "rule_dd_pct": 4.3
     },
     {
      "date": "2023-08-17",
-     "nav": 935421.52,
+     "nav": 935875.19,
      "bh_nav": 905894.28,
      "static_8020_nav": 937951.11,
      "rule_dd_pct": 5.65
     },
     {
      "date": "2023-08-21",
-     "nav": 939395.96,
+     "nav": 939849.87,
      "bh_nav": 910241.62,
      "static_8020_nav": 941681.44,
      "rule_dd_pct": 5.2
     },
     {
      "date": "2023-08-23",
-     "nav": 947295.76,
+     "nav": 947749.96,
      "bh_nav": 918936.47,
      "static_8020_nav": 949068.47,
      "rule_dd_pct": 4.3
     },
     {
      "date": "2023-08-25",
-     "nav": 941762.97,
+     "nav": 942217.28,
      "bh_nav": 912753.43,
      "static_8020_nav": 943942.58,
      "rule_dd_pct": 4.94
     },
     {
      "date": "2023-08-29",
-     "nav": 959955.57,
+     "nav": 960410.3,
      "bh_nav": 932847.92,
      "static_8020_nav": 960918.03,
      "rule_dd_pct": 2.85
     },
     {
      "date": "2023-08-31",
-     "nav": 959481.96,
+     "nav": 959936.88,
      "bh_nav": 932268.31,
      "static_8020_nav": 960505.0,
      "rule_dd_pct": 2.91
     },
     {
      "date": "2023-09-05",
-     "nav": 957002.1,
+     "nav": 957457.17,
      "bh_nav": 929466.71,
      "static_8020_nav": 958223.01,
      "rule_dd_pct": 3.2
     },
     {
      "date": "2023-09-07",
-     "nav": 949027.12,
+     "nav": 949482.27,
      "bh_nav": 920578.87,
      "static_8020_nav": 950822.06,
      "rule_dd_pct": 4.13
     },
     {
      "date": "2023-09-11",
-     "nav": 956578.05,
+     "nav": 957033.49,
      "bh_nav": 928887.02,
      "static_8020_nav": 957884.26,
      "rule_dd_pct": 3.26
     },
     {
      "date": "2023-09-13",
-     "nav": 952877.22,
+     "nav": 953332.8,
      "bh_nav": 924732.98,
      "static_8020_nav": 954464.94,
      "rule_dd_pct": 3.69
     },
     {
      "date": "2023-09-15",
-     "nav": 953799.15,
+     "nav": 954254.93,
      "bh_nav": 925698.97,
      "static_8020_nav": 955351.94,
      "rule_dd_pct": 3.59
     },
     {
      "date": "2023-09-19",
-     "nav": 951145.0,
+     "nav": 951600.93,
      "bh_nav": 922704.21,
      "static_8020_nav": 952907.66,
      "rule_dd_pct": 3.9
     },
     {
      "date": "2023-09-21",
-     "nav": 932092.61,
+     "nav": 932548.49,
      "bh_nav": 901546.93,
      "static_8020_nav": 935187.79,
      "rule_dd_pct": 6.11
     },
     {
      "date": "2023-09-25",
-     "nav": 932666.0,
+     "nav": 933122.08,
      "bh_nav": 902126.62,
      "static_8020_nav": 935750.26,
      "rule_dd_pct": 6.05
     },
     {
      "date": "2023-09-27",
-     "nav": 921202.37,
+     "nav": 921658.48,
      "bh_nav": 889374.3,
      "static_8020_nav": 925099.74,
      "rule_dd_pct": 7.37
     },
     {
      "date": "2023-09-29",
-     "nav": 923956.31,
+     "nav": 924412.64,
      "bh_nav": 892369.21,
      "static_8020_nav": 927693.43,
      "rule_dd_pct": 7.06
     },
     {
      "date": "2023-10-03",
-     "nav": 909701.66,
+     "nav": 910158.0,
      "bh_nav": 876525.49,
      "static_8020_nav": 914443.03,
      "rule_dd_pct": 8.71
     },
     {
      "date": "2023-10-05",
-     "nav": 915159.71,
+     "nav": 915616.31,
      "bh_nav": 882515.16,
      "static_8020_nav": 919555.85,
      "rule_dd_pct": 8.09
     },
     {
      "date": "2023-10-09",
-     "nav": 927944.86,
+     "nav": 928401.82,
      "bh_nav": 896619.9,
      "static_8020_nav": 931494.33,
      "rule_dd_pct": 6.62
     },
     {
      "date": "2023-10-11",
-     "nav": 938549.35,
+     "nav": 939006.63,
      "bh_nav": 908309.58,
      "static_8020_nav": 941401.31,
      "rule_dd_pct": 5.4
     },
     {
      "date": "2023-10-13",
-     "nav": 927696.44,
+     "nav": 928153.77,
      "bh_nav": 896233.45,
      "static_8020_nav": 931319.83,
      "rule_dd_pct": 6.66
     },
     {
      "date": "2023-10-17",
-     "nav": 935509.79,
+     "nav": 935967.41,
      "bh_nav": 904831.64,
      "static_8020_nav": 938626.8,
      "rule_dd_pct": 5.77
     },
     {
      "date": "2023-10-19",
-     "nav": 916632.26,
+     "nav": 917089.83,
      "bh_nav": 883867.75,
      "static_8020_nav": 921069.97,
      "rule_dd_pct": 7.95
     },
     {
      "date": "2023-10-23",
-     "nav": 906564.12,
+     "nav": 907021.74,
      "bh_nav": 872661.1,
      "static_8020_nav": 911719.38,
      "rule_dd_pct": 9.12
     },
     {
      "date": "2023-10-25",
-     "nav": 902252.96,
+     "nav": 902710.72,
      "bh_nav": 867830.72,
      "static_8020_nav": 907731.7,
      "rule_dd_pct": 9.62
     },
     {
      "date": "2023-10-26",
-     "nav": 894134.62,
+     "nav": 894591.93,
      "bh_nav": 858942.8,
      "static_8020_nav": 900293.91,
      "rule_dd_pct": 10.54
     },
     {
      "date": "2023-10-27",
-     "nav": 890916.4,
+     "nav": 891372.06,
      "bh_nav": 855851.24,
      "static_8020_nav": 897731.25,
      "rule_dd_pct": 10.87
     },
     {
      "date": "2023-10-31",
-     "nav": 905297.36,
+     "nav": 905760.37,
      "bh_nav": 869666.19,
      "static_8020_nav": 909425.81,
      "rule_dd_pct": 9.43
     },
     {
      "date": "2023-11-02",
-     "nav": 932450.37,
+     "nav": 932927.27,
      "bh_nav": 895750.5,
      "static_8020_nav": 931439.26,
      "rule_dd_pct": 6.71
     },
     {
      "date": "2023-11-06",
-     "nav": 944015.55,
+     "nav": 944498.37,
      "bh_nav": 906860.49,
      "static_8020_nav": 940858.13,
      "rule_dd_pct": 5.55
     },
     {
      "date": "2023-11-08",
-     "nav": 943311.59,
+     "nav": 943794.04,
      "bh_nav": 906184.24,
      "static_8020_nav": 940364.0,
      "rule_dd_pct": 5.62
     },
     {
      "date": "2023-11-10",
-     "nav": 948440.4,
+     "nav": 948925.48,
      "bh_nav": 911111.19,
      "static_8020_nav": 944582.37,
      "rule_dd_pct": 5.11
     },
     {
      "date": "2023-11-14",
-     "nav": 969358.18,
+     "nav": 969853.96,
      "bh_nav": 931205.68,
      "static_8020_nav": 961557.75,
      "rule_dd_pct": 3.02
     },
     {
      "date": "2023-11-16",
-     "nav": 970665.5,
+     "nav": 971161.95,
      "bh_nav": 932461.54,
      "static_8020_nav": 962688.41,
      "rule_dd_pct": 2.89
     },
     {
      "date": "2023-11-17",
-     "nav": 974860.42,
+     "nav": 975358.59,
      "bh_nav": 936615.73,
      "static_8020_nav": 966219.54,
      "rule_dd_pct": 2.45
     },
     {
      "date": "2023-11-20",
-     "nav": 980817.92,
+     "nav": 981316.26,
      "bh_nav": 943185.16,
      "static_8020_nav": 971782.18,
      "rule_dd_pct": 1.77
     },
     {
      "date": "2023-11-22",
-     "nav": 980959.03,
+     "nav": 981457.57,
      "bh_nav": 943281.58,
      "static_8020_nav": 971937.88,
      "rule_dd_pct": 1.76
     },
     {
      "date": "2023-11-27",
-     "nav": 980839.04,
+     "nav": 981337.79,
      "bh_nav": 943088.58,
      "static_8020_nav": 971850.39,
      "rule_dd_pct": 1.78
     },
     {
      "date": "2023-11-29",
-     "nav": 982201.18,
+     "nav": 982700.15,
      "bh_nav": 944537.59,
      "static_8020_nav": 973143.7,
      "rule_dd_pct": 1.63
     },
     {
      "date": "2023-12-01",
-     "nav": 990801.79,
+     "nav": 991301.06,
      "bh_nav": 954005.2,
      "static_8020_nav": 981180.92,
      "rule_dd_pct": 0.64
     },
     {
      "date": "2023-12-05",
-     "nav": 983878.86,
+     "nav": 984378.26,
      "bh_nav": 946276.49,
      "static_8020_nav": 974755.13,
      "rule_dd_pct": 1.45
     },
     {
      "date": "2023-12-07",
-     "nav": 987770.15,
+     "nav": 988269.8,
      "bh_nav": 950527.26,
      "static_8020_nav": 978404.78,
      "rule_dd_pct": 1.01
     },
     {
      "date": "2023-12-11",
-     "nav": 993667.39,
+     "nav": 994167.31,
      "bh_nav": 957000.03,
      "static_8020_nav": 983923.39,
      "rule_dd_pct": 0.33
     },
     {
      "date": "2023-12-13",
-     "nav": 1008460.19,
+     "nav": 1008960.49,
      "bh_nav": 973326.78,
      "static_8020_nav": 997729.88,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-12-15",
-     "nav": 1010432.75,
+     "nav": 1010933.28,
      "bh_nav": 975452.12,
      "static_8020_nav": 999591.85,
      "rule_dd_pct": 0.42
     },
     {
      "date": "2023-12-19",
-     "nav": 1020777.74,
+     "nav": 1021278.59,
      "bh_nav": 986851.84,
      "static_8020_nav": 1009254.37,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-12-21",
-     "nav": 1019440.74,
+     "nav": 1019941.79,
      "bh_nav": 985311.06,
      "static_8020_nav": 1008032.88,
      "rule_dd_pct": 0.16
     },
     {
      "date": "2023-12-26",
-     "nav": 1025129.42,
+     "nav": 1025630.74,
      "bh_nav": 991552.73,
      "static_8020_nav": 1013357.2,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2023-12-28",
-     "nav": 1027736.71,
+     "nav": 1028238.26,
      "bh_nav": 994380.97,
      "static_8020_nav": 1015810.63,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2024-01-02",
-     "nav": 1018458.22,
+     "nav": 1018959.87,
      "bh_nav": 984043.19,
      "static_8020_nav": 1007168.18,
      "rule_dd_pct": 1.04
     },
     {
      "date": "2024-01-04",
-     "nav": 1010500.66,
+     "nav": 1011002.41,
      "bh_nav": 975168.28,
      "static_8020_nav": 999985.02,
      "rule_dd_pct": 1.93
     },
     {
      "date": "2024-01-08",
-     "nav": 1021912.02,
+     "nav": 1022414.12,
      "bh_nav": 987749.13,
      "static_8020_nav": 1010370.33,
      "rule_dd_pct": 0.67
     },
     {
      "date": "2024-01-10",
-     "nav": 1022054.23,
+     "nav": 1022556.53,
      "bh_nav": 987846.71,
      "static_8020_nav": 1010533.99,
      "rule_dd_pct": 0.66
     },
     {
      "date": "2024-01-12",
-     "nav": 1023516.87,
+     "nav": 1024019.39,
      "bh_nav": 989407.09,
      "static_8020_nav": 1011895.29,
      "rule_dd_pct": 0.5
     },
     {
      "date": "2024-01-17",
-     "nav": 1008956.21,
+     "nav": 1009458.76,
      "bh_nav": 973217.65,
      "static_8020_nav": 998722.85,
      "rule_dd_pct": 2.13
     },
     {
      "date": "2024-01-19",
-     "nav": 1025561.95,
+     "nav": 1026064.9,
      "bh_nav": 991552.73,
      "static_8020_nav": 1013819.56,
      "rule_dd_pct": 0.28
     },
     {
      "date": "2024-01-23",
-     "nav": 1028873.41,
+     "nav": 1029376.6,
      "bh_nav": 995161.16,
      "static_8020_nav": 1016857.79,
      "rule_dd_pct": 0.0
     },
     {
      "date": "2024-01-25",
-     "nav": 1035530.46,
+     "nav": 1036033.94,
      "bh_nav": 1002475.69,
      "static_8020_nav": 1022930.59,
      "rule_dd_pct": 0.0

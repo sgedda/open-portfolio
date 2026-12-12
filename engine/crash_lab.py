@@ -313,6 +313,7 @@ def simulate(
                     new_pend.append((kind, lv))
             elif kind == "F" and lv in fear_fired:
                 if params.get("trend_B", True) and not above_ma(px, sorted_px_dates, d, params.get("ma_days", 200)):
+                    new_pend.append((kind, lv))
                     continue
                 share = fear["levels"][lv][1]
                 size = share * I_app * pre_nav
