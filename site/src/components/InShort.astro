@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<div class:list={["in-short", "card", className]} role="note">
+  <p><strong>In short:</strong> <slot /></p>
+</div>
+
+<style>
+  .in-short p {
+    margin: 0;
+  }
+</style>

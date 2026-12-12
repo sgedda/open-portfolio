@@ -1,0 +1,39 @@
+---
+interface Props {
+  label: string;
+  details?: string;
+}
+const { label, details } = Astro.props;
+---
+<span class="plain-term">
+  <span class="plain-term__label">{label}</span>
+  {details && (
+    <details class="plain-term__details">
+      <summary>Details</summary>
+      <span>{details}</span>
+    </details>
+  )}
+</span>
+
+<style>
+  .plain-term__details {
+    display: inline;
+    margin-left: 0.35rem;
+    font-size: 0.88em;
+  }
+  .plain-term__details summary {
+    display: inline;
+    cursor: pointer;
+    color: var(--muted, #64748b);
+    text-decoration: underline;
+  }
+  .plain-term__details summary::-webkit-details-marker {
+    display: none;
+  }
+  .plain-term__details[open] span {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--muted, #64748b);
+    font-size: 0.92em;
+  }
+</style>

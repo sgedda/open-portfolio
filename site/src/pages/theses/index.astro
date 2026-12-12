@@ -1,9 +1,15 @@
 ---
 import Layout from "../../components/Layout.astro";
+import InShort from "../../components/InShort.astro";
 import { loadJson } from "../../lib/md";
 const theses = loadJson<any[]>("theses.json");
 ---
+
 <Layout title="Theses">
+  <h1>Investment themes</h1>
+  <InShort>
+    Why we hold each big idea (AI, gold, bitcoin, and others) and what would make us change our mind. These are stories behind the weights — not buy recommendations.
+  </InShort>
   <ul>
     {(theses || []).map((t) => (
       <li><a href={`/theses/${t.slug}`}>{t.title}</a></li>

@@ -1,19 +1,17 @@
 ---
 import Layout from "../components/Layout.astro";
 import Disclaimer from "../components/Disclaimer.astro";
+import InShort from "../components/InShort.astro";
+import PlainTerm from "../components/PlainTerm.astro";
 import { loadJson } from "../lib/md";
+import { crashTakeawayOneLine, fmtPct, fmtPct1, formatRecoveryHuman } from "../lib/crash_lab_plain";
+
 const lab = loadJson<any>("crash_lab.json");
 const crashIds = Object.keys(lab.crashes);
 const gridParams = { base_drop: [0.08, 0.1, 0.12], trend_filter: [true, false], tranche_t1_size: [0.1, 0.15, 0.2] };
 
-function fmtPct(x: number) {
-  return (x * 100).toFixed(2) + "%";
-}
-function fmtPct1(x: number) {
-  return (x * 100).toFixed(1) + "%";
-}
 function fmtRec(v: number | string) {
-  return typeof v === "number" ? v + " calendar days" : v;
+  return formatRecoveryHuman(v);
 }
 function fmtUnwinds(n: number) {
   return n === 1 ? "1 unwind" : `${n} unwinds`;
@@ -59,8 +57,12 @@ function whatThisShows(c: any): string {
     Past performance does not predict future results.
   </div>
   <h1>Crash lab</h1>
+  <InShort>
+    See how the published drop and fear rules would have bought during past market crashes — compared with staying fully
+    invested or holding a fixed 80% stocks / 20% cash mix. Numbers are from precomputed history, not predictions.
+  </InShort>
   <p class="lead">
-    Replay of <strong>v2.2 drop / fear / dial</strong> mechanics on documented equity stand-ins (not today's fund lineup).
+    Replay of <strong>v2.2</strong> drop, fear, and dial mechanics on documented equity stand-ins (not today&apos;s fund lineup).
     {lab.cash_flow_note}
   </p>
 
@@ -97,23 +99,44 @@ function whatThisShows(c: any): string {
           ))}
         </select>
       </label>
-      <label>Drop-trigger base
+      <label>
+        <PlainTerm
+          label="How far prices must fall before we start buying"
+          details="Drop-trigger base (%), scaled by recent volatility before tranche 1 fires."
+        />
         <input type="range" id="bd" min="0" max="2" step="1" value="1" />
         <span id="bd-val"></span>
       </label>
       <label>
         <input type="checkbox" id="trend" checked />
-        Trend filter variant B (T2/T3/fear need &gt; 200d MA)
+        <PlainTerm
+          label="Wait for the market to recover above its long-term average before buying more"
+          details="Trend filter variant B: tranches 2–3 and the fear tranche require price above the 200-day moving average."
+        />
       </label>
-      <label>T1 tranche size (% of target)
+      <label>
+        <PlainTerm
+          label="Size of the first purchase (share of the planned position)"
+          details="T1 tranche size as % of target position."
+        />
         <input type="range" id="t1" min="0" max="2" step="1" value="1" />
         <span id="t1-val"></span>
       </label>
     </div>
+    <p class="marker-legend muted">
+      <strong>Chart dots:</strong>
+      <span class="marker-legend__swatch" style="background:#f59e0b" /> drop trigger reached ·
+      <span class="marker-legend__swatch" style="background:#22c55e" /> tranche buy ·
+      <span class="marker-legend__swatch" style="background:#16a34a" /> fear buy ·
+      <span class="marker-legend__swatch" style="background:#6366f1" /> valuation dial buy ·
+      <span class="marker-legend__swatch" style="background:#eab308" /> fear signal (VIX) ·
+      <span class="marker-legend__swatch" style="background:#ef4444" /> sell / unwind
+    </p>
     <div class="crash-chart-wrap">
       <p class="chart-disclaimer">Hypothetical backtest — not the live ledger. Past performance does not predict future results.</p>
       <svg id="chart" viewBox="0 0 840 340" class="crash-chart" role="img" aria-label="Drawdown chart hypothetical backtest"></svg>
     </div>
+    <p id="takeaway-out" class="crash-takeaway"></p>
     <div id="metrics-table" class="results-table-wrap"></div>
     <details class="card muted">
       <summary>Trade log (this scenario)</summary>
@@ -144,16 +167,36 @@ function whatThisShows(c: any): string {
             <p class="chart-disclaimer">Hypothetical backtest — {c.title}</p>
             <svg class="crash-chart static-chart" data-crash={id} viewBox="0 0 840 340" role="img" aria-label={`Drawdown chart ${c.title} hypothetical`}></svg>
           </div>
+          <p class="crash-takeaway">{crashTakeawayOneLine(c.title, m)}</p>
           <table class="results-table">
             <thead>
-              <tr><th>Metric</th><th>Drop rules (80/20 start)</th><th>Buy &amp; hold 100%</th><th>Static 80/20 yearly</th></tr>
+              <tr><th>Metric</th><th>Our rules</th><th>Fully invested all the time</th><th>Fixed mix: 80% stocks, 20% cash</th></tr>
             </thead>
             <tbody>
-              <tr><td>Total return</td><td>{fmtPct(m.total_return)}</td><td>{fmtPct(m.bh_total_return)}</td><td>{fmtPct(m.static_8020_total_return)}</td></tr>
-              <tr><td>Max drawdown (portfolio value, peak to trough)</td><td>{fmtPct1(m.max_drawdown)}</td><td>{fmtPct1(m.bh_max_drawdown)}</td><td>{fmtPct1(m.static_8020_max_drawdown)}</td></tr>
-              <tr><td>Recovery ({lab.recovery_label})</td><td>{fmtRec(m.recovery_days_calendar_rules)}</td><td>{fmtRec(m.recovery_days_calendar_bh)}</td><td>{fmtRec(m.recovery_days_calendar_static_8020)}</td></tr>
-              <tr><td>Gross buys (SEK)</td><td colSpan={3}>{m.gross_buys_sek.toLocaleString()} ({m.n_buys} buys) — sells {m.gross_sells_sek.toLocaleString()} ({fmtUnwinds(m.n_sells)})</td></tr>
-              <tr><td>Net cash into equity (buys − sells)</td><td colSpan={3}>SEK {m.net_cash_into_equity_sek.toLocaleString()} (starting reserve SEK {m.starting_reserve_sek.toLocaleString()})</td></tr>
+              <tr>
+                <td>Gain or loss over the whole period</td>
+                <td>{fmtPct(m.total_return)}</td><td>{fmtPct(m.bh_total_return)}</td><td>{fmtPct(m.static_8020_total_return)}</td>
+              </tr>
+              <tr title="Portfolio value, peak to trough">
+                <td>Biggest fall from a high</td>
+                <td>{fmtPct1(m.max_drawdown)}</td><td>{fmtPct1(m.bh_max_drawdown)}</td><td>{fmtPct1(m.static_8020_max_drawdown)}</td>
+              </tr>
+              <tr>
+                <td>Time to get back to the previous high</td>
+                <td>{fmtRec(m.recovery_days_calendar_rules).main}</td>
+                <td>{fmtRec(m.recovery_days_calendar_bh).main}</td>
+                <td>{fmtRec(m.recovery_days_calendar_static_8020).main}</td>
+              </tr>
+              <tr>
+                <td>Total bought / total sold</td>
+                <td colSpan={3}>
+                  SEK {m.gross_buys_sek.toLocaleString()} bought ({m.n_buys} buys) · SEK {m.gross_sells_sek.toLocaleString()} sold ({fmtUnwinds(m.n_sells)})
+                </td>
+              </tr>
+              <tr>
+                <td>Net cash into stocks</td>
+                <td colSpan={3}>SEK {m.net_cash_into_equity_sek.toLocaleString()} (starting reserve SEK {m.starting_reserve_sek.toLocaleString()})</td>
+              </tr>
             </tbody>
           </table>
           <ul class="muted comparison-notes">
@@ -188,10 +231,41 @@ function whatThisShows(c: any): string {
 
 <script define:vars={{ lab, gridParams }}>
   const SERIES = [
-    { key: "dd", nav: "nav", label: "Drop rules", color: "#0ea5e9" },
-    { key: "bh", nav: "bh_nav", label: "Buy & hold 100%", color: "#94a3b8" },
-    { key: "st", nav: "static_8020_nav", label: "Static 80/20", color: "#a855f7" },
+    { key: "dd", nav: "nav", label: "Our rules", color: "#0ea5e9" },
+    { key: "bh", nav: "bh_nav", label: "Fully invested", color: "#94a3b8" },
+    { key: "st", nav: "static_8020_nav", label: "80/20 mix", color: "#a855f7" },
   ];
+
+  function takeawayLine(m, title) {
+    const rr = m.total_return,
+      br = m.bh_total_return,
+      sr = m.static_8020_total_return;
+    const vsBh = rr > br + 0.002 ? "slightly ahead of" : rr < br - 0.002 ? "behind" : "about even with";
+    const vsSt = rr > sr + 0.002 ? "ahead of" : rr < sr - 0.002 ? "behind" : "about even with";
+    const fallCmp =
+      m.max_drawdown >= m.bh_max_drawdown - 0.005 && m.max_drawdown <= m.bh_max_drawdown + 0.005
+        ? "about as far as"
+        : m.max_drawdown > m.bh_max_drawdown
+          ? "farther than"
+          : "less far than";
+    return (
+      `In ${title}, our rules ended ${vsBh} staying fully invested (${(rr * 100).toFixed(2)}% vs ${(br * 100).toFixed(2)}%) ` +
+      `but ${vsSt} the fixed 80/20 mix (${(sr * 100).toFixed(2)}%), and fell ${fallCmp} buy-and-hold on portfolio value ` +
+      `(max fall ${(m.max_drawdown * 100).toFixed(1)}% vs ${(m.bh_max_drawdown * 100).toFixed(1)}%).`
+    );
+  }
+
+  function recoveryHuman(days) {
+    if (typeof days !== "number") return String(days);
+    const months = Math.floor(days / 30.44);
+    const years = Math.floor(months / 12);
+    const remM = months % 12;
+    let main = "";
+    if (years > 0) main += years + " yr" + (years > 1 ? "s" : "");
+    if (remM > 0) main += (main ? " " : "") + remM + " mo";
+    if (!main) return days + " calendar days";
+    return main + " (" + days + " calendar days)";
+  }
   const MARKER_COLOR = { trigger: "#f59e0b", tranche: "#22c55e", fear: "#16a34a", dial: "#6366f1", fear_signal: "#eab308", sell: "#ef4444" };
 
   function gridKey(bdIdx, trend, t1Idx) {
@@ -253,11 +327,11 @@ function whatThisShows(c: any): string {
   }
 
   function metricsTable(m) {
-    return `<table class="results-table"><thead><tr><th>Metric</th><th>Rules</th><th>B&amp;H</th><th>Static 80/20</th></tr></thead><tbody>
-      <tr><td>Total return</td><td>${(m.total_return * 100).toFixed(2)}%</td><td>${(m.bh_total_return * 100).toFixed(2)}%</td><td>${(m.static_8020_total_return * 100).toFixed(2)}%</td></tr>
-      <tr><td>Max drawdown (portfolio value, peak to trough)</td><td>${(m.max_drawdown * 100).toFixed(1)}%</td><td>${(m.bh_max_drawdown * 100).toFixed(1)}%</td><td>${(m.static_8020_max_drawdown * 100).toFixed(1)}%</td></tr>
-      <tr><td>Recovery (calendar days)</td><td>${typeof m.recovery_days_calendar_rules === "number" ? m.recovery_days_calendar_rules : m.recovery_days_calendar_rules}</td><td>${typeof m.recovery_days_calendar_bh === "number" ? m.recovery_days_calendar_bh : m.recovery_days_calendar_bh}</td><td>${typeof m.recovery_days_calendar_static_8020 === "number" ? m.recovery_days_calendar_static_8020 : m.recovery_days_calendar_static_8020}</td></tr>
-      <tr><td>Gross buys / sells</td><td colspan="3">SEK ${m.gross_buys_sek.toLocaleString()} / ${m.gross_sells_sek.toLocaleString()} (net ${m.net_cash_into_equity_sek.toLocaleString()})</td></tr>
+    return `<table class="results-table"><thead><tr><th>Metric</th><th>Our rules</th><th>Fully invested</th><th>80/20 mix</th></tr></thead><tbody>
+      <tr><td>Gain or loss over the whole period</td><td>${(m.total_return * 100).toFixed(2)}%</td><td>${(m.bh_total_return * 100).toFixed(2)}%</td><td>${(m.static_8020_total_return * 100).toFixed(2)}%</td></tr>
+      <tr title="Portfolio NAV peak to trough"><td>Biggest fall from a high</td><td>${(m.max_drawdown * 100).toFixed(1)}%</td><td>${(m.bh_max_drawdown * 100).toFixed(1)}%</td><td>${(m.static_8020_max_drawdown * 100).toFixed(1)}%</td></tr>
+      <tr><td>Time to get back to the previous high</td><td>${recoveryHuman(m.recovery_days_calendar_rules)}</td><td>${recoveryHuman(m.recovery_days_calendar_bh)}</td><td>${recoveryHuman(m.recovery_days_calendar_static_8020)}</td></tr>
+      <tr><td>Total bought / total sold</td><td colspan="3">SEK ${m.gross_buys_sek.toLocaleString()} bought / ${m.gross_sells_sek.toLocaleString()} sold (net ${m.net_cash_into_equity_sek.toLocaleString()})</td></tr>
     </tbody></table>`;
   }
 
@@ -291,6 +365,7 @@ function whatThisShows(c: any): string {
       document.getElementById("bd-val").textContent = (gridParams.base_drop[bd.value] * 100).toFixed(0) + "%";
       document.getElementById("t1-val").textContent = (gridParams.tranche_t1_size[t1.value] * 100).toFixed(0) + "%";
       drawChart(document.getElementById("chart"), cell.curve, cell.plot_markers);
+      document.getElementById("takeaway-out").textContent = takeawayLine(cell.metrics, lab.crashes[id].title);
       document.getElementById("metrics-table").innerHTML = metricsTable(cell.metrics);
       fillTradeTable(document.querySelector("#calc-trades tbody"), cell.trades);
       document.getElementById("story-out").textContent = storyText(lab.crashes[id], cell.plot_markers);
@@ -323,6 +398,21 @@ function whatThisShows(c: any): string {
   }
   .what-this-shows h2 {
     margin-top: 0;
+  }
+  .crash-takeaway {
+    font-size: 1.05rem;
+    margin: 0.75rem 0;
+    padding: 0.65rem 0.85rem;
+    background: #f1f5f9;
+    border-radius: 8px;
+  }
+  .marker-legend__swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 0 0.15rem 0 0.5rem;
+    vertical-align: middle;
   }
   .comparison-notes {
     margin: 0.75rem 0;
