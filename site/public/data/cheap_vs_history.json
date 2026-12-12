@@ -577,7 +577,7 @@
       "license_note": "Ratio computed by Open Portfolio from World Bank data (modified).",
       "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 9.8.",
       "percentile_source": "world_bank_pink_sheet",
-      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance copper & gold futures)",
+      "indicator_link_label": "Related indicator on the dashboard (different source: FRED PCOPPUSDM \u00f7 monthly avg Yahoo GC=F)",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -1185,7 +1185,7 @@
       "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
       "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 83.5.",
       "percentile_source": "world_bank_pink_sheet",
-      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance WTI futures)",
+      "indicator_link_label": "Related indicator on the dashboard (different source: FRED DCOILWTICO)",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -2398,7 +2398,7 @@
       "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
       "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 87.3.",
       "percentile_source": "world_bank_pink_sheet",
-      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance Brent futures)",
+      "indicator_link_label": "Related indicator on the dashboard (different source: FRED DCOILBRENTEU)",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -4151,7 +4151,7 @@
       "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
       "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 95.5.",
       "percentile_source": "world_bank_pink_sheet",
-      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance COMEX futures)",
+      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance GC=F)",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,

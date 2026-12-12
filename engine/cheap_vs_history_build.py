@@ -50,14 +50,6 @@ DASHBOARD_ALIGNED = (
     ("us-buffett", "buffett_indicator", "Buffett indicator (US)"),
 )
 
-DASHBOARD_ALT_SOURCE = {
-    "gold": "Yahoo Finance COMEX futures",
-    "brent_oil": "Yahoo Finance Brent futures",
-    "wti_oil": "Yahoo Finance WTI futures",
-    "copper_gold_ratio": "Yahoo Finance copper & gold futures",
-    "gold_silver_ratio": "Yahoo Finance gold & silver futures",
-}
-
 DERIVED_WB_SERIES = frozenset({"copper_gold_ratio", "gold_silver_ratio"})
 
 WORLD_BANK_ITEMS = (
@@ -144,6 +136,27 @@ def _band_label(band: str) -> str:
         "expensive": "Expensive vs own history",
         "unknown": "Band unknown",
     }[band]
+
+
+def _dashboard_source_label(box: dict) -> str:
+    """Human-readable data source line from the indicators dashboard box."""
+    name = (box.get("source_name") or "").strip()
+    if name:
+        return name
+    measure = ((box.get("read_more") or {}).get("measure") or "").strip()
+    if measure:
+        return measure.rstrip(".")
+    provider = (box.get("source_provider") or "").strip()
+    series = (box.get("series_id") or "").strip()
+    if provider and series:
+        return f"{provider} {series}"
+    return provider or "see indicator page"
+
+
+def _indicator_link_label_world_bank(dash_box: dict | None) -> str | None:
+    if not dash_box:
+        return None
+    return f"Related indicator on the dashboard (different source: {_dashboard_source_label(dash_box)})"
 
 
 def _format_value_display(value: float, unit: str) -> str:
@@ -307,11 +320,9 @@ def _item_from_world_bank(
     }
     if series_key in DERIVED_WB_SERIES:
         item["license_note"] = "Ratio computed by Open Portfolio from World Bank data (modified)."
-    alt = DASHBOARD_ALT_SOURCE.get(series_key)
-    if dash_box and alt:
-        item["indicator_link_label"] = f"Related indicator on the dashboard (different source: {alt})"
-    elif dash_box:
-        item["indicator_link_label"] = "Same series on the indicators dashboard"
+    link_label = _indicator_link_label_world_bank(dash_box)
+    if link_label:
+        item["indicator_link_label"] = link_label
     return item
 
 

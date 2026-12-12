@@ -185,5 +185,25 @@ def test_rebuild_matches_committed():
             assert "e+" not in it["value_display"].lower()
         if it["id"] in ("gold-silver", "copper-gold"):
             assert "modified" in (it.get("license_note") or "")
-        for iid in ("gold-nominal", "brent-oil", "wti-oil", "copper-gold"):
-            assert "different source" in (by_id[iid].get("indicator_link_label") or ""), iid
+
+def test_indicator_link_labels_match_dashboard_source_names():
+    import sys
+
+    sys.path.insert(0, os.path.join(ROOT, "engine"))
+    from cheap_vs_history_build import _dashboard_source_label, _indicator_link_label_world_bank
+
+    ind_path = os.path.join(ROOT, "site", "public", "data", "indicators.json")
+    boxes = {b["id"]: b for b in json.load(open(ind_path))["indicators"]}
+    slug_to_ind = {
+        "gold-nominal": "gold",
+        "brent-oil": "brent_oil",
+        "wti-oil": "wti_oil",
+        "copper-gold": "copper_gold_ratio",
+    }
+    d = json.load(open(DATA))
+    items = {it["id"]: it for it in d["items"]}
+    for slug, ind_id in slug_to_ind.items():
+        box = boxes[ind_id]
+        expected = _indicator_link_label_world_bank(box)
+        assert items[slug].get("indicator_link_label") == expected, slug
+        assert _dashboard_source_label(box) in (items[slug]["indicator_link_label"] or ""), slug
