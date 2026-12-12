@@ -12,7 +12,8 @@ from rulebook_anchors import all_rulebook_slug_ids, href_for_subsection
 
 def test_yoy_skips_missing_calendar_month():
     """Regression: missing Oct 2025 must not shift YoY comparison to 11 rows back."""
-    by_month = {f"2024-{m:02d}": 100.0 for m in range(1, 13)}
+    by_month = {f"2023-{m:02d}": 99.0 for m in range(1, 13)}
+    by_month.update({f"2024-{m:02d}": 100.0 for m in range(1, 13)})
     by_month.update({f"2025-{m:02d}": 101.0 for m in range(1, 10)})  # through Sep, no Oct
     by_month["2025-11"] = 102.0
     yoy = yoy_from_monthly_levels(by_month)
@@ -56,8 +57,8 @@ def test_indicators_json_schema():
         rm = box["read_more"]
         for key in ("measure", "how_to_read", "history", "limits", "portfolio"):
             assert rm.get(key), f"{box['id']} read_more.{key}"
-        if box["id"] == "us_cpi_yoy" and box.get("change_1m_label"):
-            assert "1 mo:" in box["change_1m_label"] and "pp" in box["change_1m_label"]
+        if box["id"] == "us_cpi_yoy":
+            assert box["change_1y_label"] and "1 yr:" in box["change_1y_label"] and "pp" in box["change_1y_label"]
     feeds = [b["id"] for b in data["indicators"] if b.get("feeds_rules")]
     assert set(feeds) == {"cape", "vix"}
     vix = next(b for b in data["indicators"] if b["id"] == "vix")
