@@ -3,7 +3,15 @@ import Layout from "../components/Layout.astro";
 import { loadJson } from "../lib/md";
 import { loadInstruments, getInstrument } from "../lib/instruments";
 import Jargon from "../components/Jargon.astro";
+import InShort from "../components/InShort.astro";
+import IndicatorBox from "../components/IndicatorBox.astro";
+import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
+import FearGreedPanel from "../components/FearGreedPanel.astro";
 const snap = loadJson<any>("snapshot.json");
+const indicatorsData = loadJson<any>("indicators.json");
+const stripIds = indicatorsData.home_strip_ids || ["cape", "vix", "us10y", "brent_oil", "gold", "bitcoin"];
+const byId = Object.fromEntries((indicatorsData.indicators || []).map((i: any) => [i.id, i]));
+const homeIndicators = stripIds.map((id: string) => byId[id]).filter(Boolean);
 const meta = loadJson<any>("meta.json");
 const trades = loadJson<any[]>("trades.json");
 const glossary = meta.glossary || {};
@@ -20,6 +28,9 @@ const latestBuys = (trades || [])
 
 <Layout title="Home">
   <h1>What is Open Portfolio?</h1>
+  <InShort>
+    A fictional, paper-money portfolio with public rules and trades so you can see how a systematic strategy behaves — compared honestly to a global stock-market <Jargon term="benchmark" glossary={glossary} />.
+  </InShort>
   <p class="lead">
     A <strong>fictional, paper-money</strong> teaching portfolio: clear rules, public ledger, and honest comparison to a global stock-market
     benchmark. No real money, no advice — just an experiment you can read or fork.
@@ -36,7 +47,9 @@ const latestBuys = (trades || [])
         </article>
         <article class="card">
           <div class="stat">{total.twr_cumulative_pct}%</div>
-          <div class="stat-label"><Jargon term="TWR" glossary={glossary} /> since launch vs benchmark {bench.twr_cumulative_pct}% ({total.excess_return_pp} pp)</div>
+          <div class="stat-label">
+            <Jargon term="TWR" glossary={glossary} /> since launch vs benchmark {bench.twr_cumulative_pct}% ({total.excess_return_pp} percentage points)
+          </div>
         </article>
         <article class="card">
           <div class="stat">{total.invested_share_pct}%</div>
@@ -96,6 +109,36 @@ const latestBuys = (trades || [])
           <p><a href="/trades">All trades →</a></p>
         </div>
       </div>
+
+      {homeIndicators.length > 0 && (
+        <section class="indicator-strip" aria-label="Economic indicators">
+          <div class="indicator-strip__head">
+            <h2 style="margin:0">Economic context</h2>
+            <p class="muted" style="margin:0.35rem 0 0">
+              Not advice — only <strong>CAPE</strong> and <strong>VIX</strong> feed our rules. <a href="/indicators/">See all indicators →</a>
+            </p>
+          </div>
+          {indicatorsData.next_12_months && (
+            <p class="muted" style="margin-bottom:0.75rem">
+              <a href="/indicators/next-12-months/">What history says about the next 6–12 months</a> (base rates, not a forecast)
+            </p>
+          )}
+          {indicatorsData.fear_greed && (
+            <FearGreedPanel data={indicatorsData.fear_greed} compact showHistory={false} showNote={false} />
+          )}
+          <IndicatorPeriodShell scopeId="home-indicators">
+            <div class="indicator-grid indicator-grid--strip">
+              {homeIndicators.map((ind: any) => (
+                <IndicatorBox ind={ind} compact />
+              ))}
+            </div>
+          </IndicatorPeriodShell>
+          {indicatorsData.home_sparklines && (
+            <script id="home-indicator-sparklines" type="application/json" set:html={JSON.stringify(indicatorsData.home_sparklines)} />
+          )}
+          <script src="/scripts/indicator-sparklines.js" defer></script>
+        </section>
+      )}
 
       <section class="teaser card">
         <h2 style="margin-top:0">How it works (60 seconds)</h2>

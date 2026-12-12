@@ -1,0 +1,95 @@
+---
+import Layout from "../../components/Layout.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import FearGreedPanel from "../../components/FearGreedPanel.astro";
+import MarkdownArticle from "../../components/MarkdownArticle.astro";
+import { loadJson, readPortfolioMd } from "../../lib/md";
+import { renderMarkdown } from "../../lib/markdown";
+
+const data = loadJson<any>("indicators.json");
+const fg = data.fear_greed;
+if (!fg) {
+  throw new Error("fear_greed missing from indicators.json");
+}
+const body = renderMarkdown(readPortfolioMd("indicators/fear-greed-read-more.md"));
+const spark = fg.composite_sparkline || [];
+
+function sparkPath(pts: { value: number }[]) {
+  if (pts.length < 2) return "";
+  const vals = pts.map((p) => p.value);
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const w = 480;
+  const h = 100;
+  return pts
+    .map((p, i) => {
+      const x = (i / (pts.length - 1)) * w;
+      const y = h - ((p.value - lo) / (hi - lo || 1)) * h;
+      return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+}
+---
+<Layout title="Fear & Greed gauge">
+  <p class="muted">
+    <a href="/indicators/">Economic indicators</a> · <a href="/indicators/#group-fear_credit">Fear & credit</a>
+  </p>
+  <h1>{fg.name}</h1>
+  <p class="lead muted">{fg.methodology_note}</p>
+
+  <FearGreedPanel data={fg} showNote />
+
+  {spark.length > 1 && (
+    <section class="card" aria-label="Composite history">
+      <h2>Composite history (downsampled)</h2>
+      <svg class="fear-greed-detail-spark" viewBox="0 0 480 100" role="img" aria-label="Fear and greed composite over time">
+        <path d={sparkPath(spark)} fill="none" stroke="currentColor" stroke-width="2" />
+      </svg>
+      <p class="muted">Equal-weight component average, recomputed on each day in our engine (not CNN).</p>
+    </section>
+  )}
+
+  <section class="card indicator-detail-page">
+    <MarkdownArticle html={body} />
+    <h2>Components today</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Score (0–100)</th>
+          <th>Raw reading</th>
+          <th>5-yr %ile</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        {fg.components.map((c: any) => (
+          <tr>
+            <td>
+              <strong>{c.name}</strong>
+              <br />
+              <span class="muted">{c.description}</span>
+            </td>
+            <td>{c.score}</td>
+            <td>{c.raw_value}</td>
+            <td>{c.percentile_5y}{c.inverted ? " (inv.)" : ""}</td>
+            <td>
+              <a href={c.source_url}>{c.series_id}</a>
+              <br />
+              <span class="muted">as of {c.as_of}</span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {fg.components_skipped_notes?.length ? (
+      <p class="muted">Notes: {fg.components_skipped_notes.join(" ")}</p>
+    ) : null}
+    <p class="muted">
+      Fetched {fg.fetched_at}. Portfolio rules still use only <strong>VIX</strong> (§4a) and <strong>CAPE</strong> (§5) — not this gauge.
+    </p>
+  </section>
+
+  <p><a href="/indicators/">← All indicators</a></p>
+  <Disclaimer />
+</Layout>

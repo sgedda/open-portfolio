@@ -219,6 +219,7 @@ main h2 {
 .jargon {
   text-decoration: underline dotted;
   text-underline-offset: 2px;
+  color: inherit;
   cursor: help;
 }
 
@@ -533,4 +534,453 @@ tr:last-child td {
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+}
+
+.indicator-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin: 1.25rem 0 2rem;
+}
+
+.indicator-grid--strip {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.indicator-strip {
+  margin: 2rem 0;
+}
+
+.indicator-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+  border-left: 4px solid #cbd5e1;
+}
+
+.indicator-box--low {
+  border-left-color: #94a3b8;
+  background: linear-gradient(90deg, #f8fafc 0%, var(--card) 45%);
+}
+
+.indicator-box--typical {
+  border-left-color: #64748b;
+}
+
+.indicator-box--high {
+  border-left-color: #334155;
+  background: linear-gradient(90deg, #f1f5f9 0%, var(--card) 45%);
+}
+
+.indicator-box__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.indicator-box__tagline {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.indicator-box__value {
+  margin: 0.65rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.indicator-box__meta {
+  margin: 0.35rem 0 0;
+}
+
+.indicator-box__changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
+
+.indicator-box__spark {
+  display: block;
+  width: 100%;
+  max-width: 140px;
+  height: 28px;
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.indicator-box__context {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+}
+
+.indicator-box__badge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0;
+  align-items: center;
+}
+
+.indicator-box__more {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+}
+
+.badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+}
+
+.badge--rule {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge--info {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.badge--low {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.badge--typical {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.badge--high {
+  background: #cbd5e1;
+  color: #1e293b;
+}
+
+.indicator-detail {
+  margin-bottom: 1.25rem;
+  scroll-margin-top: 5rem;
+}
+
+.indicator-detail h4 {
+  margin: 1rem 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.indicator-read-more h2 {
+  margin-top: 2.5rem;
+}
+
+.indicator-group-nav {
+  position: sticky;
+  top: var(--site-header-height, 3.5rem);
+  z-index: 30;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--border);
+  max-width: 100%;
+}
+
+.indicator-group-nav__scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-bottom: 0.15rem;
+}
+
+.indicator-group-nav__chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #334155;
+  text-decoration: none;
+}
+
+.indicator-group-nav__chip:hover {
+  border-color: #94a3b8;
+}
+
+.indicator-group-section {
+  margin-bottom: 2rem;
+  scroll-margin-top: 6.5rem;
+}
+
+.indicator-perspective-teaser__title {
+  margin-bottom: 0.25rem;
+}
+
+.indicator-perspective-teaser__label {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+.indicator-essay {
+  max-width: 42rem;
+  line-height: 1.65;
+}
+
+.indicator-essay .markdown-body {
+  max-width: none;
+}
+
+.indicator-detail-page {
+  margin-top: 1.5rem;
+  max-width: 42rem;
+}
+
+.indicator-detail-chart .indicator-box__spark--detail {
+  width: 100%;
+  height: 120px;
+  display: block;
+  margin: 0.5rem 0;
+}
+
+.indicator-detail-chart .indicator-box {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.fear-greed-panel-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.fear-greed-panel__head {
+  margin-bottom: 0.5rem;
+}
+
+.fear-greed-panel__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.fear-greed-panel__note {
+  margin: 0;
+  font-size: 0.88rem;
+  max-width: 48rem;
+}
+
+.fear-greed-panel__gauge-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.fear-greed-gauge__score {
+  font-size: 1.35rem;
+  font-weight: 700;
+  fill: currentColor;
+}
+
+.fear-greed-gauge--compact .fear-greed-gauge__score {
+  font-size: 1.1rem;
+}
+
+.fear-greed-gauge__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  fill: currentColor;
+}
+
+.fear-greed-panel__history {
+  display: grid;
+  gap: 0.35rem 1rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+}
+
+@media (min-width: 520px) {
+  .fear-greed-panel__history {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.fear-greed-panel__history-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.fear-greed-panel__history-row dt {
+  font-weight: 600;
+  margin: 0;
+}
+
+.fear-greed-panel__history-row dd {
+  margin: 0;
+}
+
+.fear-greed-panel--compact {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.fear-greed-detail-spark {
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.indicator-group-section__title {
+  margin-bottom: 0.35rem;
+}
+
+.indicator-group-section__intro {
+  margin: 0 0 1rem;
+  max-width: 52rem;
+}
+
+.indicator-box__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+}
+
+.indicator-box__region {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+}
+
+.indicator-perspective {
+  margin: 0 0 1.25rem;
+  border-left: 4px solid #94a3b8;
+}
+
+.indicator-perspective__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin: 0 0 0.75rem;
+}
+
+.indicator-perspective .markdown-article h1 {
+  font-size: 1.35rem;
+  margin-top: 0;
+}
+
+.indicator-period-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  background: #f8fafc;
+}
+
+.indicator-period-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #475569;
+  user-select: none;
+}
+
+.indicator-period-input:focus-visible + .indicator-period-label {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.indicator-period-input:checked + .indicator-period-label {
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.indicator-window {
+  display: none;
+}
+
+.indicator-window--default,
+.indicator-window[data-window="5y"] {
+  display: block;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="1y"]:checked) .indicator-window {
+  display: none;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="1y"]:checked) .indicator-window[data-window="1y"] {
+  display: block;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="5y"]:checked) .indicator-window {
+  display: none;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="5y"]:checked) .indicator-window[data-window="5y"] {
+  display: block;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="10y"]:checked) .indicator-window {
+  display: none;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="10y"]:checked) .indicator-window[data-window="10y"] {
+  display: block;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="full"]:checked) .indicator-window {
+  display: none;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="full"]:checked) .indicator-window[data-window="full"] {
+  display: block;
+}
+
+.indicator-window__na {
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.indicator-window__full-label {
+  font-size: 0.78rem;
+  margin: 0.35rem 0 0;
+}
+
+.indicator-box__vs-avg,
+.indicator-box__range {
+  font-size: 0.85rem;
+  margin: 0.35rem 0 0;
 }

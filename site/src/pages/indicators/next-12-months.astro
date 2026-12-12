@@ -1,0 +1,23 @@
+---
+import Layout from "../../components/Layout.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import Next12MonthsPanel from "../../components/Next12MonthsPanel.astro";
+import MarkdownArticle from "../../components/MarkdownArticle.astro";
+import { loadJson, readPortfolioMd } from "../../lib/md";
+import { renderMarkdown } from "../../lib/markdown";
+
+const data = loadJson<any>("indicators.json");
+const n12 = data.next_12_months;
+if (!n12) throw new Error("next_12_months missing from indicators.json");
+const body = renderMarkdown(readPortfolioMd("indicators/next-12-months-read-more.md"));
+---
+<Layout title={n12.title}>
+  <p class="muted"><a href="/indicators/">← Economic indicators</a></p>
+  <h1>{n12.title}</h1>
+  <Next12MonthsPanel data={n12} />
+  <article class="card indicator-detail-page">
+    <MarkdownArticle html={body} />
+    <p class="muted">{n12.disclaimer}</p>
+  </article>
+  <Disclaimer />
+</Layout>

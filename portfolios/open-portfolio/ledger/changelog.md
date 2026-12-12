@@ -46,3 +46,40 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Effective:** 2026-12-11
 - **Affects past results?** No
 - **Commit:** (set on merge)
+
+## [2026-12-12] Fear & Greed gauge (informational)
+- **Type:** feature
+- **What changed:** **Open Portfolio Fear & Greed gauge** (0–100 semicircle, server SVG) on `/indicators/` Fear & credit section, compact on home, detail `/indicators/fear-greed/`. Transparent composite from cited FRED/Yahoo inputs — not CNN's index. Information only; rules unchanged.
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-12
+- **Affects past results?** No
+- **Commit:** (set on merge)
+
+## [2026-12-12] Six–twelve month historical base rates
+- **Type:** feature
+- **What changed:** Panel **What history says about the next 6–12 months** (month-end S&P 500 **price** base rates, independent episodes, baseline comparison) near top of `/indicators/` with detail `/indicators/next-12-months/`. Regenerate only with `OP_REGENERATE_NEXT_12_MONTHS=1`. Trailing P/E (Shiller) valuation box; CAPE detail note on forward vs trailing horizons.
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-12
+- **Affects past results?** No (information only; rules v2.2 unchanged)
+- **Commit:** (set on merge)
+
+## [2026-12-12] Rule-based macro outlook
+- **Type:** feature
+- **What changed:** **What it all adds up to** summary at the top of `/indicators/` and full `/indicators/outlook/` (three horizons, tally tables, three watch scenarios, what we don’t know / can’t see). Extra short-term boxes where missing: Chicago Fed NFCI, 10y−3m spread (instead of NY Fed model), RSP÷SPY and XLY÷XLP ratios; Sahm was already on the dashboard. Deterministic templates in `engine/outlook_build.py` — no invented numbers. Does not feed trading rules.
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-12
+- **Affects past results?** No (rulebook v2.2 unchanged)
+- **Commit:** (set on merge)
+
+## [2026-12-12] Economic indicators dashboard
+- **Type:** feature
+- **What changed:** Site `/indicators/` and home strip (6 boxes): **8 groups** (valuation, rates & money, inflation, growth & jobs, debt, fear & credit, commodities/FX, **AI watch**) with region labels, sticky group nav, comparison windows (**1Y / 5Y / 10Y / Full**, default 5Y), and lazy-loaded sparkline points (`indicators.json` summary + `indicators/sparklines/{group}.json`). ~43 pinned series from Shiller, FRED, Yahoo, Riksbank SWEA. Per-indicator detail pages at `/indicators/{id}/`, essay **[Why the past may not repeat](/indicators/why-the-past-may-not-repeat/)**; AI thesis links to **AI watch**. Only Shiller CAPE and VIX feed published rules; rulebook stays v2.2.
+- **Why:** Plain-language macro context for learners without adding new trading rules, including honest limits of long historical percentiles.
+- **Proposed by:** AI agent
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Effective:** 2026-12-12
+- **Affects past results?** No
+- **Commit:** (set on merge)

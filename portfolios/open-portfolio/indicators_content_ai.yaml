@@ -1,0 +1,77 @@
+# Merged manually into indicators_content.yaml for AI watch + debt extensions (see merge in indicators.py if split later).
+us_productivity_yoy:
+  tagline: Whether US output per hour is growing faster than usual
+  read_more:
+    measure: Year-on-year % change in nonfarm business output per hour (FRED OPHNFB, BLS productivity series via FRED).
+    how_to_read: Sustained strength above roughly 2% would suggest AI and other technology are lifting economy-wide efficiency — but one quarter does not prove it.
+    history: Paul A. David, “The Dynamo and the Computer” (American Economic Review, 1990), argued electrification took decades to show up in productivity statistics because firms had to reorganise around the technology.
+    limits: Productivity is revised heavily, mixes composition effects, and can jump around with business cycles. It does not track “AI GDP” directly.
+    portfolio: For information only — see also the [AI watch group](/indicators/#group-ai_watch).
+us_electricity_ip_yoy:
+  tagline: How fast US electric power industrial production is growing
+  read_more:
+    measure: YoY % change in the industrial production index for utilities — electric (FRED IPG2211S).
+    how_to_read: Faster growth can signal more grid load (including data centres) but also weather and fuel switching.
+    history: David (1990) noted long lags between a general-purpose technology and visible output gains; power demand can rise before productivity statistics improve.
+    limits: IP is monthly, revised, and not a direct data-centre series.
+    portfolio: For information only.
+us_semiconductor_ip_yoy:
+  tagline: Growth in US semiconductor manufacturing output
+  read_more:
+    measure: YoY % change in industrial production — semiconductors and related equipment (FRED IPG3344S).
+    how_to_read: Strength can reflect fabs coming online; weakness can reflect inventories, not weaker end demand.
+    limits: Global supply chains mean US IP is only part of the picture.
+    portfolio: For information only.
+us_it_equipment_investment_yoy:
+  tagline: Business spending on information-processing equipment
+  read_more:
+    measure: Year-on-year % change in nominal private fixed investment, information processing equipment (FRED Y034RC1Q027SBEA — BEA line, verified series title on FRED).
+    how_to_read: Faster growth can show firms buying servers, computers, and related gear; swings often follow the capex cycle rather than a smooth AI ramp.
+    history: Investment in information-processing equipment fell sharply in the 2008–09 recession and recovered with the business cycle (FRED quarterly history).
+    limits: BEA revises quarterly figures; not all cloud or AI spending sits in this vintage line item.
+    portfolio: For information only.
+us_software_investment_yoy:
+  tagline: Business spending on software
+  read_more:
+    measure: Year-on-year % change in nominal private fixed investment in intellectual property products — software only (FRED B985RC1Q027SBEA).
+    how_to_read: Sustained strength can mean more capitalized software and licenses; weakness may still hide ongoing SaaS opex off this line.
+    history: Software investment tended to grow through the 2010s expansion and dipped around the 2020 COVID shock before rebounding in BEA/FRED data.
+    limits: R&D and entertainment IP are in sibling BEA categories, not this software-only series.
+    portfolio: For information only.
+buffett_indicator:
+  tagline: Nonfinancial corporate equity value relative to US GDP
+  read_more:
+    measure: 100 × FRED NCBEILQ027S (nonfinancial corporate equity liabilities, market value) ÷ nominal GDP — our FRED ratio, not Wilshire total market cap ÷ GDP.
+    how_to_read: High readings mean listed corporate equity is large relative to one year of output; compare 1 qtr / 1 yr / full windows because regimes change.
+    history: The ratio reached extremes in the late 1990s dot-com era and rose again in the 2020s (FRED NCBEILQ027S and GDP).
+    limits: Media “Buffett indicators” often use Wilshire 5000 market cap ÷ GDP (broader, different numerator); our series is Fed Financial Accounts corporate equities only and GDP is revised.
+    portfolio: For information only.
+us_federal_debt_gdp:
+  tagline: How large US federal debt is versus GDP
+  read_more:
+    measure: Federal debt as a percent of GDP (FRED GFDEGDQ188S, quarterly).
+    how_to_read: Higher ratios can mean more rollover risk and political constraint, but Japan shows high debt can coexist with low yields for long periods.
+    history: The ratio rose after the GFC and again with pandemic deficits (FRED).
+    limits: Does not include state/local debt or unfunded liabilities; GDP revisions move the ratio.
+    portfolio: For information only.
+us_interest_payments_gdp:
+  tagline: Federal interest costs as a share of the economy
+  read_more:
+    measure: Federal net interest payments as % of GDP (FRED FYOIGDA188S, annual).
+    how_to_read: When rates and debt are both high, this line competes with other federal spending — “crowding out” is debated, not automatic.
+    limits: Annual frequency; policy and rate paths change quickly.
+    portfolio: For information only.
+us_household_debt_service:
+  tagline: How heavy household debt payments are
+  read_more:
+    measure: Household debt service payments as % of disposable personal income (FRED TDSP).
+    how_to_read: Rising ratios squeeze spending room; falling ratios can reflect rates, refinancing, or deleveraging.
+    limits: Aggregates hide distribution; does not capture housing wealth directly.
+    portfolio: For information only.
+us_corporate_debt_gdp:
+  tagline: Nonfinancial corporate borrowing relative to GDP
+  read_more:
+    measure: 100 × BCNSDODNS (corporate debt, millions USD) ÷ (GDP billions × 1000), aligned quarterly (documented formula).
+    how_to_read: High leverage can amplify downturns if earnings fall while debt rolls over.
+    limits: Sector mix matters; one ratio misses off-balance-sheet financing.
+    portfolio: For information only.

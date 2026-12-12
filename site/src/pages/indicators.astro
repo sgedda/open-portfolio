@@ -1,0 +1,112 @@
+---
+import Layout from "../components/Layout.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import IndicatorBox from "../components/IndicatorBox.astro";
+import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
+import FearGreedPanel from "../components/FearGreedPanel.astro";
+import Next12MonthsPanel from "../components/Next12MonthsPanel.astro";
+import OutlookSummary from "../components/OutlookSummary.astro";
+import InShort from "../components/InShort.astro";
+import { loadJson } from "../lib/md";
+const data = loadJson<any>("indicators.json");
+const groups = data.groups || [];
+const indicators = data.indicators || [];
+const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
+---
+<Layout title="Economic indicators">
+  <h1>Economic indicators</h1>
+  <InShort>
+    Big-picture numbers for learning how the economy and markets feel — not buy or sell signals. Only Shiller CAPE and the VIX feed the live rulebook; the rest is context.
+  </InShort>
+  <p class="lead">
+    Big-picture numbers for learning — <strong>not buy or sell signals</strong> and not investment advice.
+    Only <strong>Shiller CAPE</strong> and the <strong>VIX</strong> feed Open Portfolio’s published rules (v2.2); everything else is context.
+  </p>
+  <p class="muted card">
+    {data.label} Intensity labels (low / typical / high) show where today’s reading sits versus each series’ own history — neutral, not recommendations.
+    {data.valuation_note && <> {data.valuation_note}</>}
+  </p>
+  {data.window_comparison_note && (
+    <p class="muted card">{data.window_comparison_note}</p>
+  )}
+
+  {data.outlook && <OutlookSummary outlook={data.outlook} />}
+
+  {data.next_12_months && (
+    <Next12MonthsPanel data={data.next_12_months} compact />
+  )}
+
+  <section class="indicator-perspective-teaser card" aria-labelledby="perspective-teaser-heading">
+    <h2 id="perspective-teaser-heading" class="indicator-perspective-teaser__title">Why the past may not repeat</h2>
+    <p class="muted indicator-perspective-teaser__label">Perspective · education only (not live data or advice)</p>
+    <p>
+      Long historical percentiles can disagree with how the economy feels after fiat money, changing index composition, and falling rates from the 1980s.
+      A balanced note on both sides — and what Open Portfolio does with the tension.
+    </p>
+    <p><a href="/indicators/why-the-past-may-not-repeat/">Read the essay →</a></p>
+  </section>
+
+  {groups.length > 0 && (
+    <nav class="indicator-group-nav" aria-label="Indicator groups">
+      <div class="indicator-group-nav__scroll">
+        {groups.map((g: any) => (
+          <a class="indicator-group-nav__chip" href={`#${g.anchor}`}>
+            {g.title}
+          </a>
+        ))}
+      </div>
+    </nav>
+  )}
+
+  <IndicatorPeriodShell scopeId="indicators-page">
+    {groups.map((g: any) => {
+      const ids = indicators.filter((i: any) => i.group_id === g.id).map((i: any) => i.id);
+      if (!ids.length) return null;
+      return (
+        <section class="indicator-group-section" id={g.anchor}>
+          <h2 class="indicator-group-section__title">{g.title}</h2>
+          <p class="indicator-group-section__intro muted">{g.intro}</p>
+          {g.id === "fear_credit" && data.fear_greed && (
+            <div class="fear-greed-panel-wrap">
+              <FearGreedPanel data={data.fear_greed} />
+            </div>
+          )}
+          <div class="indicator-grid">
+            {ids.map((id: string) => (
+              <IndicatorBox ind={byId[id]} />
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </IndicatorPeriodShell>
+
+  {data.skipped?.length ? (
+    <section class="card muted">
+      <h3>Series not shown</h3>
+      <ul>
+        {data.skipped.map((s: any) => (
+          <li>
+            <strong>{s.id}</strong>: {s.reason}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null}
+
+  <script src="/scripts/indicator-sparklines.js" defer />
+  <script is:inline>
+    (function () {
+      var hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      var id = decodeURIComponent(hash.slice(1));
+      if (id === "why-past-may-not-repeat") {
+        window.location.replace("/indicators/why-the-past-may-not-repeat/");
+        return;
+      }
+      if (id.indexOf("group-") === 0) return;
+      window.location.replace("/indicators/" + encodeURIComponent(id) + "/");
+    })();
+  </script>
+  <Disclaimer />
+</Layout>
