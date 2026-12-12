@@ -17,12 +17,12 @@
 }
 
 html {
-  overflow-x: clip;
+  overflow-x: auto;
 }
 
 body {
   margin: 0;
-  overflow-x: clip;
+  overflow-x: auto;
   max-width: 100%;
 }
 
@@ -40,6 +40,17 @@ a:hover {
   margin: 0 auto;
   padding: 1.25rem 1.25rem 2.5rem;
   min-width: 0;
+}
+
+.markdown-body {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.markdown-body pre,
+.markdown-body code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .wrap--footer {
@@ -819,9 +830,11 @@ tr:last-child td {
 }
 
 .fear-greed-gauge__label {
-  font-size: 0.85rem;
+  margin: 0.35rem 0 0;
+  font-size: max(13px, 0.85rem);
   font-weight: 600;
-  fill: currentColor;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .fear-greed-panel__history {
@@ -1185,6 +1198,11 @@ tr:last-child td {
   margin: 0.5rem 0 0;
   line-height: 1.45;
 }
+.rule-stance__components {
+  font-size: 0.88rem;
+  margin: 0 0 0.75rem;
+  line-height: 1.4;
+}
 
 .market-home-grid {
   display: grid;
@@ -1286,6 +1304,7 @@ tr:last-child td {
   white-space: nowrap;
   text-transform: none;
   letter-spacing: normal;
+  font-size: max(12px, 0.75rem);
 }
 .cape-thermometer__pct-detail {
   font-size: 0.8rem;

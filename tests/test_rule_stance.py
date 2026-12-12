@@ -35,21 +35,31 @@ def test_rule_stance_json_matches_recompute(cfg):
     assert fresh["score"] == built["score"]
     assert fresh["stance_label"] == built["stance_label"]
     assert fresh["components"] == built["components"]
+    from rulebook_anchors import all_rulebook_slug_ids
+
+    rb = os.path.join(cfg["_dir"], "rulebook.md")
+    slugs = all_rulebook_slug_ids(rb)
+    for d in fresh["drivers"]:
+        href = d.get("rulebook_href") or ""
+        if "#" in href:
+            sid = href.split("#", 1)[1]
+            assert sid in slugs, href
 
 
 def test_rule_stance_score_bounds(cfg):
     import sys
 
     sys.path.insert(0, sys_path)
-    from rule_stance_build import _fear_points, _label
+    from rule_stance_build import _fear_points, _label, rulebook_links
 
     assert _label(-60) == "Taking profit"
     assert _label(0) == "Holding"
     assert _label(55) == "Buying hard"
-    pts, d = _fear_points(26.0, 20.0)
+    rb = rulebook_links(cfg)
+    pts, d = _fear_points(26.0, 20.0, rb)
     assert pts == 0.0
     assert "F1 at 28" in d.text
-    pts2, _ = _fear_points(29.0, 20.0)
+    pts2, _ = _fear_points(29.0, 20.0, rb)
     assert pts2 == 12.0
 
 

@@ -11,10 +11,10 @@ interface Props {
   label: string;
   compact?: boolean;
   hideCaption?: boolean;
-  /** Extra vertical gap between score and caption (mobile hero). */
+  /** @deprecated Caption is always below the SVG so it cannot clip. */
   relaxedCaption?: boolean;
 }
-const { score, label, compact = false, hideCaption = false, relaxedCaption = false } = Astro.props;
+const { score, label, compact = false, hideCaption = false } = Astro.props;
 const clamped = Math.max(0, Math.min(100, score));
 const cx = 100;
 const cy = 95;
@@ -40,12 +40,12 @@ const needleAngle = Math.PI - (clamped / 100) * Math.PI;
 const nx = cx + (r - 12) * Math.cos(needleAngle);
 const ny = cy - (r - 12) * Math.sin(needleAngle);
 const w = compact ? 200 : 280;
-const h = compact ? (relaxedCaption ? 128 : 120) : 160;
-const scoreDy = compact ? (relaxedCaption ? 20 : 22) : 28;
-const labelDy = compact ? (relaxedCaption ? 44 : 40) : 46;
+/** SVG: arcs + score only; label lives in HTML below (avoids viewBox clip). */
+const svgH = compact ? 108 : 118;
+const scoreDy = compact ? 22 : 28;
 ---
 <figure class:list={["fear-greed-gauge", compact && "fear-greed-gauge--compact"]} role="img" aria-label={`Fear and greed gauge reading ${clamped}, ${label}`}>
-  <svg viewBox="0 0 200 130" width={w} height={h} class="fear-greed-gauge__svg" aria-hidden="true">
+  <svg viewBox="0 0 200 112" width={w} height={svgH} class="fear-greed-gauge__svg" aria-hidden="true">
     {bands.map((b) => (
       <path
         d={arcPath(b.min, b.max)}
@@ -60,11 +60,7 @@ const labelDy = compact ? (relaxedCaption ? 44 : 40) : 46;
     <text x={cx} y={cy + scoreDy} text-anchor="middle" class="fear-greed-gauge__score">
       {clamped}
     </text>
-    {!hideCaption && (
-      <text x={cx} y={cy + labelDy} text-anchor="middle" class="fear-greed-gauge__label">
-        {label}
-      </text>
-    )}
   </svg>
+  {!hideCaption && <p class="fear-greed-gauge__label">{label}</p>}
   <figcaption class="visually-hidden">{clamped} — {label}</figcaption>
 </figure>

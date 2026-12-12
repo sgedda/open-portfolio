@@ -1,4 +1,6 @@
 ---
+import { renderMarkdown } from "../lib/markdown";
+
 /** MAR-safe: fictional portfolio rule pressure from pinned build data — not reader advice. */
 export type RuleStanceDriver = {
   text: string;
@@ -8,6 +10,7 @@ export type RuleStanceDriver = {
 
 export type RuleStanceData = {
   as_of: string;
+  inputs_as_of?: Record<string, string>;
   score: number;
   stance_label: string;
   invested_pct: number;
@@ -16,6 +19,13 @@ export type RuleStanceData = {
   vix: number;
   method: string;
   drivers: RuleStanceDriver[];
+  components?: {
+    fear: number;
+    tranches_raw?: number;
+    tranches: number;
+    trims: number;
+    dial: number;
+  };
   scale_labels: { min: number; max: number; name: string }[];
 };
 
@@ -32,20 +42,39 @@ const barTotal = Math.max(invested + deploy, 1);
 const investedShare = (invested / barTotal) * 100;
 const deployShare = (deploy / barTotal) * 100;
 const ticks = ["Taking profit", "Trimming", "Holding", "Buying", "Buying hard"];
-const methodParas = stance.method.split(/\n\n+/).filter(Boolean);
+const comp = stance.components;
+const inputs = stance.inputs_as_of || {};
+const methodHtml = renderMarkdown(stance.method);
 ---
 
 <section class="card rule-stance" aria-labelledby="rule-stance-heading">
   <header class="rule-stance__head">
     <div>
       <h2 id="rule-stance-heading">What our rules are doing now</h2>
-      <p class="muted rule-stance__sub">Our portfolio’s rule stance — pressure from v2.2 rules on this fictional ledger, not advice for you.</p>
+      <p class="muted rule-stance__sub">
+        Our portfolio’s rule stance — pressure from v2.2 rules on this fictional ledger, not advice for you.
+        This is a reading of current rule state, not a forecast.
+      </p>
     </div>
     <p class="rule-stance__score" aria-label={`Stance score ${score}, labelled ${stance.stance_label}`}>
       <span class="rule-stance__score-num">{score}</span>
       <span class="rule-stance__score-label">{stance.stance_label}</span>
     </p>
   </header>
+
+  {
+    comp && (
+      <p class="rule-stance__components muted">
+        Score parts: fear {comp.fear > 0 ? "+" : ""}
+        {comp.fear}, tranches{" "}
+        {comp.tranches_raw != null && comp.tranches_raw !== comp.tranches
+          ? `(raw +${comp.tranches_raw}, capped +${comp.tranches})`
+          : `${comp.tranches > 0 ? "+" : ""}${comp.tranches}`}
+        , trims {comp.trims}, dial {comp.dial > 0 ? "+" : ""}
+        {comp.dial} → {score}
+      </p>
+    )
+  }
 
   <div class="rule-stance__scale-wrap">
     <div
@@ -85,7 +114,7 @@ const methodParas = stance.method.split(/\n\n+/).filter(Boolean);
   </div>
 
   <div class="rule-stance__drivers">
-    <h3 class="rule-stance__drivers-title">Top drivers</h3>
+    <h3 class="rule-stance__drivers-title">Drivers</h3>
     <ul>
       {stance.drivers.map((d) => (
         <li>
@@ -101,15 +130,14 @@ const methodParas = stance.method.split(/\n\n+/).filter(Boolean);
     </ul>
   </div>
 
-  <p class="muted rule-stance__asof">As of market data {stance.as_of}.</p>
+  <p class="muted rule-stance__asof">
+    Inputs as of: snapshot {inputs.snapshot_weights || "—"}, VIX {inputs.vix_close || "—"}, triggers{" "}
+    {inputs.volatility_triggers || "—"}.
+  </p>
 
   <details class="rule-stance__method">
     <summary>How this is calculated</summary>
-    <div class="rule-stance__method-body">
-      {methodParas.map((p) => (
-        <p>{p.replace(/\*\*([^*]+)\*\*/g, "$1")}</p>
-      ))}
-    </div>
+    <div class="rule-stance__method-body markdown-body" set:html={methodHtml} />
     <p>
       <a href="/glossary/#rule-stance">Glossary: rule stance</a> · <a href="/rulebook/">Full rulebook</a>
     </p>
