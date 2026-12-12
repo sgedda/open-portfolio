@@ -11,8 +11,8 @@ items:
     not_a_trap_signals:
       - text: "Earnings yields rise while high-yield spreads stay orderly (credit stress contained)."
         sources:
-          - title: ICE BofA US High Yield index OAS (FRED series page — link only)
-            url: https://fred.stlouisfed.org/series/BAMLH0A0HYM2
+          - title: ICE — US high-yield corporate bond indices (OAS series family)
+            url: https://www.ice.com/market-data/indices/fixed-income-indices
     opinions: []
 
   us-trailing-pe:
@@ -24,10 +24,10 @@ items:
             url: https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls
     what_would_change: "Twelve months of upward earnings revisions without a recession."
     not_a_trap_signals:
-      - text: "P/E mean-reverts via earnings growth rather than only multiple expansion."
+      - text: "Trailing P/E falls because earnings recover while prices are flat (denominator in the Shiller series rises)."
         sources:
-          - title: S&P Dow Jones Indices — S&P 500 earnings (public research hub)
-            url: https://www.spglobal.com/spdji/en/landing/topic/us-equity-market-structure/
+          - title: Robert Shiller — ie_data.xls (price ÷ earnings)
+            url: https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls
     opinions: []
 
   us-buffett:
@@ -35,12 +35,12 @@ items:
     structural_bullets:
       - text: "The FRED equity-liabilities-to-GDP ratio mixes financial structures unlike the classic Wilshire/GDP chart, but still captures how elevated aggregate equity claims are versus output."
         sources:
-          - title: FRED — Nonfinancial corporate business; corporate equities; liability, Level
-            url: https://fred.stlouisfed.org/series/NCBEILQ027S
+          - title: Federal Reserve — Financial Accounts of the United States (Z.1)
+            url: https://www.federalreserve.gov/releases/z1/
       - text: "High ratios persisted in the 2020s partly because nominal GDP grew slowly while asset prices rebounded quickly after crises."
         sources:
-          - title: FRED — Gross Domestic Product
-            url: https://fred.stlouisfed.org/series/GDP
+          - title: US Bureau of Economic Analysis — Gross Domestic Product
+            url: https://www.bea.gov/data/gdp/gross-domestic-product
     what_would_change: "A deep earnings recession that cuts market value faster than GDP, or a long period of GDP outpacing equity issuance."
     opinions: []
 
@@ -67,9 +67,9 @@ items:
             url: https://www.gold.org/goldhub/research/gold-demand-trends
     what_would_change: "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster."
     not_a_trap_signals:
-      - text: "Silver inventory draws at exchanges alongside rising solar installation data."
+      - text: "Silver industrial demand trends strengthen (e.g. photovoltaics) while exchange inventories draw down."
         sources:
-          - title: IEA — Solar PV Global Supply Chains (executive summary)
-            url: https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary
+          - title: Silver Institute — World Silver Survey / supply–demand overview
+            url: https://www.silverinstitute.org/silver-supply-demand/
     opinions:
       - text: "We hold physical-gold ETC (SGLD) for diversification; the ratio is context only."

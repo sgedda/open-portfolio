@@ -116,3 +116,12 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Effective:** 2026-12-12
 - **Affects past results?** No (information only)
 - **Commit:** (set on merge)
+
+## [2026-12-12] Cheap vs history review (round 4 — citations & UI)
+- **Type:** maintenance
+- **What changed:** Dead Shiller landing URL replaced with `https://shillerdata.com/` in engine defaults, provenance, pinned `indicators.json`, and essays; value-context citations re-curled (BEA / Fed Z.1 / ICE replace FRED pages that bot-check; Silver Institute replaces blocked IEA solar link). Trailing P/E “not a trap” cites Shiller xls only (removed dead S&P market-structure URL). Commodity levels use comma formatting. Markdown explainer blocks use `<div>` to avoid nested `<p>` blank cards. Derived World Bank ratios note “computed … (modified)”; dashboard links flag different vendors for gold and oil.
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-12
+- **Affects past results?** No (information only)
+- **Commit:** (set on merge)

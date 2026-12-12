@@ -29,6 +29,8 @@ export type CheapVsHistoryItem = {
   source_url: string;
   series_id?: string;
   indicator_href?: string;
+  indicator_link_label?: string;
+  license_note?: string;
   history_chart?: {
     points: { date: string; value: number }[];
     median?: number | null;

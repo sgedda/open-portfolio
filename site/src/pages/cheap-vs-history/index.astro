@@ -17,16 +17,16 @@ items.sort((a, b) => (a.percentile as number) - (b.percentile as number));
   {data.section_explainer && (
     <aside class="cheap-history__explainer card" role="note">
       <p class="cheap-history__explainer-title"><strong>{data.section_explainer.title}</strong></p>
-      <p set:html={renderMarkdown(data.section_explainer.body)} />
+      <div class="markdown-body" set:html={renderMarkdown(data.section_explainer.body)} />
       <blockquote class="cheap-history__quote">
         “{data.section_explainer.quote}”
         <cite>— {data.section_explainer.quote_attribution}</cite>
       </blockquote>
-      <p class="markdown-body" set:html={renderMarkdown(data.section_explainer.rules_wait)} />
+      <div class="markdown-body" set:html={renderMarkdown(data.section_explainer.rules_wait)} />
     </aside>
   )}
   <p class="lead">{data.disclaimer}</p>
-  <p class="muted markdown-body" set:html={renderMarkdown(data.method_note || "")} />
+  <div class="muted markdown-body" set:html={renderMarkdown(data.method_note || "")} />
   {data.source_terms_note && <p class="muted markdown-body">{data.source_terms_note}</p>}
 
   <div class="cheap-history-table card">

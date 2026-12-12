@@ -48,8 +48,11 @@ function renderBullets(bullets: ValueContextBullet[] | undefined) {
     </p>
     {item.indicator_href && (
       <p>
-        <a href={item.indicator_href}>Same series on the indicators dashboard →</a>
+        <a href={item.indicator_href}>{item.indicator_link_label || "Same series on the indicators dashboard"} →</a>
       </p>
+    )}
+    {item.license_note?.includes("modified") && (
+      <p class="muted"><em>{item.license_note}</em></p>
     )}
     {item.note && <p class="muted">{item.note}</p>}
   </div>

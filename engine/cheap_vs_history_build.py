@@ -50,6 +50,16 @@ DASHBOARD_ALIGNED = (
     ("us-buffett", "buffett_indicator", "Buffett indicator (US)"),
 )
 
+DASHBOARD_ALT_SOURCE = {
+    "gold": "Yahoo Finance COMEX futures",
+    "brent_oil": "Yahoo Finance Brent futures",
+    "wti_oil": "Yahoo Finance WTI futures",
+    "copper_gold_ratio": "Yahoo Finance copper & gold futures",
+    "gold_silver_ratio": "Yahoo Finance gold & silver futures",
+}
+
+DERIVED_WB_SERIES = frozenset({"copper_gold_ratio", "gold_silver_ratio"})
+
 WORLD_BANK_ITEMS = (
     ("copper-gold", "copper_gold_ratio", "Copper ÷ gold ratio", "ratio"),
     ("gold-nominal", "gold", "Gold (nominal, World Bank)", "$/troy oz"),
@@ -134,6 +144,17 @@ def _band_label(band: str) -> str:
         "expensive": "Expensive vs own history",
         "unknown": "Band unknown",
     }[band]
+
+
+def _format_value_display(value: float, unit: str) -> str:
+    if unit == "ratio":
+        return f"{float(value):.2f}"
+    v = float(value)
+    if abs(v) >= 1000:
+        return f"{v:,.2f}".rstrip("0").rstrip(".")
+    if abs(v) >= 100:
+        return f"{v:,.1f}".rstrip("0").rstrip(".")
+    return f"{v:,.2f}"
 
 
 def _median_history(points: list[dict]) -> float | None:
@@ -226,6 +247,7 @@ def _item_from_indicator(
             "window": "full",
         },
         "lower_is_cheaper": True,
+        "indicator_link_label": "Same series on the indicators dashboard",
     }
 
 
@@ -255,13 +277,13 @@ def _item_from_world_bank(
     )
     if dash_pct is not None and round(float(dash_pct), 1) != round(float(pct or 0), 1):
         note += f" Indicators dashboard full-history percentile (other source): {dash_pct}."
-    return {
+    item = {
         "id": slug,
         "name": title,
         "kind": "commodity_wb",
         "metric": title,
         "value": cur["value"],
-        "value_display": f"{cur['value']:.2f}" if unit == "ratio" else f"{cur['value']:.2g}",
+        "value_display": _format_value_display(cur["value"], unit),
         "unit": unit,
         "as_of": cur["date"],
         "percentile": round(float(pct), 1) if pct is not None else None,
@@ -283,6 +305,14 @@ def _item_from_world_bank(
         "note": note,
         "percentile_source": "world_bank_pink_sheet",
     }
+    if series_key in DERIVED_WB_SERIES:
+        item["license_note"] = "Ratio computed by Open Portfolio from World Bank data (modified)."
+    alt = DASHBOARD_ALT_SOURCE.get(series_key)
+    if dash_box and alt:
+        item["indicator_link_label"] = f"Related indicator on the dashboard (different source: {alt})"
+    elif dash_box:
+        item["indicator_link_label"] = "Same series on the indicators dashboard"
+    return item
 
 
 def load_value_context(cfg_dir: str) -> dict:
@@ -353,6 +383,7 @@ def build_cheap_vs_history(site_data_dir: str, cfg: dict, *, fetch_allowed: bool
             "Shiller ie_data.xls: academic redistribution via shillerdata.com direct download (personal/research use). "
             "FRED series: public-domain US government data via fred.stlouisfed.org. "
             f"Commodity prices: World Bank Pink Sheet ({LICENSE}; {PINK_SHEET_DOC}). "
+            "Copper/gold and gold/silver ratios are computed by Open Portfolio from those series (modified). "
             "This page does not fetch or republish Yahoo-derived price history."
         ),
     }

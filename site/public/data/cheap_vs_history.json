@@ -574,9 +574,10 @@
         "window": "full"
       },
       "lower_is_cheaper": true,
-      "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
+      "license_note": "Ratio computed by Open Portfolio from World Bank data (modified).",
       "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 9.8.",
       "percentile_source": "world_bank_pink_sheet",
+      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance copper & gold futures)",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -618,7 +619,7 @@
       "kind": "commodity_wb",
       "metric": "WTI crude oil",
       "value": 86.9,
-      "value_display": "87",
+      "value_display": "86.90",
       "unit": "$/bbl",
       "as_of": "2026-11",
       "percentile": 87.8,
@@ -1184,6 +1185,7 @@
       "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
       "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 83.5.",
       "percentile_source": "world_bank_pink_sheet",
+      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance WTI futures)",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -1767,7 +1769,7 @@
         "window": "full"
       },
       "lower_is_cheaper": true,
-      "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
+      "license_note": "Ratio computed by Open Portfolio from World Bank data (modified).",
       "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ.",
       "percentile_source": "world_bank_pink_sheet",
       "cheap_episodes": {
@@ -1812,11 +1814,11 @@
         "what_would_change": "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster.",
         "not_a_trap_signals": [
           {
-            "text": "Silver inventory draws at exchanges alongside rising solar installation data.",
+            "text": "Silver industrial demand trends strengthen (e.g. photovoltaics) while exchange inventories draw down.",
             "sources": [
               {
-                "title": "IEA \u2014 Solar PV Global Supply Chains (executive summary)",
-                "url": "https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary"
+                "title": "Silver Institute \u2014 World Silver Survey / supply\u2013demand overview",
+                "url": "https://www.silverinstitute.org/silver-supply-demand/"
               }
             ]
           }
@@ -1834,7 +1836,7 @@
       "kind": "commodity_wb",
       "metric": "Brent crude oil",
       "value": 95.3,
-      "value_display": "95",
+      "value_display": "95.30",
       "unit": "$/bbl",
       "as_of": "2026-11",
       "percentile": 92.0,
@@ -2396,6 +2398,7 @@
       "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
       "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 87.3.",
       "percentile_source": "world_bank_pink_sheet",
+      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance Brent futures)",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -2430,7 +2433,7 @@
       "band_label": "Expensive vs own history",
       "source_provider": "Shiller",
       "source_name": "Shiller ie_data.xls (price \u00f7 earnings)",
-      "source_url": "https://www.shillerdata.com/ie_data.htm",
+      "source_url": "https://shillerdata.com/",
       "series_id": "Shiller P/E",
       "indicator_id": "sp500_trailing_pe",
       "indicator_href": "/indicators/sp500_trailing_pe/",
@@ -2945,6 +2948,7 @@
         "window": "full"
       },
       "lower_is_cheaper": true,
+      "indicator_link_label": "Same series on the indicators dashboard",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -2983,11 +2987,11 @@
         "what_would_change": "Twelve months of upward earnings revisions without a recession.",
         "not_a_trap_signals": [
           {
-            "text": "P/E mean-reverts via earnings growth rather than only multiple expansion.",
+            "text": "Trailing P/E falls because earnings recover while prices are flat (denominator in the Shiller series rises).",
             "sources": [
               {
-                "title": "S&P Dow Jones Indices \u2014 S&P 500 earnings (public research hub)",
-                "url": "https://www.spglobal.com/spdji/en/landing/topic/us-equity-market-structure/"
+                "title": "Robert Shiller \u2014 ie_data.xls (price \u00f7 earnings)",
+                "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
               }
             ]
           }
@@ -3011,7 +3015,7 @@
       "band_label": "Expensive vs own history",
       "source_provider": "Shiller",
       "source_name": "Robert Shiller (shillerdata.com)",
-      "source_url": "https://www.shillerdata.com/ie_data.htm",
+      "source_url": "https://shillerdata.com/",
       "series_id": "Shiller ie_data.xls col CAPE",
       "indicator_id": "cape",
       "indicator_href": "/indicators/cape/",
@@ -3530,6 +3534,7 @@
         "window": "full"
       },
       "lower_is_cheaper": true,
+      "indicator_link_label": "Same series on the indicators dashboard",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -3569,8 +3574,8 @@
             "text": "Earnings yields rise while high-yield spreads stay orderly (credit stress contained).",
             "sources": [
               {
-                "title": "ICE BofA US High Yield index OAS (FRED series page \u2014 link only)",
-                "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+                "title": "ICE \u2014 US high-yield corporate bond indices (OAS series family)",
+                "url": "https://www.ice.com/market-data/indices/fixed-income-indices"
               }
             ]
           }
@@ -3584,7 +3589,7 @@
       "kind": "commodity_wb",
       "metric": "Gold (nominal, World Bank)",
       "value": 3821.0,
-      "value_display": "3.8e+03",
+      "value_display": "3,821",
       "unit": "$/troy oz",
       "as_of": "2026-11",
       "percentile": 98.4,
@@ -4146,6 +4151,7 @@
       "license_note": "CC BY 4.0 (World Bank Data Access and Licensing)",
       "note": "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ. Indicators dashboard full-history percentile (other source): 95.5.",
       "percentile_source": "world_bank_pink_sheet",
+      "indicator_link_label": "Related indicator on the dashboard (different source: Yahoo Finance COMEX futures)",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -4803,6 +4809,7 @@
         "window": "full"
       },
       "lower_is_cheaper": true,
+      "indicator_link_label": "Same series on the indicators dashboard",
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
@@ -4832,8 +4839,8 @@
             "text": "The FRED equity-liabilities-to-GDP ratio mixes financial structures unlike the classic Wilshire/GDP chart, but still captures how elevated aggregate equity claims are versus output.",
             "sources": [
               {
-                "title": "FRED \u2014 Nonfinancial corporate business; corporate equities; liability, Level",
-                "url": "https://fred.stlouisfed.org/series/NCBEILQ027S"
+                "title": "Federal Reserve \u2014 Financial Accounts of the United States (Z.1)",
+                "url": "https://www.federalreserve.gov/releases/z1/"
               }
             ]
           },
@@ -4841,8 +4848,8 @@
             "text": "High ratios persisted in the 2020s partly because nominal GDP grew slowly while asset prices rebounded quickly after crises.",
             "sources": [
               {
-                "title": "FRED \u2014 Gross Domestic Product",
-                "url": "https://fred.stlouisfed.org/series/GDP"
+                "title": "US Bureau of Economic Analysis \u2014 Gross Domestic Product",
+                "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
               }
             ]
           }
@@ -4867,5 +4874,5 @@
     }
   ],
   "method_note": "Each row ranks within that item\u2019s **full available monthly history** (window shown on the item). Percentile = empirical share of past readings **less than or equal to** today\u2019s value (same \u2264 rule as the indicators dashboard). Lower percentile \u21d2 cheaper vs own past. Cheap episodes use expanding-window percentiles on the same full series; see each item for the episode rule.",
-  "source_terms_note": "Shiller ie_data.xls: academic redistribution via shillerdata.com direct download (personal/research use). FRED series: public-domain US government data via fred.stlouisfed.org. Commodity prices: World Bank Pink Sheet (CC BY 4.0 (World Bank Data Access and Licensing); https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx). This page does not fetch or republish Yahoo-derived price history."
+  "source_terms_note": "Shiller ie_data.xls: academic redistribution via shillerdata.com direct download (personal/research use). FRED series: public-domain US government data via fred.stlouisfed.org. Commodity prices: World Bank Pink Sheet (CC BY 4.0 (World Bank Data Access and Licensing); https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx). Copper/gold and gold/silver ratios are computed by Open Portfolio from those series (modified). This page does not fetch or republish Yahoo-derived price history."
 }

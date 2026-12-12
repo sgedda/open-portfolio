@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import subprocess
 
 import yaml
 
@@ -51,6 +52,56 @@ GENERIC_URL_PATTERNS = [
     re.compile(r"oecd\.org/economy/china-economic-snapshot/?$"),
     re.compile(r"lseg\.com/en/data-analytics/financial-data/indices/?$"),
 ]
+
+
+def _iter_context_urls(ctx: dict):
+    for iid, block in (ctx.get("items") or {}).items():
+        for key in ("structural_bullets", "not_a_trap_signals"):
+            for bullet in block.get(key) or []:
+                for s in bullet.get("sources") or []:
+                    url = (s.get("url") or "").strip()
+                    if url:
+                        yield iid, url
+
+
+def test_site_data_has_no_dead_shiller_ie_data_htm():
+    for rel in ("site/public/data/indicators.json", "site/public/data/cheap_vs_history.json"):
+        path = os.path.join(ROOT, rel)
+        text = open(path).read()
+        assert "ie_data.htm" not in text, rel
+
+
+def test_value_context_citation_urls_reachable():
+    ctx = yaml.safe_load(open(CTX))
+
+    def check_url(iid: str, url: str) -> None:
+        r = subprocess.run(
+            [
+                "curl",
+                "-sS",
+                "-o",
+                "/dev/null",
+                "-w",
+                "%{http_code}",
+                "-A",
+                "OpenPortfolioCitationCheck/1.0",
+                "-m",
+                "60",
+                "-L",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        code_s = (r.stdout or "").strip()
+        if not code_s.isdigit():
+            raise AssertionError(f"{iid} {url} curl failed: {r.stderr.strip()}")
+        code = int(code_s)
+        assert 200 <= code < 400, f"{iid} {url} HTTP {code}"
+
+    for iid, url in _iter_context_urls(ctx):
+        check_url(iid, url)
 
 
 def test_value_context_urls_not_generic_landings():
@@ -130,3 +181,9 @@ def test_rebuild_matches_committed():
         assert it["band"] == p["band"]
         if it["id"] == "us-shiller-cape":
             assert it["cheap_episodes"]["episode_count"] == p["cheap_episodes"]["episode_count"]
+        if it["id"] == "gold-nominal":
+            assert "e+" not in it["value_display"].lower()
+        if it["id"] in ("gold-silver", "copper-gold"):
+            assert "modified" in (it.get("license_note") or "")
+        for iid in ("gold-nominal", "brent-oil", "wti-oil", "copper-gold"):
+            assert "different source" in (by_id[iid].get("indicator_link_label") or ""), iid
