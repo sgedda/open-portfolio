@@ -47,6 +47,25 @@ def test_indicators_json_schema():
     data = json.load(open(path))
     assert data["indicators"], "pinned indicators.json must list at least one series"
     assert data.get("groups"), "indicators.json must list groups"
+    fg = data.get("fear_greed")
+    assert fg and fg.get("composite") is not None, "fear_greed gauge required in pinned JSON"
+    assert fg.get("components"), "fear_greed components required"
+    assert not fg.get("feeds_rules")
+    n12 = data.get("next_12_months")
+    assert n12 and n12.get("baseline"), "next_12_months base rates required in pinned JSON"
+    assert not n12.get("feeds_rules")
+    ol = data.get("outlook")
+    assert ol and ol.get("horizons"), "outlook required in pinned JSON"
+    assert ol.get("feeds_rules") is False
+    assert ol.get("rulebook_version") == "2.2"
+    for key in ("six_twelve_months", "one_to_three_years", "five_to_ten_years"):
+        h = ol["horizons"][key]
+        assert set(h["tally"].keys()) == {"supportive", "neutral", "headwind"}
+        assert h.get("conclusion")
+    assert len(ol.get("scenarios", [])) == 3
+    ids = {b["id"] for b in data["indicators"]}
+    for need in ("nfci", "t10y3m_spread", "rsp_spy_relative", "xly_xlp_relative", "sahm"):
+        assert need in ids, f"missing indicator {need}"
     spark_dir = os.path.join(HERE, "site", "public", "data", "indicators", "sparklines")
     assert os.path.isdir(spark_dir), "sparklines directory missing"
     rb = os.path.join(HERE, "portfolios", "open-portfolio", "rulebook.md")
@@ -70,7 +89,7 @@ def test_indicators_json_schema():
     for box in data["indicators"]:
         missing = required - set(box.keys())
         assert not missing, f"{box['id']} missing {missing}"
-        assert box["read_more_href"] == f"/indicators/#{box['id']}"
+        assert box["read_more_href"] == f"/indicators/{box['id']}/"
         assert box["state"] in ("low", "typical", "high")
         assert set(box["windows"].keys()) == {"1y", "5y", "10y", "full"}
         assert box.get("group_id")
@@ -85,6 +104,7 @@ def test_indicators_json_schema():
         rm = box["read_more"]
         for key in ("measure", "how_to_read", "history", "limits", "portfolio"):
             assert rm.get(key), f"{box['id']} read_more.{key}"
+        assert "Historical context depends on the series" not in (rm.get("history") or "")
         if box["id"] == "us_cpi_yoy":
             assert box["change_1y_label"] and "1 yr:" in box["change_1y_label"] and "pp" in box["change_1y_label"]
     feeds = [b["id"] for b in data["indicators"] if b.get("feeds_rules")]
@@ -99,6 +119,15 @@ def test_merge_content_attaches_yaml():
     out = merge_content(data, cfg)
     assert out["indicators"][0]["tagline"]
     assert out["indicators"][0]["read_more"]["measure"]
+
+
+def test_provenance_metadata_only():
+    path = os.path.join(HERE, "portfolios", "open-portfolio", "data", "indicators_provenance.json")
+    raw = open(path).read()
+    prov = json.loads(raw)
+    assert len(raw) < 200_000, "provenance file should not embed full series"
+    for _iid, meta in prov.get("series", {}).items():
+        assert not isinstance(meta, list)
 
 
 def test_percentile_bands():

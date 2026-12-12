@@ -39,9 +39,20 @@
     });
   }
 
+  function homeSparkMap() {
+    const el = document.getElementById("home-indicator-sparklines");
+    if (!el?.textContent) return null;
+    try {
+      return JSON.parse(el.textContent);
+    } catch {
+      return null;
+    }
+  }
+
   function init() {
     const cards = document.querySelectorAll(".indicator-box[data-sparklines-url][data-indicator-id]");
     if (!cards.length) return;
+    const home = homeSparkMap();
     const byUrl = new Map();
     cards.forEach((card) => {
       const url = card.dataset.sparklinesUrl;
@@ -66,6 +77,13 @@
         : null;
 
     byUrl.forEach((cardList, url) => {
+      if (home) {
+        cardList.forEach((c) => {
+          const id = c.dataset.indicatorId;
+          if (home[id]) applyToCard(c, { [id]: home[id] });
+        });
+        return;
+      }
       if (!io) {
         loadGroup(url).then((data) => cardList.forEach((c) => applyToCard(c, data)));
         return;

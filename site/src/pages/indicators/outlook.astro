@@ -1,0 +1,105 @@
+---
+import Layout from "../../components/Layout.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import { loadJson } from "../../lib/md";
+const data = loadJson<any>("indicators.json");
+const ol = data.outlook;
+function tallyRows(tally: any) {
+  return ["supportive", "neutral", "headwind"].flatMap((k) =>
+    (tally[k] || []).map((r: any) => ({ ...r, stance: k }))
+  );
+}
+---
+<Layout title="Macro outlook (rule-generated)">
+  {!ol ? (
+    <p class="muted">Outlook block not in pinned data. Regenerate with <code>OP_REGENERATE_OUTLOOK=1</code>.</p>
+  ) : (
+    <>
+      <h1>{ol.title}</h1>
+      <p class="lead">{ol.disclaimer}</p>
+      <p class="muted">Generated {ol.generated_at} · Rulebook v{ol.rulebook_version} unchanged · Does not feed trading rules.</p>
+      <p><a href="/indicators/">← Back to indicators</a></p>
+
+      <section class="card">
+        <h2>How this is written</h2>
+        <ul>
+          {ol.how_written.map((line: string) => <li>{line}</li>)}
+        </ul>
+      </section>
+
+      {Object.values(ol.horizons).map((h: any) => (
+        <section class="card outlook-horizon" id={h.id}>
+          <h2>{h.title}</h2>
+          <p class="muted">{h.horizon_note}</p>
+          <p>{h.conclusion}</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Stance</th>
+                  <th>Measure</th>
+                  <th>Today</th>
+                  <th>As of</th>
+                  <th>Why (rules)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tallyRows(h.tally).map((r: any) => (
+                  <tr>
+                    <td>{r.stance}</td>
+                    <td>{r.measure}</td>
+                    <td>{r.value_display}</td>
+                    <td>{r.as_of}</td>
+                    <td>{r.why}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+
+      <section class="card">
+        <h2>Scenarios for the next 12 months (what to watch)</h2>
+        <p class="muted">No probabilities — only which readings would fit each story.</p>
+        {ol.scenarios.map((s: any) => (
+          <article class="outlook-scenario">
+            <h3>{s.title}</h3>
+            <ul>
+              {s.what_to_watch.map((w: string) => <li>{w}</li>)}
+            </ul>
+            <p class="muted">Confirming boxes on this site: {s.confirming_ids.join(", ")}</p>
+          </article>
+        ))}
+      </section>
+
+      <section class="card">
+        <h2>What we don&apos;t know</h2>
+        <ul>
+          {ol.what_we_dont_know.map((x: any) => (
+            <li><strong>{x.topic}:</strong> {x.detail}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>What we can&apos;t see (licensed or missing free data)</h2>
+        <ul>
+          {ol.what_we_cant_see.map((x: any) => (
+            <li><strong>{x.topic}:</strong> {x.reason}</li>
+          ))}
+        </ul>
+      </section>
+    </>
+  )}
+  <Disclaimer />
+</Layout>
+
+<style>
+  .outlook-scenario h3 {
+    margin-bottom: 0.35rem;
+  }
+  .outlook-scenario {
+    margin-bottom: 1.25rem;
+  }
+</style>

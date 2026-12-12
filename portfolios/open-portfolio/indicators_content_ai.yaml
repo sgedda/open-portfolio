@@ -25,24 +25,26 @@ us_semiconductor_ip_yoy:
 us_it_equipment_investment_yoy:
   tagline: Business spending on information-processing equipment
   read_more:
-    measure: YoY % change in private fixed investment, information-processing equipment (FRED Y033RC1Q027SBEA, BEA via FRED).
-    how_to_read: Rises can precede or coincide with technology adoption waves; they can also be cyclical capex bursts.
-    limits: BEA data are revised; categories shift over time.
+    measure: Year-on-year % change in nominal private fixed investment, information processing equipment (FRED Y034RC1Q027SBEA — BEA line, verified series title on FRED).
+    how_to_read: Faster growth can show firms buying servers, computers, and related gear; swings often follow the capex cycle rather than a smooth AI ramp.
+    history: Investment in information-processing equipment fell sharply in the 2008–09 recession and recovered with the business cycle (FRED quarterly history).
+    limits: BEA revises quarterly figures; not all cloud or AI spending sits in this vintage line item.
     portfolio: For information only.
 us_software_investment_yoy:
   tagline: Business spending on software
   read_more:
-    measure: YoY % change in private fixed investment, software (FRED Y001RC1Q027SBEA).
-    how_to_read: Includes purchases and own-account development; cloud and AI services may be classified partly outside this line.
-    limits: Not all “AI spend” appears here; double-counting with equipment is possible conceptually.
+    measure: Year-on-year % change in nominal private fixed investment in intellectual property products — software only (FRED B985RC1Q027SBEA).
+    how_to_read: Sustained strength can mean more capitalized software and licenses; weakness may still hide ongoing SaaS opex off this line.
+    history: Software investment tended to grow through the 2010s expansion and dipped around the 2020 COVID shock before rebounding in BEA/FRED data.
+    limits: R&D and entertainment IP are in sibling BEA categories, not this software-only series.
     portfolio: For information only.
 buffett_indicator:
-  tagline: US stock market value relative to the size of the economy
+  tagline: Nonfinancial corporate equity value relative to US GDP
   read_more:
-    measure: Corporate equities market value (FRED NCBEILQ027S) divided by nominal GDP — our FRED-based Buffett-style ratio, not Wilshire.
-    how_to_read: High readings mean equities are large versus GDP; compare windows because regimes differ.
-    history: The ratio spiked in the late 1990s and again in the 2020s in FRED history.
-    limits: Different from the Wilshire/Fed “Buffett indicator” popular in media; corporate structure and GDP revisions matter.
+    measure: 100 × FRED NCBEILQ027S (nonfinancial corporate equity liabilities, market value) ÷ nominal GDP — our FRED ratio, not Wilshire total market cap ÷ GDP.
+    how_to_read: High readings mean listed corporate equity is large relative to one year of output; compare 1 qtr / 1 yr / full windows because regimes change.
+    history: The ratio reached extremes in the late 1990s dot-com era and rose again in the 2020s (FRED NCBEILQ027S and GDP).
+    limits: Media “Buffett indicators” often use Wilshire 5000 market cap ÷ GDP (broader, different numerator); our series is Fed Financial Accounts corporate equities only and GDP is revised.
     portfolio: For information only.
 us_federal_debt_gdp:
   tagline: How large US federal debt is versus GDP

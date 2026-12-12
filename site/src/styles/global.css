@@ -682,14 +682,23 @@ tr:last-child td {
 
 .indicator-group-nav {
   position: sticky;
-  top: 3.25rem;
+  top: var(--site-header-height, 3.5rem);
   z-index: 30;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
   margin: 0 0 1rem;
   padding: 0.5rem 0;
-  background: linear-gradient(180deg, #f1f5f9 70%, transparent);
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--border);
+  max-width: 100%;
+}
+
+.indicator-group-nav__scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-bottom: 0.15rem;
 }
 
 .indicator-group-nav__chip {
@@ -709,6 +718,135 @@ tr:last-child td {
 
 .indicator-group-section {
   margin-bottom: 2rem;
+  scroll-margin-top: 6.5rem;
+}
+
+.indicator-perspective-teaser__title {
+  margin-bottom: 0.25rem;
+}
+
+.indicator-perspective-teaser__label {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+.indicator-essay {
+  max-width: 42rem;
+  line-height: 1.65;
+}
+
+.indicator-essay .markdown-body {
+  max-width: none;
+}
+
+.indicator-detail-page {
+  margin-top: 1.5rem;
+  max-width: 42rem;
+}
+
+.indicator-detail-chart .indicator-box__spark--detail {
+  width: 100%;
+  height: 120px;
+  display: block;
+  margin: 0.5rem 0;
+}
+
+.indicator-detail-chart .indicator-box {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.fear-greed-panel-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.fear-greed-panel__head {
+  margin-bottom: 0.5rem;
+}
+
+.fear-greed-panel__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.fear-greed-panel__note {
+  margin: 0;
+  font-size: 0.88rem;
+  max-width: 48rem;
+}
+
+.fear-greed-panel__gauge-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.fear-greed-gauge__score {
+  font-size: 1.35rem;
+  font-weight: 700;
+  fill: currentColor;
+}
+
+.fear-greed-gauge--compact .fear-greed-gauge__score {
+  font-size: 1.1rem;
+}
+
+.fear-greed-gauge__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  fill: currentColor;
+}
+
+.fear-greed-panel__history {
+  display: grid;
+  gap: 0.35rem 1rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+}
+
+@media (min-width: 520px) {
+  .fear-greed-panel__history {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.fear-greed-panel__history-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.fear-greed-panel__history-row dt {
+  font-weight: 600;
+  margin: 0;
+}
+
+.fear-greed-panel__history-row dd {
+  margin: 0;
+}
+
+.fear-greed-panel--compact {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.fear-greed-detail-spark {
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }
 
 .indicator-group-section__title {

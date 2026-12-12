@@ -5,6 +5,7 @@ import { loadInstruments, getInstrument } from "../lib/instruments";
 import Jargon from "../components/Jargon.astro";
 import IndicatorBox from "../components/IndicatorBox.astro";
 import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
+import FearGreedPanel from "../components/FearGreedPanel.astro";
 const snap = loadJson<any>("snapshot.json");
 const indicatorsData = loadJson<any>("indicators.json");
 const stripIds = indicatorsData.home_strip_ids || ["cape", "vix", "us10y", "brent_oil", "gold", "bitcoin"];
@@ -111,6 +112,14 @@ const latestBuys = (trades || [])
               Not advice — only <strong>CAPE</strong> and <strong>VIX</strong> feed our rules. <a href="/indicators/">See all indicators →</a>
             </p>
           </div>
+          {indicatorsData.next_12_months && (
+            <p class="muted" style="margin-bottom:0.75rem">
+              <a href="/indicators/next-12-months/">What history says about the next 6–12 months</a> (base rates, not a forecast)
+            </p>
+          )}
+          {indicatorsData.fear_greed && (
+            <FearGreedPanel data={indicatorsData.fear_greed} compact showHistory={false} showNote={false} />
+          )}
           <IndicatorPeriodShell scopeId="home-indicators">
             <div class="indicator-grid indicator-grid--strip">
               {homeIndicators.map((ind: any) => (
@@ -118,6 +127,9 @@ const latestBuys = (trades || [])
               ))}
             </div>
           </IndicatorPeriodShell>
+          {indicatorsData.home_sparklines && (
+            <script id="home-indicator-sparklines" type="application/json" set:html={JSON.stringify(indicatorsData.home_sparklines)} />
+          )}
           <script src="/scripts/indicator-sparklines.js" defer></script>
         </section>
       )}

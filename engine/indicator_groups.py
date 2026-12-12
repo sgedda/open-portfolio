@@ -5,7 +5,7 @@ GROUPS = [
         id="valuation",
         title="Valuation",
         intro="How expensive markets look versus their own history — slow measures, not short-term forecasts.",
-        ids=["cape", "cape_earnings_yield_spread", "buffett_indicator"],
+        ids=["cape", "sp500_trailing_pe", "cape_earnings_yield_spread", "buffett_indicator"],
     ),
     dict(
         id="rates_money",
@@ -61,7 +61,15 @@ GROUPS = [
         id="fear_credit",
         title="Fear & credit",
         intro="Volatility and stress in markets and corporate borrowing.",
-        ids=["vix", "baa_spread", "stress_fsi"],
+        ids=[
+            "vix",
+            "nfci",
+            "t10y3m_spread",
+            "baa_spread",
+            "rsp_spy_relative",
+            "xly_xlp_relative",
+            "stress_fsi",
+        ],
     ),
     dict(
         id="commodities_fx",
@@ -99,6 +107,7 @@ HOME_STRIP_IDS = ["cape", "vix", "us10y", "brent_oil", "gold", "bitcoin"]
 
 REGION = {
     "cape": "US",
+    "sp500_trailing_pe": "US",
     "cape_earnings_yield_spread": "US",
     "buffett_indicator": "US",
     "fed_funds": "US",
@@ -129,6 +138,10 @@ REGION = {
     "us_corporate_debt_gdp": "US",
     "se_government_debt_gdp": "Sweden",
     "vix": "US",
+    "nfci": "US",
+    "t10y3m_spread": "US",
+    "rsp_spy_relative": "US",
+    "xly_xlp_relative": "US",
     "baa_spread": "US",
     "stress_fsi": "US",
     "brent_oil": "Global",

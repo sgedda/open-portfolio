@@ -1,0 +1,96 @@
+---
+interface Stat {
+  n: number;
+  median: number;
+  pct_positive: number;
+  p10: number;
+  p90: number;
+  low_confidence?: boolean;
+}
+interface Condition {
+  id: string;
+  name: string;
+  today_bucket?: string;
+  skipped?: boolean;
+  skip_reason?: string;
+  episodes_n?: number;
+  six_month?: Stat | null;
+  twelve_month?: Stat | null;
+  note?: string;
+}
+interface Props {
+  data: any;
+  compact?: boolean;
+}
+const { data, compact = false } = Astro.props;
+const baseline = data.baseline;
+function fmt(s: Stat | null | undefined, horizon: string) {
+  if (!s) return "n/a";
+  const flag = s.low_confidence ? " · low confidence (n<10)" : "";
+  return `median ${s.median}% · ${s.pct_positive}% positive · 10th–90th ${s.p10}% / ${s.p90}% (n=${s.n}${flag})`;
+}
+---
+<div class:list={["next-12-panel", "card", compact && "next-12-panel--compact"]}>
+  <header>
+    <h2 class="next-12-panel__title">{data.title}</h2>
+    {!compact && (
+      <p class="muted next-12-panel__lead">
+        Historical base rates for US large-cap <strong>price</strong> moves — not a forecast, not a recommendation.
+        See <a href={data.essay_href}>Why the past may not repeat</a>.
+      </p>
+    )}
+    <p class="muted">As of month-end {data.as_of} · {data.methodology_note}</p>
+  </header>
+
+  {baseline && (
+    <p class="next-12-panel__baseline">
+      <strong>Unconditional baseline:</strong> 6m {fmt(baseline.six_month, "6m")}; 12m {fmt(baseline.twelve_month, "12m")}
+    </p>
+  )}
+
+  <div class="table-scroll">
+    <table class="data-table next-12-panel__table">
+      <thead>
+        <tr>
+          <th>Condition today</th>
+          <th>6-month history</th>
+          <th>12-month history</th>
+        </tr>
+      </thead>
+      <tbody>
+        {(data.conditions as Condition[]).map((c) => (
+          <tr>
+            <td>
+              <strong>{c.name}</strong>
+              <br />
+              {c.skipped ? (
+                <span class="muted">{c.skip_reason}</span>
+              ) : (
+                <span class="muted">Bucket: {c.today_bucket}</span>
+              )}
+              {c.note && <br />}
+              {c.note && <span class="muted">{c.note}</span>}
+            </td>
+            <td>{c.skipped ? "—" : fmt(c.six_month, "6m")}</td>
+            <td>{c.skipped ? "—" : fmt(c.twelve_month, "12m")}</td>
+          </tr>
+        ))}
+        {data.combined_mix && !data.combined_mix.too_few && (
+          <tr class="next-12-panel__mix">
+            <td>
+              <strong>{data.combined_mix.description}</strong>
+            </td>
+            <td>{fmt(data.combined_mix.six_month, "6m")}</td>
+            <td>{fmt(data.combined_mix.twelve_month, "12m")}</td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+  {data.combined_mix?.too_few && (
+    <p class="muted">{data.combined_mix.message}</p>
+  )}
+  <p class="next-12-panel__more">
+    <a href={data.read_more_href || "/indicators/next-12-months/"}>Full methodology & caveats →</a>
+  </p>
+</div>

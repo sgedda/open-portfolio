@@ -24,6 +24,8 @@ def export_indicator_payload(data, data_dir):
     spark_dir = os.path.join(data_dir, "indicators", "sparklines")
     os.makedirs(spark_dir, exist_ok=True)
     by_group = {}
+    home_ids = set(data.get("home_strip_ids") or [])
+    home_sparklines = {}
     total_spark_bytes = 0
     for box in data.get("indicators", []):
         for k in [k for k in box if k.startswith("_")]:
@@ -32,7 +34,11 @@ def export_indicator_payload(data, data_dir):
         pts = _pop_sparklines_from_box(box)
         if pts:
             by_group.setdefault(gid, {})[box["id"]] = pts
+            if box["id"] in home_ids:
+                home_sparklines[box["id"]] = pts
         box["sparklines_url"] = f"/data/indicators/sparklines/{gid}.json"
+    if home_sparklines:
+        data["home_sparklines"] = home_sparklines
 
     for gid, content in by_group.items():
         path = os.path.join(spark_dir, f"{gid}.json")

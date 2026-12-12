@@ -3,10 +3,19 @@ cape:
   tagline: How expensive US stocks are compared with ten years of profits
   read_more:
     measure: Shiller CAPE divides the S&P 500 price by the average of inflation-adjusted earnings over the past ten years (Robert Shiller’s public spreadsheet, shillerdata.com).
-    how_to_read: A higher CAPE means prices are high relative to that long earnings history. Very high readings have often appeared near major bull-market peaks, but stocks can stay expensive for years.
+    how_to_read: A higher CAPE means prices are high relative to that long earnings history. Very high readings have often appeared near major bull-market peaks, but stocks can stay expensive for years. CAPE is a **slow** measure — it is most informative for **roughly 5–10 year** horizons, not the next few months (see [What history says about the next 6–12 months](/indicators/next-12-months/)).
     history: US CAPE was famously elevated around the 2000 dot-com peak and again in the late 2010s (Shiller’s published series). It does not pin a date for the next crash.
-    limits: Profits can shift because of accounting, buybacks, or one-off shocks. CAPE is slow and can look “wrong” for long periods. Long full-history percentiles can also disagree with how you feel about “normal” after decades of fiat money and a changing index — see [Why the past may not repeat](/indicators/#why-past-may-not-repeat) (perspective only, not a forecast).
+    limits: Profits can shift because of accounting, buybacks, or one-off shocks. CAPE is slow and can look “wrong” for long periods. Long full-history percentiles can also disagree with how you feel about “normal” after decades of fiat money and a changing index — see [Why the past may not repeat](/indicators/why-the-past-may-not-repeat/) (perspective only, not a forecast).
     portfolio: Feeds the valuation dial in Open Portfolio rulebook §5 — it helps set how much of the strategy is invested, not whether to trade today.
+  forward_pe_note: "**Why CAPE and forward P/E tell different stories:** CAPE uses **ten years of realised, inflation-adjusted earnings** — slow, stable, and useful for long horizons. **Forward P/E** divides price by **analysts’ expected earnings over the next twelve months** — it reacts faster but leans on forecasts that are often cut in recessions. We do **not** republish third-party forward P/E levels (for example FactSet); the site’s [trailing 12-month P/E](/indicators/sp500_trailing_pe/) box uses Shiller price and earnings only."
+sp500_trailing_pe:
+  tagline: S&P price relative to the last year of reported earnings
+  read_more:
+    measure: S&P Composite price divided by trailing twelve-month earnings from Robert Shiller’s ie_data.xls (columns P and E) — **not** a consensus forward estimate.
+    how_to_read: Lower multiples often appear after earnings recover from a slump; high multiples can fall if earnings rise faster than prices. It moves faster than CAPE but still looks backward at reported profits.
+    history: Trailing P/E fell sharply after the 2008 earnings collapse and again around the 2020 shock in Shiller’s series, then rebounded with profits.
+    limits: One-year earnings are volatile; write-offs and buybacks distort. This is **not** forward P/E and not a timing signal here.
+    portfolio: For information only — Open Portfolio rules use Shiller CAPE, not this box.
 cape_earnings_yield_spread:
   tagline: Stock earnings yield versus the real return on 10-year inflation-linked bonds
   read_more:
@@ -23,6 +32,38 @@ vix:
     history: The VIX reached extreme levels during the 2008 financial crisis and again in March 2020 as COVID news shocked markets (FRED daily history). It also spiked in 2022 during the bond-and-equity drawdown.
     limits: The VIX measures expected volatility, not direction. A falling VIX does not mean stocks must rise.
     portfolio: Feeds the fear tranche in rulebook §4a when the index closes at or above set thresholds (28, 35, 45).
+nfci:
+  tagline: How tight or loose US financial conditions are across markets
+  read_more:
+    measure: Chicago Fed National Financial Conditions Index (FRED NFCI) — a composite of risk, credit, and leverage indicators (Chicago Fed methodology).
+    how_to_read: Negative values mean looser conditions than average; positive values mean tighter. Moves can lead or lag the equity cycle.
+    history: NFCI spiked during the 2008 crisis and again in March 2020 (FRED). It tightened in 2022 when rates and credit spreads rose together.
+    limits: Revised as inputs update; not a stock-market timing tool.
+    portfolio: For information only — feeds the short-horizon outlook tally and the 6–12 month base-rate panel, not trading rules.
+t10y3m_spread:
+  tagline: Long versus short Treasury yields — a classic recession-watch spread
+  read_more:
+    measure: Difference between 10-year and 3-month Treasury yields (FRED T10Y3M), in percentage points. We do **not** republish the NY Fed’s 12-month recession-probability model output.
+    how_to_read: Inversions (short rates above long) have often preceded recessions with a long and variable lag. Steep positive spreads can appear early in recoveries.
+    history: The spread inverted before the 2001 and 2007 recessions in FRED history and again briefly around 2019–2020.
+    limits: Correlation is not timing; false positives occur. Use with other labour and credit measures.
+    portfolio: For information only — outlook and base-rate context only.
+rsp_spy_relative:
+  tagline: Equal-weight versus cap-weight US large caps — a simple breadth proxy
+  read_more:
+    measure: Daily ratio of Invesco S&P 500 Equal Weight ETF (RSP) to SPDR S&P 500 ETF (SPY), from Yahoo Finance closes. The **6-month change** is on the first change line.
+    how_to_read: A rising ratio often means broader participation among S&P names than cap-weight concentration; a falling ratio can mean narrow leadership.
+    history: Narrow megacap leadership in the late 2010s showed up as a weaker ratio versus 2010–2014 when breadth was wider (Yahoo history).
+    limits: ETF fees, dividends, and rebalance effects differ from true index breadth. Not a forecast.
+    portfolio: For information only — outlook and 6-month-change base-rate rows.
+xly_xlp_relative:
+  tagline: Cyclical versus defensive consumer sectors
+  read_more:
+    measure: Daily ratio of Consumer Discretionary Select Sector SPDR (XLY) to Consumer Staples Select Sector SPDR (XLP), Yahoo Finance. **6-month change** on the first change line.
+    how_to_read: A rising ratio often aligns with risk-on cyclical tilt; a falling ratio with defensive preference — both can reverse quickly.
+    history: The ratio fell sharply in March 2020 and rebounded with discretionary recovery (Yahoo). It weakened at times in 2022 when staples held up better.
+    limits: Sector ETFs are not the whole economy; composition shifts over time.
+    portfolio: For information only — outlook and scenario watch list.
 wti_oil:
   tagline: The US benchmark price for a barrel of crude oil
   read_more:
@@ -151,3 +192,115 @@ gold:
     history: Gold made new highs in 2020 during COVID uncertainty and again attracted attention during the 2022 inflation period (public futures data).
     limits: Futures price is not the coin in your pocket. No coupon or earnings.
     portfolio: For information only. The portfolio’s gold ETC follows separate thesis rules, not this dashboard box.
+de_10y_bund:
+  tagline: Long-term borrowing cost for the German government
+  read_more:
+    measure: Market yield on German 10-year government bonds (FRED IRLTLT01DEM156N, OECD / national sources via FRED).
+    how_to_read: Acts as a euro-area “risk-free” long rate alongside US Treasuries; rises tighten financing for governments and corporates in Europe.
+    history: German yields fell to very low and sometimes negative levels in the 2010s, then jumped in 2022 when inflation surprised markets (FRED).
+    limits: One sovereign yield is not the whole euro area; ECB policy and spreads add nuance.
+    portfolio: For information only.
+se_10y_gov:
+  tagline: Long-term yield on Swedish government bonds
+  read_more:
+    measure: Riksbank SWEA benchmark series SEGVB10YC (10-year government bond yield).
+    how_to_read: Reflects Swedish inflation expectations, fiscal credibility, and global bond moves; relevant context for SEK assets even though the portfolio is global.
+    history: Like other developed markets, Swedish long yields moved up sharply in 2022 from earlier lows (Riksbank SWEA history).
+    limits: Benchmark series may not match every maturity of outstanding bonds; daily prints can be volatile.
+    portfolio: For information only.
+mortgage_30y:
+  tagline: The average US 30-year fixed mortgage rate
+  read_more:
+    measure: Freddie Mac Primary Mortgage Market Survey, 30-year fixed rate average (FRED MORTGAGE30US).
+    how_to_read: Higher rates raise monthly payments and can cool housing demand; falling rates can spur refinancing, not instant price booms.
+    history: Mortgage rates hit historic lows near 2020–2021 and rose above 6–7% during the 2022–2023 tightening cycle (FRED).
+    limits: Average offer rate, not what every borrower receives; fees and credit scores matter.
+    portfolio: For information only.
+m2_yoy:
+  tagline: How fast US broad money is growing
+  read_more:
+    measure: Year-on-year % change in M2 money stock (FRED M2SL).
+    how_to_read: Faster M2 growth sometimes accompanies easier financial conditions; sharp slowdowns can coincide with tightening or balance-sheet repair.
+    history: M2 surged in 2020–2021 with fiscal and monetary stimulus, then growth slowed as the Fed shrank its balance sheet (FRED).
+    limits: M2 definition changed over decades; velocity matters as much as stock.
+    portfolio: For information only.
+fed_balance_sheet_yoy:
+  tagline: How fast the Federal Reserve’s asset holdings are changing
+  read_more:
+    measure: Year-on-year % change in total assets on the Fed’s balance sheet (FRED WALCL, H.4.1), using an exact 52-week lookback on weekly levels.
+    how_to_read: Expansion often means QE or lending facilities; contraction (“quantitative tightening”) withdraws liquidity over time.
+    history: Assets ballooned in 2008 and again in 2020, then declined during the 2022–2024 QT episode (FRED WALCL).
+    limits: Weekly noise, offshore dollar plumbing, and Treasury General Account swings are not in this one line.
+    portfolio: For information only.
+t5y5y_inflation:
+  tagline: Market-implied long-run inflation
+  read_more:
+    measure: 5-Year, 5-Year Forward Inflation Expectation Rate (FRED T5YIFR).
+    how_to_read: Roughly where inflation is expected to be five years from now, over the following five years — a gauge of credibility of the inflation target.
+    history: Expectations were well anchored near 2% in the 2010s and moved higher during the 2022 inflation surge (FRED).
+    limits: Derived from nominal and inflation-linked yields; not a household survey.
+    portfolio: For information only.
+se_unemployment:
+  tagline: Sweden's harmonised unemployment rate
+  read_more:
+    measure: Harmonised unemployment rate for Sweden, % (OECD series LRHUTTTTSEM156S via FRED).
+    how_to_read: Comparable to euro-area harmonised rates; slow moving month to month.
+    history: Unemployment rose in the early 2010s euro crisis periphery spillovers were limited for Sweden, but COVID caused a sharp spike in 2020 before recovery (FRED).
+    limits: Harmonised methodology differs from the national LFS headline Sweden also publishes.
+    portfolio: For information only.
+jobless_claims:
+  tagline: Early signal of US layoffs
+  read_more:
+    measure: 4-week moving average of initial unemployment insurance claims (FRED IC4WSA).
+    how_to_read: Rising claims often precede a softer labour market; low claims support income growth but do not guarantee equity gains.
+    history: Claims exploded in March–April 2020 during COVID lockdowns and fell gradually thereafter (FRED weekly history).
+    limits: Weekly volatility, state rules, and strikes can distort; levels shifted after pandemic-era program changes.
+    portfolio: For information only.
+consumer_sentiment:
+  tagline: How optimistic US households feel
+  read_more:
+    measure: University of Michigan Index of Consumer Sentiment (FRED UMCSENT).
+    how_to_read: Weak sentiment can mean cautious spending; strong sentiment can support consumption but is not a stock-market forecast.
+    history: Sentiment collapsed in 2008 and in early 2020; it fell in 2022 on inflation worries despite a still-tight labour market (FRED).
+    limits: Survey-based, politically noisy, and can diverge from actual spending for quarters.
+    portfolio: For information only.
+housing_starts:
+  tagline: Pace of new US residential construction
+  read_more:
+    measure: Housing starts, thousands of units at seasonally adjusted annual rate (FRED HOUST).
+    how_to_read: Strong starts add future supply; collapses in starts often coincide with higher rates or recession fear.
+    history: Starts plunged in 2008–2009 and rebounded slowly; they softened when mortgage rates rose in 2022–2023 (FRED).
+    limits: Weather and permits distort monthly prints; multifamily is volatile.
+    portfolio: For information only.
+se_cpif_yoy:
+  tagline: Sweden's CPIF inflation over the past year
+  read_more:
+    measure: CPIF (KPIF) 12-month percentage change from Statistics Sweden table TAB6590 (PxWeb API).
+    how_to_read: Sweden’s targeted inflation gauge excludes mortgage-rate effects on the index; the Riksbank uses CPIF in policy communication.
+    history: CPIF was subdued in the 2010s, then rose above target with the global 2022–2023 inflation wave before easing (SCB publications).
+    limits: One headline for all of Sweden; energy and FX moves dominate some months.
+    portfolio: For information only.
+copper_gold_ratio:
+  tagline: Industrial metal priced in terms of gold
+  read_more:
+    measure: Monthly FRED PCOPPUSDM (USD per metric ton) divided by the calendar-month average Yahoo Finance GC=F close (USD/oz), same month for both legs.
+    how_to_read: Rising ratio often means copper outperforming gold (growth / reflation tone); falling ratio can mean fear or weak industrial demand.
+    history: The ratio moved with China-led commodity cycles in the 2000s and with the 2020–2022 inflation and growth shocks (combined series in our engine).
+    limits: Copper is industrial; gold is financial — different drivers. Monthly averaging smooths but does not remove regime shifts.
+    portfolio: For information only.
+sek_eur:
+  tagline: Swedish krona versus the euro
+  read_more:
+    measure: Riksbank SWEA nominal krona rate, SEK per EUR (SEKEURPMI).
+    how_to_read: A higher number means a weaker krona (more SEK needed per euro). Matters for Swedish import costs and the portfolio's EUR-denominated holdings.
+    history: SEK weakened notably in 2022 alongside global risk-off and domestic inflation dynamics (Riksbank SWEA).
+    limits: Daily fixing-style series; not the rate tourists see at airports.
+    portfolio: For information only.
+sek_usd:
+  tagline: Swedish krona versus the US dollar
+  read_more:
+    measure: Riksbank SWEA nominal krona rate, SEK per USD (SEKUSDPMI).
+    how_to_read: Moves with global risk appetite and rate differentials versus the Fed; our reporting currency is SEK.
+    history: SEK often weakens in global stress episodes when investors seek dollars (Riksbank SWEA history).
+    limits: Same caveats as other nominal bilateral rates; not a forecast of portfolio returns.
+    portfolio: For information only.

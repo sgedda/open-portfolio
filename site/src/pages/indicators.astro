@@ -3,14 +3,14 @@ import Layout from "../components/Layout.astro";
 import Disclaimer from "../components/Disclaimer.astro";
 import IndicatorBox from "../components/IndicatorBox.astro";
 import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
-import MarkdownArticle from "../components/MarkdownArticle.astro";
-import { loadJson, readPortfolioMd } from "../lib/md";
-import { renderMarkdown } from "../lib/markdown";
+import FearGreedPanel from "../components/FearGreedPanel.astro";
+import Next12MonthsPanel from "../components/Next12MonthsPanel.astro";
+import OutlookSummary from "../components/OutlookSummary.astro";
+import { loadJson } from "../lib/md";
 const data = loadJson<any>("indicators.json");
 const groups = data.groups || [];
 const indicators = data.indicators || [];
 const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
-const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-not-repeat.md"));
 ---
 <Layout title="Economic indicators">
   <h1>Economic indicators</h1>
@@ -26,19 +26,31 @@ const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-
     <p class="muted card">{data.window_comparison_note}</p>
   )}
 
-  <section class="indicator-perspective card" id="why-past-may-not-repeat" aria-labelledby="perspective-heading">
-    <p class="indicator-perspective__label">Perspective · education only (not live data or advice)</p>
-    <h2 id="perspective-heading">Why the past may not repeat</h2>
-    <MarkdownArticle html={perspectiveHtml} />
+  {data.outlook && <OutlookSummary outlook={data.outlook} />}
+
+  {data.next_12_months && (
+    <Next12MonthsPanel data={data.next_12_months} compact />
+  )}
+
+  <section class="indicator-perspective-teaser card" aria-labelledby="perspective-teaser-heading">
+    <h2 id="perspective-teaser-heading" class="indicator-perspective-teaser__title">Why the past may not repeat</h2>
+    <p class="muted indicator-perspective-teaser__label">Perspective · education only (not live data or advice)</p>
+    <p>
+      Long historical percentiles can disagree with how the economy feels after fiat money, changing index composition, and falling rates from the 1980s.
+      A balanced note on both sides — and what Open Portfolio does with the tension.
+    </p>
+    <p><a href="/indicators/why-the-past-may-not-repeat/">Read the essay →</a></p>
   </section>
 
   {groups.length > 0 && (
     <nav class="indicator-group-nav" aria-label="Indicator groups">
-      {groups.map((g: any) => (
-        <a class="indicator-group-nav__chip" href={`#${g.anchor}`}>
-          {g.title}
-        </a>
-      ))}
+      <div class="indicator-group-nav__scroll">
+        {groups.map((g: any) => (
+          <a class="indicator-group-nav__chip" href={`#${g.anchor}`}>
+            {g.title}
+          </a>
+        ))}
+      </div>
     </nav>
   )}
 
@@ -50,6 +62,11 @@ const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-
         <section class="indicator-group-section" id={g.anchor}>
           <h2 class="indicator-group-section__title">{g.title}</h2>
           <p class="indicator-group-section__intro muted">{g.intro}</p>
+          {g.id === "fear_credit" && data.fear_greed && (
+            <div class="fear-greed-panel-wrap">
+              <FearGreedPanel data={data.fear_greed} />
+            </div>
+          )}
           <div class="indicator-grid">
             {ids.map((id: string) => (
               <IndicatorBox ind={byId[id]} />
@@ -60,100 +77,32 @@ const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-
     })}
   </IndicatorPeriodShell>
 
-  <section class="indicator-read-more">
-    <h2>Read more</h2>
-    {indicators.map((ind: any) => {
-      const rm = ind.read_more || {};
-      return (
-        <article class="card indicator-detail" id={ind.id}>
-          <h3>{ind.name}</h3>
-          {ind.region && <p class="indicator-box__region muted">{ind.region}</p>}
-          {ind.tagline && <p class="indicator-box__tagline">{ind.tagline}</p>}
-          <p>
-            <strong>Current snapshot:</strong> {ind.value_display} (as of {ind.as_of}
-            {ind.frequency_label ? ` · ${ind.frequency_label}` : ""},{" "}
-            {ind.source_links?.length ? (
-              ind.source_links.map((s: { label: string; url: string }, i: number) => (
-                <>
-                  {i > 0 ? "; " : ""}
-                  <a href={s.url}>{s.label}</a>
-                </>
-              ))
-            ) : (
-              <a href={ind.source_url}>{ind.source_name}</a>
-            )}
-            )
-          </p>
-          {rm.measure && (
-            <>
-              <h4>What it measures</h4>
-              <p>{rm.measure}</p>
-            </>
-          )}
-          {rm.how_to_read && (
-            <>
-              <h4>How to read it</h4>
-              <p>{rm.how_to_read}</p>
-            </>
-          )}
-          {rm.history && (
-            <>
-              <h4>What history shows</h4>
-              <p>{rm.history}</p>
-            </>
-          )}
-          {rm.limits && (
-            <>
-              <h4>Limits and when it misleads</h4>
-              <p>{rm.limits}</p>
-            </>
-          )}
-          {rm.portfolio && (
-            <>
-              <h4>Open Portfolio</h4>
-              <p>
-                {rm.portfolio}
-                {ind.feeds_rules && ind.rulebook_href && (
-                  <>
-                    {" "}
-                    <a href={ind.rulebook_href}>See rulebook</a>.
-                  </>
-                )}
-              </p>
-            </>
-          )}
-          <p class="muted">
-            <strong>Sources:</strong>{" "}
-            {ind.source_links?.length ? (
-              ind.source_links.map((s: { label: string; url: string; provider?: string }, i: number) => (
-                <>
-                  {i > 0 ? " · " : ""}
-                  <a href={s.url} rel="noopener noreferrer">{s.label}</a>
-                </>
-              ))
-            ) : (
-              <a href={ind.source_url} rel="noopener noreferrer">{ind.source_provider || ind.source_name}</a>
-            )}
-            {ind.series_id ? ` · ${ind.series_id}` : null}
-            {ind.history_since ? ` · percentile history from ${ind.history_since}` : null}
-          </p>
-        </article>
-      );
-    })}
-  </section>
-
   {data.skipped?.length ? (
     <section class="card muted">
       <h3>Series not shown</h3>
       <ul>
         {data.skipped.map((s: any) => (
           <li>
-            <code>{s.id}</code>: {s.reason}
+            <strong>{s.id}</strong>: {s.reason}
           </li>
         ))}
       </ul>
     </section>
   ) : null}
-  <script src="/scripts/indicator-sparklines.js" defer></script>
+
+  <script src="/scripts/indicator-sparklines.js" defer />
+  <script is:inline>
+    (function () {
+      var hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      var id = decodeURIComponent(hash.slice(1));
+      if (id === "why-past-may-not-repeat") {
+        window.location.replace("/indicators/why-the-past-may-not-repeat/");
+        return;
+      }
+      if (id.indexOf("group-") === 0) return;
+      window.location.replace("/indicators/" + encodeURIComponent(id) + "/");
+    })();
+  </script>
   <Disclaimer />
 </Layout>

@@ -49,7 +49,11 @@ from indicator_math import (
     yoy_from_monthly_levels,
 )
 from indicator_export import export_indicator_payload
+from indicator_frequency import apply_change_labels, attach_changes_for_box
 from indicator_windows import attach_indicator_windows, vs_avg_unit_for_box
+from fear_greed_build import build_fear_greed
+from next_12_months_build import build_next_12_months
+from outlook_build import build_outlook
 from indicators_build import run_build_all
 from rulebook_anchors import href_for_subsection
 
@@ -136,11 +140,11 @@ def fetch_riksbank_policy():
     return data, RIKSBANK_PAGE, api
 
 
-def load_shiller_cape():
+def load_shiller_table():
     try:
         import xlrd
     except ImportError:
-        raise RuntimeError("xlrd required for Shiller CAPE")
+        raise RuntimeError("xlrd required for Shiller data")
     xls = os.path.join(
         os.environ.get("OP_DATA_DIR", os.path.expanduser("~/.cache/open-portfolio-data")),
         "valuation",
@@ -150,7 +154,11 @@ def load_shiller_cape():
     if not os.path.exists(xls) or os.path.getsize(xls) < 1000:
         subprocess.run(["curl", "-sL", "-m", "120", "-A", "Mozilla/5.0", SHILLER_URL, "-o", xls], check=True)
     b = xlrd.open_workbook(xls)
-    s = b.sheet_by_name("Data")
+    return xlrd, b.sheet_by_name("Data"), SHILLER_PAGE, SHILLER_URL
+
+
+def load_shiller_cape():
+    _, s, page_url, dl_url = load_shiller_table()
     series = []
     for r in range(8, s.nrows):
         d = s.cell_value(r, 0)
@@ -160,7 +168,23 @@ def load_shiller_cape():
         yr = int(d)
         mo = round((d - yr) * 100)
         series.append((f"{yr}-{mo:02d}", float(cape)))
-    return dict(series), SHILLER_PAGE, SHILLER_URL
+    return dict(series), page_url, dl_url
+
+
+def load_shiller_trailing_pe():
+    """Trailing 12-month P/E on S&P Composite: price ÷ trailing earnings (Shiller ie_data.xls: cols B÷D)."""
+    _, s, page_url, dl_url = load_shiller_table()
+    pe = {}
+    for r in range(8, s.nrows):
+        d = s.cell_value(r, 0)
+        price = s.cell_value(r, 1)
+        earn = s.cell_value(r, 3)
+        if not isinstance(d, float) or not isinstance(price, float) or not isinstance(earn, float) or earn <= 0:
+            continue
+        yr = int(d)
+        mo = round((d - yr) * 100)
+        pe[f"{yr}-{mo:02d}"] = float(price) / float(earn)
+    return pe, page_url, dl_url
 
 
 def sorted_series(d):
@@ -236,6 +260,8 @@ def build_fred_box(spec, fetch=True):
     else:
         ch_m, ch_y = changes_on_daily_series(hist, as_of)
 
+    ch_unit = ch_kind if ch_kind != "level" else "level"
+
     if spec.get("display_scale"):
         value = value * spec["display_scale"]
         ch_m = ch_m * spec["display_scale"] if ch_m is not None else None
@@ -255,9 +281,8 @@ def build_fred_box(spec, fetch=True):
         series_id=spec["fred_id"],
         change_1m=ch_m,
         change_1y=ch_y,
-        change_1m_label=format_change("1 mo", ch_m, unit=ch_kind if ch_kind != "level" else "level"),
-        change_1y_label=format_change("1 yr", ch_y, unit=ch_kind if ch_kind != "level" else "level"),
         sparkline=sparkline(hist, as_of, years=spec.get("spark_years", 10)),
+        change_frequency=spec.get("change_frequency"),
         feeds_rules=spec.get("feeds_rules", False),
         rulebook_href=spec.get("rulebook_href"),
         info_only=not spec.get("feeds_rules", False),
@@ -265,9 +290,29 @@ def build_fred_box(spec, fetch=True):
         _provenance=prov_meta("FRED", spec["fred_id"], page_url, dl_url, hist),
         _hist_for_windows=hist,
     )
+    if spec.get("frequency_label"):
+        box["frequency_label"] = spec["frequency_label"]
+    attach_changes_for_box(
+        box,
+        hist,
+        as_of,
+        unit=ch_unit,
+        monthly_calendar=spec.get("monthly_calendar", False),
+    )
     attach_context(box, hist, value, floor=spec.get("pct_start", "1990-01")[:7], short_note=spec.get("history_note"))
     if spec.get("state_override"):
         box["state"] = spec["state_override"](value, box["percentile_since_1990"])
+    if spec["id"] == "jobless_claims":
+        for key in ("change_1m_label", "change_1y_label"):
+            lab = box.get(key)
+            if lab and ": " in lab:
+                prefix, rest = lab.split(": ", 1)
+                try:
+                    num = float(rest.replace(",", "").split()[0])
+                    tail = rest.split(None, 1)[1] if len(rest.split()) > 1 else ""
+                    box[key] = f"{prefix}: {num:,.0f}" + (f" {tail}" if tail else "")
+                except ValueError:
+                    pass
     return box, None
 
 
@@ -309,6 +354,44 @@ def build_cape(fetch=True, rulebook_path=None):
         _hist_for_windows=hist,
     )
     attach_context(box, hist, value)
+    return box, None
+
+
+def build_trailing_pe(fetch=True):
+    try:
+        pe_d, page_url, dl_url = load_shiller_trailing_pe()
+    except Exception as e:
+        return None, str(e)
+    hist = sorted_series(pe_d)
+    as_of, value = hist[-1]
+    monthly = [(month_key(d), v) for d, v in hist]
+    ch_m, ch_y, _ = changes_on_monthly_series(monthly, month_key(as_of))
+    box = dict(
+        id="sp500_trailing_pe",
+        category="valuation",
+        name="Trailing 12-month P/E (S&P 500)",
+        value=round(value, 2),
+        value_display=f"{value:.2f}×",
+        unit="ratio",
+        as_of=as_of,
+        frequency_label="Monthly",
+        change_frequency="monthly",
+        source_provider="Shiller",
+        source_name="Shiller ie_data.xls (price ÷ earnings)",
+        source_url=page_url,
+        series_id="Shiller P/E",
+        feeds_rules=False,
+        info_only=True,
+        explanation=(
+            "S&P Composite price divided by trailing twelve-month real earnings — a faster-valuation lens than CAPE, "
+            "but still based on reported earnings, not analyst forecasts."
+        ),
+        formula_note="Monthly: Shiller column P ÷ column E (S&P price index and trailing earnings).",
+        _provenance=prov_meta("Shiller", "P/E", page_url, dl_url, hist),
+        _hist_for_windows=hist,
+    )
+    apply_change_labels(box, ch_m=ch_m, ch_y=ch_y, unit="pts")
+    attach_context(box, hist, value, floor="1990-01")
     return box, None
 
 
@@ -552,6 +635,7 @@ def build_all(fetch=True, portfolio_dir=None):
     ctx.prov_meta = prov_meta
     ctx.sparkline = sparkline
     ctx.build_cape = build_cape
+    ctx.build_trailing_pe = build_trailing_pe
     ctx.build_cape_vs_real = build_cape_vs_real
     ctx.build_fred_box = build_fred_box
     ctx.build_monthly_inflation_yoy = build_monthly_inflation_yoy
@@ -577,15 +661,18 @@ def merge_content(data, cfg_dir):
         cid = box["id"]
         meta = copy.get(cid, {})
         box["tagline"] = meta.get("tagline") or box.get("name", "")
-        rm = meta.get("read_more") or {}
+        rm = dict(meta.get("read_more") or {})
+        if meta.get("forward_pe_note"):
+            rm["forward_pe_note"] = meta["forward_pe_note"]
         if not rm.get("measure"):
             rm["measure"] = box.get("formula_note") or box.get("explanation") or f"Source: {box.get('source_name', '')}."
         rm.setdefault("how_to_read", "Use the period switch to see whether today's reading is high or low versus recent years versus longer history.")
-        rm.setdefault("history", "Historical context depends on the series; see the cited source for revisions and methodology.")
         rm.setdefault("limits", "Macro series are revised, unevenly sampled, and never sufficient on their own for trading decisions.")
         rm.setdefault("portfolio", "For information only — does not trigger trades in Open Portfolio v2.2.")
+        if not rm.get("history"):
+            rm["history"] = rm.get("measure", "")
         box["read_more"] = rm
-        box["read_more_href"] = f"/indicators/#{cid}"
+        box["read_more_href"] = f"/indicators/{cid}/"
     return data
 
 
@@ -594,7 +681,51 @@ def write_site_json(fetch=True, out_path=None, portfolio_dir=None):
     portfolio_dir = portfolio_dir or os.path.join(HERE, "..", "portfolios", "open-portfolio")
     data = build_all(fetch=fetch, portfolio_dir=portfolio_dir)
     series_prov = data.pop("_provenance", {})
+    existing_next = {}
+    existing_outlook = {}
+    if os.path.exists(out_path):
+        try:
+            pinned = json.load(open(out_path))
+            existing_next = pinned.get("next_12_months")
+            existing_outlook = pinned.get("outlook")
+        except Exception:
+            existing_next = {}
+            existing_outlook = {}
+    fg_err = None
+    if fetch:
+        fg, fg_prov, fg_err = build_fear_greed(
+            fetch_fred, fetch_yahoo_daily_chunked, sorted_series, prov_meta, data["generated_at"]
+        )
+        if fg:
+            data["fear_greed"] = fg
+            series_prov["fear_greed"] = fg_prov
+        if os.environ.get("OP_REGENERATE_NEXT_12_MONTHS") == "1":
+            fg_monthly = (fg or {}).get("monthly_scores") if fg else None
+            fg_today = int(fg["composite"]) if fg and fg.get("composite") is not None else None
+            n12, n12_prov, n12_err = build_next_12_months(
+                fetch_fred,
+                fetch_yahoo_daily_chunked,
+                sorted_series,
+                load_shiller_cape,
+                fg_monthly,
+                prov_meta,
+                data["generated_at"],
+                fear_greed_composite_today=fg_today,
+            )
+            if n12:
+                data["next_12_months"] = n12
+                series_prov["next_12_months"] = n12_prov
+            elif n12_err:
+                data.setdefault("skipped", []).append({"id": "next-12-months", "reason": n12_err})
+        elif existing_next:
+            data["next_12_months"] = existing_next
     data = merge_content(data, portfolio_dir)
+    if fetch and os.environ.get("OP_REGENERATE_OUTLOOK") == "1":
+        data["outlook"] = build_outlook(data)
+    elif existing_outlook:
+        data["outlook"] = existing_outlook
+    if fg_err:
+        data.setdefault("skipped", []).append({"id": "fear-greed", "reason": fg_err})
     data_dir = os.path.dirname(out_path)
     sizes = export_indicator_payload(data, data_dir)
     print("indicators.json bytes:", sizes["summary_bytes"], "sparklines bytes:", sizes["sparkline_bytes"])
