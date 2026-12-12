@@ -17,12 +17,12 @@
 }
 
 html {
-  overflow-x: auto;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
-  overflow-x: auto;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -316,6 +316,15 @@ tr:last-child td {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+}
+
+#official-out,
+#whatif-out {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 @media (max-width: 800px) {
@@ -820,9 +829,11 @@ tr:last-child td {
 }
 
 .fear-greed-gauge__score {
+  margin: 0.15rem 0 0;
   font-size: 1.35rem;
   font-weight: 700;
-  fill: currentColor;
+  text-align: center;
+  line-height: 1.1;
 }
 
 .fear-greed-gauge--compact .fear-greed-gauge__score {

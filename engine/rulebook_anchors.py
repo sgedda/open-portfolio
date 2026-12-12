@@ -37,11 +37,11 @@ console.log(JSON.stringify(out));
 
 
 def href_for_subsection(rulebook_path: str, needle: str) -> str:
-    """Find ### heading containing needle and return /rulebook#slug."""
+    """Find ### heading containing needle and return /rulebook/#slug."""
     slugs = slugs_from_rulebook(rulebook_path)
     for title, sid in slugs.items():
         if needle.lower() in title.lower():
-            return f"/rulebook#{sid}"
+            return f"/rulebook/#{sid}"
     raise KeyError(f"no rulebook heading matching {needle!r}")
 
 
