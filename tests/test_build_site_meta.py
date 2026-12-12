@@ -10,7 +10,8 @@ BUILD = os.path.join(HERE, "engine", "build_site_data.py")
 
 def test_build_site_meta_idempotent():
     before = open(META, "rb").read()
-    r = subprocess.run([sys.executable, BUILD], cwd=HERE, capture_output=True, text=True)
+    env = {**os.environ, "OP_SKIP_FETCH": "1"}
+    r = subprocess.run([sys.executable, BUILD], cwd=HERE, capture_output=True, text=True, env=env)
     assert r.returncode == 0, r.stderr
     after = open(META, "rb").read()
     assert before == after, "build_site_data.py must reproduce committed meta.json byte-for-byte"
