@@ -32,3 +32,22 @@ def test_home_page_has_no_no_chart_placeholder():
     assert "No chart" not in html
     assert "What our rules are doing now" in html
     assert "rule stance" in html.lower()
+
+
+def test_fear_greed_gauge_has_no_text_inside_svg():
+    path = SITE / "src" / "components" / "FearGreedGauge.astro"
+    src = path.read_text(encoding="utf-8")
+    svg_blocks = re.findall(r"<svg[\s\S]*?</svg>", src, flags=re.IGNORECASE)
+    assert svg_blocks, "expected SVG in FearGreedGauge"
+    for block in svg_blocks:
+        assert "<text" not in block.lower(), "gauge score/labels must be HTML, not SVG text"
+
+
+def test_rule_stance_rulebook_links_use_slash_before_hash():
+    import json
+
+    data = json.loads((HERE / "site" / "public" / "data" / "rule_stance.json").read_text())
+    for d in data.get("drivers") or []:
+        href = d.get("rulebook_href") or ""
+        if "#" in href:
+            assert href.startswith("/rulebook/#"), href

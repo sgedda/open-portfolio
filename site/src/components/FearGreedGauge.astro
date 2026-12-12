@@ -40,12 +40,11 @@ const needleAngle = Math.PI - (clamped / 100) * Math.PI;
 const nx = cx + (r - 12) * Math.cos(needleAngle);
 const ny = cy - (r - 12) * Math.sin(needleAngle);
 const w = compact ? 200 : 280;
-/** SVG: arcs + score only; label lives in HTML below (avoids viewBox clip). */
-const svgH = compact ? 108 : 118;
-const scoreDy = compact ? 22 : 28;
+/** SVG: arcs + needle only; score and label live in HTML (avoids viewBox clip). */
+const svgH = compact ? 88 : 96;
 ---
 <figure class:list={["fear-greed-gauge", compact && "fear-greed-gauge--compact"]} role="img" aria-label={`Fear and greed gauge reading ${clamped}, ${label}`}>
-  <svg viewBox="0 0 200 112" width={w} height={svgH} class="fear-greed-gauge__svg" aria-hidden="true">
+  <svg viewBox="0 0 200 100" width={w} height={svgH} class="fear-greed-gauge__svg" aria-hidden="true">
     {bands.map((b) => (
       <path
         d={arcPath(b.min, b.max)}
@@ -57,10 +56,8 @@ const scoreDy = compact ? 22 : 28;
     ))}
     <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="currentColor" stroke-width="3" stroke-linecap="round" />
     <circle cx={cx} cy={cy} r="6" fill="currentColor" />
-    <text x={cx} y={cy + scoreDy} text-anchor="middle" class="fear-greed-gauge__score">
-      {clamped}
-    </text>
   </svg>
+  <p class="fear-greed-gauge__score" aria-hidden="true">{clamped}</p>
   {!hideCaption && <p class="fear-greed-gauge__label">{label}</p>}
   <figcaption class="visually-hidden">{clamped} — {label}</figcaption>
 </figure>

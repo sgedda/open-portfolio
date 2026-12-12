@@ -23,57 +23,57 @@
     {
       "text": "VIX 26.23: no fear tranche yet (F1 at 28)",
       "contribution": 0.0,
-      "rulebook_href": "/rulebook#4a-the-fear-tranche-vix--extra-buy-when-measurable-panic-peaks"
+      "rulebook_href": "/rulebook/#4a-the-fear-tranche-vix--extra-buy-when-measurable-panic-peaks"
     },
     {
       "text": "Invested 80.0% vs dial target 60.2% \u2014 above dial from launch/tranches",
       "contribution": -6.0,
-      "rulebook_href": "/rulebook#5-the-invested-share-dial--per-region-valuation"
+      "rulebook_href": "/rulebook/#5-the-invested-share-dial--per-region-valuation"
     },
     {
       "text": "BTCW: T1 crossed (52.1% vs 30.0% trigger) \u2014 rule triggered",
       "contribution": 10.0,
-      "rulebook_href": "/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
+      "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "COPX: T1 crossed (31.8% vs 30.0% trigger) \u2014 rule triggered",
       "contribution": 10.0,
-      "rulebook_href": "/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
+      "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "NUKL: T1 crossed (40.1% vs 29.7% trigger) \u2014 rule triggered",
       "contribution": 10.0,
-      "rulebook_href": "/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
+      "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "SGLD: T1 crossed (24.0% vs 19.8% trigger) \u2014 rule triggered",
       "contribution": 10.0,
-      "rulebook_href": "/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
+      "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "VPN: T1 crossed (22.8% vs 19.1% trigger) \u2014 rule triggered",
       "contribution": 10.0,
-      "rulebook_href": "/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
+      "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "VVSM: T1 crossed (31.1% vs 30.0% trigger) \u2014 rule triggered",
       "contribution": 10.0,
-      "rulebook_href": "/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
+      "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "BTCW: T2 crossed (52.1% drawdown) \u2014 waiting for 200-day average (variant B)",
       "contribution": 4.9,
-      "rulebook_href": "/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
+      "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "GRID: 2.5 pp from T1 trigger (19.3%)",
       "contribution": 2.0,
-      "rulebook_href": "/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
+      "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "Tranche contributions sum to +66.9 before the +45 cap (\u221221.9 from cap)",
       "contribution": 0.0,
-      "rulebook_href": "/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
+      "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     }
   ],
   "scale_labels": [
