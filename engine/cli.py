@@ -37,12 +37,12 @@ def main():
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="adjust: adjustable parameter and value (repeatable)")
     a = ap.parse_args(); cfg = load_portfolio(a.portfolio)
     if a.command == "fetch-prices":
-        run_script("fetch_vol.py", cfg); run_script("fetch_cape.py", cfg); run_script("fetch_regional_valuation.py", cfg); fetch_vix(cfg)
+        run_script("fetch_vol.py", cfg); run_script("fetch_cape.py", cfg); fetch_vix(cfg)
         print("data cache:", cfg["_data"])
     elif a.command == "triggers":
         run_script("fetch_vol.py", cfg); show_triggers(cfg)
     elif a.command == "dial":
-        run_script("fetch_cape.py", cfg); run_script("fetch_regional_valuation.py", cfg); show_dial(cfg)
+        run_script("fetch_cape.py", cfg); show_dial(cfg)
     elif a.command == "dayone":
         import liveday
         if a.write_ledger:

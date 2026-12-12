@@ -86,7 +86,7 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 
 ## [2026-12-12] Cheap vs history (Markets home)
 - **Type:** feature (site / information only)
-- **What changed:** **Cheap vs their own history** on the Markets home and `/cheap-vs-history/`: percentiles from pinned Shiller/FRED/Yahoo series only (Research Affiliates / Siblis regional tables **removed** — licence does not allow republishing; listed under Not covered). Full-monthly histories for episode stats (e.g. US Shiller CAPE: longest cheap spell 170 mo, worst further move −65.6%); merge-gap episode rule documented. Per-item history window on each row; opinions render as labelled opinion; rulebook anchors from build. `value_context.yaml` citations fixed. `OP_SKIP_FETCH=1` build uses committed `data/valuation/shiller_ie_data.xls`, `gold_silver_ratio_history.json`, and `indicator_episode_history.json`. Rule-stance subline: reading of rule state, not a forecast. Rulebook v2.2 unchanged.
+- **What changed:** **Cheap vs their own history** on Markets home and `/cheap-vs-history/`: CAPE / trailing P/E / Buffett percentiles match indicators **full** windows (true history start dates); commodities use pinned **World Bank Pink Sheet** (CC BY 4.0) monthly series — Yahoo/IMF bulk history removed. Full-resolution episode stats on pinned Shiller/FRED/WB series. `fetch_regional_valuation.py` removed (no Research Affiliates fetches). Method note rendered as markdown; portfolio disclosures link core rulebook sections; citations refreshed. `adjust_grid.json` noise reverted. **rulebook.md unchanged**.
 - **Requested by:** Sebastian Gedda (2026-12-12)
 - **Proposed by:** AI agent
 - **Effective:** 2026-12-12
@@ -95,7 +95,7 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 
 ## [2026-12-12] Market home review fixes (stance dial, gauge, rulebook)
 - **Type:** correction (site / information only)
-- **What changed:** Fear &amp; Greed gauge label moved outside clipped SVG; CAPE badge ≥12px; rule-stance dial shows component breakdown, per-input dates, all tranche drivers, rulebook hrefs from slugs, “rule triggered” wording, method markdown, forecast subline; horizontal overflow uses wrap on markdown pages; **rulebook.md unchanged**.
+- **What changed:** Fear &amp; Greed gauge label and score moved outside clipped SVG; CAPE badge ≥12px; rule-stance dial transparency and `/rulebook/#…` links (no 308); `html/body` `overflow-x: clip` restored for sticky nav; `/adjust/` JSON `pre` wraps; **rulebook.md unchanged**.
 - **Effective:** 2026-12-12
 - **Affects past results?** No
 

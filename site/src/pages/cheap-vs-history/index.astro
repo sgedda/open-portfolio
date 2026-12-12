@@ -26,7 +26,7 @@ items.sort((a, b) => (a.percentile as number) - (b.percentile as number));
     </aside>
   )}
   <p class="lead">{data.disclaimer}</p>
-  <p class="muted markdown-body">{data.method_note}</p>
+  <p class="muted markdown-body" set:html={renderMarkdown(data.method_note || "")} />
   {data.source_terms_note && <p class="muted markdown-body">{data.source_terms_note}</p>}
 
   <div class="cheap-history-table card">

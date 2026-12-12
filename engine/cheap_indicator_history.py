@@ -1,9 +1,11 @@
-"""Full-resolution monthly histories for cheap-vs-history episodes (not downsampled sparklines)."""
+"""Full-resolution histories for cheap-vs-history (not downsampled sparklines)."""
 from __future__ import annotations
 
 import json
 import os
 from typing import Any
+
+from world_bank_pink_sheet import series_as_list
 
 
 def pinned_shiller_xls(cfg: dict) -> str:
@@ -11,17 +13,6 @@ def pinned_shiller_xls(cfg: dict) -> str:
     if os.path.isfile(pin):
         return pin
     return os.path.join(cfg["_data"], "valuation", "shiller_ie_data.xls")
-
-
-def pinned_gold_silver_path(cfg: dict) -> str:
-    pin = os.path.join(cfg["_dir"], "data", "gold_silver_ratio_history.json")
-    if os.path.isfile(pin):
-        return pin
-    return os.path.join(cfg["_data"], "gold_silver_ratio_history.json")
-
-
-def pinned_episode_histories_path(cfg: dict) -> str:
-    return os.path.join(cfg["_dir"], "data", "indicator_episode_history.json")
 
 
 def _shiller_rows(cfg: dict) -> list[dict[str, Any]]:
@@ -39,10 +30,14 @@ def _shiller_rows(cfg: dict) -> list[dict[str, Any]]:
         yr = int(d)
         mo = round((d - yr) * 100)
         ym = f"{yr}-{mo:02d}"
-        cape = s.cell_value(r, 12)
-        price = s.cell_value(r, 1)
-        earn = s.cell_value(r, 3)
-        rows.append({"month": ym, "cape": cape, "price": price, "earn": earn})
+        rows.append(
+            {
+                "month": ym,
+                "cape": s.cell_value(r, 12),
+                "price": s.cell_value(r, 1),
+                "earn": s.cell_value(r, 3),
+            }
+        )
     return rows
 
 
@@ -64,12 +59,11 @@ def shiller_trailing_pe_monthly(cfg: dict) -> list[dict]:
     return out
 
 
-def load_committed_indicator_history(cfg: dict, key: str) -> list[dict]:
-    path = pinned_episode_histories_path(cfg)
+def buffett_quarterly(cfg: dict) -> list[dict]:
+    path = os.path.join(cfg["_dir"], "data", "buffett_indicator_quarterly.json")
     if not os.path.isfile(path):
         return []
-    data = json.load(open(path))
-    return data.get(key) or []
+    return json.load(open(path)).get("history") or []
 
 
 def episode_points_for_indicator(cfg: dict, slug: str, ind_id: str) -> list[dict]:
@@ -77,7 +71,23 @@ def episode_points_for_indicator(cfg: dict, slug: str, ind_id: str) -> list[dict
         return shiller_cape_monthly(cfg)
     if slug == "us-trailing-pe" or ind_id == "sp500_trailing_pe":
         return shiller_trailing_pe_monthly(cfg)
-    return load_committed_indicator_history(cfg, slug) or load_committed_indicator_history(cfg, ind_id)
+    if slug == "us-buffett" or ind_id == "buffett_indicator":
+        return buffett_quarterly(cfg)
+    wb_map = {
+        "copper-gold": "copper_gold_ratio",
+        "copper_gold_ratio": "copper_gold_ratio",
+        "gold-nominal": "gold",
+        "gold": "gold",
+        "brent-oil": "brent_oil",
+        "brent_oil": "brent_oil",
+        "wti-oil": "wti_oil",
+        "wti_oil": "wti_oil",
+        "gold-silver": "gold_silver_ratio",
+    }
+    key = wb_map.get(slug) or wb_map.get(ind_id)
+    if key:
+        return series_as_list(cfg, key)
+    return []
 
 
 def chart_points_from_history(hist: list[dict], max_chart: int = 120) -> list[dict]:

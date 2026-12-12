@@ -126,20 +126,28 @@ def format_change(period: str, value, *, unit: str) -> str | None:
     return f"{period}: {value:+.2f}{unit}"
 
 
-def history_start_year(series, floor_ym="1990-01") -> str:
+def history_start_year(series, floor_ym: str | None = "1990-01") -> str:
     if not series:
-        return floor_ym[:4]
+        return (floor_ym or "1990-01")[:4]
     first = month_key(series[0][0])
+    if floor_ym is None:
+        return first[:4]
     return max(first, floor_ym)[:4]
 
 
-def percentile_in_history(history, value, start_ym="1990-01"):
-    cutoff = start_ym
-    hist = [v for d, v in history if month_key(d) >= cutoff and isinstance(v, (int, float))]
+def percentile_in_history(history, value, start_ym: str | None = "1990-01"):
+    """Empirical share of values <= value. start_ym=None uses every point in history."""
+    if start_ym is None:
+        hist = [float(v) for _, v in history if isinstance(v, (int, float))]
+        since = history_start_year(history, None)
+    else:
+        cutoff = start_ym
+        hist = [v for d, v in history if month_key(d) >= cutoff and isinstance(v, (int, float))]
+        since = history_start_year(history, start_ym)
     if not hist:
-        return None, history_start_year(history, start_ym)
+        return None, since
     pct = 100.0 * sum(1 for v in hist if v <= value) / len(hist)
-    return pct, history_start_year(history, start_ym)
+    return pct, since
 
 
 def state_band(pct):

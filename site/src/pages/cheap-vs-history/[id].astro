@@ -80,6 +80,10 @@ function renderBullets(bullets: ValueContextBullet[] | undefined) {
           <p>
             Related theme write-up: <a href={`/theses/${disc.thesis}/`}>{disc.thesis.replace(/-/g, " ")}</a>.
           </p>
+        ) : disc.rulebook_href ? (
+          <p>
+            Related: <a href={disc.rulebook_href}>core equity sleeves in the rulebook</a>.
+          </p>
         ) : (
           <p class="muted">No separate theme write-up for this item.</p>
         )}

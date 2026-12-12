@@ -26,7 +26,8 @@ const { stats, compact = false } = Astro.props;
       ) : (
         <ul>
           <li>
-            <strong>Episodes:</strong> {stats.episode_count} past spell(s) in the cheap band (≤ {stats.cheap_band_max_percentile}th
+            <strong>Episodes:</strong> {stats.episode_count}{" "}
+            {stats.episode_count === 1 ? "past spell" : "past spells"} in the cheap band (≤ {stats.cheap_band_max_percentile}th
             percentile, expanding window).
           </li>
           <li>

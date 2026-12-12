@@ -41,6 +41,7 @@ export type CheapVsHistoryItem = {
   portfolio_disclosure?: {
     holdings?: string[];
     thesis?: string | null;
+    rulebook_href?: string;
     note?: string;
   };
   context?: ValueContext | null;
@@ -56,7 +57,8 @@ export function formatPercentileLabel(pct: number | null | undefined): string {
 }
 
 export function opinionText(o: string | { text: string }): string {
-  return typeof o === "string" ? o : o.text;
+  const raw = typeof o === "string" ? o : o.text;
+  return raw.replace(/^\(Our (portfolio|read)\)\s*/i, "").trim();
 }
 
 export type CheapEpisodeStats = {

@@ -10,12 +10,9 @@ from typing import Any
 import yaml
 
 from cheap_episodes import compute_cheap_episodes
-from cheap_indicator_history import (
-    chart_points_from_history,
-    episode_points_for_indicator,
-    pinned_gold_silver_path,
-)
+from cheap_indicator_history import chart_points_from_history, episode_points_for_indicator
 from indicator_math import percentile_in_history, state_band
+from world_bank_pink_sheet import PINK_SHEET_DOC, LICENSE, load_pinned_world_bank
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -47,15 +44,21 @@ DISCLAIMER = (
     "Some markets stay cheap for years when structural problems persist (value-trap risk)."
 )
 
-INDICATOR_ITEMS = [
+DASHBOARD_ALIGNED = (
     ("us-shiller-cape", "cape", "US Shiller CAPE"),
     ("us-trailing-pe", "sp500_trailing_pe", "US trailing P/E (S&P 500)"),
     ("us-buffett", "buffett_indicator", "Buffett indicator (US)"),
-    ("copper-gold", "copper_gold_ratio", "Copper ÷ gold ratio"),
-    ("gold-nominal", "gold", "Gold (COMEX futures, USD)"),
-    ("brent-oil", "brent_oil", "Brent crude oil"),
-    ("wti-oil", "wti_oil", "WTI crude oil"),
-]
+)
+
+WORLD_BANK_ITEMS = (
+    ("copper-gold", "copper_gold_ratio", "Copper ÷ gold ratio", "ratio"),
+    ("gold-nominal", "gold", "Gold (nominal, World Bank)", "$/troy oz"),
+    ("brent-oil", "brent_oil", "Brent crude oil", "$/bbl"),
+    ("wti-oil", "wti_oil", "WTI crude oil", "$/bbl"),
+    ("gold-silver", "gold_silver_ratio", "Gold ÷ silver price ratio", "ratio"),
+)
+
+INDICATORS_DASHBOARD_IDS = {x[1] for x in DASHBOARD_ALIGNED}
 
 NOT_COVERED = [
     {
@@ -72,20 +75,28 @@ NOT_COVERED = [
     },
 ]
 
-PORTFOLIO_MAP = {
+def _portfolio_map(cfg: dict) -> dict:
+    import rulebook_anchors
+
+    rb = os.path.join(cfg["_dir"], "rulebook.md")
+    dial_href = rulebook_anchors.href_for_subsection(rb, "invested-share dial")
+    return {
     "us-shiller-cape": {
         "holdings": ["CSPX", "CNDX"],
         "thesis": None,
+        "rulebook_href": dial_href,
         "note": "Feeds the fictional portfolio valuation dial (§5).",
     },
     "us-trailing-pe": {
         "holdings": ["CSPX", "CNDX", "EUNK", "EIMI"],
         "thesis": None,
+        "rulebook_href": dial_href,
         "note": "Relates to our US / global equity core sleeves.",
     },
     "us-buffett": {
         "holdings": ["CSPX", "CNDX", "EUNK", "EIMI"],
         "thesis": None,
+        "rulebook_href": dial_href,
         "note": "Relates to our US / global equity core (market cap vs GDP proxy).",
     },
     "copper-gold": {"holdings": ["COPX", "SGLD"], "thesis": "energy-transition-materials"},
@@ -96,8 +107,15 @@ PORTFOLIO_MAP = {
         "thesis": "energy-transition-materials",
         "note": "Energy theme; no direct Brent futures holding.",
     },
-    "wti-oil": {"holdings": [], "thesis": None},
-}
+    "wti-oil": {
+        "holdings": [],
+        "thesis": None,
+        "note": "No direct crude-oil holding in the fictional portfolio; shown for macro context only.",
+    },
+    }
+
+
+PORTFOLIO_MAP: dict = {}
 
 
 def _cheap_band(pct: float | None, *, lower_is_cheaper: bool = True) -> str:
@@ -125,11 +143,24 @@ def _median_history(points: list[dict]) -> float | None:
     return round(statistics.median(vals), 4)
 
 
-def _history_window_label(hist: list[dict]) -> str:
+def _history_window_label(hist: list[dict], *, quarterly: bool = False) -> str:
     if not hist:
         return "full available history"
     first = hist[0]["date"][:7] if len(hist[0]["date"]) >= 7 else hist[0]["date"]
-    return f"full history since {first[:4]} ({len(hist)} monthly points)"
+    unit = "quarterly" if quarterly else "monthly"
+    return f"full history since {first[:4]} ({len(hist)} {unit} points)"
+
+
+def _dashboard_full(box: dict) -> tuple[float | None, str | None]:
+    full = (box.get("windows") or {}).get("full") or {}
+    if not full.get("available"):
+        return None, None
+    pct = full.get("percentile")
+    return (float(pct) if pct is not None else None), full.get("span_label")
+
+
+def _episode_count_phrase(n: int) -> str:
+    return f"{n} episode" if n == 1 else f"{n} episodes"
 
 
 def _attach_episodes(item: dict, episode_points: list[dict]) -> None:
@@ -138,7 +169,7 @@ def _attach_episodes(item: dict, episode_points: list[dict]) -> None:
     if ep.get("available") and ep.get("episode_count", 0) > 0:
         item["cheap_episodes_compact"] = (
             f"Cheap lasted up to {ep['longest_duration_months']} mo (median {ep['median_duration_months']} mo, "
-            f"{ep['episode_count']} episodes)"
+            f"{_episode_count_phrase(ep['episode_count'])})"
         )
     elif ep.get("available") is False:
         item["cheap_episodes_compact"] = None
@@ -151,13 +182,22 @@ def _item_from_indicator(
     slug: str,
     title: str,
     full_hist: list[dict],
+    *,
+    quarterly: bool = False,
 ) -> dict | None:
     if not full_hist:
         return None
     value = box.get("value")
     if value is None:
         value = full_hist[-1]["value"]
-    pct, since = percentile_in_history([(p["date"], p["value"]) for p in full_hist], float(value))
+    dash_pct, dash_span = _dashboard_full(box)
+    if dash_pct is not None:
+        pct, window = dash_pct, dash_span or _history_window_label(full_hist, quarterly=quarterly)
+    else:
+        pct, _ = percentile_in_history(
+            [(p["date"], p["value"]) for p in full_hist], float(value), start_ym=None
+        )
+        window = _history_window_label(full_hist, quarterly=quarterly)
     band = _cheap_band(float(pct) if pct is not None else None)
     spark = chart_points_from_history(full_hist)
     return {
@@ -170,7 +210,8 @@ def _item_from_indicator(
         "unit": box.get("unit", ""),
         "as_of": box.get("as_of"),
         "percentile": round(float(pct), 1) if pct is not None else None,
-        "history_window": _history_window_label(full_hist),
+        "history_window": window,
+        "percentile_source": "indicators_dashboard_full" if dash_pct is not None else "pinned_series",
         "band": band,
         "band_label": _band_label(band),
         "source_provider": box.get("source_provider"),
@@ -188,70 +229,59 @@ def _item_from_indicator(
     }
 
 
-def _load_gold_silver(cfg: dict, fetch_allowed: bool) -> tuple[list[dict], dict]:
-    pin = pinned_gold_silver_path(cfg)
-    if os.path.isfile(pin):
-        j = json.load(open(pin))
-        return j.get("history") or [], j.get("provenance") or {}
-    if not fetch_allowed:
-        return [], {}
-    try:
-        from indicators import fetch_yahoo_daily_chunked, sorted_series
-
-        gold_d, _, _ = fetch_yahoo_daily_chunked("GC=F", start_year=2000)
-        silver_d, ps, _ = fetch_yahoo_daily_chunked("SI=F", start_year=2000)
-        gm = {d[:7]: float(v) for d, v in sorted_series(gold_d)}
-        by_m = {}
-        for d, sv in sorted_series(silver_d):
-            ym = d[:7]
-            g = gm.get(ym)
-            if g and sv:
-                by_m[ym] = round(float(g) / float(sv), 4)
-        hist = [{"date": ym, "value": v} for ym, v in sorted(by_m.items())]
-        import datetime as dt
-        from zoneinfo import ZoneInfo
-
-        prov = {
-            "source_url": ps or "https://finance.yahoo.com/",
-            "series_id": "SI=F / GC=F",
-            "fetched_at": dt.datetime.now(ZoneInfo("Europe/Stockholm")).isoformat(timespec="seconds"),
-        }
-        json.dump({"history": hist, "provenance": prov}, open(pin, "w"), indent=2)
-        return hist, prov
-    except Exception:
-        return [], {}
-
-
-def _item_gold_silver(hist: list[dict], prov: dict) -> dict | None:
-    if not hist:
+def _item_from_world_bank(
+    slug: str,
+    series_key: str,
+    title: str,
+    unit: str,
+    full_hist: list[dict],
+    wb: dict,
+    dash_box: dict | None,
+) -> dict | None:
+    if not full_hist:
         return None
-    cur = hist[-1]
-    pct, since = percentile_in_history([(h["date"], h["value"]) for h in hist], float(cur["value"]))
+    cur = full_hist[-1]
+    pct, _ = percentile_in_history(
+        [(p["date"], p["value"]) for p in full_hist], float(cur["value"]), start_ym=None
+    )
     band = _cheap_band(pct)
+    prov = wb.get("provenance") or {}
+    dash_pct = None
+    if dash_box:
+        dash_pct, _ = _dashboard_full(dash_box)
+    note = (
+        "Percentile uses pinned World Bank Pink Sheet history (CC BY 4.0). "
+        "The indicators dashboard may use a different data vendor for the same concept, so percentiles can differ."
+    )
+    if dash_pct is not None and round(float(dash_pct), 1) != round(float(pct or 0), 1):
+        note += f" Indicators dashboard full-history percentile (other source): {dash_pct}."
     return {
-        "id": "gold-silver",
-        "name": "Gold ÷ silver price ratio",
-        "kind": "commodity_ratio",
-        "metric": "COMEX gold close ÷ silver close (monthly)",
+        "id": slug,
+        "name": title,
+        "kind": "commodity_wb",
+        "metric": title,
         "value": cur["value"],
-        "value_display": f"{cur['value']:.2f}",
-        "unit": "ratio",
+        "value_display": f"{cur['value']:.2f}" if unit == "ratio" else f"{cur['value']:.2g}",
+        "unit": unit,
         "as_of": cur["date"],
         "percentile": round(float(pct), 1) if pct is not None else None,
-        "history_window": _history_window_label(hist),
+        "history_window": _history_window_label(full_hist),
         "band": band,
         "band_label": _band_label(band),
-        "source_provider": "Yahoo Finance",
-        "source_name": "GC=F and SI=F",
-        "source_url": prov.get("source_url") or "https://finance.yahoo.com/",
-        "series_id": "Gold/silver ratio",
+        "source_provider": "World Bank",
+        "source_name": prov.get("source_name") or "World Bank Pink Sheet",
+        "source_url": prov.get("source_url") or PINK_SHEET_DOC,
+        "series_id": series_key,
+        "indicator_href": (dash_box.get("read_more_href") or f"/indicators/{series_key}/") if dash_box else None,
         "history_chart": {
-            "points": chart_points_from_history(hist),
-            "median": _median_history(hist),
+            "points": chart_points_from_history(full_hist),
+            "median": _median_history(full_hist),
             "window": "full",
         },
         "lower_is_cheaper": True,
-        "note": "High ratio means gold is expensive relative to silver vs this history (not inflation-adjusted).",
+        "license_note": LICENSE,
+        "note": note,
+        "percentile_source": "world_bank_pink_sheet",
     }
 
 
@@ -262,40 +292,44 @@ def load_value_context(cfg_dir: str) -> dict:
     return yaml.safe_load(open(path)) or {"items": {}}
 
 
-def attach_portfolio(item: dict) -> None:
-    m = PORTFOLIO_MAP.get(item["id"]) or {}
+def attach_portfolio(item: dict, pmap: dict) -> None:
+    m = pmap.get(item["id"]) or {}
     if m:
         item["portfolio_disclosure"] = m
 
 
 def build_cheap_vs_history(site_data_dir: str, cfg: dict, *, fetch_allowed: bool = False) -> dict:
+    global PORTFOLIO_MAP
+    PORTFOLIO_MAP = _portfolio_map(cfg)
     indicators_path = os.path.join(site_data_dir, "indicators.json")
     indicators = json.load(open(indicators_path))
     by_id = {b["id"]: b for b in indicators.get("indicators") or []}
+    wb = load_pinned_world_bank(cfg)
 
     items: list[dict] = []
-    for slug, ind_id, title in INDICATOR_ITEMS:
+    for slug, ind_id, title in DASHBOARD_ALIGNED:
         box = by_id.get(ind_id)
         if not box:
             continue
         full_hist = episode_points_for_indicator(cfg, slug, ind_id)
-        if not full_hist and fetch_allowed:
-            win = (box.get("windows") or {}).get("full") or {}
-            # fallback only when fetching (sparklines are downsampled — not for episodes)
-            pass
-        item = _item_from_indicator(box, slug, title, full_hist)
+        quarterly = ind_id == "buffett_indicator"
+        item = _item_from_indicator(box, slug, title, full_hist, quarterly=quarterly)
         if not item:
             continue
         _attach_episodes(item, full_hist)
-        attach_portfolio(item)
+        attach_portfolio(item, PORTFOLIO_MAP)
         items.append(item)
 
-    gs_hist, gs_prov = _load_gold_silver(cfg, fetch_allowed)
-    gs_item = _item_gold_silver(gs_hist, gs_prov)
-    if gs_item:
-        _attach_episodes(gs_item, gs_hist)
-        attach_portfolio(gs_item)
-        items.append(gs_item)
+    for slug, series_key, title, unit in WORLD_BANK_ITEMS:
+        full_hist = episode_points_for_indicator(cfg, slug, series_key)
+        dash_id = series_key.replace("_ratio", "_ratio")
+        dash_box = by_id.get(series_key)
+        item = _item_from_world_bank(slug, series_key, title, unit, full_hist, wb, dash_box)
+        if not item:
+            continue
+        _attach_episodes(item, full_hist)
+        attach_portfolio(item, PORTFOLIO_MAP)
+        items.append(item)
 
     items.sort(key=lambda x: (x.get("percentile") is None, x.get("percentile") or 50))
 
@@ -318,7 +352,8 @@ def build_cheap_vs_history(site_data_dir: str, cfg: dict, *, fetch_allowed: bool
         "source_terms_note": (
             "Shiller ie_data.xls: academic redistribution via shillerdata.com direct download (personal/research use). "
             "FRED series: public-domain US government data via fred.stlouisfed.org. "
-            "Yahoo Finance COMEX futures: displayed under Yahoo terms (no redistribution of bulk history beyond this site’s pinned JSON)."
+            f"Commodity prices: World Bank Pink Sheet ({LICENSE}; {PINK_SHEET_DOC}). "
+            "This page does not fetch or republish Yahoo-derived price history."
         ),
     }
 

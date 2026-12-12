@@ -7,15 +7,11 @@ items:
         sources:
           - title: Robert Shiller — ie_data.xls
             url: https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls
-      - text: "US profit concentration in mega-cap platforms can lift the index CAPE even when median stocks look cheaper."
-        sources:
-          - title: McKinsey Global Institute — The rising US profit pool and shifting mix (Feb 2024)
-            url: https://www.mckinsey.com/mgi/our-research/the-rising-us-profit-pool-and-shifting-mix
     what_would_change: "A sustained earnings down-cycle without a credit crisis, or structurally higher real rates that compress equity risk premia."
     not_a_trap_signals:
-      - text: "Earnings yields rise while credit spreads stay orderly (profits grow into the multiple)."
+      - text: "Earnings yields rise while high-yield spreads stay orderly (credit stress contained)."
         sources:
-          - title: FRED — ICE BofA US High Yield OAS
+          - title: ICE BofA US High Yield index OAS (FRED series page — link only)
             url: https://fred.stlouisfed.org/series/BAMLH0A0HYM2
     opinions: []
 
@@ -30,8 +26,8 @@ items:
     not_a_trap_signals:
       - text: "P/E mean-reverts via earnings growth rather than only multiple expansion."
         sources:
-          - title: S&P Dow Jones Indices — S&P 500 earnings insight (quarterly)
-            url: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-estimates.pdf
+          - title: S&P Dow Jones Indices — S&P 500 earnings (public research hub)
+            url: https://www.spglobal.com/spdji/en/landing/topic/us-equity-market-structure/
     opinions: []
 
   us-buffett:
@@ -53,8 +49,8 @@ items:
     structural_bullets:
       - text: "Copper loading is cyclical (construction, grid build-out); gold embeds real-rate and geopolitical premia — so the ratio can stay extreme during manufacturing slow-downs."
         sources:
-          - title: COMEX copper & gold futures (Yahoo Finance symbols HG=F / GC=F)
-            url: https://finance.yahoo.com/
+          - title: World Bank — Commodity Price Data (Pink Sheet)
+            url: https://www.worldbank.org/en/research/commodity-markets
     what_would_change: "Sustained industrial demand recovery without a simultaneous gold risk-premium spike."
     opinions: []
 
@@ -67,8 +63,8 @@ items:
             url: https://www.silverinstitute.org/silver-supply-demand/
       - text: "Gold often embeds real-rate and geopolitical risk premia that move on a different clock than industrial metals."
         sources:
-          - title: World Gold Council — Gold Demand Trends (latest full-year PDF)
-            url: https://www.gold.org/download/file/7721/GDT_Q4_2024.pdf
+          - title: World Gold Council — Gold Demand Trends archive
+            url: https://www.gold.org/goldhub/research/gold-demand-trends
     what_would_change: "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster."
     not_a_trap_signals:
       - text: "Silver inventory draws at exchanges alongside rising solar installation data."
@@ -76,4 +72,4 @@ items:
           - title: IEA — Solar PV Global Supply Chains (executive summary)
             url: https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary
     opinions:
-      - text: "(Our portfolio) We hold physical-gold ETC (SGLD) for diversification; the ratio is context only."
+      - text: "We hold physical-gold ETC (SGLD) for diversification; the ratio is context only."

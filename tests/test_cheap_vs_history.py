@@ -88,6 +88,29 @@ def test_shiller_cape_full_series_episode_stats():
     assert ep["worst_further_change_pct_across_episodes"] == -65.58
 
 
+def test_dashboard_aligned_percentiles_match_indicators_json():
+    ind_path = os.path.join(ROOT, "site", "public", "data", "indicators.json")
+    d = json.load(open(DATA))
+    by_id = {b["id"]: b for b in json.load(open(ind_path))["indicators"]}
+    for it in d["items"]:
+        if it.get("percentile_source") != "indicators_dashboard_full":
+            continue
+        box = by_id[it["indicator_id"]]
+        full = (box.get("windows") or {}).get("full") or {}
+        assert full.get("available"), it["id"]
+        assert it["percentile"] == full["percentile"], it["id"]
+
+
+def test_no_yahoo_gold_silver_pin_file():
+    assert not os.path.isfile(
+        os.path.join(ROOT, "portfolios", "open-portfolio", "data", "gold_silver_ratio_history.json")
+    )
+
+
+def test_fetch_regional_valuation_removed():
+    assert not os.path.isfile(os.path.join(ROOT, "engine", "fetch_regional_valuation.py"))
+
+
 def test_rebuild_matches_committed():
     import sys
 
