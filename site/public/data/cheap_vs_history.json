@@ -1,0 +1,2983 @@
+{
+  "disclaimer": "Cheap vs this item\u2019s own history is descriptive context only \u2014 not a recommendation to buy or sell. Some markets stay cheap for years when structural problems persist (value-trap risk).",
+  "generated_at": "2026-12-12T16:48:24+01:00",
+  "regional_source_as_of": "NOVEMBER 30, 2026",
+  "items": [
+    {
+      "id": "us-small-cape",
+      "name": "US small cap",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 18.0,
+      "value_display": "18.0",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 17.3,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "cheap",
+      "band_label": "Cheap vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 US Small",
+      "hist_median": 21.1,
+      "hist_min": 12.4,
+      "hist_max": 28.1,
+      "history_chart": {
+        "points": [],
+        "median": 21.1,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "ZPRV"
+        ],
+        "thesis": "value-regions-overflow"
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "US small caps carry more domestic, cyclical revenue and higher borrowing costs than mega-caps after the 2022\u201323 rate cycle.",
+            "sources": [
+              {
+                "title": "Federal Reserve \u2014 Financial Stability Report",
+                "url": "https://www.federalreserve.gov/publications/financial-stability-report.htm"
+              }
+            ]
+          },
+          {
+            "text": "The Russell 2000 index has a persistent weight in unprofitable firms relative to large-cap indices.",
+            "sources": [
+              {
+                "title": "FTSE Russell \u2014 Russell 2000 Index",
+                "url": "https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?issueName=RU2000"
+              }
+            ]
+          },
+          {
+            "text": "Cheap CAPE readings can coincide with earnings recessions that later write down profits (denominator effect).",
+            "sources": [
+              {
+                "title": "Shiller CAPE methodology note",
+                "url": "https://www.shillerdata.com/ie_data.htm"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "Earnings breadth recovers, real rates ease without a deep recession, and credit spreads for weaker issuers normalise.",
+        "not_a_trap_signals": [
+          {
+            "text": "Small-cap earnings revisions turn positive for two consecutive quarters (bottom-up).",
+            "sources": [
+              {
+                "title": "Refinitiv / LSEG earnings revision indices (public summary)",
+                "url": "https://www.lseg.com/en/data-analytics/financial-data/indices"
+              }
+            ]
+          },
+          {
+            "text": "High-yield spreads fall while small-cap relative performance improves vs large caps.",
+            "sources": [
+              {
+                "title": "FRED \u2014 BofA US High Yield index OAS",
+                "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+              }
+            ]
+          }
+        ],
+        "opinions": [
+          {
+            "text": "(Our portfolio) We hold ZPRV as overflow when CAPE percentiles stay below 60 \u2014 cheap can persist until earnings catch up."
+          }
+        ]
+      }
+    },
+    {
+      "id": "china-cape",
+      "name": "China",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 11.8,
+      "value_display": "11.8",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 21.1,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "cheap",
+      "band_label": "Cheap vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 China",
+      "hist_median": 14.8,
+      "hist_min": 7.7,
+      "hist_max": 47.6,
+      "history_chart": {
+        "points": [],
+        "median": 14.8,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [],
+        "thesis": null,
+        "note": "China is inside the EM ETF; no dedicated China sleeve."
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "China\u2019s listed market mix is still heavy in banks, energy, and older industrials, while newer tech names are partly listed offshore or abroad.",
+            "sources": [
+              {
+                "title": "IMF \u2014 People\u2019s Republic of China Article IV (2024)",
+                "url": "https://www.imf.org/en/Publications/CR/Issues/2024/08/01/Peoples-Republic-of-China-2024-Article-IV-Consultation-Press-Release-Staff-Report-552566"
+              }
+            ]
+          },
+          {
+            "text": "Property-sector stress and weaker land sales have weighed on local-government finances and household confidence since 2021\u201322.",
+            "sources": [
+              {
+                "title": "OECD Economic Outlook \u2014 China chapter (Nov 2024)",
+                "url": "https://www.oecd.org/economy/china-economic-snapshot/"
+              }
+            ]
+          },
+          {
+            "text": "State ownership and regulatory shifts can cap rerating even when headline CAPE looks low versus past domestic readings.",
+            "sources": [
+              {
+                "title": "World Bank \u2014 China overview",
+                "url": "https://www.worldbank.org/en/country/china/overview"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "Sustained repair of property balance sheets, clearer profit recognition for listed firms, and policy that channels savings into diversified equity ownership\u2014not only property.",
+        "not_a_trap_signals": [
+          {
+            "text": "Breadth improves: more sectors participate in rallies, not only state-linked banks.",
+            "sources": [
+              {
+                "title": "MSCI China facts (index composition)",
+                "url": "https://www.msci.com/msci-china-index"
+              }
+            ]
+          },
+          {
+            "text": "Real residential investment stabilises year on year (after large cuts).",
+            "sources": [
+              {
+                "title": "National Bureau of Statistics of China (English)",
+                "url": "https://www.stats.gov.cn/english/"
+              }
+            ]
+          }
+        ],
+        "opinions": [
+          {
+            "text": "(Our read) A low CAPE alone did not guarantee a quick rebound in prior EM episodes when debt overhangs lingered."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dmsv-cape",
+      "name": "Developed markets small cap",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 23.6,
+      "value_display": "23.6",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 31.6,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "cheap",
+      "band_label": "Cheap vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 Developed Markets Small",
+      "hist_median": 25.3,
+      "hist_min": 19.2,
+      "hist_max": 31.0,
+      "history_chart": {
+        "points": [],
+        "median": 25.3,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "AVWS"
+        ],
+        "thesis": "value-regions-overflow"
+      },
+      "context": null
+    },
+    {
+      "id": "dxsv-cape",
+      "name": "Europe / dev ex-US small cap",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 22.1,
+      "value_display": "22.1",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 31.6,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "cheap",
+      "band_label": "Cheap vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 Dev ex US Small",
+      "hist_median": 24.9,
+      "hist_min": 18.4,
+      "hist_max": 30.7,
+      "history_chart": {
+        "points": [],
+        "median": 24.9,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "ZPRX"
+        ],
+        "thesis": "value-regions-overflow"
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "European small caps face energy-cost shocks, fragmented domestic markets, and tighter bank lending than US peers.",
+            "sources": [
+              {
+                "title": "ECB \u2014 Financial Stability Review",
+                "url": "https://www.ecb.europa.eu/pub/fsr/html/index.en.html"
+              }
+            ]
+          },
+          {
+            "text": "The Portfolio Lab \u2018Dev ex US Small\u2019 CAPE is an imperfect proxy for Europe-only small value (our ZPRX sleeve).",
+            "sources": [
+              {
+                "title": "Portfolio Lab Global CAPE tool",
+                "url": "https://www.portfoliolab.app/tools/global-cape-valuations"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "Euro-area growth re-accelerates without a fresh energy spike; credit supply to SMEs improves.",
+        "not_a_trap_signals": [
+          {
+            "text": "Europe small-cap earnings revisions stabilise while PMIs inflect up for six months.",
+            "sources": [
+              {
+                "title": "S&P Global Eurozone PMI",
+                "url": "https://www.spglobal.com/marketintelligence/en/mi/research-analysis/eurozone-pmi.html"
+              }
+            ]
+          }
+        ],
+        "opinions": [
+          {
+            "text": "(Our portfolio) ZPRX uses this reading operationally for overflow eligibility."
+          }
+        ]
+      }
+    },
+    {
+      "id": "copper-gold",
+      "name": "Copper \u00f7 gold ratio",
+      "kind": "indicator",
+      "metric": "Copper \u00f7 gold price ratio",
+      "value": 3.5204,
+      "value_display": "3.5204",
+      "unit": "",
+      "as_of": "2026-10",
+      "percentile": 40.0,
+      "history_window": "the last 5 years",
+      "band": "fair",
+      "band_label": "Fair vs own history",
+      "source_provider": "FRED + Yahoo",
+      "source_name": "FRED PCOPPUSDM \u00f7 monthly avg Yahoo GC=F",
+      "source_url": "https://fred.stlouisfed.org/series/PCOPPUSDM",
+      "series_id": "PCOPPUSDM/GC=F",
+      "indicator_id": "copper_gold_ratio",
+      "indicator_href": "/indicators/copper_gold_ratio/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "2021-11",
+            "value": 5.3457
+          },
+          {
+            "date": "2021-12",
+            "value": 5.3283
+          },
+          {
+            "date": "2022-01",
+            "value": 5.3844
+          },
+          {
+            "date": "2022-02",
+            "value": 5.3487
+          },
+          {
+            "date": "2022-03",
+            "value": 5.2416
+          },
+          {
+            "date": "2022-04",
+            "value": 5.2512
+          },
+          {
+            "date": "2022-05",
+            "value": 5.0875
+          },
+          {
+            "date": "2022-06",
+            "value": 4.9313
+          },
+          {
+            "date": "2022-07",
+            "value": 4.3591
+          },
+          {
+            "date": "2022-08",
+            "value": 4.4926
+          },
+          {
+            "date": "2022-09",
+            "value": 4.5833
+          },
+          {
+            "date": "2022-10",
+            "value": 4.574
+          },
+          {
+            "date": "2022-11",
+            "value": 4.6568
+          },
+          {
+            "date": "2022-12",
+            "value": 4.6307
+          },
+          {
+            "date": "2023-01",
+            "value": 4.7337
+          },
+          {
+            "date": "2023-02",
+            "value": 4.7932
+          },
+          {
+            "date": "2023-03",
+            "value": 4.6203
+          },
+          {
+            "date": "2023-04",
+            "value": 4.3745
+          },
+          {
+            "date": "2023-05",
+            "value": 4.1258
+          },
+          {
+            "date": "2023-06",
+            "value": 4.2957
+          },
+          {
+            "date": "2023-07",
+            "value": 4.3369
+          },
+          {
+            "date": "2023-08",
+            "value": 4.2811
+          },
+          {
+            "date": "2023-09",
+            "value": 4.278
+          },
+          {
+            "date": "2023-10",
+            "value": 4.1176
+          },
+          {
+            "date": "2023-11",
+            "value": 4.1164
+          },
+          {
+            "date": "2023-12",
+            "value": 4.1094
+          },
+          {
+            "date": "2024-01",
+            "value": 4.1098
+          },
+          {
+            "date": "2024-02",
+            "value": 4.0735
+          },
+          {
+            "date": "2024-03",
+            "value": 4.0125
+          },
+          {
+            "date": "2024-04",
+            "value": 4.0206
+          },
+          {
+            "date": "2024-05",
+            "value": 4.2956
+          },
+          {
+            "date": "2024-06",
+            "value": 4.1172
+          },
+          {
+            "date": "2024-07",
+            "value": 3.913
+          },
+          {
+            "date": "2024-08",
+            "value": 3.5824
+          },
+          {
+            "date": "2024-09",
+            "value": 3.5596
+          },
+          {
+            "date": "2024-10",
+            "value": 3.5231
+          },
+          {
+            "date": "2024-11",
+            "value": 3.4186
+          },
+          {
+            "date": "2024-12",
+            "value": 3.347
+          },
+          {
+            "date": "2025-01",
+            "value": 3.2911
+          },
+          {
+            "date": "2025-02",
+            "value": 3.2011
+          },
+          {
+            "date": "2025-03",
+            "value": 3.2538
+          },
+          {
+            "date": "2025-04",
+            "value": 2.8385
+          },
+          {
+            "date": "2025-05",
+            "value": 2.8998
+          },
+          {
+            "date": "2025-06",
+            "value": 2.9173
+          },
+          {
+            "date": "2025-07",
+            "value": 2.9182
+          },
+          {
+            "date": "2025-08",
+            "value": 2.8276
+          },
+          {
+            "date": "2025-09",
+            "value": 2.6874
+          },
+          {
+            "date": "2025-10",
+            "value": 2.6406
+          },
+          {
+            "date": "2025-11",
+            "value": 2.643
+          },
+          {
+            "date": "2025-12",
+            "value": 2.7183
+          },
+          {
+            "date": "2026-01",
+            "value": 2.7398
+          },
+          {
+            "date": "2026-02",
+            "value": 2.572
+          },
+          {
+            "date": "2026-03",
+            "value": 2.5757
+          },
+          {
+            "date": "2026-04",
+            "value": 2.717
+          },
+          {
+            "date": "2026-05",
+            "value": 2.9386
+          },
+          {
+            "date": "2026-06",
+            "value": 3.1828
+          },
+          {
+            "date": "2026-07",
+            "value": 3.3203
+          },
+          {
+            "date": "2026-08",
+            "value": 3.2069
+          },
+          {
+            "date": "2026-09",
+            "value": 3.3154
+          },
+          {
+            "date": "2026-10",
+            "value": 3.5204
+          }
+        ],
+        "median": 4.0471,
+        "window": "5y"
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "COPX",
+          "SGLD"
+        ],
+        "thesis": "energy-transition-materials"
+      },
+      "context": null
+    },
+    {
+      "id": "japan-cape",
+      "name": "Japan",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 26.2,
+      "value_display": "26.2",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 43.8,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "fair",
+      "band_label": "Fair vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 Japan",
+      "hist_median": 30.0,
+      "hist_min": 15.8,
+      "hist_max": 92.0,
+      "history_chart": {
+        "points": [],
+        "median": 30.0,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "IJPA"
+        ],
+        "thesis": null
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "Corporate governance reforms and the Tokyo Stock Exchange \u2018request to disclose cost of capital\u2019 nudged buybacks and ROE targets.",
+            "sources": [
+              {
+                "title": "Tokyo Stock Exchange \u2014 action for conscious capitalism (2023)",
+                "url": "https://www.jpx.co.jp/english/corporate/news/news-releases/2023/13022101-01.html"
+              }
+            ]
+          },
+          {
+            "text": "Japan still faces ageing demographics and yen sensitivity for exporters.",
+            "sources": [
+              {
+                "title": "IMF \u2014 Japan Article IV (2024)",
+                "url": "https://www.imf.org/en/Countries/JPN"
+              }
+            ]
+          },
+          {
+            "text": "Banks and cross-shareholdings historically depressed return on equity versus US peers.",
+            "sources": [
+              {
+                "title": "OECD \u2014 Japan economic outlook",
+                "url": "https://www.oecd.org/economy/japan-economic-snapshot/"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "Wage-price dynamics that squeeze margins without productivity gains, or a sharp yen spike that hurts exporters.",
+        "not_a_trap_signals": [
+          {
+            "text": "TOPIX book value and ROE trend higher for three years with foreign inflows sustained.",
+            "sources": [
+              {
+                "title": "Japan Exchange Group \u2014 market data",
+                "url": "https://www.jpx.co.jp/english/markets/index.html"
+              }
+            ]
+          }
+        ],
+        "opinions": []
+      }
+    },
+    {
+      "id": "us-trailing-pe",
+      "name": "US trailing P/E (S&P 500)",
+      "kind": "indicator",
+      "metric": "Trailing 12-month P/E (S&P 500)",
+      "value": 25.95,
+      "value_display": "25.95\u00d7",
+      "unit": "ratio",
+      "as_of": "2026-09",
+      "percentile": 48.3,
+      "history_window": "the last 5 years",
+      "band": "fair",
+      "band_label": "Fair vs own history",
+      "source_provider": "Shiller",
+      "source_name": "Shiller ie_data.xls (price \u00f7 earnings)",
+      "source_url": "https://www.shillerdata.com/ie_data.htm",
+      "series_id": "Shiller P/E",
+      "indicator_id": "sp500_trailing_pe",
+      "indicator_href": "/indicators/sp500_trailing_pe/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "2021-10",
+            "value": 24.3874
+          },
+          {
+            "date": "2021-11",
+            "value": 24.5149
+          },
+          {
+            "date": "2021-12",
+            "value": 23.6255
+          },
+          {
+            "date": "2022-01",
+            "value": 23.1137
+          },
+          {
+            "date": "2022-02",
+            "value": 22.4156
+          },
+          {
+            "date": "2022-03",
+            "value": 22.1882
+          },
+          {
+            "date": "2022-04",
+            "value": 22.4015
+          },
+          {
+            "date": "2022-05",
+            "value": 20.8112
+          },
+          {
+            "date": "2022-06",
+            "value": 20.2796
+          },
+          {
+            "date": "2022-07",
+            "value": 20.525
+          },
+          {
+            "date": "2022-08",
+            "value": 22.0139
+          },
+          {
+            "date": "2022-09",
+            "value": 20.5657
+          },
+          {
+            "date": "2022-10",
+            "value": 20.4275
+          },
+          {
+            "date": "2022-11",
+            "value": 22.0608
+          },
+          {
+            "date": "2022-12",
+            "value": 22.6476
+          },
+          {
+            "date": "2023-01",
+            "value": 22.8205
+          },
+          {
+            "date": "2023-02",
+            "value": 23.3976
+          },
+          {
+            "date": "2023-03",
+            "value": 22.6555
+          },
+          {
+            "date": "2023-04",
+            "value": 23.2698
+          },
+          {
+            "date": "2023-05",
+            "value": 23.1548
+          },
+          {
+            "date": "2023-06",
+            "value": 24.0063
+          },
+          {
+            "date": "2023-07",
+            "value": 24.7574
+          },
+          {
+            "date": "2023-08",
+            "value": 24.3345
+          },
+          {
+            "date": "2023-09",
+            "value": 23.93
+          },
+          {
+            "date": "2023-10",
+            "value": 22.8339
+          },
+          {
+            "date": "2023-11",
+            "value": 23.5107
+          },
+          {
+            "date": "2023-12",
+            "value": 24.3468
+          },
+          {
+            "date": "2024-01",
+            "value": 25.0704
+          },
+          {
+            "date": "2024-02",
+            "value": 26.1398
+          },
+          {
+            "date": "2024-03",
+            "value": 27.0159
+          },
+          {
+            "date": "2024-04",
+            "value": 26.4649
+          },
+          {
+            "date": "2024-05",
+            "value": 26.8514
+          },
+          {
+            "date": "2024-06",
+            "value": 27.5216
+          },
+          {
+            "date": "2024-07",
+            "value": 27.9796
+          },
+          {
+            "date": "2024-08",
+            "value": 27.5149
+          },
+          {
+            "date": "2024-09",
+            "value": 28.0684
+          },
+          {
+            "date": "2024-10",
+            "value": 28.4537
+          },
+          {
+            "date": "2024-11",
+            "value": 28.6649
+          },
+          {
+            "date": "2024-12",
+            "value": 28.6002
+          },
+          {
+            "date": "2025-01",
+            "value": 28.1597
+          },
+          {
+            "date": "2025-02",
+            "value": 28.1502
+          },
+          {
+            "date": "2025-03",
+            "value": 26.2309
+          },
+          {
+            "date": "2025-04",
+            "value": 24.559
+          },
+          {
+            "date": "2025-05",
+            "value": 26.3434
+          },
+          {
+            "date": "2025-06",
+            "value": 27.0973
+          },
+          {
+            "date": "2025-07",
+            "value": 27.766
+          },
+          {
+            "date": "2025-08",
+            "value": 27.7432
+          },
+          {
+            "date": "2025-09",
+            "value": 27.9873
+          },
+          {
+            "date": "2025-10",
+            "value": 28.6092
+          },
+          {
+            "date": "2025-11",
+            "value": 28.6085
+          },
+          {
+            "date": "2025-12",
+            "value": 29.0612
+          },
+          {
+            "date": "2026-01",
+            "value": 29.1336
+          },
+          {
+            "date": "2026-02",
+            "value": 28.7403
+          },
+          {
+            "date": "2026-03",
+            "value": 27.51
+          },
+          {
+            "date": "2026-04",
+            "value": 27.9633
+          },
+          {
+            "date": "2026-05",
+            "value": 28.9904
+          },
+          {
+            "date": "2026-06",
+            "value": 28.3715
+          },
+          {
+            "date": "2026-07",
+            "value": 27.3475
+          },
+          {
+            "date": "2026-08",
+            "value": 27.1008
+          },
+          {
+            "date": "2026-09",
+            "value": 25.9524
+          }
+        ],
+        "median": 26.0461,
+        "window": "5y"
+      },
+      "lower_is_cheaper": true,
+      "context": null
+    },
+    {
+      "id": "wti-oil",
+      "name": "WTI crude oil",
+      "kind": "indicator",
+      "metric": "WTI crude oil",
+      "value": 84.21,
+      "value_display": "84.21 USD/bbl",
+      "unit": "",
+      "as_of": "2026-12-08",
+      "percentile": 67.6,
+      "history_window": "the last 5 years",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "FRED",
+      "source_name": "FRED DCOILWTICO",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+      "series_id": "DCOILWTICO",
+      "indicator_id": "wti_oil",
+      "indicator_href": "/indicators/wti_oil/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "2021-12-09",
+            "value": 70.87
+          },
+          {
+            "date": "2022-01-07",
+            "value": 79.0
+          },
+          {
+            "date": "2022-02-07",
+            "value": 91.25
+          },
+          {
+            "date": "2022-03-08",
+            "value": 123.64
+          },
+          {
+            "date": "2022-04-05",
+            "value": 101.98
+          },
+          {
+            "date": "2022-05-04",
+            "value": 107.84
+          },
+          {
+            "date": "2022-06-02",
+            "value": 116.88
+          },
+          {
+            "date": "2022-07-01",
+            "value": 110.3
+          },
+          {
+            "date": "2022-08-01",
+            "value": 96.59
+          },
+          {
+            "date": "2022-08-29",
+            "value": 97.4
+          },
+          {
+            "date": "2022-09-27",
+            "value": 78.91
+          },
+          {
+            "date": "2022-10-25",
+            "value": 86.93
+          },
+          {
+            "date": "2022-11-22",
+            "value": 80.83
+          },
+          {
+            "date": "2022-12-21",
+            "value": 78.17
+          },
+          {
+            "date": "2023-01-23",
+            "value": 81.62
+          },
+          {
+            "date": "2023-02-21",
+            "value": 76.28
+          },
+          {
+            "date": "2023-03-21",
+            "value": 69.4
+          },
+          {
+            "date": "2023-04-19",
+            "value": 79.18
+          },
+          {
+            "date": "2023-05-17",
+            "value": 72.78
+          },
+          {
+            "date": "2023-06-15",
+            "value": 70.61
+          },
+          {
+            "date": "2023-07-17",
+            "value": 74.17
+          },
+          {
+            "date": "2023-08-14",
+            "value": 82.5
+          },
+          {
+            "date": "2023-09-12",
+            "value": 88.87
+          },
+          {
+            "date": "2023-10-11",
+            "value": 83.7
+          },
+          {
+            "date": "2023-11-08",
+            "value": 75.85
+          },
+          {
+            "date": "2023-12-08",
+            "value": 70.87
+          },
+          {
+            "date": "2024-01-09",
+            "value": 72.43
+          },
+          {
+            "date": "2024-02-07",
+            "value": 74.26
+          },
+          {
+            "date": "2024-03-07",
+            "value": 79.81
+          },
+          {
+            "date": "2024-04-05",
+            "value": 87.69
+          },
+          {
+            "date": "2024-05-03",
+            "value": 79.65
+          },
+          {
+            "date": "2024-06-03",
+            "value": 75.26
+          },
+          {
+            "date": "2024-07-02",
+            "value": 84.09
+          },
+          {
+            "date": "2024-07-31",
+            "value": 79.36
+          },
+          {
+            "date": "2024-08-28",
+            "value": 75.49
+          },
+          {
+            "date": "2024-09-26",
+            "value": 68.28
+          },
+          {
+            "date": "2024-10-25",
+            "value": 72.02
+          },
+          {
+            "date": "2024-11-25",
+            "value": 69.41
+          },
+          {
+            "date": "2024-12-24",
+            "value": 70.87
+          },
+          {
+            "date": "2025-01-27",
+            "value": 73.51
+          },
+          {
+            "date": "2025-02-25",
+            "value": 69.15
+          },
+          {
+            "date": "2025-03-25",
+            "value": 69.48
+          },
+          {
+            "date": "2025-04-23",
+            "value": 62.64
+          },
+          {
+            "date": "2025-05-21",
+            "value": 62.93
+          },
+          {
+            "date": "2025-06-20",
+            "value": 75.72
+          },
+          {
+            "date": "2025-07-21",
+            "value": 68.39
+          },
+          {
+            "date": "2025-08-18",
+            "value": 64.51
+          },
+          {
+            "date": "2025-09-16",
+            "value": 64.89
+          },
+          {
+            "date": "2025-10-15",
+            "value": 59.08
+          },
+          {
+            "date": "2025-11-13",
+            "value": 59.54
+          },
+          {
+            "date": "2025-12-12",
+            "value": 57.61
+          },
+          {
+            "date": "2026-01-13",
+            "value": 60.85
+          },
+          {
+            "date": "2026-02-11",
+            "value": 64.8
+          },
+          {
+            "date": "2026-03-12",
+            "value": 95.61
+          },
+          {
+            "date": "2026-04-10",
+            "value": 98.34
+          },
+          {
+            "date": "2026-05-08",
+            "value": 98.87
+          },
+          {
+            "date": "2026-06-08",
+            "value": 95.0
+          },
+          {
+            "date": "2026-07-08",
+            "value": 74.56
+          },
+          {
+            "date": "2026-08-05",
+            "value": 76.78
+          },
+          {
+            "date": "2026-09-02",
+            "value": 92.15
+          },
+          {
+            "date": "2026-10-01",
+            "value": 99.77
+          },
+          {
+            "date": "2026-10-29",
+            "value": 105.51
+          },
+          {
+            "date": "2026-11-27",
+            "value": 83.44
+          },
+          {
+            "date": "2026-12-08",
+            "value": 84.21
+          }
+        ],
+        "median": 77.475,
+        "window": "5y"
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [],
+        "thesis": null
+      },
+      "context": null
+    },
+    {
+      "id": "uk-cape",
+      "name": "United Kingdom",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 17.1,
+      "value_display": "17.1",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 75.1,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 United Kingdom",
+      "hist_median": 14.9,
+      "hist_min": 6.4,
+      "hist_max": 27.0,
+      "history_chart": {
+        "points": [],
+        "median": 14.9,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [],
+        "thesis": null
+      },
+      "context": null
+    },
+    {
+      "id": "gold-nominal",
+      "name": "Gold (COMEX futures, USD)",
+      "kind": "indicator",
+      "metric": "Gold futures (USD)",
+      "value": 3743.7,
+      "value_display": "$3,744",
+      "unit": "USD",
+      "as_of": "2026-12-11",
+      "percentile": 76.3,
+      "history_window": "the last 5 years",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Yahoo Finance",
+      "source_name": "Yahoo Finance GC=F",
+      "source_url": "https://finance.yahoo.com/quote/GC=F/",
+      "series_id": "GC=F",
+      "indicator_id": "gold",
+      "indicator_href": "/indicators/gold/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "2021-12-13",
+            "value": 1788.3
+          },
+          {
+            "date": "2022-01-11",
+            "value": 1818.5
+          },
+          {
+            "date": "2022-02-09",
+            "value": 1836.6
+          },
+          {
+            "date": "2022-03-10",
+            "value": 2000.4
+          },
+          {
+            "date": "2022-04-07",
+            "value": 1937.8
+          },
+          {
+            "date": "2022-05-06",
+            "value": 1882.8
+          },
+          {
+            "date": "2022-06-06",
+            "value": 1843.7
+          },
+          {
+            "date": "2022-07-06",
+            "value": 1736.5
+          },
+          {
+            "date": "2022-08-03",
+            "value": 1776.4
+          },
+          {
+            "date": "2022-08-31",
+            "value": 1726.2
+          },
+          {
+            "date": "2022-09-29",
+            "value": 1668.6
+          },
+          {
+            "date": "2022-10-27",
+            "value": 1665.6
+          },
+          {
+            "date": "2022-11-25",
+            "value": 1754.0
+          },
+          {
+            "date": "2022-12-23",
+            "value": 1804.2
+          },
+          {
+            "date": "2023-01-25",
+            "value": 1942.6
+          },
+          {
+            "date": "2023-02-23",
+            "value": 1826.8
+          },
+          {
+            "date": "2023-03-23",
+            "value": 1995.9
+          },
+          {
+            "date": "2023-04-21",
+            "value": 1990.5
+          },
+          {
+            "date": "2023-05-19",
+            "value": 1981.6
+          },
+          {
+            "date": "2023-06-20",
+            "value": 1947.7
+          },
+          {
+            "date": "2023-07-19",
+            "value": 1980.8
+          },
+          {
+            "date": "2023-08-16",
+            "value": 1928.3
+          },
+          {
+            "date": "2023-09-14",
+            "value": 1932.8
+          },
+          {
+            "date": "2023-10-12",
+            "value": 1883.0
+          },
+          {
+            "date": "2023-11-09",
+            "value": 1969.8
+          },
+          {
+            "date": "2023-12-07",
+            "value": 2046.4
+          },
+          {
+            "date": "2024-01-08",
+            "value": 2033.5
+          },
+          {
+            "date": "2024-02-06",
+            "value": 2051.3999
+          },
+          {
+            "date": "2024-03-06",
+            "value": 2158.2
+          },
+          {
+            "date": "2024-04-04",
+            "value": 2308.5
+          },
+          {
+            "date": "2024-05-02",
+            "value": 2309.6001
+          },
+          {
+            "date": "2024-05-31",
+            "value": 2322.8999
+          },
+          {
+            "date": "2024-07-01",
+            "value": 2338.8999
+          },
+          {
+            "date": "2024-07-30",
+            "value": 2405.0
+          },
+          {
+            "date": "2024-08-27",
+            "value": 2552.8999
+          },
+          {
+            "date": "2024-09-25",
+            "value": 2684.7
+          },
+          {
+            "date": "2024-10-23",
+            "value": 2729.3999
+          },
+          {
+            "date": "2024-11-20",
+            "value": 2651.7
+          },
+          {
+            "date": "2024-12-19",
+            "value": 2608.1001
+          },
+          {
+            "date": "2025-01-21",
+            "value": 2759.2
+          },
+          {
+            "date": "2025-02-19",
+            "value": 2936.1001
+          },
+          {
+            "date": "2025-03-19",
+            "value": 3041.2
+          },
+          {
+            "date": "2025-04-16",
+            "value": 3346.3999
+          },
+          {
+            "date": "2025-05-15",
+            "value": 3226.6001
+          },
+          {
+            "date": "2025-06-13",
+            "value": 3452.8
+          },
+          {
+            "date": "2025-07-14",
+            "value": 3359.1001
+          },
+          {
+            "date": "2025-08-11",
+            "value": 3404.7
+          },
+          {
+            "date": "2025-09-09",
+            "value": 3682.2
+          },
+          {
+            "date": "2025-10-07",
+            "value": 4004.3999
+          },
+          {
+            "date": "2025-11-04",
+            "value": 3960.5
+          },
+          {
+            "date": "2025-12-03",
+            "value": 4232.5
+          },
+          {
+            "date": "2026-01-02",
+            "value": 4329.6001
+          },
+          {
+            "date": "2026-02-02",
+            "value": 4652.6001
+          },
+          {
+            "date": "2026-03-03",
+            "value": 5123.7002
+          },
+          {
+            "date": "2026-03-31",
+            "value": 4647.6001
+          },
+          {
+            "date": "2026-04-29",
+            "value": 4561.5
+          },
+          {
+            "date": "2026-05-28",
+            "value": 4499.2998
+          },
+          {
+            "date": "2026-06-26",
+            "value": 4096.2998
+          },
+          {
+            "date": "2026-07-27",
+            "value": 4077.0
+          },
+          {
+            "date": "2026-08-24",
+            "value": 4697.7998
+          },
+          {
+            "date": "2026-09-22",
+            "value": 4376.3999
+          },
+          {
+            "date": "2026-10-20",
+            "value": 4142.6001
+          },
+          {
+            "date": "2026-11-17",
+            "value": 3864.2
+          },
+          {
+            "date": "2026-12-11",
+            "value": 3743.7
+          }
+        ],
+        "median": 2330.8999,
+        "window": "5y"
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "SGLD"
+        ],
+        "thesis": "gold"
+      },
+      "context": null
+    },
+    {
+      "id": "us-shiller-cape",
+      "name": "US Shiller CAPE",
+      "kind": "indicator",
+      "metric": "Shiller CAPE (US)",
+      "value": 38.33,
+      "value_display": "38.33",
+      "unit": "ratio",
+      "as_of": "2026-12",
+      "percentile": 76.7,
+      "history_window": "the last 5 years",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Shiller",
+      "source_name": "Robert Shiller (shillerdata.com)",
+      "source_url": "https://www.shillerdata.com/ie_data.htm",
+      "series_id": "Shiller ie_data.xls col CAPE",
+      "indicator_id": "cape",
+      "indicator_href": "/indicators/cape/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "2022-01",
+            "value": 36.9368
+          },
+          {
+            "date": "2022-02",
+            "value": 35.2871
+          },
+          {
+            "date": "2022-03",
+            "value": 34.2708
+          },
+          {
+            "date": "2022-04",
+            "value": 33.8892
+          },
+          {
+            "date": "2022-05",
+            "value": 30.6732
+          },
+          {
+            "date": "2022-06",
+            "value": 29.0477
+          },
+          {
+            "date": "2022-07",
+            "value": 29.0046
+          },
+          {
+            "date": "2022-08",
+            "value": 30.6988
+          },
+          {
+            "date": "2022-09",
+            "value": 28.2299
+          },
+          {
+            "date": "2022-10",
+            "value": 27.0808
+          },
+          {
+            "date": "2022-11",
+            "value": 28.3789
+          },
+          {
+            "date": "2022-12",
+            "value": 28.3169
+          },
+          {
+            "date": "2023-01",
+            "value": 28.3348
+          },
+          {
+            "date": "2023-02",
+            "value": 28.9198
+          },
+          {
+            "date": "2023-03",
+            "value": 27.9381
+          },
+          {
+            "date": "2023-04",
+            "value": 28.7648
+          },
+          {
+            "date": "2023-05",
+            "value": 28.7621
+          },
+          {
+            "date": "2023-06",
+            "value": 29.94
+          },
+          {
+            "date": "2023-07",
+            "value": 30.8917
+          },
+          {
+            "date": "2023-08",
+            "value": 30.3047
+          },
+          {
+            "date": "2023-09",
+            "value": 29.7997
+          },
+          {
+            "date": "2023-10",
+            "value": 28.7691
+          },
+          {
+            "date": "2023-11",
+            "value": 30.0132
+          },
+          {
+            "date": "2023-12",
+            "value": 31.4523
+          },
+          {
+            "date": "2024-01",
+            "value": 32.0451
+          },
+          {
+            "date": "2024-02",
+            "value": 33.0372
+          },
+          {
+            "date": "2024-03",
+            "value": 33.7549
+          },
+          {
+            "date": "2024-04",
+            "value": 33.1416
+          },
+          {
+            "date": "2024-05",
+            "value": 33.7736
+          },
+          {
+            "date": "2024-06",
+            "value": 34.8105
+          },
+          {
+            "date": "2024-07",
+            "value": 35.4436
+          },
+          {
+            "date": "2024-08",
+            "value": 34.9196
+          },
+          {
+            "date": "2024-09",
+            "value": 35.6602
+          },
+          {
+            "date": "2024-10",
+            "value": 36.5872
+          },
+          {
+            "date": "2024-11",
+            "value": 37.3502
+          },
+          {
+            "date": "2024-12",
+            "value": 37.7112
+          },
+          {
+            "date": "2025-01",
+            "value": 37.1292
+          },
+          {
+            "date": "2025-02",
+            "value": 37.1872
+          },
+          {
+            "date": "2025-03",
+            "value": 34.7848
+          },
+          {
+            "date": "2025-04",
+            "value": 32.6213
+          },
+          {
+            "date": "2025-05",
+            "value": 35.0767
+          },
+          {
+            "date": "2025-06",
+            "value": 36.1111
+          },
+          {
+            "date": "2025-07",
+            "value": 37.4742
+          },
+          {
+            "date": "2025-08",
+            "value": 37.8461
+          },
+          {
+            "date": "2025-09",
+            "value": 38.5804
+          },
+          {
+            "date": "2025-10",
+            "value": 39.2057
+          },
+          {
+            "date": "2025-11",
+            "value": 39.1526
+          },
+          {
+            "date": "2025-12",
+            "value": 39.5908
+          },
+          {
+            "date": "2026-01",
+            "value": 39.6591
+          },
+          {
+            "date": "2026-02",
+            "value": 39.0501
+          },
+          {
+            "date": "2026-03",
+            "value": 37.0914
+          },
+          {
+            "date": "2026-04",
+            "value": 38.2345
+          },
+          {
+            "date": "2026-05",
+            "value": 40.246
+          },
+          {
+            "date": "2026-06",
+            "value": 40.3455
+          },
+          {
+            "date": "2026-07",
+            "value": 40.2609
+          },
+          {
+            "date": "2026-08",
+            "value": 41.0871
+          },
+          {
+            "date": "2026-09",
+            "value": 40.3366
+          },
+          {
+            "date": "2026-10",
+            "value": 40.2669
+          },
+          {
+            "date": "2026-11",
+            "value": 38.3717
+          },
+          {
+            "date": "2026-12",
+            "value": 38.3314
+          }
+        ],
+        "median": 34.865,
+        "window": "5y"
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "CSPX",
+          "CNDX"
+        ],
+        "thesis": null,
+        "note": "Feeds the fictional portfolio valuation dial (\u00a75)."
+      },
+      "context": null
+    },
+    {
+      "id": "europe-cape",
+      "name": "Europe",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 20.4,
+      "value_display": "20.4",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 80.3,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 Europe",
+      "hist_median": 17.3,
+      "hist_min": 6.6,
+      "hist_max": 39.5,
+      "history_chart": {
+        "points": [],
+        "median": 17.3,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "EUNK"
+        ],
+        "thesis": null
+      },
+      "context": null
+    },
+    {
+      "id": "india-cape",
+      "name": "India",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 33.1,
+      "value_display": "33.1",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 82.8,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 India",
+      "hist_median": 23.2,
+      "hist_min": 15.8,
+      "hist_max": 50.3,
+      "history_chart": {
+        "points": [],
+        "median": 23.2,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "NDIA"
+        ],
+        "thesis": "emerging-growth-india"
+      },
+      "context": null
+    },
+    {
+      "id": "em-cape",
+      "name": "Emerging markets",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 20.5,
+      "value_display": "20.5",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 83.3,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 Emerging Markets",
+      "hist_median": 15.5,
+      "hist_min": 11.6,
+      "hist_max": 32.4,
+      "history_chart": {
+        "points": [],
+        "median": 15.5,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "EIMI"
+        ],
+        "thesis": null
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "Emerging markets mix commodity exporters, manufacturing hubs, and capital-importers with different rate sensitivities.",
+            "sources": [
+              {
+                "title": "IMF \u2014 World Economic Outlook",
+                "url": "https://www.imf.org/en/Publications/WEO"
+              }
+            ]
+          },
+          {
+            "text": "A strong US dollar and high US real yields have historically tightened EM financial conditions.",
+            "sources": [
+              {
+                "title": "BIS \u2014 EM debt statistics",
+                "url": "https://www.bis.org/statistics/totaltopic.htm"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "Sustained dollar weakness, lower US real yields, and domestic reform in large constituents (China, India, Brazil).",
+        "not_a_trap_signals": [
+          {
+            "text": "Local-currency EM equities outperform USD hedged when the DXY trend flattens.",
+            "sources": [
+              {
+                "title": "FRED \u2014 Trade-weighted US dollar index",
+                "url": "https://fred.stlouisfed.org/series/DTWEXBGS"
+              }
+            ]
+          }
+        ],
+        "opinions": []
+      }
+    },
+    {
+      "id": "brent-oil",
+      "name": "Brent crude oil",
+      "kind": "indicator",
+      "metric": "Brent crude oil",
+      "value": 101.36,
+      "value_display": "101.36 USD/bbl",
+      "unit": "",
+      "as_of": "2026-12-08",
+      "percentile": 83.8,
+      "history_window": "the last 5 years",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "FRED",
+      "source_name": "FRED DCOILBRENTEU",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+      "series_id": "DCOILBRENTEU",
+      "indicator_id": "brent_oil",
+      "indicator_href": "/indicators/brent_oil/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "2021-12-09",
+            "value": 74.1
+          },
+          {
+            "date": "2022-01-11",
+            "value": 84.98
+          },
+          {
+            "date": "2022-02-09",
+            "value": 94.95
+          },
+          {
+            "date": "2022-03-10",
+            "value": 114.54
+          },
+          {
+            "date": "2022-04-08",
+            "value": 101.26
+          },
+          {
+            "date": "2022-05-12",
+            "value": 108.06
+          },
+          {
+            "date": "2022-06-13",
+            "value": 128.44
+          },
+          {
+            "date": "2022-07-12",
+            "value": 106.98
+          },
+          {
+            "date": "2022-08-10",
+            "value": 105.06
+          },
+          {
+            "date": "2022-09-09",
+            "value": 91.68
+          },
+          {
+            "date": "2022-10-11",
+            "value": 95.17
+          },
+          {
+            "date": "2022-11-09",
+            "value": 93.05
+          },
+          {
+            "date": "2022-12-08",
+            "value": 76.02
+          },
+          {
+            "date": "2023-01-11",
+            "value": 81.11
+          },
+          {
+            "date": "2023-02-09",
+            "value": 83.46
+          },
+          {
+            "date": "2023-03-10",
+            "value": 82.3
+          },
+          {
+            "date": "2023-04-12",
+            "value": 88.31
+          },
+          {
+            "date": "2023-05-15",
+            "value": 75.46
+          },
+          {
+            "date": "2023-06-14",
+            "value": 73.39
+          },
+          {
+            "date": "2023-07-13",
+            "value": 81.31
+          },
+          {
+            "date": "2023-08-11",
+            "value": 87.93
+          },
+          {
+            "date": "2023-09-12",
+            "value": 93.58
+          },
+          {
+            "date": "2023-10-11",
+            "value": 87.58
+          },
+          {
+            "date": "2023-11-09",
+            "value": 81.74
+          },
+          {
+            "date": "2023-12-08",
+            "value": 75.94
+          },
+          {
+            "date": "2024-01-11",
+            "value": 80.21
+          },
+          {
+            "date": "2024-02-09",
+            "value": 83.58
+          },
+          {
+            "date": "2024-03-11",
+            "value": 83.44
+          },
+          {
+            "date": "2024-04-11",
+            "value": 91.49
+          },
+          {
+            "date": "2024-05-13",
+            "value": 83.18
+          },
+          {
+            "date": "2024-06-12",
+            "value": 80.52
+          },
+          {
+            "date": "2024-07-11",
+            "value": 86.49
+          },
+          {
+            "date": "2024-08-09",
+            "value": 81.07
+          },
+          {
+            "date": "2024-09-10",
+            "value": 70.34
+          },
+          {
+            "date": "2024-10-09",
+            "value": 77.06
+          },
+          {
+            "date": "2024-11-07",
+            "value": 75.73
+          },
+          {
+            "date": "2024-12-06",
+            "value": 73.78
+          },
+          {
+            "date": "2025-01-09",
+            "value": 78.44
+          },
+          {
+            "date": "2025-02-07",
+            "value": 74.68
+          },
+          {
+            "date": "2025-03-10",
+            "value": 71.08
+          },
+          {
+            "date": "2025-04-08",
+            "value": 64.86
+          },
+          {
+            "date": "2025-05-12",
+            "value": 65.28
+          },
+          {
+            "date": "2025-06-11",
+            "value": 71.29
+          },
+          {
+            "date": "2025-07-10",
+            "value": 70.38
+          },
+          {
+            "date": "2025-08-08",
+            "value": 67.17
+          },
+          {
+            "date": "2025-09-09",
+            "value": 67.97
+          },
+          {
+            "date": "2025-10-08",
+            "value": 67.42
+          },
+          {
+            "date": "2025-11-06",
+            "value": 63.41
+          },
+          {
+            "date": "2025-12-05",
+            "value": 64.42
+          },
+          {
+            "date": "2026-01-08",
+            "value": 63.34
+          },
+          {
+            "date": "2026-02-06",
+            "value": 70.45
+          },
+          {
+            "date": "2026-03-09",
+            "value": 94.35
+          },
+          {
+            "date": "2026-04-09",
+            "value": 119.03
+          },
+          {
+            "date": "2026-05-11",
+            "value": 106.11
+          },
+          {
+            "date": "2026-06-10",
+            "value": 95.73
+          },
+          {
+            "date": "2026-07-09",
+            "value": 74.46
+          },
+          {
+            "date": "2026-08-07",
+            "value": 87.62
+          },
+          {
+            "date": "2026-09-08",
+            "value": 106.12
+          },
+          {
+            "date": "2026-10-07",
+            "value": 126.0
+          },
+          {
+            "date": "2026-11-05",
+            "value": 97.96
+          },
+          {
+            "date": "2026-12-04",
+            "value": 96.89
+          },
+          {
+            "date": "2026-12-08",
+            "value": 101.36
+          }
+        ],
+        "median": 82.74,
+        "window": "5y"
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [],
+        "thesis": "energy-transition-materials",
+        "note": "Energy theme; no direct Brent futures holding."
+      },
+      "context": null
+    },
+    {
+      "id": "gold-silver",
+      "name": "Gold \u00f7 silver price ratio",
+      "kind": "commodity_ratio",
+      "metric": "COMEX gold close \u00f7 silver close (monthly)",
+      "value": 86.4756,
+      "value_display": "86.48",
+      "unit": "ratio",
+      "as_of": "2026-12",
+      "percentile": 89.6,
+      "history_window": "monthly ratio since 2000",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Yahoo Finance",
+      "source_name": "GC=F and SI=F",
+      "source_url": "https://finance.yahoo.com/quote/SI=F/",
+      "series_id": "Gold/silver ratio",
+      "history_chart": {
+        "points": [
+          {
+            "date": "2017-01",
+            "value": 69.0155
+          },
+          {
+            "date": "2017-02",
+            "value": 68.0022
+          },
+          {
+            "date": "2017-03",
+            "value": 68.4014
+          },
+          {
+            "date": "2017-04",
+            "value": 73.649
+          },
+          {
+            "date": "2017-05",
+            "value": 73.2381
+          },
+          {
+            "date": "2017-06",
+            "value": 74.8853
+          },
+          {
+            "date": "2017-07",
+            "value": 75.6179
+          },
+          {
+            "date": "2017-08",
+            "value": 75.2975
+          },
+          {
+            "date": "2017-09",
+            "value": 77.1663
+          },
+          {
+            "date": "2017-10",
+            "value": 76.119
+          },
+          {
+            "date": "2017-11",
+            "value": 77.7194
+          },
+          {
+            "date": "2017-12",
+            "value": 76.5709
+          },
+          {
+            "date": "2018-01",
+            "value": 77.8307
+          },
+          {
+            "date": "2018-02",
+            "value": 80.5869
+          },
+          {
+            "date": "2018-03",
+            "value": 81.5386
+          },
+          {
+            "date": "2018-04",
+            "value": 80.6891
+          },
+          {
+            "date": "2018-05",
+            "value": 79.2647
+          },
+          {
+            "date": "2018-06",
+            "value": 77.7012
+          },
+          {
+            "date": "2018-07",
+            "value": 78.9484
+          },
+          {
+            "date": "2018-08",
+            "value": 83.1348
+          },
+          {
+            "date": "2018-09",
+            "value": 81.4812
+          },
+          {
+            "date": "2018-10",
+            "value": 85.1992
+          },
+          {
+            "date": "2018-11",
+            "value": 86.5758
+          },
+          {
+            "date": "2018-12",
+            "value": 82.829
+          },
+          {
+            "date": "2019-01",
+            "value": 82.368
+          },
+          {
+            "date": "2019-02",
+            "value": 84.4896
+          },
+          {
+            "date": "2019-03",
+            "value": 85.8566
+          },
+          {
+            "date": "2019-04",
+            "value": 86.094
+          },
+          {
+            "date": "2019-05",
+            "value": 89.8692
+          },
+          {
+            "date": "2019-06",
+            "value": 92.4212
+          },
+          {
+            "date": "2019-07",
+            "value": 87.2446
+          },
+          {
+            "date": "2019-08",
+            "value": 83.5359
+          },
+          {
+            "date": "2019-09",
+            "value": 86.7381
+          },
+          {
+            "date": "2019-10",
+            "value": 83.9014
+          },
+          {
+            "date": "2019-11",
+            "value": 86.3693
+          },
+          {
+            "date": "2019-12",
+            "value": 85.2311
+          },
+          {
+            "date": "2020-01",
+            "value": 88.0759
+          },
+          {
+            "date": "2020-02",
+            "value": 95.4476
+          },
+          {
+            "date": "2020-03",
+            "value": 112.3138
+          },
+          {
+            "date": "2020-04",
+            "value": 113.0487
+          },
+          {
+            "date": "2020-05",
+            "value": 94.9946
+          },
+          {
+            "date": "2020-06",
+            "value": 97.1091
+          },
+          {
+            "date": "2020-07",
+            "value": 81.1443
+          },
+          {
+            "date": "2020-08",
+            "value": 69.5784
+          },
+          {
+            "date": "2020-09",
+            "value": 80.8902
+          },
+          {
+            "date": "2020-10",
+            "value": 79.5994
+          },
+          {
+            "date": "2020-11",
+            "value": 78.8009
+          },
+          {
+            "date": "2020-12",
+            "value": 71.9695
+          },
+          {
+            "date": "2021-01",
+            "value": 68.6729
+          },
+          {
+            "date": "2021-02",
+            "value": 65.4799
+          },
+          {
+            "date": "2021-03",
+            "value": 69.9025
+          },
+          {
+            "date": "2021-04",
+            "value": 68.375
+          },
+          {
+            "date": "2021-05",
+            "value": 67.9634
+          },
+          {
+            "date": "2021-06",
+            "value": 67.7088
+          },
+          {
+            "date": "2021-07",
+            "value": 71.0044
+          },
+          {
+            "date": "2021-08",
+            "value": 75.8806
+          },
+          {
+            "date": "2021-09",
+            "value": 79.7875
+          },
+          {
+            "date": "2021-10",
+            "value": 74.4999
+          },
+          {
+            "date": "2021-11",
+            "value": 77.9091
+          },
+          {
+            "date": "2021-12",
+            "value": 78.3865
+          },
+          {
+            "date": "2022-01",
+            "value": 80.1518
+          },
+          {
+            "date": "2022-02",
+            "value": 78.0222
+          },
+          {
+            "date": "2022-03",
+            "value": 77.5924
+          },
+          {
+            "date": "2022-04",
+            "value": 82.9731
+          },
+          {
+            "date": "2022-05",
+            "value": 85.1092
+          },
+          {
+            "date": "2022-06",
+            "value": 89.1086
+          },
+          {
+            "date": "2022-07",
+            "value": 87.4628
+          },
+          {
+            "date": "2022-08",
+            "value": 97.185
+          },
+          {
+            "date": "2022-09",
+            "value": 88.1857
+          },
+          {
+            "date": "2022-10",
+            "value": 85.7882
+          },
+          {
+            "date": "2022-11",
+            "value": 81.0209
+          },
+          {
+            "date": "2022-12",
+            "value": 76.5317
+          },
+          {
+            "date": "2023-01",
+            "value": 81.249
+          },
+          {
+            "date": "2023-02",
+            "value": 87.6246
+          },
+          {
+            "date": "2023-03",
+            "value": 81.7827
+          },
+          {
+            "date": "2023-04",
+            "value": 79.9672
+          },
+          {
+            "date": "2023-05",
+            "value": 83.6628
+          },
+          {
+            "date": "2023-06",
+            "value": 84.5857
+          },
+          {
+            "date": "2023-07",
+            "value": 79.283
+          },
+          {
+            "date": "2023-08",
+            "value": 80.3326
+          },
+          {
+            "date": "2023-09",
+            "value": 83.9225
+          },
+          {
+            "date": "2023-10",
+            "value": 87.3123
+          },
+          {
+            "date": "2023-11",
+            "value": 80.5796
+          },
+          {
+            "date": "2023-12",
+            "value": 86.857
+          },
+          {
+            "date": "2024-01",
+            "value": 88.8638
+          },
+          {
+            "date": "2024-02",
+            "value": 90.6512
+          },
+          {
+            "date": "2024-03",
+            "value": 89.4221
+          },
+          {
+            "date": "2024-04",
+            "value": 87.2608
+          },
+          {
+            "date": "2024-05",
+            "value": 76.671
+          },
+          {
+            "date": "2024-06",
+            "value": 80.0219
+          },
+          {
+            "date": "2024-07",
+            "value": 84.3179
+          },
+          {
+            "date": "2024-08",
+            "value": 87.9747
+          },
+          {
+            "date": "2024-09",
+            "value": 85.3356
+          },
+          {
+            "date": "2024-10",
+            "value": 84.1975
+          },
+          {
+            "date": "2024-11",
+            "value": 86.5895
+          },
+          {
+            "date": "2024-12",
+            "value": 91.2578
+          },
+          {
+            "date": "2025-01",
+            "value": 87.5405
+          },
+          {
+            "date": "2025-02",
+            "value": 91.2425
+          },
+          {
+            "date": "2025-03",
+            "value": 90.6289
+          },
+          {
+            "date": "2025-04",
+            "value": 102.0288
+          },
+          {
+            "date": "2025-05",
+            "value": 99.9909
+          },
+          {
+            "date": "2025-06",
+            "value": 92.2598
+          },
+          {
+            "date": "2025-07",
+            "value": 90.0963
+          },
+          {
+            "date": "2025-08",
+            "value": 87.4652
+          },
+          {
+            "date": "2025-09",
+            "value": 83.7394
+          },
+          {
+            "date": "2025-10",
+            "value": 83.2708
+          },
+          {
+            "date": "2025-11",
+            "value": 75.38
+          },
+          {
+            "date": "2025-12",
+            "value": 61.8972
+          },
+          {
+            "date": "2026-01",
+            "value": 60.6093
+          },
+          {
+            "date": "2026-02",
+            "value": 56.6226
+          },
+          {
+            "date": "2026-03",
+            "value": 62.2252
+          },
+          {
+            "date": "2026-04",
+            "value": 62.9586
+          },
+          {
+            "date": "2026-05",
+            "value": 60.7411
+          },
+          {
+            "date": "2026-06",
+            "value": 67.9002
+          },
+          {
+            "date": "2026-07",
+            "value": 71.3132
+          },
+          {
+            "date": "2026-08",
+            "value": 67.6749
+          },
+          {
+            "date": "2026-09",
+            "value": 69.6646
+          },
+          {
+            "date": "2026-10",
+            "value": 79.4122
+          },
+          {
+            "date": "2026-11",
+            "value": 85.414
+          },
+          {
+            "date": "2026-12",
+            "value": 86.4756
+          }
+        ],
+        "median": 68.449,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "note": "High ratio means gold is expensive relative to silver vs this history (not inflation-adjusted).",
+      "portfolio_disclosure": {
+        "holdings": [
+          "SGLD"
+        ],
+        "thesis": "gold"
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "Gold often embeds real-rate and geopolitical risk premia; silver has a larger industrial (solar, electronics) demand component.",
+            "sources": [
+              {
+                "title": "World Gold Council \u2014 supply & demand",
+                "url": "https://www.gold.org/goldhub/data/gold-demand-trends"
+              }
+            ]
+          },
+          {
+            "text": "When manufacturing PMIs weaken, silver can lag gold even if the ratio looks \u2018cheap\u2019 for gold buyers.",
+            "sources": [
+              {
+                "title": "Silver Institute \u2014 demand trends",
+                "url": "https://www.silverinstitute.org/silver-supply-demand/"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster (beta).",
+        "not_a_trap_signals": [
+          {
+            "text": "Silver inventory draws at exchanges alongside rising solar installation data.",
+            "sources": [
+              {
+                "title": "IEA \u2014 Solar PV market update",
+                "url": "https://www.iea.org/reports/solar-pv-global-supply-chains"
+              }
+            ]
+          }
+        ],
+        "opinions": [
+          {
+            "text": "(Our portfolio) We hold physical-gold ETC (SGLD) for diversification; the ratio is context only."
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-buffett",
+      "name": "Buffett indicator (US)",
+      "kind": "indicator",
+      "metric": "US nonfinancial corporate equity value \u00f7 GDP",
+      "value": 254.7,
+      "value_display": "254.7% of GDP",
+      "unit": "",
+      "as_of": "2026-Q3",
+      "percentile": 95.0,
+      "history_window": "the last 5 years",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "FRED",
+      "source_name": "FRED NCBEILQ027S \u00f7 GDP",
+      "source_url": "https://fred.stlouisfed.org/series/GDP",
+      "series_id": "NCBEILQ027S/GDP",
+      "indicator_id": "buffett_indicator",
+      "indicator_href": "/indicators/buffett_indicator/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "2021-10-01",
+            "value": 219.8199
+          },
+          {
+            "date": "2022-01-01",
+            "value": 203.797
+          },
+          {
+            "date": "2022-04-01",
+            "value": 164.406
+          },
+          {
+            "date": "2022-07-01",
+            "value": 153.8659
+          },
+          {
+            "date": "2022-10-01",
+            "value": 157.6274
+          },
+          {
+            "date": "2023-01-01",
+            "value": 167.173
+          },
+          {
+            "date": "2023-04-01",
+            "value": 178.0374
+          },
+          {
+            "date": "2023-07-01",
+            "value": 167.3658
+          },
+          {
+            "date": "2023-10-01",
+            "value": 181.7422
+          },
+          {
+            "date": "2024-01-01",
+            "value": 196.7785
+          },
+          {
+            "date": "2024-04-01",
+            "value": 199.2454
+          },
+          {
+            "date": "2024-07-01",
+            "value": 207.7396
+          },
+          {
+            "date": "2024-10-01",
+            "value": 209.8771
+          },
+          {
+            "date": "2025-01-01",
+            "value": 196.9954
+          },
+          {
+            "date": "2025-04-01",
+            "value": 213.5195
+          },
+          {
+            "date": "2025-07-01",
+            "value": 226.2106
+          },
+          {
+            "date": "2025-10-01",
+            "value": 229.4054
+          },
+          {
+            "date": "2026-01-01",
+            "value": 220.2359
+          },
+          {
+            "date": "2026-04-01",
+            "value": 258.9495
+          },
+          {
+            "date": "2026-07-01",
+            "value": 254.6617
+          }
+        ],
+        "median": 201.5212,
+        "window": "5y"
+      },
+      "lower_is_cheaper": true,
+      "context": null
+    },
+    {
+      "id": "us-large-cape",
+      "name": "US large cap",
+      "kind": "regional_cape",
+      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
+      "value": 38.0,
+      "value_display": "38.0",
+      "unit": "CAPE ratio",
+      "as_of": "NOVEMBER 30, 2026",
+      "percentile": 97.5,
+      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Research Affiliates / Portfolio Lab",
+      "source_name": "Portfolio Lab Global CAPE tool",
+      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
+      "series_id": "RA CAPE \u2014 US Large",
+      "hist_median": 16.6,
+      "hist_min": 4.7,
+      "hist_max": 45.6,
+      "history_chart": {
+        "points": [],
+        "median": 16.6,
+        "window": "snapshot",
+        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
+      },
+      "lower_is_cheaper": true,
+      "portfolio_disclosure": {
+        "holdings": [
+          "CSPX"
+        ],
+        "thesis": null
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "US large-cap profits are concentrated in a handful of mega-cap technology and platform firms.",
+            "sources": [
+              {
+                "title": "McKinsey \u2014 US profit pool concentration (2024)",
+                "url": "https://www.mckinsey.com/mgi/our-research"
+              }
+            ]
+          },
+          {
+            "text": "Buybacks and margin expansion lifted EPS faster than GDP for much of the 2010s, keeping multiples elevated.",
+            "sources": [
+              {
+                "title": "S&P Global \u2014 US corporate buybacks research",
+                "url": "https://www.spglobal.com/spdji/en/landing/topic/us-equity-market-structure/"
+              }
+            ]
+          },
+          {
+            "text": "When the Fed keeps policy tight, equity risk premiums compress until something breaks in credit or labour markets.",
+            "sources": [
+              {
+                "title": "Federal Reserve \u2014 FOMC statements & SEP",
+                "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "A durable earnings down-cycle, structurally higher real rates, or regulation that caps platform margins.",
+        "not_a_trap_signals": [
+          {
+            "text": "Earnings yields rise without a financial crisis (profits grow into the multiple).",
+            "sources": [
+              {
+                "title": "Robert Shiller data \u2014 earnings series",
+                "url": "https://www.shillerdata.com/ie_data.htm"
+              }
+            ]
+          }
+        ],
+        "opinions": []
+      }
+    }
+  ],
+  "not_covered": [
+    {
+      "name": "Frontier markets (aggregate)",
+      "reason": "No reliable free published CAPE or P/E history for a frontier aggregate in our pinned sources."
+    },
+    {
+      "name": "Global sector P/E (e.g. tech, utilities)",
+      "reason": "No free, citable long history series in the indicator pipeline; MSCI sector forward P/E is proprietary."
+    },
+    {
+      "name": "Regional forward P/E",
+      "reason": "We do not republish third-party forward estimates (see site trailing P/E methodology)."
+    }
+  ],
+  "method_note": "Percentiles use the empirical share of historical readings less than or equal to today\u2019s value (same approach as the indicators dashboard). For CAPE and P/E, a **low** percentile means cheaper vs past. Regional CAPE percentiles are taken from Research Affiliates tables republished on Portfolio Lab (not recomputed here). Tie-break when sorting: lower percentile first; missing percentiles last."
+}

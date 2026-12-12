@@ -84,6 +84,15 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Affects past results?** No (rulebook v2.2 unchanged)
 - **Commit:** (set on merge)
 
+## [2026-12-12] Cheap vs history (Markets home)
+- **Type:** feature (site / information only)
+- **What changed:** **Cheap vs their own history** section on the Markets home page and `/cheap-vs-history/` hub with per-item detail pages: valuation percentiles from pinned indicators and Research Affiliates CAPE (Portfolio Lab), history charts, MAR-safe disclaimers, portfolio conflict notes, and versioned structural context in `data/value_context.yaml` (citations required per bullet). Does not change rulebook v2.2 or trading logic.
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-12
+- **Affects past results?** No
+- **Commit:** (set on merge)
+
 ## [2026-12-12] Market-first home & portfolio section (site IA)
 - **Type:** feature
 - **What changed:** New **Markets** start page (`/`) — visual market-conditions dashboard (fear &amp; greed gauge, CAPE thermometer, **“Our portfolio’s rule stance”** horizontal dial with −100…+100 score, deployable-cash bar, and rulebook-linked drivers from pinned `rule_stance.json`, grouped metric cards with **per-indicator sparklines** from pinned group JSON, direction-aware history bands, colour-coded outlook tally bars) built from pinned `indicators.json` plus site build output. Portfolio overview, allocation, trades teaser, and guides moved to **`/portfolio/`** with subsection nav on holdings, trades, theses (incl. `/theses/{slug}/`), adjust, and how-it-works. Top nav: Markets · **Indicators** · Portfolio · Crash lab · Rulebook · **Learn** (glossary hub + essay link) · Changelog. Hero shows plain **Stockholm-time** build stamp. Legacy URLs (`/holdings/`, `/trades/`, `/indicators/`, etc.) unchanged. Brent oil grouped under economy, not hedges.

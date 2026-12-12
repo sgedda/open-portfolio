@@ -1,0 +1,64 @@
+---
+type Point = { date: string; value: number };
+
+type Props = {
+  points: Point[];
+  median?: number | null;
+  histMin?: number | null;
+  histMax?: number | null;
+  histMedian?: number | null;
+  valueDisplay?: string;
+  ariaLabel: string;
+};
+
+const { points, median, histMin, histMax, histMedian, valueDisplay, ariaLabel } = Astro.props;
+const pts = points || [];
+const w = 320;
+const h = 140;
+const pad = 8;
+let minV = Infinity;
+let maxV = -Infinity;
+for (const p of pts) {
+  minV = Math.min(minV, p.value);
+  maxV = Math.max(maxV, p.value);
+}
+for (const v of [median, histMin, histMax, histMedian]) {
+  if (v != null) {
+    minV = Math.min(minV, v);
+    maxV = Math.max(maxV, v);
+  }
+}
+if (!Number.isFinite(minV)) minV = 0;
+if (!Number.isFinite(maxV)) maxV = 1;
+const span = maxV - minV || 1;
+const xy = pts.map((p, i) => {
+  const x = pad + (i / Math.max(pts.length - 1, 1)) * (w - 2 * pad);
+  const y = h - pad - ((p.value - minV) / span) * (h - 2 * pad);
+  return `${x},${y}`;
+});
+const pathD = xy.length ? `M ${xy.join(" L ")}` : "";
+const lineY = (v: number) => h - pad - ((v - minV) / span) * (h - 2 * pad);
+---
+
+<figure class="cheap-chart">
+  <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={ariaLabel} class="cheap-chart__svg">
+    {median != null && (
+      <line x1={pad} x2={w - pad} y1={lineY(median)} y2={lineY(median)} class="cheap-chart__median" />
+    )}
+    {histMedian != null && (
+      <line x1={pad} x2={w - pad} y1={lineY(histMedian)} y2={lineY(histMedian)} class="cheap-chart__median" />
+    )}
+    {pathD && <path d={pathD} fill="none" class="cheap-chart__line" />}
+    {histMin != null && histMax != null && valueDisplay && (
+      <text x={pad} y={pad + 10} class="cheap-chart__caption">Today {valueDisplay}</text>
+    )}
+  </svg>
+  {(median != null || histMedian != null) && (
+    <figcaption class="muted">Dashed line: median of plotted history window.</figcaption>
+  )}
+  {pts.length === 0 && histMin != null && (
+    <p class="muted">
+      Long-run range from source: {histMin} – {histMax} (median {histMedian}).
+    </p>
+  )}
+</figure>

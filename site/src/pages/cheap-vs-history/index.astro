@@ -1,0 +1,53 @@
+---
+import Layout from "../../components/Layout.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import { loadJson } from "../../lib/md";
+import type { CheapVsHistoryPayload } from "../../lib/cheap_vs_history";
+
+const data = loadJson<CheapVsHistoryPayload>("cheap_vs_history.json");
+const items = [...(data.items || [])].filter((i) => i.percentile != null);
+items.sort((a, b) => (a.percentile as number) - (b.percentile as number));
+---
+
+<Layout title="Cheap vs history">
+  <p class="muted"><a href="/">Markets</a></p>
+  <h1>Cheap vs their own history</h1>
+  <p class="lead">{data.disclaimer}</p>
+  <p class="muted">{data.method_note}</p>
+
+  <div class="cheap-history-table card">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Now</th>
+          <th scope="col">Percentile</th>
+          <th scope="col">Vs history</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          items.map((item) => (
+            <tr>
+              <td><a href={`/cheap-vs-history/${item.id}/`}>{item.name}</a></td>
+              <td>{item.value_display} {item.unit}</td>
+              <td>{item.percentile}th</td>
+              <td><span class:list={["cheap-history__band", `cheap-history__band--${item.band}`]}>{item.band_label}</span></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Not covered (no reliable data)</h2>
+  <ul>
+    {(data.not_covered || []).map((n) => (
+      <li>
+        <strong>{n.name}</strong> — {n.reason}
+      </li>
+    ))}
+  </ul>
+
+  <Disclaimer />
+</Layout>

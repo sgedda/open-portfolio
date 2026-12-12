@@ -138,6 +138,7 @@ def main():
             sys.exit(1)
 
     indicators_path = os.path.join(OUT, "indicators.json")
+    cheap_path = os.path.join(OUT, "cheap_vs_history.json")
     snapshot_path = os.path.join(OUT, "snapshot.json")
     stance_path = os.path.join(OUT, "rule_stance.json")
     if not os.path.isfile(indicators_path):
@@ -150,6 +151,19 @@ def main():
         except FileNotFoundError as e:
             if os.environ.get("OP_SKIP_FETCH") == "1" and os.path.isfile(stance_path):
                 print("WARN: rule stance inputs missing; keeping committed", stance_path, file=sys.stderr)
+            else:
+                print("ERROR:", e, file=sys.stderr)
+                sys.exit(1)
+
+        from cheap_vs_history_build import build_cheap_vs_history, write_output
+
+        fetch_ok = os.environ.get("OP_SKIP_FETCH") != "1"
+        try:
+            cheap = build_cheap_vs_history(OUT, cfg, fetch_allowed=fetch_ok)
+            write_output(OUT, cheap)
+        except FileNotFoundError as e:
+            if os.environ.get("OP_SKIP_FETCH") == "1" and os.path.isfile(cheap_path):
+                print("WARN: cheap_vs_history inputs missing; keeping committed", cheap_path, file=sys.stderr)
             else:
                 print("ERROR:", e, file=sys.stderr)
                 sys.exit(1)
