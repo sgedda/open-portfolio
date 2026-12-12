@@ -22,11 +22,13 @@ def test_rule_stance_json_matches_recompute(cfg):
     import sys
 
     sys.path.insert(0, sys_path)
-    from rule_stance_build import compute_rule_stance
+    from rule_stance_build import compute_rule_stance, pinned_volatility_path
 
     out_dir = os.path.join(ROOT, "site", "public", "data")
     built = json.load(open(os.path.join(out_dir, "rule_stance.json")))
-    vol = json.load(open(os.path.join(cfg["_data"], "volatility.json")))
+    vol_path = pinned_volatility_path(cfg)
+    assert os.path.isfile(vol_path), f"missing committed pinned volatility: {vol_path}"
+    vol = json.load(open(vol_path))
     snap = json.load(open(os.path.join(out_dir, "snapshot.json")))
     ind = json.load(open(os.path.join(out_dir, "indicators.json")))
     fresh = compute_rule_stance(vol, snap, ind, cfg)

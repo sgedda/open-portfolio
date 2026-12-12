@@ -276,11 +276,18 @@ def compute_rule_stance(
     )
 
 
+def pinned_volatility_path(cfg) -> str:
+    """Committed inputs for CI / OP_SKIP_FETCH; optional live cache override when present."""
+    pinned = os.path.join(cfg["_dir"], "data", "volatility.json")
+    if os.path.isfile(pinned):
+        return pinned
+    return os.path.join(cfg["_data"], "volatility.json")
+
+
 def build_and_write(cfg, site_out: str, indicators_path: str, snapshot_path: str):
-    data_dir = cfg["_data"]
-    vol_path = os.path.join(data_dir, "volatility.json")
+    vol_path = pinned_volatility_path(cfg)
     if not os.path.isfile(vol_path):
-        raise FileNotFoundError(f"missing {vol_path} (run: python engine/cli.py triggers)")
+        raise FileNotFoundError(f"missing {vol_path} (commit portfolios/.../data/volatility.json or run: python engine/cli.py triggers)")
     volatility = json.load(open(vol_path))
     snapshot = json.load(open(snapshot_path))
     indicators = json.load(open(indicators_path))
