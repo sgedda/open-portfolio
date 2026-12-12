@@ -112,6 +112,8 @@ def format_change(period: str, value, *, unit: str) -> str | None:
         return f"{period}: {value:+.2f} pp"
     if unit == "pct":
         return f"{period}: {value:+.1f}%"
+    if unit == "pts":
+        return f"{period}: {value:+.2f} pts"
     if unit == "level":
         return f"{period}: {value:+.2f}"
     return f"{period}: {value:+.2f}{unit}"

@@ -7,6 +7,7 @@ export interface Indicator {
   as_of: string;
   source_name: string;
   source_url: string;
+  source_links?: { label: string; url: string }[];
   change_1m_label?: string | null;
   change_1y_label?: string | null;
   context_line?: string;
@@ -47,7 +48,19 @@ function sparkPath(pts: { value: number }[] | undefined) {
   </header>
   <p class="indicator-box__value">{ind.value_display}</p>
   <p class="indicator-box__meta muted">
-    As of {ind.as_of} · <a href={ind.source_url} rel="noopener noreferrer">{ind.source_name}</a>
+    As of {ind.as_of} ·{" "}
+    {ind.source_links?.length ? (
+      ind.source_links.map((s, i) => (
+        <>
+          {i > 0 ? " · " : ""}
+          <a href={s.url} rel="noopener noreferrer">
+            {s.label}
+          </a>
+        </>
+      ))
+    ) : (
+      <a href={ind.source_url} rel="noopener noreferrer">{ind.source_name}</a>
+    )}
   </p>
   {(ind.change_1m_label || ind.change_1y_label) && (
     <p class="indicator-box__changes">

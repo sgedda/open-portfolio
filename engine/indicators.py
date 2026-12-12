@@ -25,6 +25,9 @@ FRED_PAGE = "https://fred.stlouisfed.org/series/{series_id}"
 SHILLER_PAGE = "https://www.shillerdata.com/ie_data.htm"
 YAHOO_QUOTE = "https://finance.yahoo.com/quote/{symbol}/"
 YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={range}&interval=1d"
+YAHOO_CHART_PERIOD = (
+    "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=1d&period1={period1}&period2={period2}"
+)
 RIKSBANK_PAGE = "https://www.riksbank.se/en-gb/statistics/swea/"
 RIKSBANK_API = "https://api.riksbank.se/swea/v1/Observations/SECBREPOEFF/{start}/{end}"
 
@@ -68,6 +71,19 @@ def fetch_fred(series_id):
     return out, FRED_PAGE.format(series_id=series_id), download_url
 
 
+def _parse_yahoo_chart(json_text, into: dict):
+    j = json.loads(json_text)
+    res = j.get("chart", {}).get("result")
+    if not res:
+        return
+    closes = res[0]["indicators"]["quote"][0]["close"]
+    ts = res[0]["timestamp"]
+    for t, c in zip(ts, closes):
+        if c is not None:
+            d = dt.datetime.fromtimestamp(t, TZ).strftime("%Y-%m-%d")
+            into[d] = float(c)
+
+
 def fetch_yahoo_daily(symbol, range="max"):
     url = YAHOO_CHART.format(symbol=symbol.replace("=", "%3D"), range=range)
     r = subprocess.run(
@@ -75,15 +91,35 @@ def fetch_yahoo_daily(symbol, range="max"):
         capture_output=True,
         text=True,
     )
-    j = json.loads(r.stdout)["chart"]["result"][0]
-    closes = j["indicators"]["quote"][0]["close"]
-    ts = j["timestamp"]
     out = {}
-    for t, c in zip(ts, closes):
-        if c is not None:
-            d = dt.datetime.fromtimestamp(t, TZ).strftime("%Y-%m-%d")
-            out[d] = float(c)
+    _parse_yahoo_chart(r.stdout, out)
     return out, YAHOO_QUOTE.format(symbol=symbol), url
+
+
+def fetch_yahoo_daily_chunked(symbol, start_year=2000):
+    """Daily bars via period1/period2 (range=max often returns monthly)."""
+    sym = symbol.replace("=", "%3D")
+    quote = YAHOO_QUOTE.format(symbol=symbol)
+    now = dt.datetime.now(TZ)
+    out = {}
+    last_url = ""
+    y = start_year
+    while y <= now.year:
+        p1 = int(dt.datetime(y, 1, 1, tzinfo=TZ).timestamp())
+        y_end = min(y + 4, now.year)
+        p2 = int(dt.datetime(y_end, 12, 31, 23, 59, 59, tzinfo=TZ).timestamp())
+        if y_end >= now.year:
+            p2 = int(now.timestamp())
+        url = YAHOO_CHART_PERIOD.format(symbol=sym, period1=p1, period2=p2)
+        last_url = url
+        r = subprocess.run(
+            ["curl", "-sL", "-m", "120", "-A", "Mozilla/5.0", url],
+            capture_output=True,
+            text=True,
+        )
+        _parse_yahoo_chart(r.stdout, out)
+        y += 5
+    return out, quote, last_url
 
 
 def fetch_riksbank_policy():
@@ -254,8 +290,8 @@ def build_cape(fetch=True, rulebook_path=None):
         series_id="Shiller ie_data.xls col CAPE",
         change_1m=ch_m,
         change_1y=ch_y,
-        change_1m_label=format_change("1 mo", ch_m, unit="level"),
-        change_1y_label=format_change("1 yr", ch_y, unit="level"),
+        change_1m_label=format_change("1 mo", ch_m, unit="pts"),
+        change_1y_label=format_change("1 yr", ch_y, unit="pts"),
         sparkline=sparkline(hist, as_of, years=10),
         feeds_rules=True,
         rulebook_href=rulebook_path and href_for_subsection(rulebook_path, "invested-share dial"),
@@ -305,6 +341,10 @@ def build_cape_vs_real(fetch=True):
         source_provider="Shiller + FRED",
         source_name="Shiller CAPE + FRED DFII10",
         source_url=page_r,
+        source_links=[
+            dict(label="Shiller CAPE", url=sh_page, provider="Shiller"),
+            dict(label="FRED DFII10", url=page_r, provider="FRED"),
+        ],
         series_id="DFII10 + Shiller CAPE",
         change_1m=ch_m,
         change_1y=ch_y,
@@ -336,6 +376,11 @@ def build_price_asset(spec):
         if spec.get("fred_id"):
             data, page_url, dl_url = fetch_fred(spec["fred_id"])
             provider = "FRED"
+        elif spec.get("yahoo_daily_chunked"):
+            data, page_url, dl_url = fetch_yahoo_daily_chunked(
+                spec["yahoo"], start_year=spec.get("yahoo_start_year", 2000)
+            )
+            provider = "Yahoo Finance"
         else:
             yrange = spec.get("yahoo_range", "max")
             data, page_url, dl_url = fetch_yahoo_daily(spec["yahoo"], range=yrange)
@@ -400,8 +445,16 @@ def build_monthly_inflation_yoy(box_id, name, fred_id, explanation):
     ch_m, ch_y, _ = changes_on_monthly_series(yoy, as_of)
     ch1_label = format_change("1 mo", ch_m, unit="pp")
     if ch_m is None:
-        prev_ym = add_months(as_of, -1)
-        ch1_label = f"1 mo: n/a (missing {prev_ym} in published series)"
+        prev_yoy_m = add_months(as_of, -1)
+        missing_level = add_months(prev_yoy_m, -12)
+        if fred_id == "CPIAUCSL" and missing_level not in by_month:
+            mon = dt.date(int(prev_yoy_m[:4]), int(prev_yoy_m[5:7]), 1).strftime("%b %Y")
+            base = dt.date(int(missing_level[:4]), int(missing_level[5:7]), 1).strftime("%b %Y")
+            ch1_label = (
+                f"1 mo: n/a (can't compute {mon} YoY — FRED has no {base} CPI level)"
+            )
+        else:
+            ch1_label = f"1 mo: n/a (missing {add_months(as_of, -1)} YoY in published series)"
     box = dict(
         id=box_id,
         category="inflation",
@@ -490,7 +543,7 @@ def build_all(fetch=True, portfolio_dir=None):
             name="VIX (volatility index)",
             fred_id="VIXCLS",
             suffix="",
-            change_unit="level",
+            change_unit="pts",
             feeds_rules=True,
             rulebook_href=fear_href,
             explanation=(
@@ -513,7 +566,7 @@ def build_all(fetch=True, portfolio_dir=None):
         dict(id="ecb_deposit", category="rates", name="ECB deposit facility rate", fred_id="ECBDFR", suffix="%", change_unit="pp", explanation="Key euro-area policy rate. Matters for European assets and EUR cash returns; Open Portfolio does not trade on it directly."),
         dict(id="baa_spread", category="credit", name="Moody's Baa corporate vs 10y Treasury", fred_id="BAA10Y", suffix="%", change_unit="pp", explanation="Extra yield on riskier corporate bonds over Treasuries. Wider spreads signal credit stress; can rise before or during recessions without timing the market."),
         dict(id="yield_curve", category="rates", name="10y minus 2y Treasury spread", fred_id="T10Y2Y", suffix=" pp", change_unit="pp", state_override=lambda v, p: "high" if v < 0 else state_band(p), explanation="When negative, the curve is inverted: long rates below short rates. Inversions have often preceded recessions, but with long and variable lags — context only, not a trigger."),
-        dict(id="dxy", category="fx", name="Broad US dollar index", fred_id="DTWEXBGS", suffix="", change_unit="level", explanation="Trade-weighted dollar strength. A stronger dollar can hurt US exporters and tighten global conditions; link to your portfolio is indirect."),
+        dict(id="dxy", category="fx", name="Broad US dollar index", fred_id="DTWEXBGS", suffix="", change_unit="pts", explanation="Trade-weighted dollar strength. A stronger dollar can hurt US exporters and tighten global conditions; link to your portfolio is indirect."),
         dict(id="us_unemployment", category="labour", name="US unemployment rate", fred_id="UNRATE", suffix="%", change_unit="pp", monthly_calendar=True, explanation="Share of the labour force without work. Rises lag recessions; low unemployment can coincide with late-cycle euphoria. Lagging, not predictive by itself."),
         dict(
             id="sahm",
@@ -525,7 +578,7 @@ def build_all(fetch=True, portfolio_dir=None):
             monthly_calendar=True,
             explanation="Claudia Sahm’s real-time indicator based on unemployment. It is designed to flag when the three-month average unemployment rate has risen 0.5 percentage points above its prior 12-month low — context for recessions, not an Open Portfolio rule.",
         ),
-        dict(id="stress_fsi", category="credit", name="St. Louis Fed financial stress index", fred_id="STLFSI4", suffix="", change_unit="level", explanation="Combines several market stress measures. High readings mean strained conditions; still not a buy/sell signal for this site."),
+        dict(id="stress_fsi", category="credit", name="St. Louis Fed financial stress index", fred_id="STLFSI4", suffix="", change_unit="pts", explanation="Combines several market stress measures. High readings mean strained conditions; still not a buy/sell signal for this site."),
     ]
     for spec in fred_specs:
         box, err = build_fred_box(spec, fetch)
@@ -558,7 +611,7 @@ def build_all(fetch=True, portfolio_dir=None):
 
     for asset in (
         dict(id="bitcoin", name="Bitcoin (USD)", fred_id="CBBTCUSD", category="crypto", usd=True, round=0, explanation="Digital asset price in USD. Highly volatile; not part of Open Portfolio’s VIX/CAPE rules on this page."),
-        dict(id="gold", name="Gold futures (USD)", yahoo="GC=F", category="commodities", source_name="Yahoo Finance GC=F", usd=True, round=0, yahoo_range="max", explanation="Gold priced in USD via COMEX futures. Often discussed in crises; can rise or fall when stocks fall."),
+        dict(id="gold", name="Gold futures (USD)", yahoo="GC=F", category="commodities", source_name="Yahoo Finance GC=F", usd=True, round=0, yahoo_daily_chunked=True, yahoo_start_year=2000, explanation="Gold priced in USD via COMEX futures. Often discussed in crises; can rise or fall when stocks fall."),
     ):
         box, err = build_price_asset(asset)
         if box:

@@ -139,7 +139,7 @@ riksbank_policy:
   tagline: Sweden’s main policy interest rate set by the Riksbank
   read_more:
     measure: Policy rate SECBREPOEFF from Sveriges Riksbank SWEA API (formerly the repo rate).
-    how_to_read: Steers short Swedish rates and influences SEK borrowing costs. Moves in steps at policy meetings and between them when markets reprice.
+    how_to_read: Steers short Swedish rates and influences SEK borrowing costs. It changes only when the Riksbank decides at policy meetings (not by market repricing between meetings).
     history: The Riksbank cut rates during the 2020 shock and raised them again when inflation picked up in the early 2020s (Riksbank published SWEA history).
     limits: Swedish rates do not map one-for-one to the portfolio’s euro or US instruments.
     portfolio: For information only.

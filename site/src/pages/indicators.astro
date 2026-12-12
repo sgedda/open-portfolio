@@ -31,7 +31,20 @@ const indicators = data.indicators || [];
         <article class="card indicator-detail" id={ind.id}>
           <h3>{ind.name}</h3>
           {ind.tagline && <p class="indicator-box__tagline">{ind.tagline}</p>}
-          <p><strong>Current snapshot:</strong> {ind.value_display} (as of {ind.as_of}, <a href={ind.source_url}>{ind.source_name}</a>)</p>
+          <p>
+            <strong>Current snapshot:</strong> {ind.value_display} (as of {ind.as_of},{" "}
+            {ind.source_links?.length ? (
+              ind.source_links.map((s: { label: string; url: string }, i: number) => (
+                <>
+                  {i > 0 ? "; " : ""}
+                  <a href={s.url}>{s.label}</a>
+                </>
+              ))
+            ) : (
+              <a href={ind.source_url}>{ind.source_name}</a>
+            )}
+            )
+          </p>
           {rm.measure && (
             <>
               <h4>What it measures</h4>
@@ -72,7 +85,16 @@ const indicators = data.indicators || [];
           )}
           <p class="muted">
             <strong>Sources:</strong>{" "}
-            <a href={ind.source_url} rel="noopener noreferrer">{ind.source_provider || ind.source_name}</a>
+            {ind.source_links?.length ? (
+              ind.source_links.map((s: { label: string; url: string; provider?: string }, i: number) => (
+                <>
+                  {i > 0 ? " · " : ""}
+                  <a href={s.url} rel="noopener noreferrer">{s.label}</a>
+                </>
+              ))
+            ) : (
+              <a href={ind.source_url} rel="noopener noreferrer">{ind.source_provider || ind.source_name}</a>
+            )}
             {ind.series_id ? ` · ${ind.series_id}` : null}
             {ind.history_since ? ` · percentile history from ${ind.history_since}` : null}
           </p>
