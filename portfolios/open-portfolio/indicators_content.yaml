@@ -245,7 +245,7 @@ se_unemployment:
   read_more:
     measure: Harmonised unemployment rate for Sweden, % (OECD series LRHUTTTTSEM156S via FRED).
     how_to_read: Comparable to euro-area harmonised rates; slow moving month to month.
-    history: Unemployment rose in the early 2010s euro crisis periphery spillovers were limited for Sweden, but COVID caused a sharp spike in 2020 before recovery (FRED).
+    history: Sweden's harmonised rate was near 7–8% in the early 2010s, fell toward 6% before COVID, then jumped above 8% in mid-2020 and declined as activity reopened (OECD via FRED LRHUTTTTSEM156S).
     limits: Harmonised methodology differs from the national LFS headline Sweden also publishes.
     portfolio: For information only.
 jobless_claims:
@@ -283,7 +283,7 @@ se_cpif_yoy:
 copper_gold_ratio:
   tagline: Industrial metal priced in terms of gold
   read_more:
-    measure: Monthly FRED PCOPPUSDM (USD per metric ton) divided by the calendar-month average Yahoo Finance GC=F close (USD/oz), same month for both legs.
+    measure: Monthly FRED PCOPPUSDM (USD per metric ton) divided by the calendar-month average Yahoo Finance GC=F close (USD/oz), using the latest calendar month where both legs exist (copper is monthly; gold uses that month's average).
     how_to_read: Rising ratio often means copper outperforming gold (growth / reflation tone); falling ratio can mean fear or weak industrial demand.
     history: The ratio moved with China-led commodity cycles in the 2000s and with the 2020–2022 inflation and growth shocks (combined series in our engine).
     limits: Copper is industrial; gold is financial — different drivers. Monthly averaging smooths but does not remove regime shifts.

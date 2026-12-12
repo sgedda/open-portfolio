@@ -503,7 +503,7 @@ def build_next_12_months(
         info_only=True,
         feeds_rules=False,
         methodology_note=(
-            "Historical base rates only: month-end dates, S&P 500 **price return** (Yahoo Finance ^GSPC, "
+            "Historical base rates only: month-end dates, S&P 500 price return (Yahoo Finance ^GSPC, "
             "dividends excluded), forward 6- and 12-calendar-month moves. Independent episodes use a "
             f"{COOLING_MONTHS}-month cooling-off gap. Today's condition buckets use the latest aligned "
             f"month-end ({today['ym']}); the return panel excludes the most recent 12 months where outcomes "

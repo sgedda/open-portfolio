@@ -695,8 +695,12 @@ tr:last-child td {
 .indicator-group-nav__scroll {
   display: flex;
   flex-wrap: nowrap;
+  flex-direction: row;
+  align-items: center;
   gap: 0.35rem;
   overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   padding-bottom: 0.15rem;
@@ -705,7 +709,10 @@ tr:last-child td {
 .indicator-group-nav__chip {
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 0.3rem 0.65rem;
+  padding: 0.35rem 0.65rem;
+  line-height: 1.2;
+  flex: 0 0 auto;
+  white-space: nowrap;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: #fff;
@@ -719,7 +726,18 @@ tr:last-child td {
 
 .indicator-group-section {
   margin-bottom: 2rem;
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: var(--indicator-scroll-margin, 7.25rem);
+}
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll .data-table {
+  min-width: min(100%, 20rem);
 }
 
 .indicator-perspective-teaser__title {

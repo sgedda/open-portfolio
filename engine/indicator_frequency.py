@@ -21,7 +21,11 @@ def infer_change_frequency(box) -> str:
         return "quarterly"
     if "week" in fl:
         return "weekly"
-    return "monthly"
+    if "daily" in fl or "day" in fl:
+        return "daily"
+    if "month" in fl:
+        return "monthly"
+    return "daily"
 
 
 def quarter_key(obs_date: str) -> str:
@@ -106,9 +110,18 @@ def attach_changes_for_box(box, hist, as_of, *, unit: str, monthly_calendar: boo
         ch_y = round(v0 - v1, 4) if v0 is not None and v1 is not None else None
     elif freq == "quarterly":
         ch_m, ch_y = changes_on_quarterly_series(hist, as_of)
-    elif monthly_calendar or infer_change_frequency(box) == "monthly" and month_key(as_of) == as_of[:7]:
+    elif monthly_calendar or box.get("change_frequency") == "monthly" or freq == "monthly":
         monthly = [(month_key(d), v) for d, v in hist]
         ch_m, ch_y, _ = changes_on_monthly_series(monthly, month_key(as_of))
+    elif freq == "weekly":
+        ch_m, ch_y = changes_on_weekly_levels(hist, as_of)
+    elif freq == "daily" and unit == "pct":
+        end = parse_obs_date(as_of)
+        _, v0 = value_on_or_before(hist, end)
+        _, v1 = value_on_or_before(hist, calendar_offset(end, months=-1))
+        _, v12 = value_on_or_before(hist, calendar_offset(end, years=-1))
+        ch_m = round(100.0 * (v0 / v1 - 1.0), 4) if v0 is not None and v1 else None
+        ch_y = round(100.0 * (v0 / v12 - 1.0), 4) if v0 is not None and v12 else None
     else:
         ch_m, ch_y = changes_on_daily_series(hist, as_of)
     apply_change_labels(box, ch_m=ch_m, ch_y=ch_y, unit=unit)

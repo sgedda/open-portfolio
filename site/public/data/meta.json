@@ -61,13 +61,13 @@
       {
         "id": "trigger_base_drop",
         "label": "How far prices must fall before we start buying",
-        "detail": "Drop-trigger base (%), scaled by volatility",
         "unit": "share",
         "min": 0.08,
         "max": 0.12,
         "step": 0.01,
         "default": 0.1,
-        "applies_to": "drop_buying.base_drop"
+        "applies_to": "drop_buying.base_drop",
+        "detail": "Drop-trigger base (%), scaled by volatility"
       }
     ]
   }

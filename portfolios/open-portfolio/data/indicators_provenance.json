@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:07:12Z",
+  "generated_at": "2026-12-12T14:05:57Z",
   "indicator_count": 48,
   "skipped": [
     {
@@ -25,7 +25,7 @@
       "series_id": "CAPE",
       "source_url": "https://www.shillerdata.com/ie_data.htm",
       "download_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1881-01",
       "last_observation": "2026-12"
     },
@@ -34,7 +34,7 @@
       "series_id": "P/E",
       "source_url": "https://www.shillerdata.com/ie_data.htm",
       "download_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1871-01",
       "last_observation": "2026-09"
     },
@@ -44,7 +44,7 @@
         "series_id": "CAPE",
         "source_url": "https://www.shillerdata.com/ie_data.htm",
         "download_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "1881-01",
         "last_observation": "2026-12"
       },
@@ -53,11 +53,11 @@
         "series_id": "DFII10",
         "source_url": "https://fred.stlouisfed.org/series/DFII10",
         "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "2003-01-02",
         "last_observation": "2026-12-10"
       },
-      "fetched_at": "2026-12-12T13:07:12Z"
+      "fetched_at": "2026-12-12T14:05:57Z"
     },
     "buffett_indicator": {
       "equities": {
@@ -65,7 +65,7 @@
         "series_id": "NCBEILQ027S",
         "source_url": "https://fred.stlouisfed.org/series/NCBEILQ027S",
         "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NCBEILQ027S",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "1945-10-01",
         "last_observation": "2026-07-01"
       },
@@ -74,7 +74,7 @@
         "series_id": "GDP",
         "source_url": "https://fred.stlouisfed.org/series/GDP",
         "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "1947-01-01",
         "last_observation": "2026-07-01"
       }
@@ -84,7 +84,7 @@
       "series_id": "DFF",
       "source_url": "https://fred.stlouisfed.org/series/DFF",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1954-07-01",
       "last_observation": "2026-12-10"
     },
@@ -93,7 +93,7 @@
       "series_id": "ECBDFR",
       "source_url": "https://fred.stlouisfed.org/series/ECBDFR",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1999-01-01",
       "last_observation": "2026-12-11"
     },
@@ -102,7 +102,7 @@
       "series_id": "SECBREPOEFF",
       "source_url": "https://www.riksbank.se/en-gb/statistics/swea/",
       "download_url": "https://api.riksbank.se/swea/v1/Observations/SECBREPOEFF/1994-06-01/2026-12-12",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1994-06-01",
       "last_observation": "2026-12-11"
     },
@@ -111,7 +111,7 @@
       "series_id": "DGS10",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1962-01-02",
       "last_observation": "2026-12-10"
     },
@@ -120,7 +120,7 @@
       "series_id": "IRLTLT01DEM156N",
       "source_url": "https://fred.stlouisfed.org/series/IRLTLT01DEM156N",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01DEM156N",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1956-05-01",
       "last_observation": "2026-10-01"
     },
@@ -129,7 +129,7 @@
       "series_id": "SEGVB10YC",
       "source_url": "https://www.riksbank.se/en-gb/statistics/swea/",
       "download_url": "https://api.riksbank.se/swea/v1/Observations/SEGVB10YC/2000-01-01/2026-12-12",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "2000-01-03",
       "last_observation": "2026-12-11"
     },
@@ -138,7 +138,7 @@
       "series_id": "T10Y2Y",
       "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1976-06-01",
       "last_observation": "2026-12-11"
     },
@@ -147,7 +147,7 @@
       "series_id": "MORTGAGE30US",
       "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1971-04-02",
       "last_observation": "2026-12-10"
     },
@@ -156,7 +156,7 @@
       "series_id": "M2SL",
       "source_url": "https://fred.stlouisfed.org/series/M2SL",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1960-01",
       "last_observation": "2026-10"
     },
@@ -165,7 +165,7 @@
       "series_id": "WALCL",
       "source_url": "https://fred.stlouisfed.org/series/WALCL",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "2002-12-18",
       "last_observation": "2026-12-09"
     },
@@ -174,7 +174,7 @@
       "series_id": "CPIAUCSL",
       "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1948-01",
       "last_observation": "2026-11"
     },
@@ -183,7 +183,7 @@
       "series_id": "CP0000EZ19M086NEST",
       "source_url": "https://fred.stlouisfed.org/series/CP0000EZ19M086NEST",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP0000EZ19M086NEST",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1997-12",
       "last_observation": "2026-10"
     },
@@ -192,7 +192,7 @@
       "series_id": "TAB6590",
       "source_url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__PR__PR0101__PR0101G/KPIF2020/",
       "download_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6590/data?lang=en",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1988-01",
       "last_observation": "2026-11"
     },
@@ -201,7 +201,7 @@
       "series_id": "T5YIFR",
       "source_url": "https://fred.stlouisfed.org/series/T5YIFR",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T5YIFR",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "2003-01-02",
       "last_observation": "2026-12-11"
     },
@@ -210,7 +210,7 @@
       "series_id": "UNRATE",
       "source_url": "https://fred.stlouisfed.org/series/UNRATE",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1948-01-01",
       "last_observation": "2026-11-01"
     },
@@ -219,7 +219,7 @@
       "series_id": "LRHUTTTTSEM156S",
       "source_url": "https://fred.stlouisfed.org/series/LRHUTTTTSEM156S",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTSEM156S",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1983-01-01",
       "last_observation": "2026-09-01"
     },
@@ -228,7 +228,7 @@
       "series_id": "SAHMREALTIME",
       "source_url": "https://fred.stlouisfed.org/series/SAHMREALTIME",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SAHMREALTIME",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1959-12-01",
       "last_observation": "2026-11-01"
     },
@@ -237,7 +237,7 @@
       "series_id": "IC4WSA",
       "source_url": "https://fred.stlouisfed.org/series/IC4WSA",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1967-01-28",
       "last_observation": "2026-12-05"
     },
@@ -246,7 +246,7 @@
       "series_id": "UMCSENT",
       "source_url": "https://fred.stlouisfed.org/series/UMCSENT",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UMCSENT",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1952-11-01",
       "last_observation": "2026-10-01"
     },
@@ -255,7 +255,7 @@
       "series_id": "HOUST",
       "source_url": "https://fred.stlouisfed.org/series/HOUST",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=HOUST",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1959-01-01",
       "last_observation": "2026-10-01"
     },
@@ -264,7 +264,7 @@
       "series_id": "GFDEGDQ188S",
       "source_url": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GFDEGDQ188S",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1966-01-01",
       "last_observation": "2026-04-01"
     },
@@ -273,7 +273,7 @@
       "series_id": "FYOIGDA188S",
       "source_url": "https://fred.stlouisfed.org/series/FYOIGDA188S",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FYOIGDA188S",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1940-01-01",
       "last_observation": "2025-01-01"
     },
@@ -282,7 +282,7 @@
       "series_id": "TDSP",
       "source_url": "https://fred.stlouisfed.org/series/TDSP",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TDSP",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "2005-01-01",
       "last_observation": "2026-04-01"
     },
@@ -292,7 +292,7 @@
         "series_id": "BCNSDODNS",
         "source_url": "https://fred.stlouisfed.org/series/BCNSDODNS",
         "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BCNSDODNS",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "1945-10-01",
         "last_observation": "2026-07-01"
       },
@@ -301,7 +301,7 @@
         "series_id": "GDP",
         "source_url": "https://fred.stlouisfed.org/series/GDP",
         "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "1947-01-01",
         "last_observation": "2026-07-01"
       }
@@ -311,7 +311,7 @@
       "series_id": "VIXCLS",
       "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1990-01-02",
       "last_observation": "2026-12-10"
     },
@@ -320,7 +320,7 @@
       "series_id": "NFCI",
       "source_url": "https://fred.stlouisfed.org/series/NFCI",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1971-01-08",
       "last_observation": "2026-12-04"
     },
@@ -329,7 +329,7 @@
       "series_id": "T10Y3M",
       "source_url": "https://fred.stlouisfed.org/series/T10Y3M",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1982-01-04",
       "last_observation": "2026-12-11"
     },
@@ -338,7 +338,7 @@
       "series_id": "BAA10Y",
       "source_url": "https://fred.stlouisfed.org/series/BAA10Y",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1986-01-02",
       "last_observation": "2026-12-10"
     },
@@ -347,8 +347,8 @@
         "provider": "Yahoo Finance",
         "series_id": "RSP",
         "source_url": "https://finance.yahoo.com/quote/RSP/",
-        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?interval=1d&period1=1735689600&period2=1797081204",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?interval=1d&period1=1735689600&period2=1797084712",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "2026-08-06",
         "last_observation": "2026-12-11"
       },
@@ -356,8 +356,8 @@
         "provider": "Yahoo Finance",
         "series_id": "SPY",
         "source_url": "https://finance.yahoo.com/quote/SPY/",
-        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&period1=1735689600&period2=1797081205",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&period1=1735689600&period2=1797084713",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "2026-08-06",
         "last_observation": "2026-12-11"
       }
@@ -367,8 +367,8 @@
         "provider": "Yahoo Finance",
         "series_id": "XLY",
         "source_url": "https://finance.yahoo.com/quote/XLY/",
-        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?interval=1d&period1=1735689600&period2=1797081206",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?interval=1d&period1=1735689600&period2=1797084714",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "2026-08-06",
         "last_observation": "2026-12-11"
       },
@@ -376,8 +376,8 @@
         "provider": "Yahoo Finance",
         "series_id": "XLP",
         "source_url": "https://finance.yahoo.com/quote/XLP/",
-        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?interval=1d&period1=1735689600&period2=1797081207",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?interval=1d&period1=1735689600&period2=1797084715",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "2026-08-06",
         "last_observation": "2026-12-11"
       }
@@ -387,7 +387,7 @@
       "series_id": "STLFSI4",
       "source_url": "https://fred.stlouisfed.org/series/STLFSI4",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1993-12-31",
       "last_observation": "2026-12-04"
     },
@@ -396,7 +396,7 @@
       "series_id": "DCOILBRENTEU",
       "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1987-05-20",
       "last_observation": "2026-12-08"
     },
@@ -405,7 +405,7 @@
       "series_id": "DCOILWTICO",
       "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1986-01-02",
       "last_observation": "2026-12-08"
     },
@@ -413,8 +413,8 @@
       "provider": "Yahoo Finance",
       "series_id": "GC=F",
       "source_url": "https://finance.yahoo.com/quote/GC=F/",
-      "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?interval=1d&period1=1735689600&period2=1797081203",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?interval=1d&period1=1735689600&period2=1797084711",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "2000-08-30",
       "last_observation": "2026-12-11"
     },
@@ -424,7 +424,7 @@
         "series_id": "PCOPPUSDM",
         "source_url": "https://fred.stlouisfed.org/series/PCOPPUSDM",
         "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCOPPUSDM",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "1992-01-01",
         "last_observation": "2026-10-01"
       },
@@ -432,8 +432,8 @@
         "provider": "Yahoo Finance",
         "series_id": "GC=F",
         "source_url": "https://finance.yahoo.com/quote/GC=F/",
-        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?interval=1d&period1=1735689600&period2=1797080888",
-        "fetched_at": "2026-12-12T13:07:12Z",
+        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?interval=1d&period1=1735689600&period2=1797084410",
+        "fetched_at": "2026-12-12T14:05:57Z",
         "first_observation": "2000-08",
         "last_observation": "2026-12"
       }
@@ -443,7 +443,7 @@
       "series_id": "CBBTCUSD",
       "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CBBTCUSD",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "2014-12-01",
       "last_observation": "2026-12-11"
     },
@@ -452,7 +452,7 @@
       "series_id": "DTWEXBGS",
       "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "2006-01-02",
       "last_observation": "2026-12-04"
     },
@@ -461,7 +461,7 @@
       "series_id": "SEKEURPMI",
       "source_url": "https://www.riksbank.se/en-gb/statistics/swea/",
       "download_url": "https://api.riksbank.se/swea/v1/Observations/SEKEURPMI/2000-01-01/2026-12-12",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "2000-01-03",
       "last_observation": "2026-12-11"
     },
@@ -470,7 +470,7 @@
       "series_id": "SEKUSDPMI",
       "source_url": "https://www.riksbank.se/en-gb/statistics/swea/",
       "download_url": "https://api.riksbank.se/swea/v1/Observations/SEKUSDPMI/2000-01-01/2026-12-12",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "2000-01-03",
       "last_observation": "2026-12-11"
     },
@@ -479,7 +479,7 @@
       "series_id": "OPHNFB",
       "source_url": "https://fred.stlouisfed.org/series/OPHNFB",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=OPHNFB",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1948-01-01",
       "last_observation": "2026-07-01"
     },
@@ -488,7 +488,7 @@
       "series_id": "IPG2211S",
       "source_url": "https://fred.stlouisfed.org/series/IPG2211S",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPG2211S",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1973-01-01",
       "last_observation": "2026-10-01"
     },
@@ -497,7 +497,7 @@
       "series_id": "IPG3344S",
       "source_url": "https://fred.stlouisfed.org/series/IPG3344S",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPG3344S",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1973-01-01",
       "last_observation": "2026-10-01"
     },
@@ -506,7 +506,7 @@
       "series_id": "Y034RC1Q027SBEA",
       "source_url": "https://fred.stlouisfed.org/series/Y034RC1Q027SBEA",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=Y034RC1Q027SBEA",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1948-01-01",
       "last_observation": "2026-07-01"
     },
@@ -515,12 +515,12 @@
       "series_id": "B985RC1Q027SBEA",
       "source_url": "https://fred.stlouisfed.org/series/B985RC1Q027SBEA",
       "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=B985RC1Q027SBEA",
-      "fetched_at": "2026-12-12T13:07:12Z",
+      "fetched_at": "2026-12-12T14:05:57Z",
       "first_observation": "1960-01-01",
       "last_observation": "2026-07-01"
     },
     "fear_greed": {
-      "generated_at": "2026-12-12T13:07:12Z",
+      "generated_at": "2026-12-12T14:05:57Z",
       "window_years": 5,
       "component_ids": [
         "vix_vs_ma50",
@@ -535,7 +535,7 @@
           "series_id": "VIXCLS",
           "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
           "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
-          "fetched_at": "2026-12-12T13:07:12Z",
+          "fetched_at": "2026-12-12T14:05:57Z",
           "first_observation": "2023-12-12",
           "last_observation": "2026-12-10"
         },
@@ -544,7 +544,7 @@
           "series_id": "SP500",
           "source_url": "https://fred.stlouisfed.org/series/SP500",
           "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
-          "fetched_at": "2026-12-12T13:07:12Z",
+          "fetched_at": "2026-12-12T14:05:57Z",
           "first_observation": "2023-12-12",
           "last_observation": "2026-12-10"
         },
@@ -553,7 +553,7 @@
           "series_id": "BAMLH0A0HYM2",
           "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
           "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
-          "fetched_at": "2026-12-12T13:07:12Z",
+          "fetched_at": "2026-12-12T14:05:57Z",
           "first_observation": "2023-12-12",
           "last_observation": "2026-12-10"
         },
@@ -561,8 +561,8 @@
           "provider": "FRED + Yahoo",
           "series_id": "SP500/GC=F",
           "source_url": "https://fred.stlouisfed.org/series/SP500",
-          "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?interval=1d&period1=1672531200&period2=1797081238",
-          "fetched_at": "2026-12-12T13:07:12Z",
+          "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?interval=1d&period1=1672531200&period2=1797084746",
+          "fetched_at": "2026-12-12T14:05:57Z",
           "first_observation": "2023-12-12",
           "last_observation": "2026-12-10"
         },
@@ -571,40 +571,10 @@
           "series_id": "SP500",
           "source_url": "https://fred.stlouisfed.org/series/SP500",
           "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
-          "fetched_at": "2026-12-12T13:07:12Z",
+          "fetched_at": "2026-12-12T14:05:57Z",
           "first_observation": "2023-12-12",
           "last_observation": "2026-12-10"
         }
-      }
-    },
-    "next_12_months": {
-      "generated_at": "2026-12-12T13:07:12Z",
-      "sp500": {
-        "provider": "Yahoo Finance",
-        "series_id": "^GSPC",
-        "source_url": "https://finance.yahoo.com/quote/^GSPC/",
-        "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/^GSPC?interval=1d&period1=1735689600&period2=1797081239",
-        "fetched_at": "2026-12-12T13:07:12Z",
-        "first_observation": "2026-09-18",
-        "last_observation": "2026-12-11"
-      },
-      "vix": {
-        "provider": "FRED",
-        "series_id": "VIXCLS",
-        "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
-        "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
-        "fetched_at": "2026-12-12T13:07:12Z",
-        "first_observation": "2026-09-18",
-        "last_observation": "2026-12-10"
-      },
-      "cape": {
-        "provider": "Shiller",
-        "series_id": "CAPE",
-        "source_url": "https://www.shillerdata.com/ie_data.htm",
-        "download_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
-        "fetched_at": "2026-12-12T13:07:12Z",
-        "first_observation": "2022-01",
-        "last_observation": "2026-12"
       }
     }
   }

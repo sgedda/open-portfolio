@@ -196,6 +196,12 @@ def run_build_all(ctx):
             if spec["id"] == "housing_starts":
                 b["value_display"] = f"{b['value']:,.0f}k units (SAAR)"
                 b["frequency_label"] = "Monthly"
+                for key in ("change_1m_label", "change_1y_label"):
+                    lab = b.get(key)
+                    if lab and lab.startswith("1 mo:"):
+                        b[key] = lab.replace("1 mo:", "1 mo (thousand units, SAAR):", 1)
+                    elif lab and lab.startswith("1 yr:"):
+                        b[key] = lab.replace("1 yr:", "1 yr (thousand units, SAAR):", 1)
             if spec["id"] == "se_unemployment":
                 b["source_name"] = "OECD via FRED LRHUTTTTSEM156S"
             built[spec["id"]] = b

@@ -130,6 +130,23 @@ def test_provenance_metadata_only():
         assert not isinstance(meta, list)
 
 
+def test_outlook_vix_stance_vs_baseline():
+    path = os.path.join(HERE, "site", "public", "data", "indicators.json")
+    data = json.load(open(path))
+    ol = data.get("outlook") or {}
+    rows = (ol.get("horizons") or {}).get("six_twelve_months", {}).get("tally", {})
+    all_rows = rows.get("supportive", []) + rows.get("neutral", []) + rows.get("headwind", [])
+    vix = next((r for r in all_rows if r.get("id") == "vix"), None)
+    n12 = data.get("next_12_months") or {}
+    bl = n12.get("baseline", {}).get("twelve_month") or {}
+    cond = next(c for c in n12.get("conditions") or [] if c.get("id") == "vix")
+    st = cond.get("twelve_month") or {}
+    if st.get("n", 0) >= 10 and bl:
+        assert vix is not None
+        if st["median"] < bl["median"] and st["pct_positive"] < bl["pct_positive"]:
+            assert vix["stance"] == "headwind"
+
+
 def test_percentile_bands():
     series = [(f"2020-01-{i:02d}", float(i)) for i in range(1, 101)]
     from indicator_math import percentile_in_history

@@ -69,10 +69,14 @@ WHAT_WE_DONT_KNOW = [
     ),
 ]
 
+MIN_PANEL_N = 10
+
 HOW_WRITTEN = [
     "Sentences are assembled from fixed templates filled only with values in indicators.json (and linked panels).",
-    "Supportive / neutral / headwind labels follow documented thresholds in outlook_build.py — not model opinions.",
-    "Base-rate sentences use the next-12-months episode panel when a condition exists; otherwise percentile/state rules only.",
+    "On the 6–12 month horizon, supportive / neutral / headwind compares the matched 12-month S&P 500 price-return panel "
+    f"(when n≥{MIN_PANEL_N}) to the unconditional baseline on median return, share of positive episodes, and 10th-percentile return.",
+    "Conditions with fewer than ten matched episodes are labelled not enough history and excluded from the horizon tally.",
+    "Longer horizons still use slow valuation and macro percentile rules where no episode panel applies.",
     "No probabilities are invented; scenarios list what to watch, not odds.",
     "This page does not change Open Portfolio rulebook v2.2 and is not investment advice.",
 ]
@@ -94,15 +98,61 @@ def _n12_cond(n12, cid):
     return None
 
 
+def _baseline_12(n12):
+    if not n12:
+        return None
+    return (n12.get("baseline") or {}).get("twelve_month")
+
+
 def _fmt_n12(stat, horizon_words: str):
     if not stat:
         return None
     flag = " · low confidence" if stat.get("low_confidence") else ""
     return (
         f"in this panel, similar months saw median {stat['median']}% "
-        f"12-month ^GSPC price return and {stat['pct_positive']}% positive episodes "
+        f"12-month S&P 500 price return and {stat['pct_positive']}% positive episodes "
         f"(n={stat['n']}{flag}) over {horizon_words}"
     )
+
+
+def _val_at(box, trailing: str = ""):
+    """Value phrase without duplicating units already in value_display (e.g. 'pp')."""
+    vd = (box.get("value_display") if box else None) or ""
+    if trailing and not vd.endswith(trailing.strip()):
+        return f"{vd} {trailing}".strip()
+    return vd
+
+
+def _stance_from_n12_twelve(stat, baseline_stat):
+    if not stat or not baseline_stat:
+        return None, None
+    n = stat.get("n", 0)
+    if n < MIN_PANEL_N:
+        return (
+            "not_enough_history",
+            f"Matched episodes n={n} — below minimum {MIN_PANEL_N}; excluded from the horizon tally.",
+        )
+    score = 0
+    bits = []
+    for key, label in (
+        ("median", "median"),
+        ("pct_positive", "positive share"),
+        ("p10", "10th percentile"),
+    ):
+        cv, bv = stat.get(key), baseline_stat.get(key)
+        if cv is None or bv is None:
+            continue
+        if cv > bv:
+            score += 1
+        elif cv < bv:
+            score -= 1
+        bits.append(f"{label} {cv} vs baseline {bv}")
+    cmp = "12-month panel vs unconditional baseline: " + ", ".join(bits) + f" (n={n})."
+    if score > 0:
+        return "supportive", cmp
+    if score < 0:
+        return "headwind", cmp
+    return "neutral", cmp
 
 
 def _entry(measure, box, stance, why, base_rate_note=None, id_override=None):
@@ -119,25 +169,17 @@ def _entry(measure, box, stance, why, base_rate_note=None, id_override=None):
 
 def _vix_6_12(box, n12):
     c = _n12_cond(n12, "vix")
-    br = _fmt_n12((c or {}).get("twelve_month"), "12 months")
-    st = box["state"]
-    if st == "high":
-        stance = "supportive"
-        why = (
-            f"VIX {box['value_display']} as of {box['as_of']} is high versus its own history — "
-            "often associated with fear spikes."
-        )
-    elif st == "low":
-        stance = "headwind"
-        why = (
-            f"VIX {box['value_display']} as of {box['as_of']} is low versus its own history — "
-            "complacency can precede drawdowns in past episodes."
-        )
-    else:
+    stat = (c or {}).get("twelve_month")
+    bl = _baseline_12(n12)
+    br = _fmt_n12(stat, "12 months")
+    stance, cmp = _stance_from_n12_twelve(stat, bl)
+    if stance is None:
         stance = "neutral"
-        why = f"VIX {box['value_display']} as of {box['as_of']} is near typical levels."
+        why = f"VIX {_val_at(box)} as of {box['as_of']} — no 12-month panel match."
+    else:
+        why = f"VIX {_val_at(box)} as of {box['as_of']}. {cmp}"
     if br:
-        why += f" {br.capitalize()}."
+        why += f" {br[0].upper()}{br[1:]}."
     return _entry(box["name"], box, stance, why, br)
 
 
@@ -150,73 +192,79 @@ def _fear_greed_6_12(data, n12):
     as_of = fg.get("as_of") or (data.get("generated_at") or "")[:10]
     pseudo = dict(id="fear_greed", value_display=str(score), as_of=as_of)
     c = _n12_cond(n12, "fear_greed")
-    br = _fmt_n12((c or {}).get("twelve_month"), "12 months")
-    if score <= 35:
-        stance, side = "supportive", "fear"
-    elif score >= 65:
-        stance, side = "headwind", "greed"
+    stat = (c or {}).get("twelve_month")
+    bl = _baseline_12(n12)
+    br = _fmt_n12(stat, "12 months")
+    stance, cmp = _stance_from_n12_twelve(stat, bl)
+    if stance is None:
+        stance = "neutral"
+        why = f"Open Portfolio fear & greed composite {score} ({label}) as of {as_of}."
     else:
-        stance, side = "neutral", "mid-range"
-    why = f"Open Portfolio fear & greed composite {score} ({label}) as of {as_of} is on the {side} side of our scale."
+        why = f"Open Portfolio fear & greed composite {score} ({label}) as of {as_of}. {cmp}"
     if br:
-        why += f" {br.capitalize()}."
+        why += f" {br[0].upper()}{br[1:]}."
     return _entry("Fear & Greed composite", pseudo, stance, why, br, id_override="fear_greed")
 
 
 def _nfci_6_12(box, n12):
     c = _n12_cond(n12, "nfci")
-    br = _fmt_n12((c or {}).get("twelve_month"), "12 months")
-    st = box["state"]
-    if st == "high":
-        stance = "headwind"
-        why = f"NFCI {box['value_display']} as of {box['as_of']} is tight versus history (financial conditions restrictive)."
-    elif st == "low":
-        stance = "supportive"
-        why = f"NFCI {box['value_display']} as of {box['as_of']} is loose versus history (easier financial conditions)."
-    else:
+    stat = (c or {}).get("twelve_month")
+    bl = _baseline_12(n12)
+    br = _fmt_n12(stat, "12 months")
+    stance, cmp = _stance_from_n12_twelve(stat, bl)
+    if stance is None:
         stance = "neutral"
-        why = f"NFCI {box['value_display']} as of {box['as_of']} is near its historical average."
+        why = f"NFCI {_val_at(box)} as of {box['as_of']}."
+    else:
+        why = f"NFCI {_val_at(box)} as of {box['as_of']}. {cmp}"
     if br:
-        why += f" {br.capitalize()}."
+        why += f" {br[0].upper()}{br[1:]}."
     return _entry(box["name"], box, stance, why, br)
 
 
 def _sahm_6_12(box, n12):
     c = _n12_cond(n12, "sahm")
-    br = _fmt_n12((c or {}).get("twelve_month"), "12 months")
+    stat = (c or {}).get("twelve_month")
+    bl = _baseline_12(n12)
+    br = _fmt_n12(stat, "12 months")
+    stance, cmp = _stance_from_n12_twelve(stat, bl)
     v = float(box["value"])
-    if v >= 0.5:
-        stance = "headwind"
-        why = (
-            f"Sahm indicator {box['value_display']} pp as of {box['as_of']} is at/above the 0.5 pp "
-            "threshold discussed in recession research."
-        )
-    elif v < 0.2:
-        stance = "supportive"
-        why = f"Sahm indicator {box['value_display']} pp as of {box['as_of']} is low — no rapid unemployment rise in the published series."
-    else:
+    ctx = (
+        "at/above the 0.5 pp recession-watch threshold."
+        if v >= 0.5
+        else "low in the published series." if v < 0.2 else "between calm and threshold levels."
+    )
+    if stance is None:
         stance = "neutral"
-        why = f"Sahm indicator {box['value_display']} pp as of {box['as_of']} is between calm and rule-threshold levels."
+        why = f"Sahm indicator {_val_at(box)} as of {box['as_of']} is {ctx}"
+    else:
+        why = f"Sahm indicator {_val_at(box)} as of {box['as_of']} is {ctx} {cmp}"
     if br:
-        why += f" {br.capitalize()}."
+        why += f" {br[0].upper()}{br[1:]}."
     return _entry(box["name"], box, stance, why, br)
 
 
 def _t10y3m_6_12(box, n12):
     c = _n12_cond(n12, "t10y3m")
-    br = _fmt_n12((c or {}).get("twelve_month"), "12 months")
+    stat = (c or {}).get("twelve_month")
+    bl = _baseline_12(n12)
+    br = _fmt_n12(stat, "12 months")
+    stance, cmp = _stance_from_n12_twelve(stat, bl)
     v = float(box["value"])
-    if v < 0:
-        stance = "headwind"
-        why = f"10y−3m spread {box['value_display']} pp as of {box['as_of']} is inverted — historically linked to late-cycle stress."
-    elif v < 1.0:
+    ctx = (
+        "inverted — historically linked to late-cycle stress."
+        if v < 0
+        else "positive but not steep."
+        if v < 1.0
+        else "moderately steep versus recent decades."
+    )
+    if stance is None:
         stance = "neutral"
-        why = f"10y−3m spread {box['value_display']} pp as of {box['as_of']} is positive but not steep."
+        why = f"10y−3m spread {_val_at(box)} as of {box['as_of']} is {ctx}"
     else:
-        stance = "supportive"
-        why = f"10y−3m spread {box['value_display']} pp as of {box['as_of']} is moderately steep versus recent decades."
+        why = f"10y−3m spread {_val_at(box)} as of {box['as_of']} is {ctx} {cmp}"
     if br:
-        why += f" {br.capitalize()}."
+        why += f" {br[0].upper()}{br[1:]}."
     return _entry(box["name"], box, stance, why, br)
 
 
@@ -230,47 +278,38 @@ def _six_month_pct_from_label(label: str):
 
 
 def _ratio_6m_6_12(box, n12, n12_id, supportive_when_rising: bool):
+    del supportive_when_rising
     c = _n12_cond(n12, n12_id)
-    br = _fmt_n12((c or {}).get("twelve_month"), "12 months")
+    stat = (c or {}).get("twelve_month")
+    bl = _baseline_12(n12)
+    br = _fmt_n12(stat, "12 months")
     label = (box.get("change_1m_label") or "").strip()
-    ch6 = _six_month_pct_from_label(label)
-    st = box["state"]
-    if supportive_when_rising and ch6 is not None:
-        if ch6 > 2:
-            stance = "supportive"
-            why = f"{box['name']} {box['value_display']} as of {box['as_of']} ({label}) — ratio rose more than 2% over six months."
-        elif ch6 < -2:
-            stance = "headwind"
-            why = f"{box['name']} {box['value_display']} as of {box['as_of']} ({label}) — ratio fell more than 2% over six months."
-        else:
-            stance = "neutral"
-            why = f"{box['name']} {box['value_display']} as of {box['as_of']} ({label})."
+    stance, cmp = _stance_from_n12_twelve(stat, bl)
+    if stance is None:
+        stance = "neutral"
+        why = f"{box['name']} {_val_at(box)} as of {box['as_of']} ({label})."
     else:
-        stance = "neutral" if st == "typical" else ("supportive" if st == "high" else "headwind")
-        why = f"{box['name']} {box['value_display']} as of {box['as_of']} ({label})."
+        why = f"{box['name']} {_val_at(box)} as of {box['as_of']} ({label}). {cmp}"
     if br:
-        why += f" {br.capitalize()}."
+        why += f" {br[0].upper()}{br[1:]}."
     return _entry(box["name"], box, stance, why, br)
 
 
 def _baa_6_12(box, n12):
     c = _n12_cond(n12, "hy_spread")
-    br = _fmt_n12((c or {}).get("twelve_month"), "12 months") if c else None
-    st = box["state"]
-    if st == "high":
-        stance = "headwind"
-        why = (
-            f"{box['name']} {box['value_display']} as of {box['as_of']} is wide versus history — "
-            "investment-grade credit stress in this FRED series."
-        )
-    elif st == "low":
-        stance = "supportive"
-        why = f"{box['name']} {box['value_display']} as of {box['as_of']} is tight versus history — calmer credit in this series."
-    else:
+    stat = (c or {}).get("twelve_month")
+    bl = _baseline_12(n12)
+    br = _fmt_n12(stat, "12 months") if c else None
+    stance, cmp = _stance_from_n12_twelve(stat, bl)
+    if stance is None:
         stance = "neutral"
-        why = f"{box['name']} {box['value_display']} as of {box['as_of']} is near typical."
+        why = f"{box['name']} {_val_at(box)} as of {box['as_of']} is {box['state']} versus history."
+    elif stance == "not_enough_history":
+        why = f"{box['name']} {_val_at(box)} as of {box['as_of']}. {cmp}"
+    else:
+        why = f"{box['name']} {_val_at(box)} as of {box['as_of']}. {cmp}"
     if br:
-        why += f" The 6–12 month panel matches high-yield spread buckets: {br}."
+        why += f" Panel detail: {br}."
     return _entry(box["name"], box, stance, why, br)
 
 
@@ -310,8 +349,9 @@ def _macro_state(box, high_is_headwind: bool):
 def _split_tally(rows):
     tally = dict(supportive=[], neutral=[], headwind=[])
     for r in rows:
-        if r:
-            tally[r["stance"]].append(r)
+        if not r or r.get("stance") == "not_enough_history":
+            continue
+        tally[r["stance"]].append(r)
     return tally
 
 
@@ -365,7 +405,7 @@ def _disagreement_note(n12, tally):
             best = st
     if best and bl_n:
         return (
-            f"Where horizons conflict, the unconditional ^GSPC base rate uses n={bl_n}; "
+            f"Where horizons conflict, the unconditional S&P 500 base rate uses n={bl_n}; "
             f"the largest condition panel shown here uses n={best.get('n')} for its matched episodes."
         )
     return None
@@ -401,18 +441,17 @@ def build_outlook(data):
         if c and not c.get("skipped"):
             bucket = c.get("today_bucket")
             br = _fmt_n12(c.get("twelve_month"), "12 months")
-            med12 = (c.get("twelve_month") or {}).get("median")
-            bl_med = (n12.get("baseline") or {}).get("twelve_month", {}).get("median")
-            if cid == "ma200" and bucket:
-                stance = "supportive" if bucket.startswith("Above") else "headwind"
-            elif med12 is not None and bl_med is not None:
-                stance = "supportive" if med12 >= bl_med else "headwind"
-            else:
+            stat = c.get("twelve_month")
+            bl_stat = (n12.get("baseline") or {}).get("twelve_month")
+            stance, cmp = _stance_from_n12_twelve(stat, bl_stat)
+            if stance is None:
                 stance = "neutral"
             pseudo = dict(id=cid, value_display=bucket, as_of=n12.get("as_of", ""))
             why = f"{title}: {bucket} (month-end {n12.get('as_of')})."
+            if cmp:
+                why += f" {cmp}"
             if br:
-                why += f" {br.capitalize()}."
+                why += f" {br[0].upper()}{br[1:]}."
             rows_6_12.append(_entry(title, pseudo, stance, why, br, id_override=cid))
 
     tally_6 = _split_tally(rows_6_12)
@@ -527,9 +566,8 @@ def build_outlook(data):
         ),
     ]
 
-    summary = horizons["six_twelve_months"]["conclusion"]
-    if len(summary) > 320:
-        summary = summary[:317] + "…"
+    concl = horizons["six_twelve_months"]["conclusion"]
+    summary = concl.split(". ")[0] + "." if concl else ""
 
     return dict(
         title="What it all adds up to",

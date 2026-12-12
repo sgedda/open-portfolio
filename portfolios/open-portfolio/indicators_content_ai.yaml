@@ -19,6 +19,7 @@ us_semiconductor_ip_yoy:
   tagline: Growth in US semiconductor manufacturing output
   read_more:
     measure: YoY % change in industrial production — semiconductors and related equipment (FRED IPG3344S).
+    history: Output YoY turned sharply negative in early 2020 as plants shut, then rebounded with the goods-cycle recovery and CHIPS-era capacity investment; 2022–2023 saw double-digit swings as inventories normalised (FRED IPG3344S).
     how_to_read: Strength can reflect fabs coming online; weakness can reflect inventories, not weaker end demand.
     limits: Global supply chains mean US IP is only part of the picture.
     portfolio: For information only.
@@ -59,6 +60,7 @@ us_interest_payments_gdp:
   read_more:
     measure: Federal net interest payments as % of GDP (FRED FYOIGDA188S, annual).
     how_to_read: When rates and debt are both high, this line competes with other federal spending — “crowding out” is debated, not automatic.
+    history: The ratio was near 3% of GDP in the early 1990s, fell below 2% for much of the 2010s when rates were low, and has moved higher again as debt stock and borrowing costs rose (FRED FYOIGDA188S).
     limits: Annual frequency; policy and rate paths change quickly.
     portfolio: For information only.
 us_household_debt_service:
@@ -66,6 +68,7 @@ us_household_debt_service:
   read_more:
     measure: Household debt service payments as % of disposable personal income (FRED TDSP).
     how_to_read: Rising ratios squeeze spending room; falling ratios can reflect rates, refinancing, or deleveraging.
+    history: The ratio peaked above 13% ahead of the 2008 crisis, fell for years as households deleveraged and rates dropped, and edged up again when mortgage rates rose from 2022 (FRED TDSP).
     limits: Aggregates hide distribution; does not capture housing wealth directly.
     portfolio: For information only.
 us_corporate_debt_gdp:
@@ -73,5 +76,6 @@ us_corporate_debt_gdp:
   read_more:
     measure: 100 × BCNSDODNS (corporate debt, millions USD) ÷ (GDP billions × 1000), aligned quarterly (documented formula).
     how_to_read: High leverage can amplify downturns if earnings fall while debt rolls over.
+    history: Corporate debt-to-GDP climbed through the 2010s low-rate era and remained elevated after the 2020 shock as firms borrowed while GDP swung (FRED BCNSDODNS and GDP in our documented ratio).
     limits: Sector mix matters; one ratio misses off-balance-sheet financing.
     portfolio: For information only.

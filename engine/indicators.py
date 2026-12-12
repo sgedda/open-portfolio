@@ -292,6 +292,8 @@ def build_fred_box(spec, fetch=True):
     )
     if spec.get("frequency_label"):
         box["frequency_label"] = spec["frequency_label"]
+    elif not spec.get("monthly_calendar") and not spec.get("change_frequency"):
+        box["frequency_label"] = "Daily"
     attach_changes_for_box(
         box,
         hist,

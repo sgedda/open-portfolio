@@ -16,12 +16,8 @@ const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
 <Layout title="Economic indicators">
   <h1>Economic indicators</h1>
   <InShort>
-    Big-picture numbers for learning how the economy and markets feel — not buy or sell signals. Only Shiller CAPE and the VIX feed the live rulebook; the rest is context.
+    Big-picture numbers for learning how the economy and markets feel — not buy or sell signals. Only Shiller CAPE and the VIX feed the live rulebook (v2.2); everything else is context.
   </InShort>
-  <p class="lead">
-    Big-picture numbers for learning — <strong>not buy or sell signals</strong> and not investment advice.
-    Only <strong>Shiller CAPE</strong> and the <strong>VIX</strong> feed Open Portfolio’s published rules (v2.2); everything else is context.
-  </p>
   <p class="muted card">
     {data.label} Intensity labels (low / typical / high) show where today’s reading sits versus each series’ own history — neutral, not recommendations.
     {data.valuation_note && <> {data.valuation_note}</>}
@@ -62,6 +58,9 @@ const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
     {groups.map((g: any) => {
       const ids = indicators.filter((i: any) => i.group_id === g.id).map((i: any) => i.id);
       if (!ids.length) return null;
+      const topN = 4;
+      const head = ids.slice(0, topN);
+      const rest = ids.slice(topN);
       return (
         <section class="indicator-group-section" id={g.anchor}>
           <h2 class="indicator-group-section__title">{g.title}</h2>
@@ -72,10 +71,20 @@ const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
             </div>
           )}
           <div class="indicator-grid">
-            {ids.map((id: string) => (
+            {head.map((id: string) => (
               <IndicatorBox ind={byId[id]} />
             ))}
           </div>
+          {rest.length > 0 && (
+            <details class="indicator-group-more">
+              <summary>Show all {ids.length} indicators in {g.title}</summary>
+              <div class="indicator-grid">
+                {rest.map((id: string) => (
+                  <IndicatorBox ind={byId[id]} />
+                ))}
+              </div>
+            </details>
+          )}
         </section>
       );
     })}
@@ -95,6 +104,19 @@ const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
   ) : null}
 
   <script src="/scripts/indicator-sparklines.js" defer />
+  <script is:inline>
+    (function () {
+      function setScrollMargin() {
+        var nav = document.querySelector(".indicator-group-nav");
+        var header = document.querySelector(".site-header");
+        if (!nav || !header) return;
+        var px = header.getBoundingClientRect().height + nav.getBoundingClientRect().height + 12;
+        document.documentElement.style.setProperty("--indicator-scroll-margin", px + "px");
+      }
+      setScrollMargin();
+      window.addEventListener("resize", setScrollMargin);
+    })();
+  </script>
   <script is:inline>
     (function () {
       var hash = window.location.hash;

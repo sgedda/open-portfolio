@@ -24,6 +24,17 @@ interface Props {
 }
 const { data, compact = false } = Astro.props;
 const baseline = data.baseline;
+const bl12 = baseline?.twelve_month as Stat | undefined;
+const compactRows = compact
+  ? (data.conditions as Condition[])
+      .filter((c) => !c.skipped && (c.twelve_month?.n ?? 0) >= 10)
+      .map((c) => ({
+        c,
+        delta: Math.abs((c.twelve_month?.median ?? 0) - (bl12?.median ?? 0)),
+      }))
+      .sort((a, b) => b.delta - a.delta)
+      .slice(0, 3)
+  : [];
 function fmt(s: Stat | null | undefined, horizon: string) {
   if (!s) return "n/a";
   const flag = s.low_confidence ? " · low confidence (n<10)" : "";
@@ -49,10 +60,22 @@ function fmt(s: Stat | null | undefined, horizon: string) {
 
   {baseline && (
     <p class="next-12-panel__baseline">
-      <strong>Unconditional baseline:</strong> 6m {fmt(baseline.six_month, "6m")}; 12m {fmt(baseline.twelve_month, "12m")}
+      <strong>Unconditional baseline:</strong>{" "}
+      {compact ? <>12m {fmt(baseline.twelve_month, "12m")}</> : <>6m {fmt(baseline.six_month, "6m")}; 12m {fmt(baseline.twelve_month, "12m")}</>}
     </p>
   )}
 
+  {compact && compactRows.length > 0 && (
+    <ul class="next-12-compact-list muted">
+      {compactRows.map(({ c }) => (
+        <li>
+          <strong>{c.name}</strong> ({c.today_bucket}): 12m {fmt(c.twelve_month, "12m")}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {!compact && (
   <div class="table-scroll">
     <table class="data-table next-12-panel__table">
       <thead>
@@ -92,6 +115,7 @@ function fmt(s: Stat | null | undefined, horizon: string) {
       </tbody>
     </table>
   </div>
+  )}
   {data.combined_mix?.too_few && (
     <p class="muted">{data.combined_mix.message}</p>
   )}

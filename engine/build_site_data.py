@@ -13,14 +13,7 @@ from universe_export import load_universe_csv
 
 OUT = os.path.join(HERE, "..", "site", "public", "data")
 
-GLOSSARY = {
-    "TWR": "Time-weighted return: how the strategy performed, ignoring when you added money (chain of daily returns).",
-    "XIRR": "Money-weighted return (IRR): the annualised return that matches your deposits and the current value.",
-    "drawdown trigger": "Volatility-scaled drop level: how far an ETF must fall from its 52-week high before a tranche buy fires.",
-    "tranche": "A slice of a buy, fired in steps when losses are large — never the full amount at once.",
-    "overflow": "Extra sleeve in the cheapest-valued small-cap regions when the reserve is full.",
-    "valuation dial": "Invested share (50–95%) set by how expensive each region is vs its own history.",
-}
+from meta_site import ADJUSTABLE_LABEL_OVERRIDES, GLOSSARY
 
 
 def read_csv(path):
@@ -70,6 +63,16 @@ def main():
         "yahoo_symbol": b["yahoo_symbol"],
     }
 
+    adjustable = dict(cfg.get("adjustable") or {})
+    params = []
+    for p in adjustable.get("params") or []:
+        row = dict(p)
+        ov = ADJUSTABLE_LABEL_OVERRIDES.get(row.get("id") or "")
+        if ov:
+            row.update(ov)
+        params.append(row)
+    adjustable["params"] = params
+
     meta = dict(
         name=cfg["portfolio"]["name"],
         version=cfg["portfolio"].get("version", "2.2"),
@@ -77,10 +80,13 @@ def main():
         benchmark=cfg["benchmark"]["name"],
         as_of_date=as_of,
         glossary=GLOSSARY,
-        adjustable=cfg.get("adjustable", {}),
+        adjustable=adjustable,
     )
 
-    json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), indent=2)
+    meta_path = os.path.join(OUT, "meta.json")
+    with open(meta_path, "w") as f:
+        json.dump(meta, f, indent=2)
+        f.write("\n")
     json.dump(instruments, open(os.path.join(OUT, "instruments.json"), "w"), indent=2)
     json.dump(trades, open(os.path.join(OUT, "trades.json"), "w"), indent=2)
     json.dump(
