@@ -1,163 +1,79 @@
 # Structural / value-trap context for "Cheap vs history" (reviewed copy + citations).
-# Each factual bullet requires at least one `sources` URL. Mark judgements in `opinions`.
 items:
-  china-cape:
+  us-shiller-cape:
     last_reviewed: "2026-12-12"
     structural_bullets:
-      - text: "China’s listed market mix is still heavy in banks, energy, and older industrials, while newer tech names are partly listed offshore or abroad."
+      - text: "CAPE smooths earnings over a decade but still embeds prior profit margins; a structural margin compression can keep multiples elevated while fair value falls."
         sources:
-          - title: IMF — People’s Republic of China Article IV (2024)
-            url: https://www.imf.org/en/Publications/CR/Issues/2024/08/01/Peoples-Republic-of-China-2024-Article-IV-Consultation-Press-Release-Staff-Report-552566
-      - text: "Property-sector stress and weaker land sales have weighed on local-government finances and household confidence since 2021–22."
+          - title: Robert Shiller — ie_data.xls
+            url: https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls
+      - text: "US profit concentration in mega-cap platforms can lift the index CAPE even when median stocks look cheaper."
         sources:
-          - title: OECD Economic Outlook — China chapter (Nov 2024)
-            url: https://www.oecd.org/economy/china-economic-snapshot/
-      - text: "State ownership and regulatory shifts can cap rerating even when headline CAPE looks low versus past domestic readings."
-        sources:
-          - title: World Bank — China overview
-            url: https://www.worldbank.org/en/country/china/overview
-    what_would_change: "Sustained repair of property balance sheets, clearer profit recognition for listed firms, and policy that channels savings into diversified equity ownership—not only property."
+          - title: McKinsey Global Institute — The rising US profit pool and shifting mix (Feb 2024)
+            url: https://www.mckinsey.com/mgi/our-research/the-rising-us-profit-pool-and-shifting-mix
+    what_would_change: "A sustained earnings down-cycle without a credit crisis, or structurally higher real rates that compress equity risk premia."
     not_a_trap_signals:
-      - text: "Breadth improves: more sectors participate in rallies, not only state-linked banks."
+      - text: "Earnings yields rise while credit spreads stay orderly (profits grow into the multiple)."
         sources:
-          - title: MSCI China facts (index composition)
-            url: https://www.msci.com/msci-china-index
-      - text: "Real residential investment stabilises year on year (after large cuts)."
-        sources:
-          - title: National Bureau of Statistics of China (English)
-            url: https://www.stats.gov.cn/english/
-    opinions:
-      - text: "(Our read) A low CAPE alone did not guarantee a quick rebound in prior EM episodes when debt overhangs lingered."
-
-  us-small-cape:
-    last_reviewed: "2026-12-12"
-    structural_bullets:
-      - text: "US small caps carry more domestic, cyclical revenue and higher borrowing costs than mega-caps after the 2022–23 rate cycle."
-        sources:
-          - title: Federal Reserve — Financial Stability Report
-            url: https://www.federalreserve.gov/publications/financial-stability-report.htm
-      - text: "The Russell 2000 index has a persistent weight in unprofitable firms relative to large-cap indices."
-        sources:
-          - title: FTSE Russell — Russell 2000 Index
-            url: https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?issueName=RU2000
-      - text: "Cheap CAPE readings can coincide with earnings recessions that later write down profits (denominator effect)."
-        sources:
-          - title: Shiller CAPE methodology note
-            url: https://www.shillerdata.com/ie_data.htm
-    what_would_change: "Earnings breadth recovers, real rates ease without a deep recession, and credit spreads for weaker issuers normalise."
-    not_a_trap_signals:
-      - text: "Small-cap earnings revisions turn positive for two consecutive quarters (bottom-up)."
-        sources:
-          - title: Refinitiv / LSEG earnings revision indices (public summary)
-            url: https://www.lseg.com/en/data-analytics/financial-data/indices
-      - text: "High-yield spreads fall while small-cap relative performance improves vs large caps."
-        sources:
-          - title: FRED — BofA US High Yield index OAS
+          - title: FRED — ICE BofA US High Yield OAS
             url: https://fred.stlouisfed.org/series/BAMLH0A0HYM2
-    opinions:
-      - text: "(Our portfolio) We hold ZPRV as overflow when CAPE percentiles stay below 60 — cheap can persist until earnings catch up."
-
-  us-large-cape:
-    last_reviewed: "2026-12-12"
-    structural_bullets:
-      - text: "US large-cap profits are concentrated in a handful of mega-cap technology and platform firms."
-        sources:
-          - title: McKinsey — US profit pool concentration (2024)
-            url: https://www.mckinsey.com/mgi/our-research
-      - text: "Buybacks and margin expansion lifted EPS faster than GDP for much of the 2010s, keeping multiples elevated."
-        sources:
-          - title: S&P Global — US corporate buybacks research
-            url: https://www.spglobal.com/spdji/en/landing/topic/us-equity-market-structure/
-      - text: "When the Fed keeps policy tight, equity risk premiums compress until something breaks in credit or labour markets."
-        sources:
-          - title: Federal Reserve — FOMC statements & SEP
-            url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
-    what_would_change: "A durable earnings down-cycle, structurally higher real rates, or regulation that caps platform margins."
-    not_a_trap_signals:
-      - text: "Earnings yields rise without a financial crisis (profits grow into the multiple)."
-        sources:
-          - title: Robert Shiller data — earnings series
-            url: https://www.shillerdata.com/ie_data.htm
     opinions: []
 
-  japan-cape:
+  us-trailing-pe:
     last_reviewed: "2026-12-12"
     structural_bullets:
-      - text: "Corporate governance reforms and the Tokyo Stock Exchange ‘request to disclose cost of capital’ nudged buybacks and ROE targets."
+      - text: "Trailing P/E is sensitive to one-off write-downs and buyback-driven EPS; cheap readings can follow earnings collapses that later normalise."
         sources:
-          - title: Tokyo Stock Exchange — action for conscious capitalism (2023)
-            url: https://www.jpx.co.jp/english/corporate/news/news-releases/2023/13022101-01.html
-      - text: "Japan still faces ageing demographics and yen sensitivity for exporters."
-        sources:
-          - title: IMF — Japan Article IV (2024)
-            url: https://www.imf.org/en/Countries/JPN
-      - text: "Banks and cross-shareholdings historically depressed return on equity versus US peers."
-        sources:
-          - title: OECD — Japan economic outlook
-            url: https://www.oecd.org/economy/japan-economic-snapshot/
-    what_would_change: "Wage-price dynamics that squeeze margins without productivity gains, or a sharp yen spike that hurts exporters."
+          - title: Robert Shiller — ie_data.xls (price ÷ earnings)
+            url: https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls
+    what_would_change: "Twelve months of upward earnings revisions without a recession."
     not_a_trap_signals:
-      - text: "TOPIX book value and ROE trend higher for three years with foreign inflows sustained."
+      - text: "P/E mean-reverts via earnings growth rather than only multiple expansion."
         sources:
-          - title: Japan Exchange Group — market data
-            url: https://www.jpx.co.jp/english/markets/index.html
+          - title: S&P Dow Jones Indices — S&P 500 earnings insight (quarterly)
+            url: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-estimates.pdf
+    opinions: []
+
+  us-buffett:
+    last_reviewed: "2026-12-12"
+    structural_bullets:
+      - text: "The FRED equity-liabilities-to-GDP ratio mixes financial structures unlike the classic Wilshire/GDP chart, but still captures how elevated aggregate equity claims are versus output."
+        sources:
+          - title: FRED — Nonfinancial corporate business; corporate equities; liability, Level
+            url: https://fred.stlouisfed.org/series/NCBEILQ027S
+      - text: "High ratios persisted in the 2020s partly because nominal GDP grew slowly while asset prices rebounded quickly after crises."
+        sources:
+          - title: FRED — Gross Domestic Product
+            url: https://fred.stlouisfed.org/series/GDP
+    what_would_change: "A deep earnings recession that cuts market value faster than GDP, or a long period of GDP outpacing equity issuance."
+    opinions: []
+
+  copper-gold:
+    last_reviewed: "2026-12-12"
+    structural_bullets:
+      - text: "Copper loading is cyclical (construction, grid build-out); gold embeds real-rate and geopolitical premia — so the ratio can stay extreme during manufacturing slow-downs."
+        sources:
+          - title: COMEX copper & gold futures (Yahoo Finance symbols HG=F / GC=F)
+            url: https://finance.yahoo.com/
+    what_would_change: "Sustained industrial demand recovery without a simultaneous gold risk-premium spike."
     opinions: []
 
   gold-silver:
     last_reviewed: "2026-12-12"
     structural_bullets:
-      - text: "Gold often embeds real-rate and geopolitical risk premia; silver has a larger industrial (solar, electronics) demand component."
+      - text: "Silver has a larger industrial share (solar, electronics) than gold; when PMIs weaken, silver can lag even if gold looks expensive on this ratio."
         sources:
-          - title: World Gold Council — supply & demand
-            url: https://www.gold.org/goldhub/data/gold-demand-trends
-      - text: "When manufacturing PMIs weaken, silver can lag gold even if the ratio looks ‘cheap’ for gold buyers."
-        sources:
-          - title: Silver Institute — demand trends
+          - title: Silver Institute — World Silver Survey summary
             url: https://www.silverinstitute.org/silver-supply-demand/
-    what_would_change: "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster (beta)."
+      - text: "Gold often embeds real-rate and geopolitical risk premia that move on a different clock than industrial metals."
+        sources:
+          - title: World Gold Council — Gold Demand Trends (latest full-year PDF)
+            url: https://www.gold.org/download/file/7721/GDT_Q4_2024.pdf
+    what_would_change: "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster."
     not_a_trap_signals:
       - text: "Silver inventory draws at exchanges alongside rising solar installation data."
         sources:
-          - title: IEA — Solar PV market update
-            url: https://www.iea.org/reports/solar-pv-global-supply-chains
+          - title: IEA — Solar PV Global Supply Chains (executive summary)
+            url: https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary
     opinions:
       - text: "(Our portfolio) We hold physical-gold ETC (SGLD) for diversification; the ratio is context only."
-
-  em-cape:
-    last_reviewed: "2026-12-12"
-    structural_bullets:
-      - text: "Emerging markets mix commodity exporters, manufacturing hubs, and capital-importers with different rate sensitivities."
-        sources:
-          - title: IMF — World Economic Outlook
-            url: https://www.imf.org/en/Publications/WEO
-      - text: "A strong US dollar and high US real yields have historically tightened EM financial conditions."
-        sources:
-          - title: BIS — EM debt statistics
-            url: https://www.bis.org/statistics/totaltopic.htm
-    what_would_change: "Sustained dollar weakness, lower US real yields, and domestic reform in large constituents (China, India, Brazil)."
-    not_a_trap_signals:
-      - text: "Local-currency EM equities outperform USD hedged when the DXY trend flattens."
-        sources:
-          - title: FRED — Trade-weighted US dollar index
-            url: https://fred.stlouisfed.org/series/DTWEXBGS
-    opinions: []
-
-  dxsv-cape:
-    last_reviewed: "2026-12-12"
-    structural_bullets:
-      - text: "European small caps face energy-cost shocks, fragmented domestic markets, and tighter bank lending than US peers."
-        sources:
-          - title: ECB — Financial Stability Review
-            url: https://www.ecb.europa.eu/pub/fsr/html/index.en.html
-      - text: "The Portfolio Lab ‘Dev ex US Small’ CAPE is an imperfect proxy for Europe-only small value (our ZPRX sleeve)."
-        sources:
-          - title: Portfolio Lab Global CAPE tool
-            url: https://www.portfoliolab.app/tools/global-cape-valuations
-    what_would_change: "Euro-area growth re-accelerates without a fresh energy spike; credit supply to SMEs improves."
-    not_a_trap_signals:
-      - text: "Europe small-cap earnings revisions stabilise while PMIs inflect up for six months."
-        sources:
-          - title: S&P Global Eurozone PMI
-            url: https://www.spglobal.com/marketintelligence/en/mi/research-analysis/eurozone-pmi.html
-    opinions:
-      - text: "(Our portfolio) ZPRX uses this reading operationally for overflow eligibility."

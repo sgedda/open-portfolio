@@ -8,7 +8,7 @@ export type ValueContext = {
   structural_bullets?: ValueContextBullet[];
   what_would_change?: string;
   not_a_trap_signals?: ValueContextBullet[];
-  opinions?: string[];
+  opinions?: Array<string | { text: string }>;
 };
 
 export type CheapVsHistoryItem = {
@@ -49,6 +49,16 @@ export type CheapVsHistoryItem = {
   cheap_episodes_compact?: string | null;
 };
 
+/** Human-readable percentile (avoid “17.3th”). */
+export function formatPercentileLabel(pct: number | null | undefined): string {
+  if (pct == null || Number.isNaN(pct)) return "—";
+  return `percentile ${pct}`;
+}
+
+export function opinionText(o: string | { text: string }): string {
+  return typeof o === "string" ? o : o.text;
+}
+
 export type CheapEpisodeStats = {
   available: boolean;
   reason?: string;
@@ -58,6 +68,7 @@ export type CheapEpisodeStats = {
   median_duration_months?: number;
   worst_further_change_pct_across_episodes?: number | null;
   note?: string;
+  episode_rule?: string;
 };
 
 export type CheapVsHistoryPayload = {
@@ -72,6 +83,7 @@ export type CheapVsHistoryPayload = {
   generated_at?: string;
   regional_source_as_of?: string;
   method_note?: string;
+  source_terms_note?: string;
   items: CheapVsHistoryItem[];
   not_covered: { name: string; reason: string }[];
 };

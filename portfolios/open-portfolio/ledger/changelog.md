@@ -86,12 +86,18 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 
 ## [2026-12-12] Cheap vs history (Markets home)
 - **Type:** feature (site / information only)
-- **What changed:** **Cheap vs their own history** section on the Markets home page and `/cheap-vs-history/` hub with per-item detail pages: valuation percentiles from pinned indicators and Research Affiliates CAPE (Portfolio Lab), history charts, prominent “not a forecast” explainer (Keynes quote, rulebook links on patience), **cheap-band episode** stats from each item’s own series where history exists, MAR-safe disclaimers, portfolio conflict notes, and versioned structural context in `data/value_context.yaml` (citations required per bullet). Rule-stance dial note: current rule state, not a forecast. Does not change rulebook v2.2 or trading logic.
+- **What changed:** **Cheap vs their own history** on the Markets home and `/cheap-vs-history/`: percentiles from pinned Shiller/FRED/Yahoo series only (Research Affiliates / Siblis regional tables **removed** — licence does not allow republishing; listed under Not covered). Full-monthly histories for episode stats (e.g. US Shiller CAPE: longest cheap spell 170 mo, worst further move −65.6%); merge-gap episode rule documented. Per-item history window on each row; opinions render as labelled opinion; rulebook anchors from build. `value_context.yaml` citations fixed. `OP_SKIP_FETCH=1` build uses committed `data/valuation/shiller_ie_data.xls`, `gold_silver_ratio_history.json`, and `indicator_episode_history.json`. Rule-stance subline: reading of rule state, not a forecast. Rulebook v2.2 unchanged.
 - **Requested by:** Sebastian Gedda (2026-12-12)
 - **Proposed by:** AI agent
 - **Effective:** 2026-12-12
 - **Affects past results?** No
 - **Commit:** (set on merge)
+
+## [2026-12-12] Market home review fixes (stance dial, gauge, rulebook)
+- **Type:** correction (site / information only)
+- **What changed:** Fear &amp; Greed gauge label moved outside clipped SVG; CAPE badge ≥12px; rule-stance dial shows component breakdown, per-input dates, all tranche drivers, rulebook hrefs from slugs, “rule triggered” wording, method markdown, forecast subline; horizontal overflow uses wrap on markdown pages; **rulebook.md unchanged**.
+- **Effective:** 2026-12-12
+- **Affects past results?** No
 
 ## [2026-12-12] Market-first home & portfolio section (site IA)
 - **Type:** feature

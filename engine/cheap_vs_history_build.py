@@ -10,51 +10,58 @@ from typing import Any
 import yaml
 
 from cheap_episodes import compute_cheap_episodes
+from cheap_indicator_history import (
+    chart_points_from_history,
+    episode_points_for_indicator,
+    pinned_gold_silver_path,
+)
 from indicator_math import percentile_in_history, state_band
 
-SECTION_EXPLAINER = {
-    "title": "Description, not a forecast",
-    "body": (
-        "Cheap vs its own past tells you where today sits in history — it does **not** predict when prices will rise. "
-        "Cheap markets can get cheaper and stay cheap for years."
-    ),
-    "quote": "Markets can stay irrational longer than you can stay solvent",
-    "quote_attribution": "often attributed to John Maynard Keynes (attribution uncertain)",
-    "rules_wait": (
-        "Open Portfolio’s fictional rules are built to **wait**: no leverage, staged "
-        "[drop tranches](/rulebook/#4-drop-buying-tranches) on deeper falls, and a "
-        "[cash reserve](/rulebook/#6-the-reserve-and-the-overflow-sleeve) until signals fire — not a bet on immediate mean reversion."
-    ),
-}
-
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _rulebook_explainer(cfg: dict) -> dict:
+    import rulebook_anchors
+
+    rb = os.path.join(cfg["_dir"], "rulebook.md")
+    drop = rulebook_anchors.href_for_subsection(rb, "drop-buying")
+    reserve = rulebook_anchors.href_for_subsection(rb, "reserve")
+    return {
+        "title": "Description, not a forecast",
+        "body": (
+            "Cheap vs its own past tells you where today sits in history — it does **not** predict when prices will rise. "
+            "Cheap markets can get cheaper and stay cheap for years."
+        ),
+        "quote": "Markets can stay irrational longer than you can stay solvent",
+        "quote_attribution": "often attributed to John Maynard Keynes (attribution uncertain)",
+        "rules_wait": (
+            "Open Portfolio’s fictional rules are built to **wait**: no leverage, staged "
+            f"[drop tranches]({drop}) on deeper falls, and a "
+            f"[cash reserve]({reserve}) until signals fire — not a bet on immediate mean reversion."
+        ),
+    }
+
+
 DISCLAIMER = (
     "Cheap vs this item’s own history is descriptive context only — not a recommendation to buy or sell. "
     "Some markets stay cheap for years when structural problems persist (value-trap risk)."
 )
 
-REGIONAL_MARKETS = [
-    ("us-large-cape", "US large cap", "US Large"),
-    ("us-small-cape", "US small cap", "US Small"),
-    ("europe-cape", "Europe", "Europe"),
-    ("japan-cape", "Japan", "Japan"),
-    ("uk-cape", "United Kingdom", "United Kingdom"),
-    ("em-cape", "Emerging markets", "Emerging Markets"),
-    ("china-cape", "China", "China"),
-    ("india-cape", "India", "India"),
-]
-
 INDICATOR_ITEMS = [
-    ("us-shiller-cape", "cape", "US Shiller CAPE", "5y"),
-    ("us-trailing-pe", "sp500_trailing_pe", "US trailing P/E (S&P 500)", "5y"),
-    ("us-buffett", "buffett_indicator", "Buffett indicator (US)", "5y"),
-    ("copper-gold", "copper_gold_ratio", "Copper ÷ gold ratio", "5y"),
-    ("gold-nominal", "gold", "Gold (COMEX futures, USD)", "5y"),
-    ("brent-oil", "brent_oil", "Brent crude oil", "5y"),
-    ("wti-oil", "wti_oil", "WTI crude oil", "5y"),
+    ("us-shiller-cape", "cape", "US Shiller CAPE"),
+    ("us-trailing-pe", "sp500_trailing_pe", "US trailing P/E (S&P 500)"),
+    ("us-buffett", "buffett_indicator", "Buffett indicator (US)"),
+    ("copper-gold", "copper_gold_ratio", "Copper ÷ gold ratio"),
+    ("gold-nominal", "gold", "Gold (COMEX futures, USD)"),
+    ("brent-oil", "brent_oil", "Brent crude oil"),
+    ("wti-oil", "wti_oil", "WTI crude oil"),
 ]
 
 NOT_COVERED = [
+    {
+        "name": "Regional CAPE (US large/small, Europe, Japan, EM, China, India, …)",
+        "reason": "Not covered: data licence does not allow republishing (Research Affiliates / Portfolio Lab tables and Siblis cross-check rows were removed from this repo).",
+    },
     {
         "name": "Frontier markets (aggregate)",
         "reason": "No reliable free published CAPE or P/E history for a frontier aggregate in our pinned sources.",
@@ -63,29 +70,33 @@ NOT_COVERED = [
         "name": "Global sector P/E (e.g. tech, utilities)",
         "reason": "No free, citable long history series in the indicator pipeline; MSCI sector forward P/E is proprietary.",
     },
-    {
-        "name": "Regional forward P/E",
-        "reason": "We do not republish third-party forward estimates (see site trailing P/E methodology).",
-    },
 ]
 
 PORTFOLIO_MAP = {
-    "us-shiller-cape": {"holdings": ["CSPX", "CNDX"], "thesis": None, "note": "Feeds the fictional portfolio valuation dial (§5)."},
-    "us-large-cape": {"holdings": ["CSPX"], "thesis": None},
-    "us-small-cape": {"holdings": ["ZPRV"], "thesis": "value-regions-overflow"},
-    "europe-cape": {"holdings": ["EUNK"], "thesis": None},
-    "japan-cape": {"holdings": ["IJPA"], "thesis": None},
-    "em-cape": {"holdings": ["EIMI"], "thesis": None},
-    "china-cape": {"holdings": [], "thesis": None, "note": "China is inside the EM ETF; no dedicated China sleeve."},
-    "india-cape": {"holdings": ["NDIA"], "thesis": "emerging-growth-india"},
-    "uk-cape": {"holdings": [], "thesis": None},
+    "us-shiller-cape": {
+        "holdings": ["CSPX", "CNDX"],
+        "thesis": None,
+        "note": "Feeds the fictional portfolio valuation dial (§5).",
+    },
+    "us-trailing-pe": {
+        "holdings": ["CSPX", "CNDX", "EUNK", "EIMI"],
+        "thesis": None,
+        "note": "Relates to our US / global equity core sleeves.",
+    },
+    "us-buffett": {
+        "holdings": ["CSPX", "CNDX", "EUNK", "EIMI"],
+        "thesis": None,
+        "note": "Relates to our US / global equity core (market cap vs GDP proxy).",
+    },
     "copper-gold": {"holdings": ["COPX", "SGLD"], "thesis": "energy-transition-materials"},
     "gold-nominal": {"holdings": ["SGLD"], "thesis": "gold"},
     "gold-silver": {"holdings": ["SGLD"], "thesis": "gold"},
-    "brent-oil": {"holdings": [], "thesis": "energy-transition-materials", "note": "Energy theme; no direct Brent futures holding."},
+    "brent-oil": {
+        "holdings": [],
+        "thesis": "energy-transition-materials",
+        "note": "Energy theme; no direct Brent futures holding.",
+    },
     "wti-oil": {"holdings": [], "thesis": None},
-    "dxsv-cape": {"holdings": ["ZPRX"], "thesis": "value-regions-overflow"},
-    "dmsv-cape": {"holdings": ["AVWS"], "thesis": "value-regions-overflow"},
 }
 
 
@@ -114,6 +125,13 @@ def _median_history(points: list[dict]) -> float | None:
     return round(statistics.median(vals), 4)
 
 
+def _history_window_label(hist: list[dict]) -> str:
+    if not hist:
+        return "full available history"
+    first = hist[0]["date"][:7] if len(hist[0]["date"]) >= 7 else hist[0]["date"]
+    return f"full history since {first[:4]} ({len(hist)} monthly points)"
+
+
 def _attach_episodes(item: dict, episode_points: list[dict]) -> None:
     item["cheap_episodes"] = compute_cheap_episodes(episode_points)
     ep = item["cheap_episodes"]
@@ -128,33 +146,31 @@ def _attach_episodes(item: dict, episode_points: list[dict]) -> None:
         item["cheap_episodes_compact"] = "No past cheap-band episodes in history"
 
 
-def _load_spark(indicators_dir: str, group_id: str, ind_id: str, window: str) -> list[dict]:
-    path = os.path.join(indicators_dir, "sparklines", f"{group_id}.json")
-    if not os.path.isfile(path):
-        return []
-    data = json.load(open(path))
-    series = (data.get(ind_id) or {}).get(window) or []
-    return [{"date": p["date"], "value": float(p["value"])} for p in series]
-
-
-def _item_from_indicator(box: dict, slug: str, title: str, window: str, spark: list[dict]) -> dict:
-    win = (box.get("windows") or {}).get(window) or {}
-    pct = win.get("percentile")
-    if pct is None and spark:
-        pct, _ = percentile_in_history([(p["date"], p["value"]) for p in spark], float(box["value"]))
+def _item_from_indicator(
+    box: dict,
+    slug: str,
+    title: str,
+    full_hist: list[dict],
+) -> dict | None:
+    if not full_hist:
+        return None
+    value = box.get("value")
+    if value is None:
+        value = full_hist[-1]["value"]
+    pct, since = percentile_in_history([(p["date"], p["value"]) for p in full_hist], float(value))
     band = _cheap_band(float(pct) if pct is not None else None)
-    span = win.get("span_label") or f"the last {window}"
+    spark = chart_points_from_history(full_hist)
     return {
         "id": slug,
         "name": title,
         "kind": "indicator",
         "metric": box.get("name"),
-        "value": box.get("value"),
+        "value": value,
         "value_display": box.get("value_display"),
         "unit": box.get("unit", ""),
         "as_of": box.get("as_of"),
         "percentile": round(float(pct), 1) if pct is not None else None,
-        "history_window": span,
+        "history_window": _history_window_label(full_hist),
         "band": band,
         "band_label": _band_label(band),
         "source_provider": box.get("source_provider"),
@@ -163,60 +179,28 @@ def _item_from_indicator(box: dict, slug: str, title: str, window: str, spark: l
         "series_id": box.get("series_id"),
         "indicator_id": box.get("id"),
         "indicator_href": box.get("read_more_href") or f"/indicators/{box['id']}/",
-        "history_chart": {"points": spark, "median": _median_history(spark), "window": window},
-        "lower_is_cheaper": True,
-    }
-
-
-def _item_from_regional(slug: str, title: str, market: str, row: dict, meta: dict) -> dict:
-    pct = float(row["percentile"])
-    band = _cheap_band(pct)
-    return {
-        "id": slug,
-        "name": title,
-        "kind": "regional_cape",
-        "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-        "value": row["cape"],
-        "value_display": f"{row['cape']:.1f}",
-        "unit": "CAPE ratio",
-        "as_of": meta.get("portfoliolab_as_of", ""),
-        "percentile": round(pct, 1),
-        "history_window": "each market’s full history (Research Affiliates, republished on Portfolio Lab)",
-        "band": band,
-        "band_label": _band_label(band),
-        "source_provider": "Research Affiliates / Portfolio Lab",
-        "source_name": "Portfolio Lab Global CAPE tool",
-        "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-        "series_id": f"RA CAPE — {market}",
-        "hist_median": row.get("hist_median"),
-        "hist_min": row.get("hist_min"),
-        "hist_max": row.get("hist_max"),
         "history_chart": {
-            "points": [],
-            "median": row.get("hist_median"),
-            "window": "snapshot",
-            "note": "Time series not republished; chart shows long-run min / median / max and today’s CAPE from the same source.",
+            "points": spark,
+            "median": _median_history(full_hist),
+            "window": "full",
         },
         "lower_is_cheaper": True,
     }
 
 
-def _load_gold_silver(data_dir: str, indicators_dir: str, fetch_allowed: bool) -> tuple[list[dict], dict]:
-    pin = os.path.join(data_dir, "gold_silver_ratio_history.json")
+def _load_gold_silver(cfg: dict, fetch_allowed: bool) -> tuple[list[dict], dict]:
+    pin = pinned_gold_silver_path(cfg)
     if os.path.isfile(pin):
         j = json.load(open(pin))
         return j.get("history") or [], j.get("provenance") or {}
     if not fetch_allowed:
         return [], {}
     try:
-        from indicators import fetch_yahoo_daily_chunked, sorted_series  # type: ignore
+        from indicators import fetch_yahoo_daily_chunked, sorted_series
 
         gold_d, _, _ = fetch_yahoo_daily_chunked("GC=F", start_year=2000)
-        silver_d, ps, ds = fetch_yahoo_daily_chunked("SI=F", start_year=2000)
-        gm = {}
-        for d, v in sorted_series(gold_d):
-            gm[d[:7]] = float(v)
-        hist = []
+        silver_d, ps, _ = fetch_yahoo_daily_chunked("SI=F", start_year=2000)
+        gm = {d[:7]: float(v) for d, v in sorted_series(gold_d)}
         by_m = {}
         for d, sv in sorted_series(silver_d):
             ym = d[:7]
@@ -238,11 +222,11 @@ def _load_gold_silver(data_dir: str, indicators_dir: str, fetch_allowed: bool) -
         return [], {}
 
 
-def _item_gold_silver(hist: list[dict], prov: dict, meta: dict) -> dict | None:
+def _item_gold_silver(hist: list[dict], prov: dict) -> dict | None:
     if not hist:
         return None
     cur = hist[-1]
-    pct, since = percentile_in_history([(h["date"], h["value"]) for h in hist], float(cur["value"]), "2000-01")
+    pct, since = percentile_in_history([(h["date"], h["value"]) for h in hist], float(cur["value"]))
     band = _cheap_band(pct)
     return {
         "id": "gold-silver",
@@ -254,14 +238,18 @@ def _item_gold_silver(hist: list[dict], prov: dict, meta: dict) -> dict | None:
         "unit": "ratio",
         "as_of": cur["date"],
         "percentile": round(float(pct), 1) if pct is not None else None,
-        "history_window": f"monthly ratio since {since}",
+        "history_window": _history_window_label(hist),
         "band": band,
         "band_label": _band_label(band),
         "source_provider": "Yahoo Finance",
         "source_name": "GC=F and SI=F",
         "source_url": prov.get("source_url") or "https://finance.yahoo.com/",
         "series_id": "Gold/silver ratio",
-        "history_chart": {"points": hist[-120:], "median": _median_history(hist), "window": "full"},
+        "history_chart": {
+            "points": chart_points_from_history(hist),
+            "median": _median_history(hist),
+            "window": "full",
+        },
         "lower_is_cheaper": True,
         "note": "High ratio means gold is expensive relative to silver vs this history (not inflation-adjusted).",
     }
@@ -284,59 +272,26 @@ def build_cheap_vs_history(site_data_dir: str, cfg: dict, *, fetch_allowed: bool
     indicators_path = os.path.join(site_data_dir, "indicators.json")
     indicators = json.load(open(indicators_path))
     by_id = {b["id"]: b for b in indicators.get("indicators") or []}
-    indicators_sub = os.path.join(site_data_dir, "indicators")
-    regional_path = os.path.join(cfg["_data"], "valuation", "regional", "regional_reading.json")
-    if not os.path.isfile(regional_path):
-        regional_path = os.path.join(cfg["_data"], "regional_valuation.json")
-    regional = json.load(open(regional_path)) if os.path.isfile(regional_path) else {}
-    pl = regional.get("portfoliolab") or {}
 
     items: list[dict] = []
-    for slug, ind_id, title, window in INDICATOR_ITEMS:
+    for slug, ind_id, title in INDICATOR_ITEMS:
         box = by_id.get(ind_id)
         if not box:
             continue
-        gid = box.get("group_id", "valuation")
-        spark = _load_spark(indicators_sub, gid, ind_id, window)
-        episode_pts = _load_spark(indicators_sub, gid, ind_id, "full")
-        if len(spark) < 8:
-            episode_pts = _load_spark(indicators_sub, gid, ind_id, "full") or episode_pts
-            spark = episode_pts or spark
-        if len(episode_pts) < len(spark):
-            episode_pts = spark
-        item = _item_from_indicator(box, slug, title, window, spark)
-        _attach_episodes(item, episode_pts)
-        attach_portfolio(item)
-        items.append(item)
-
-    for slug, title, market in REGIONAL_MARKETS:
-        row = pl.get(market)
-        if not row:
+        full_hist = episode_points_for_indicator(cfg, slug, ind_id)
+        if not full_hist and fetch_allowed:
+            win = (box.get("windows") or {}).get("full") or {}
+            # fallback only when fetching (sparklines are downsampled — not for episodes)
+            pass
+        item = _item_from_indicator(box, slug, title, full_hist)
+        if not item:
             continue
-        item = _item_from_regional(slug, title, market, row, regional)
-        item["cheap_episodes"] = {
-            "available": False,
-            "reason": "No dated history series pinned for this market; percentile comes from the provider’s table only.",
-        }
+        _attach_episodes(item, full_hist)
         attach_portfolio(item)
         items.append(item)
 
-    for slug, title, market in [
-        ("dmsv-cape", "Developed markets small cap", "Developed Markets Small"),
-        ("dxsv-cape", "Europe / dev ex-US small cap", "Dev ex US Small"),
-    ]:
-        row = pl.get(market)
-        if row:
-            item = _item_from_regional(slug, title, market, row, regional)
-            item["cheap_episodes"] = {
-                "available": False,
-                "reason": "No dated history series pinned for this market; percentile comes from the provider’s table only.",
-            }
-            attach_portfolio(item)
-            items.append(item)
-
-    gs_hist, gs_prov = _load_gold_silver(cfg["_data"], site_data_dir, fetch_allowed)
-    gs_item = _item_gold_silver(gs_hist, gs_prov, regional)
+    gs_hist, gs_prov = _load_gold_silver(cfg, fetch_allowed)
+    gs_item = _item_gold_silver(gs_hist, gs_prov)
     if gs_item:
         _attach_episodes(gs_item, gs_hist)
         attach_portfolio(gs_item)
@@ -350,16 +305,20 @@ def build_cheap_vs_history(site_data_dir: str, cfg: dict, *, fetch_allowed: bool
 
     return {
         "disclaimer": DISCLAIMER,
-        "section_explainer": SECTION_EXPLAINER,
-        "generated_at": regional.get("fetched_at") or indicators.get("generated_at"),
-        "regional_source_as_of": regional.get("portfoliolab_as_of"),
+        "section_explainer": _rulebook_explainer(cfg),
+        "generated_at": indicators.get("generated_at"),
         "items": items,
         "not_covered": NOT_COVERED,
         "method_note": (
-            "Percentiles use the empirical share of historical readings less than or equal to today’s value "
-            "(same approach as the indicators dashboard). For CAPE and P/E, a **low** percentile means cheaper vs past. "
-            "Regional CAPE percentiles are taken from Research Affiliates tables republished on Portfolio Lab (not recomputed here). "
-            "Tie-break when sorting: lower percentile first; missing percentiles last."
+            "Each row ranks within that item’s **full available monthly history** (window shown on the item). "
+            "Percentile = empirical share of past readings **less than or equal to** today’s value "
+            "(same ≤ rule as the indicators dashboard). Lower percentile ⇒ cheaper vs own past. "
+            "Cheap episodes use expanding-window percentiles on the same full series; see each item for the episode rule."
+        ),
+        "source_terms_note": (
+            "Shiller ie_data.xls: academic redistribution via shillerdata.com direct download (personal/research use). "
+            "FRED series: public-domain US government data via fred.stlouisfed.org. "
+            "Yahoo Finance COMEX futures: displayed under Yahoo terms (no redistribution of bulk history beyond this site’s pinned JSON)."
         ),
     }
 

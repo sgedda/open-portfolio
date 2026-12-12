@@ -5,6 +5,8 @@ from indicator_math import add_months, month_key
 
 CHEAP_PERCENTILE_MAX = 20.0  # at or below = cheap band (same as ~bottom quintile)
 MIN_POINTS_MEANINGFUL = 36  # ~3 years of monthly data
+MIN_EPISODE_MONTHS = 3  # drop isolated blips shorter than this
+MERGE_GAP_MONTHS = 3  # re-entering cheap within this gap merges episodes
 
 
 def expanding_percentile_at_each_point(series: list[tuple[str, float]]) -> list[float]:
@@ -49,26 +51,44 @@ def compute_cheap_episodes(
     pcts = expanding_percentile_at_each_point(series)
     in_cheap = [p <= cheap_max_percentile for p in pcts]
 
-    episodes: list[dict] = []
+    segs: list[tuple[int, int]] = []
     i = 0
-    while i < len(series):
+    while i < len(in_cheap):
         if not in_cheap[i]:
             i += 1
             continue
         start = i
-        while i < len(series) and in_cheap[i]:
+        while i < len(in_cheap) and in_cheap[i]:
             i += 1
-        end = i - 1
+        segs.append((start, i - 1))
+
+    merged: list[tuple[int, int]] = []
+    for start, end in segs:
+        if merged:
+            p0, p1 = merged[-1]
+            gap_start = add_months(series[p1][0], 1)
+            gap_end = add_months(series[start][0], -1)
+            gap_len = _months_between(gap_start, gap_end) if gap_start <= gap_end else 0
+            if gap_len < MERGE_GAP_MONTHS:
+                merged[-1] = (p0, end)
+                continue
+        merged.append((start, end))
+
+    episodes: list[dict] = []
+    for start, end in merged:
         d0, v0 = series[start]
         segment = series[start : end + 1]
         v_min = min(v for _, v in segment)
         worst_pct = 100.0 * (v_min - v0) / v0 if v0 else 0.0
         d1 = series[end][0]
+        dur = _months_between(d0, d1)
+        if dur < MIN_EPISODE_MONTHS:
+            continue
         episodes.append(
             {
                 "start": d0,
                 "end": d1,
-                "duration_months": _months_between(d0, d1),
+                "duration_months": dur,
                 "worst_further_change_pct": round(worst_pct, 2),
             }
         )
@@ -97,6 +117,10 @@ def compute_cheap_episodes(
         "longest_duration_months": max(durations),
         "median_duration_months": int(median_d),
         "worst_further_change_pct_across_episodes": worst_all,
+        "episode_rule": (
+            f"Monthly expanding percentile ≤ {cheap_max_percentile}%; gaps under {MERGE_GAP_MONTHS} months merged; "
+            f"episodes shorter than {MIN_EPISODE_MONTHS} months dropped."
+        ),
         "note": (
             "Cheap band = expanding-window percentile at or below "
             f"{cheap_max_percentile:g}. "

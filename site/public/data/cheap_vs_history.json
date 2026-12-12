@@ -5,319 +5,10 @@
     "body": "Cheap vs its own past tells you where today sits in history \u2014 it does **not** predict when prices will rise. Cheap markets can get cheaper and stay cheap for years.",
     "quote": "Markets can stay irrational longer than you can stay solvent",
     "quote_attribution": "often attributed to John Maynard Keynes (attribution uncertain)",
-    "rules_wait": "Open Portfolio\u2019s fictional rules are built to **wait**: no leverage, staged [drop tranches](/rulebook/#4-drop-buying-tranches) on deeper falls, and a [cash reserve](/rulebook/#6-the-reserve-and-the-overflow-sleeve) until signals fire \u2014 not a bet on immediate mean reversion."
+    "rules_wait": "Open Portfolio\u2019s fictional rules are built to **wait**: no leverage, staged [drop tranches](/rulebook#4-the-drop-buying-rule-buy-big-drops-but-in-steps) on deeper falls, and a [cash reserve](/rulebook#6-the-reserve-and-the-overflow-sleeve) until signals fire \u2014 not a bet on immediate mean reversion."
   },
-  "generated_at": "2026-12-12T16:48:24+01:00",
-  "regional_source_as_of": "NOVEMBER 30, 2026",
+  "generated_at": "2026-12-12T14:05:57Z",
   "items": [
-    {
-      "id": "us-small-cape",
-      "name": "US small cap",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 18.0,
-      "value_display": "18.0",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 17.3,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "cheap",
-      "band_label": "Cheap vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 US Small",
-      "hist_median": 21.1,
-      "hist_min": 12.4,
-      "hist_max": 28.1,
-      "history_chart": {
-        "points": [],
-        "median": 21.1,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
-      "portfolio_disclosure": {
-        "holdings": [
-          "ZPRV"
-        ],
-        "thesis": "value-regions-overflow"
-      },
-      "context": {
-        "last_reviewed": "2026-12-12",
-        "structural_bullets": [
-          {
-            "text": "US small caps carry more domestic, cyclical revenue and higher borrowing costs than mega-caps after the 2022\u201323 rate cycle.",
-            "sources": [
-              {
-                "title": "Federal Reserve \u2014 Financial Stability Report",
-                "url": "https://www.federalreserve.gov/publications/financial-stability-report.htm"
-              }
-            ]
-          },
-          {
-            "text": "The Russell 2000 index has a persistent weight in unprofitable firms relative to large-cap indices.",
-            "sources": [
-              {
-                "title": "FTSE Russell \u2014 Russell 2000 Index",
-                "url": "https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?issueName=RU2000"
-              }
-            ]
-          },
-          {
-            "text": "Cheap CAPE readings can coincide with earnings recessions that later write down profits (denominator effect).",
-            "sources": [
-              {
-                "title": "Shiller CAPE methodology note",
-                "url": "https://www.shillerdata.com/ie_data.htm"
-              }
-            ]
-          }
-        ],
-        "what_would_change": "Earnings breadth recovers, real rates ease without a deep recession, and credit spreads for weaker issuers normalise.",
-        "not_a_trap_signals": [
-          {
-            "text": "Small-cap earnings revisions turn positive for two consecutive quarters (bottom-up).",
-            "sources": [
-              {
-                "title": "Refinitiv / LSEG earnings revision indices (public summary)",
-                "url": "https://www.lseg.com/en/data-analytics/financial-data/indices"
-              }
-            ]
-          },
-          {
-            "text": "High-yield spreads fall while small-cap relative performance improves vs large caps.",
-            "sources": [
-              {
-                "title": "FRED \u2014 BofA US High Yield index OAS",
-                "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
-              }
-            ]
-          }
-        ],
-        "opinions": [
-          {
-            "text": "(Our portfolio) We hold ZPRV as overflow when CAPE percentiles stay below 60 \u2014 cheap can persist until earnings catch up."
-          }
-        ]
-      }
-    },
-    {
-      "id": "china-cape",
-      "name": "China",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 11.8,
-      "value_display": "11.8",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 21.1,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "cheap",
-      "band_label": "Cheap vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 China",
-      "hist_median": 14.8,
-      "hist_min": 7.7,
-      "hist_max": 47.6,
-      "history_chart": {
-        "points": [],
-        "median": 14.8,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
-      "portfolio_disclosure": {
-        "holdings": [],
-        "thesis": null,
-        "note": "China is inside the EM ETF; no dedicated China sleeve."
-      },
-      "context": {
-        "last_reviewed": "2026-12-12",
-        "structural_bullets": [
-          {
-            "text": "China\u2019s listed market mix is still heavy in banks, energy, and older industrials, while newer tech names are partly listed offshore or abroad.",
-            "sources": [
-              {
-                "title": "IMF \u2014 People\u2019s Republic of China Article IV (2024)",
-                "url": "https://www.imf.org/en/Publications/CR/Issues/2024/08/01/Peoples-Republic-of-China-2024-Article-IV-Consultation-Press-Release-Staff-Report-552566"
-              }
-            ]
-          },
-          {
-            "text": "Property-sector stress and weaker land sales have weighed on local-government finances and household confidence since 2021\u201322.",
-            "sources": [
-              {
-                "title": "OECD Economic Outlook \u2014 China chapter (Nov 2024)",
-                "url": "https://www.oecd.org/economy/china-economic-snapshot/"
-              }
-            ]
-          },
-          {
-            "text": "State ownership and regulatory shifts can cap rerating even when headline CAPE looks low versus past domestic readings.",
-            "sources": [
-              {
-                "title": "World Bank \u2014 China overview",
-                "url": "https://www.worldbank.org/en/country/china/overview"
-              }
-            ]
-          }
-        ],
-        "what_would_change": "Sustained repair of property balance sheets, clearer profit recognition for listed firms, and policy that channels savings into diversified equity ownership\u2014not only property.",
-        "not_a_trap_signals": [
-          {
-            "text": "Breadth improves: more sectors participate in rallies, not only state-linked banks.",
-            "sources": [
-              {
-                "title": "MSCI China facts (index composition)",
-                "url": "https://www.msci.com/msci-china-index"
-              }
-            ]
-          },
-          {
-            "text": "Real residential investment stabilises year on year (after large cuts).",
-            "sources": [
-              {
-                "title": "National Bureau of Statistics of China (English)",
-                "url": "https://www.stats.gov.cn/english/"
-              }
-            ]
-          }
-        ],
-        "opinions": [
-          {
-            "text": "(Our read) A low CAPE alone did not guarantee a quick rebound in prior EM episodes when debt overhangs lingered."
-          }
-        ]
-      }
-    },
-    {
-      "id": "dmsv-cape",
-      "name": "Developed markets small cap",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 23.6,
-      "value_display": "23.6",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 31.6,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "cheap",
-      "band_label": "Cheap vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 Developed Markets Small",
-      "hist_median": 25.3,
-      "hist_min": 19.2,
-      "hist_max": 31.0,
-      "history_chart": {
-        "points": [],
-        "median": 25.3,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
-      "portfolio_disclosure": {
-        "holdings": [
-          "AVWS"
-        ],
-        "thesis": "value-regions-overflow"
-      },
-      "context": null
-    },
-    {
-      "id": "dxsv-cape",
-      "name": "Europe / dev ex-US small cap",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 22.1,
-      "value_display": "22.1",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 31.6,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "cheap",
-      "band_label": "Cheap vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 Dev ex US Small",
-      "hist_median": 24.9,
-      "hist_min": 18.4,
-      "hist_max": 30.7,
-      "history_chart": {
-        "points": [],
-        "median": 24.9,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
-      "portfolio_disclosure": {
-        "holdings": [
-          "ZPRX"
-        ],
-        "thesis": "value-regions-overflow"
-      },
-      "context": {
-        "last_reviewed": "2026-12-12",
-        "structural_bullets": [
-          {
-            "text": "European small caps face energy-cost shocks, fragmented domestic markets, and tighter bank lending than US peers.",
-            "sources": [
-              {
-                "title": "ECB \u2014 Financial Stability Review",
-                "url": "https://www.ecb.europa.eu/pub/fsr/html/index.en.html"
-              }
-            ]
-          },
-          {
-            "text": "The Portfolio Lab \u2018Dev ex US Small\u2019 CAPE is an imperfect proxy for Europe-only small value (our ZPRX sleeve).",
-            "sources": [
-              {
-                "title": "Portfolio Lab Global CAPE tool",
-                "url": "https://www.portfoliolab.app/tools/global-cape-valuations"
-              }
-            ]
-          }
-        ],
-        "what_would_change": "Euro-area growth re-accelerates without a fresh energy spike; credit supply to SMEs improves.",
-        "not_a_trap_signals": [
-          {
-            "text": "Europe small-cap earnings revisions stabilise while PMIs inflect up for six months.",
-            "sources": [
-              {
-                "title": "S&P Global Eurozone PMI",
-                "url": "https://www.spglobal.com/marketintelligence/en/mi/research-analysis/eurozone-pmi.html"
-              }
-            ]
-          }
-        ],
-        "opinions": [
-          {
-            "text": "(Our portfolio) ZPRX uses this reading operationally for overflow eligibility."
-          }
-        ]
-      }
-    },
     {
       "id": "copper-gold",
       "name": "Copper \u00f7 gold ratio",
@@ -327,10 +18,10 @@
       "value_display": "3.5204",
       "unit": "",
       "as_of": "2026-10",
-      "percentile": 40.0,
-      "history_window": "the last 5 years",
-      "band": "fair",
-      "band_label": "Fair vs own history",
+      "percentile": 10.9,
+      "history_window": "full history since 2000 (64 monthly points)",
+      "band": "cheap",
+      "band_label": "Cheap vs own history",
       "source_provider": "FRED + Yahoo",
       "source_name": "FRED PCOPPUSDM \u00f7 monthly avg Yahoo GC=F",
       "source_url": "https://fred.stlouisfed.org/series/PCOPPUSDM",
@@ -340,260 +31,277 @@
       "history_chart": {
         "points": [
           {
+            "date": "2000-08",
+            "value": 6.7263
+          },
+          {
+            "date": "2001-01",
+            "value": 6.7342
+          },
+          {
+            "date": "2001-06",
+            "value": 5.949
+          },
+          {
+            "date": "2001-11",
+            "value": 5.1946
+          },
+          {
+            "date": "2002-04",
+            "value": 5.2342
+          },
+          {
+            "date": "2002-09",
+            "value": 4.6275
+          },
+          {
+            "date": "2003-02",
+            "value": 4.6917
+          },
+          {
+            "date": "2003-07",
+            "value": 4.8782
+          },
+          {
+            "date": "2003-12",
+            "value": 5.3866
+          },
+          {
+            "date": "2004-05",
+            "value": 7.1096
+          },
+          {
+            "date": "2004-10",
+            "value": 7.1478
+          },
+          {
+            "date": "2005-03",
+            "value": 7.7695
+          },
+          {
+            "date": "2005-08",
+            "value": 8.6607
+          },
+          {
+            "date": "2006-01",
+            "value": 8.61
+          },
+          {
+            "date": "2006-06",
+            "value": 12.1286
+          },
+          {
+            "date": "2006-11",
+            "value": 11.2117
+          },
+          {
+            "date": "2007-04",
+            "value": 11.4033
+          },
+          {
+            "date": "2007-09",
+            "value": 10.7236
+          },
+          {
+            "date": "2008-02",
+            "value": 8.584
+          },
+          {
+            "date": "2008-07",
+            "value": 8.9443
+          },
+          {
+            "date": "2008-12",
+            "value": 3.7744
+          },
+          {
+            "date": "2009-05",
+            "value": 4.9386
+          },
+          {
+            "date": "2009-10",
+            "value": 6.0384
+          },
+          {
+            "date": "2010-03",
+            "value": 6.7007
+          },
+          {
+            "date": "2010-08",
+            "value": 5.9984
+          },
+          {
+            "date": "2011-01",
+            "value": 7.0011
+          },
+          {
+            "date": "2011-06",
+            "value": 5.9338
+          },
+          {
+            "date": "2011-11",
+            "value": 4.3504
+          },
+          {
+            "date": "2012-04",
+            "value": 5.0198
+          },
+          {
+            "date": "2012-09",
+            "value": 4.6247
+          },
+          {
+            "date": "2013-02",
+            "value": 4.953
+          },
+          {
+            "date": "2013-07",
+            "value": 5.3715
+          },
+          {
+            "date": "2013-12",
+            "value": 5.8897
+          },
+          {
+            "date": "2014-05",
+            "value": 5.3522
+          },
+          {
+            "date": "2014-10",
+            "value": 5.5093
+          },
+          {
+            "date": "2015-03",
+            "value": 5.0432
+          },
+          {
+            "date": "2015-08",
+            "value": 4.5831
+          },
+          {
+            "date": "2016-01",
+            "value": 4.074
+          },
+          {
+            "date": "2016-06",
+            "value": 3.6358
+          },
+          {
+            "date": "2016-11",
+            "value": 4.4103
+          },
+          {
+            "date": "2017-04",
+            "value": 4.4803
+          },
+          {
+            "date": "2017-09",
+            "value": 5.0057
+          },
+          {
+            "date": "2018-02",
+            "value": 5.2678
+          },
+          {
+            "date": "2018-07",
+            "value": 5.0571
+          },
+          {
+            "date": "2018-12",
+            "value": 4.8484
+          },
+          {
+            "date": "2019-05",
+            "value": 4.6891
+          },
+          {
+            "date": "2019-10",
+            "value": 3.8553
+          },
+          {
+            "date": "2020-03",
+            "value": 3.25
+          },
+          {
+            "date": "2020-08",
+            "value": 3.2882
+          },
+          {
+            "date": "2021-01",
+            "value": 4.2722
+          },
+          {
+            "date": "2021-06",
+            "value": 5.2466
+          },
+          {
             "date": "2021-11",
             "value": 5.3457
-          },
-          {
-            "date": "2021-12",
-            "value": 5.3283
-          },
-          {
-            "date": "2022-01",
-            "value": 5.3844
-          },
-          {
-            "date": "2022-02",
-            "value": 5.3487
-          },
-          {
-            "date": "2022-03",
-            "value": 5.2416
           },
           {
             "date": "2022-04",
             "value": 5.2512
           },
           {
-            "date": "2022-05",
-            "value": 5.0875
-          },
-          {
-            "date": "2022-06",
-            "value": 4.9313
-          },
-          {
-            "date": "2022-07",
-            "value": 4.3591
-          },
-          {
-            "date": "2022-08",
-            "value": 4.4926
-          },
-          {
             "date": "2022-09",
             "value": 4.5833
-          },
-          {
-            "date": "2022-10",
-            "value": 4.574
-          },
-          {
-            "date": "2022-11",
-            "value": 4.6568
-          },
-          {
-            "date": "2022-12",
-            "value": 4.6307
-          },
-          {
-            "date": "2023-01",
-            "value": 4.7337
           },
           {
             "date": "2023-02",
             "value": 4.7932
           },
           {
-            "date": "2023-03",
-            "value": 4.6203
-          },
-          {
-            "date": "2023-04",
-            "value": 4.3745
-          },
-          {
-            "date": "2023-05",
-            "value": 4.1258
-          },
-          {
-            "date": "2023-06",
-            "value": 4.2957
-          },
-          {
             "date": "2023-07",
             "value": 4.3369
-          },
-          {
-            "date": "2023-08",
-            "value": 4.2811
-          },
-          {
-            "date": "2023-09",
-            "value": 4.278
-          },
-          {
-            "date": "2023-10",
-            "value": 4.1176
-          },
-          {
-            "date": "2023-11",
-            "value": 4.1164
           },
           {
             "date": "2023-12",
             "value": 4.1094
           },
           {
-            "date": "2024-01",
-            "value": 4.1098
-          },
-          {
-            "date": "2024-02",
-            "value": 4.0735
-          },
-          {
-            "date": "2024-03",
-            "value": 4.0125
-          },
-          {
-            "date": "2024-04",
-            "value": 4.0206
-          },
-          {
             "date": "2024-05",
             "value": 4.2956
-          },
-          {
-            "date": "2024-06",
-            "value": 4.1172
-          },
-          {
-            "date": "2024-07",
-            "value": 3.913
-          },
-          {
-            "date": "2024-08",
-            "value": 3.5824
-          },
-          {
-            "date": "2024-09",
-            "value": 3.5596
           },
           {
             "date": "2024-10",
             "value": 3.5231
           },
           {
-            "date": "2024-11",
-            "value": 3.4186
-          },
-          {
-            "date": "2024-12",
-            "value": 3.347
-          },
-          {
-            "date": "2025-01",
-            "value": 3.2911
-          },
-          {
-            "date": "2025-02",
-            "value": 3.2011
-          },
-          {
             "date": "2025-03",
             "value": 3.2538
-          },
-          {
-            "date": "2025-04",
-            "value": 2.8385
-          },
-          {
-            "date": "2025-05",
-            "value": 2.8998
-          },
-          {
-            "date": "2025-06",
-            "value": 2.9173
-          },
-          {
-            "date": "2025-07",
-            "value": 2.9182
           },
           {
             "date": "2025-08",
             "value": 2.8276
           },
           {
-            "date": "2025-09",
-            "value": 2.6874
-          },
-          {
-            "date": "2025-10",
-            "value": 2.6406
-          },
-          {
-            "date": "2025-11",
-            "value": 2.643
-          },
-          {
-            "date": "2025-12",
-            "value": 2.7183
-          },
-          {
             "date": "2026-01",
             "value": 2.7398
-          },
-          {
-            "date": "2026-02",
-            "value": 2.572
-          },
-          {
-            "date": "2026-03",
-            "value": 2.5757
-          },
-          {
-            "date": "2026-04",
-            "value": 2.717
-          },
-          {
-            "date": "2026-05",
-            "value": 2.9386
           },
           {
             "date": "2026-06",
             "value": 3.1828
           },
           {
-            "date": "2026-07",
-            "value": 3.3203
-          },
-          {
-            "date": "2026-08",
-            "value": 3.2069
-          },
-          {
-            "date": "2026-09",
-            "value": 3.3154
-          },
-          {
             "date": "2026-10",
             "value": 3.5204
           }
         ],
-        "median": 4.0471,
-        "window": "5y"
+        "median": 5.0315,
+        "window": "full"
       },
       "lower_is_cheaper": true,
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
-        "episode_count": 7,
+        "episode_count": 3,
         "longest_duration_months": 40,
-        "median_duration_months": 1,
+        "median_duration_months": 21,
         "worst_further_change_pct_across_episodes": -36.83,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
         "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
       },
-      "cheap_episodes_compact": "Cheap lasted up to 40 mo (median 1 mo, 7 episodes)",
+      "cheap_episodes_compact": "Cheap lasted up to 40 mo (median 21 mo, 3 episodes)",
       "portfolio_disclosure": {
         "holdings": [
           "COPX",
@@ -601,88 +309,20 @@
         ],
         "thesis": "energy-transition-materials"
       },
-      "context": null
-    },
-    {
-      "id": "japan-cape",
-      "name": "Japan",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 26.2,
-      "value_display": "26.2",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 43.8,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "fair",
-      "band_label": "Fair vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 Japan",
-      "hist_median": 30.0,
-      "hist_min": 15.8,
-      "hist_max": 92.0,
-      "history_chart": {
-        "points": [],
-        "median": 30.0,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
-      "portfolio_disclosure": {
-        "holdings": [
-          "IJPA"
-        ],
-        "thesis": null
-      },
       "context": {
         "last_reviewed": "2026-12-12",
         "structural_bullets": [
           {
-            "text": "Corporate governance reforms and the Tokyo Stock Exchange \u2018request to disclose cost of capital\u2019 nudged buybacks and ROE targets.",
+            "text": "Copper loading is cyclical (construction, grid build-out); gold embeds real-rate and geopolitical premia \u2014 so the ratio can stay extreme during manufacturing slow-downs.",
             "sources": [
               {
-                "title": "Tokyo Stock Exchange \u2014 action for conscious capitalism (2023)",
-                "url": "https://www.jpx.co.jp/english/corporate/news/news-releases/2023/13022101-01.html"
-              }
-            ]
-          },
-          {
-            "text": "Japan still faces ageing demographics and yen sensitivity for exporters.",
-            "sources": [
-              {
-                "title": "IMF \u2014 Japan Article IV (2024)",
-                "url": "https://www.imf.org/en/Countries/JPN"
-              }
-            ]
-          },
-          {
-            "text": "Banks and cross-shareholdings historically depressed return on equity versus US peers.",
-            "sources": [
-              {
-                "title": "OECD \u2014 Japan economic outlook",
-                "url": "https://www.oecd.org/economy/japan-economic-snapshot/"
+                "title": "COMEX copper & gold futures (Yahoo Finance symbols HG=F / GC=F)",
+                "url": "https://finance.yahoo.com/"
               }
             ]
           }
         ],
-        "what_would_change": "Wage-price dynamics that squeeze margins without productivity gains, or a sharp yen spike that hurts exporters.",
-        "not_a_trap_signals": [
-          {
-            "text": "TOPIX book value and ROE trend higher for three years with foreign inflows sustained.",
-            "sources": [
-              {
-                "title": "Japan Exchange Group \u2014 market data",
-                "url": "https://www.jpx.co.jp/english/markets/index.html"
-              }
-            ]
-          }
-        ],
+        "what_would_change": "Sustained industrial demand recovery without a simultaneous gold risk-premium spike.",
         "opinions": []
       }
     },
@@ -695,10 +335,10 @@
       "value_display": "25.95\u00d7",
       "unit": "ratio",
       "as_of": "2026-09",
-      "percentile": 48.3,
-      "history_window": "the last 5 years",
-      "band": "fair",
-      "band_label": "Fair vs own history",
+      "percentile": 70.1,
+      "history_window": "full history since 1871 (1869 monthly points)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
       "source_provider": "Shiller",
       "source_name": "Shiller ie_data.xls (price \u00f7 earnings)",
       "source_url": "https://www.shillerdata.com/ie_data.htm",
@@ -708,261 +348,562 @@
       "history_chart": {
         "points": [
           {
-            "date": "2021-10",
-            "value": 24.3874
+            "date": "1871-01",
+            "value": 11.1
           },
           {
-            "date": "2021-11",
-            "value": 24.5149
+            "date": "1872-04",
+            "value": 12.6341
           },
           {
-            "date": "2021-12",
-            "value": 23.6255
+            "date": "1873-07",
+            "value": 11.1061
           },
           {
-            "date": "2022-01",
-            "value": 23.1137
+            "date": "1874-10",
+            "value": 9.8478
           },
           {
-            "date": "2022-02",
-            "value": 22.4156
+            "date": "1876-01",
+            "value": 12.6238
           },
           {
-            "date": "2022-03",
-            "value": 22.1882
+            "date": "1877-04",
+            "value": 10.2546
+          },
+          {
+            "date": "1878-07",
+            "value": 11.38
+          },
+          {
+            "date": "1879-10",
+            "value": 12.707
+          },
+          {
+            "date": "1881-01",
+            "value": 12.7419
+          },
+          {
+            "date": "1882-04",
+            "value": 13.2356
+          },
+          {
+            "date": "1883-07",
+            "value": 13.8909
+          },
+          {
+            "date": "1884-10",
+            "value": 13.6615
+          },
+          {
+            "date": "1886-01",
+            "value": 18.9091
+          },
+          {
+            "date": "1887-04",
+            "value": 17.0588
+          },
+          {
+            "date": "1888-07",
+            "value": 17.0368
+          },
+          {
+            "date": "1889-10",
+            "value": 18.4112
+          },
+          {
+            "date": "1891-01",
+            "value": 16.4514
+          },
+          {
+            "date": "1892-04",
+            "value": 15.9143
+          },
+          {
+            "date": "1893-07",
+            "value": 13.6691
+          },
+          {
+            "date": "1894-10",
+            "value": 24.5614
+          },
+          {
+            "date": "1896-01",
+            "value": 17.3085
+          },
+          {
+            "date": "1897-04",
+            "value": 16.6872
+          },
+          {
+            "date": "1898-07",
+            "value": 15.2415
+          },
+          {
+            "date": "1899-10",
+            "value": 13.8337
+          },
+          {
+            "date": "1901-01",
+            "value": 14.6772
+          },
+          {
+            "date": "1902-04",
+            "value": 15.6083
+          },
+          {
+            "date": "1903-07",
+            "value": 11.9818
+          },
+          {
+            "date": "1904-10",
+            "value": 15.603
+          },
+          {
+            "date": "1906-01",
+            "value": 14.5683
+          },
+          {
+            "date": "1907-04",
+            "value": 11.5453
+          },
+          {
+            "date": "1908-07",
+            "value": 12.9137
+          },
+          {
+            "date": "1909-10",
+            "value": 14.0137
+          },
+          {
+            "date": "1911-01",
+            "value": 12.9055
+          },
+          {
+            "date": "1912-04",
+            "value": 15.3024
+          },
+          {
+            "date": "1913-07",
+            "value": 12.4848
+          },
+          {
+            "date": "1914-10",
+            "value": 14.2671
+          },
+          {
+            "date": "1916-01",
+            "value": 9.9872
+          },
+          {
+            "date": "1917-04",
+            "value": 6.3372
+          },
+          {
+            "date": "1918-07",
+            "value": 6.7597
+          },
+          {
+            "date": "1919-10",
+            "value": 10.0745
+          },
+          {
+            "date": "1921-01",
+            "value": 9.3861
+          },
+          {
+            "date": "1922-04",
+            "value": 19.3952
+          },
+          {
+            "date": "1923-07",
+            "value": 9.3808
+          },
+          {
+            "date": "1924-10",
+            "value": 9.7304
+          },
+          {
+            "date": "1926-01",
+            "value": 10.1281
+          },
+          {
+            "date": "1927-04",
+            "value": 11.8713
+          },
+          {
+            "date": "1928-07",
+            "value": 15.1104
+          },
+          {
+            "date": "1929-10",
+            "value": 17.8053
+          },
+          {
+            "date": "1931-01",
+            "value": 17.0
+          },
+          {
+            "date": "1932-04",
+            "value": 11.559
+          },
+          {
+            "date": "1933-07",
+            "value": 26.269
+          },
+          {
+            "date": "1934-10",
+            "value": 18.58
+          },
+          {
+            "date": "1936-01",
+            "value": 17.8701
+          },
+          {
+            "date": "1937-04",
+            "value": 15.0531
+          },
+          {
+            "date": "1938-07",
+            "value": 17.0
+          },
+          {
+            "date": "1939-10",
+            "value": 15.3571
+          },
+          {
+            "date": "1941-01",
+            "value": 10.0159
+          },
+          {
+            "date": "1942-04",
+            "value": 7.6863
+          },
+          {
+            "date": "1943-07",
+            "value": 11.2958
+          },
+          {
+            "date": "1944-10",
+            "value": 14.1868
+          },
+          {
+            "date": "1946-01",
+            "value": 19.1702
+          },
+          {
+            "date": "1947-04",
+            "value": 11.005
+          },
+          {
+            "date": "1948-07",
+            "value": 8.5078
+          },
+          {
+            "date": "1949-10",
+            "value": 6.7141
+          },
+          {
+            "date": "1951-01",
+            "value": 7.4771
+          },
+          {
+            "date": "1952-04",
+            "value": 9.9748
+          },
+          {
+            "date": "1953-07",
+            "value": 9.6262
+          },
+          {
+            "date": "1954-10",
+            "value": 12.0224
+          },
+          {
+            "date": "1956-01",
+            "value": 12.118
+          },
+          {
+            "date": "1957-04",
+            "value": 13.2241
+          },
+          {
+            "date": "1958-07",
+            "value": 15.7826
+          },
+          {
+            "date": "1959-10",
+            "value": 16.6829
+          },
+          {
+            "date": "1961-01",
+            "value": 18.6044
+          },
+          {
+            "date": "1962-04",
+            "value": 19.9951
+          },
+          {
+            "date": "1963-07",
+            "value": 17.8015
+          },
+          {
+            "date": "1964-10",
+            "value": 18.8695
+          },
+          {
+            "date": "1966-01",
+            "value": 17.8092
+          },
+          {
+            "date": "1967-04",
+            "value": 16.8133
+          },
+          {
+            "date": "1968-07",
+            "value": 17.9107
+          },
+          {
+            "date": "1969-10",
+            "value": 16.3189
+          },
+          {
+            "date": "1971-01",
+            "value": 18.1182
+          },
+          {
+            "date": "1972-04",
+            "value": 18.556
+          },
+          {
+            "date": "1973-07",
+            "value": 14.3296
+          },
+          {
+            "date": "1974-10",
+            "value": 7.6842
+          },
+          {
+            "date": "1976-01",
+            "value": 11.8218
+          },
+          {
+            "date": "1977-04",
+            "value": 9.7172
+          },
+          {
+            "date": "1978-07",
+            "value": 8.5681
+          },
+          {
+            "date": "1979-10",
+            "value": 7.1056
+          },
+          {
+            "date": "1981-01",
+            "value": 9.0231
+          },
+          {
+            "date": "1982-04",
+            "value": 7.9676
+          },
+          {
+            "date": "1983-07",
+            "value": 13.0197
+          },
+          {
+            "date": "1984-10",
+            "value": 9.9357
+          },
+          {
+            "date": "1986-01",
+            "value": 14.2798
+          },
+          {
+            "date": "1987-04",
+            "value": 19.451
+          },
+          {
+            "date": "1988-07",
+            "value": 12.2189
+          },
+          {
+            "date": "1989-10",
+            "value": 14.8292
+          },
+          {
+            "date": "1991-01",
+            "value": 15.3654
+          },
+          {
+            "date": "1992-04",
+            "value": 24.7165
+          },
+          {
+            "date": "1993-07",
+            "value": 22.7166
+          },
+          {
+            "date": "1994-10",
+            "value": 16.3198
+          },
+          {
+            "date": "1996-01",
+            "value": 18.0782
+          },
+          {
+            "date": "1997-04",
+            "value": 18.9357
+          },
+          {
+            "date": "1998-07",
+            "value": 29.9038
+          },
+          {
+            "date": "1999-10",
+            "value": 28.6577
+          },
+          {
+            "date": "2001-01",
+            "value": 27.5501
+          },
+          {
+            "date": "2002-04",
+            "value": 43.8113
+          },
+          {
+            "date": "2003-07",
+            "value": 27.6525
+          },
+          {
+            "date": "2004-10",
+            "value": 19.2523
+          },
+          {
+            "date": "2006-01",
+            "value": 18.0671
+          },
+          {
+            "date": "2007-04",
+            "value": 17.4784
+          },
+          {
+            "date": "2008-07",
+            "value": 25.3681
+          },
+          {
+            "date": "2009-10",
+            "value": 42.1168
+          },
+          {
+            "date": "2011-01",
+            "value": 16.3038
+          },
+          {
+            "date": "2012-04",
+            "value": 15.6954
+          },
+          {
+            "date": "2013-07",
+            "value": 18.1201
+          },
+          {
+            "date": "2014-10",
+            "value": 18.4954
+          },
+          {
+            "date": "2016-01",
+            "value": 22.1803
+          },
+          {
+            "date": "2017-04",
+            "value": 23.2368
+          },
+          {
+            "date": "2018-07",
+            "value": 22.3283
+          },
+          {
+            "date": "2019-10",
+            "value": 22.0422
+          },
+          {
+            "date": "2021-01",
+            "value": 35.9642
           },
           {
             "date": "2022-04",
             "value": 22.4015
           },
           {
-            "date": "2022-05",
-            "value": 20.8112
-          },
-          {
-            "date": "2022-06",
-            "value": 20.2796
-          },
-          {
-            "date": "2022-07",
-            "value": 20.525
-          },
-          {
-            "date": "2022-08",
-            "value": 22.0139
-          },
-          {
-            "date": "2022-09",
-            "value": 20.5657
-          },
-          {
-            "date": "2022-10",
-            "value": 20.4275
-          },
-          {
-            "date": "2022-11",
-            "value": 22.0608
-          },
-          {
-            "date": "2022-12",
-            "value": 22.6476
-          },
-          {
-            "date": "2023-01",
-            "value": 22.8205
-          },
-          {
-            "date": "2023-02",
-            "value": 23.3976
-          },
-          {
-            "date": "2023-03",
-            "value": 22.6555
-          },
-          {
-            "date": "2023-04",
-            "value": 23.2698
-          },
-          {
-            "date": "2023-05",
-            "value": 23.1548
-          },
-          {
-            "date": "2023-06",
-            "value": 24.0063
-          },
-          {
             "date": "2023-07",
             "value": 24.7574
-          },
-          {
-            "date": "2023-08",
-            "value": 24.3345
-          },
-          {
-            "date": "2023-09",
-            "value": 23.93
-          },
-          {
-            "date": "2023-10",
-            "value": 22.8339
-          },
-          {
-            "date": "2023-11",
-            "value": 23.5107
-          },
-          {
-            "date": "2023-12",
-            "value": 24.3468
-          },
-          {
-            "date": "2024-01",
-            "value": 25.0704
-          },
-          {
-            "date": "2024-02",
-            "value": 26.1398
-          },
-          {
-            "date": "2024-03",
-            "value": 27.0159
-          },
-          {
-            "date": "2024-04",
-            "value": 26.4649
-          },
-          {
-            "date": "2024-05",
-            "value": 26.8514
-          },
-          {
-            "date": "2024-06",
-            "value": 27.5216
-          },
-          {
-            "date": "2024-07",
-            "value": 27.9796
-          },
-          {
-            "date": "2024-08",
-            "value": 27.5149
-          },
-          {
-            "date": "2024-09",
-            "value": 28.0684
           },
           {
             "date": "2024-10",
             "value": 28.4537
           },
           {
-            "date": "2024-11",
-            "value": 28.6649
-          },
-          {
-            "date": "2024-12",
-            "value": 28.6002
-          },
-          {
-            "date": "2025-01",
-            "value": 28.1597
-          },
-          {
-            "date": "2025-02",
-            "value": 28.1502
-          },
-          {
-            "date": "2025-03",
-            "value": 26.2309
-          },
-          {
-            "date": "2025-04",
-            "value": 24.559
-          },
-          {
-            "date": "2025-05",
-            "value": 26.3434
-          },
-          {
-            "date": "2025-06",
-            "value": 27.0973
-          },
-          {
-            "date": "2025-07",
-            "value": 27.766
-          },
-          {
-            "date": "2025-08",
-            "value": 27.7432
-          },
-          {
-            "date": "2025-09",
-            "value": 27.9873
-          },
-          {
-            "date": "2025-10",
-            "value": 28.6092
-          },
-          {
-            "date": "2025-11",
-            "value": 28.6085
-          },
-          {
-            "date": "2025-12",
-            "value": 29.0612
-          },
-          {
             "date": "2026-01",
             "value": 29.1336
-          },
-          {
-            "date": "2026-02",
-            "value": 28.7403
-          },
-          {
-            "date": "2026-03",
-            "value": 27.51
-          },
-          {
-            "date": "2026-04",
-            "value": 27.9633
-          },
-          {
-            "date": "2026-05",
-            "value": 28.9904
-          },
-          {
-            "date": "2026-06",
-            "value": 28.3715
-          },
-          {
-            "date": "2026-07",
-            "value": 27.3475
-          },
-          {
-            "date": "2026-08",
-            "value": 27.1008
           },
           {
             "date": "2026-09",
             "value": 25.9524
           }
         ],
-        "median": 26.0461,
-        "window": "5y"
+        "median": 15.079,
+        "window": "full"
       },
       "lower_is_cheaper": true,
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
-        "episode_count": 6,
-        "longest_duration_months": 63,
-        "median_duration_months": 32,
-        "worst_further_change_pct_across_episodes": -8.73,
+        "episode_count": 13,
+        "longest_duration_months": 72,
+        "median_duration_months": 14,
+        "worst_further_change_pct_across_episodes": -55.23,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
         "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
       },
-      "cheap_episodes_compact": "Cheap lasted up to 63 mo (median 32 mo, 6 episodes)",
-      "context": null
+      "cheap_episodes_compact": "Cheap lasted up to 72 mo (median 14 mo, 13 episodes)",
+      "portfolio_disclosure": {
+        "holdings": [
+          "CSPX",
+          "CNDX",
+          "EUNK",
+          "EIMI"
+        ],
+        "thesis": null,
+        "note": "Relates to our US / global equity core sleeves."
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "Trailing P/E is sensitive to one-off write-downs and buyback-driven EPS; cheap readings can follow earnings collapses that later normalise.",
+            "sources": [
+              {
+                "title": "Robert Shiller \u2014 ie_data.xls (price \u00f7 earnings)",
+                "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "Twelve months of upward earnings revisions without a recession.",
+        "not_a_trap_signals": [
+          {
+            "text": "P/E mean-reverts via earnings growth rather than only multiple expansion.",
+            "sources": [
+              {
+                "title": "S&P Dow Jones Indices \u2014 S&P 500 earnings insight (quarterly)",
+                "url": "https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-estimates.pdf"
+              }
+            ]
+          }
+        ],
+        "opinions": []
+      }
     },
     {
       "id": "wti-oil",
@@ -973,8 +914,8 @@
       "value_display": "84.21 USD/bbl",
       "unit": "",
       "as_of": "2026-12-08",
-      "percentile": 67.6,
-      "history_window": "the last 5 years",
+      "percentile": 81.8,
+      "history_window": "full history since 1986 (62 monthly points)",
       "band": "expensive",
       "band_label": "Expensive vs own history",
       "source_provider": "FRED",
@@ -986,1056 +927,274 @@
       "history_chart": {
         "points": [
           {
-            "date": "2021-12-09",
-            "value": 70.87
+            "date": "1986-01-02",
+            "value": 25.56
           },
           {
-            "date": "2022-01-07",
-            "value": 79.0
+            "date": "1986-09-10",
+            "value": 14.9
           },
           {
-            "date": "2022-02-07",
-            "value": 91.25
+            "date": "1987-05-22",
+            "value": 19.68
           },
           {
-            "date": "2022-03-08",
-            "value": 123.64
+            "date": "1988-01-20",
+            "value": 17.2
           },
           {
-            "date": "2022-04-05",
-            "value": 101.98
+            "date": "1988-09-06",
+            "value": 14.25
           },
           {
-            "date": "2022-05-04",
-            "value": 107.84
+            "date": "1989-04-26",
+            "value": 21.2
           },
           {
-            "date": "2022-06-02",
-            "value": 116.88
+            "date": "1989-12-18",
+            "value": 22.2
           },
           {
-            "date": "2022-07-01",
-            "value": 110.3
+            "date": "1990-08-06",
+            "value": 28.73
           },
           {
-            "date": "2022-08-01",
-            "value": 96.59
+            "date": "1991-03-20",
+            "value": 20.4
           },
           {
-            "date": "2022-08-29",
-            "value": 97.4
+            "date": "1991-11-06",
+            "value": 23.44
           },
           {
-            "date": "2022-09-27",
-            "value": 78.91
+            "date": "1992-07-01",
+            "value": 21.9
           },
           {
-            "date": "2022-10-25",
-            "value": 86.93
+            "date": "1993-02-19",
+            "value": 19.69
           },
           {
-            "date": "2022-11-22",
-            "value": 80.83
+            "date": "1993-10-15",
+            "value": 18.24
           },
           {
-            "date": "2022-12-21",
-            "value": 78.17
+            "date": "1994-07-20",
+            "value": 19.15
           },
           {
-            "date": "2023-01-23",
-            "value": 81.62
+            "date": "1995-04-10",
+            "value": 19.61
           },
           {
-            "date": "2023-02-21",
-            "value": 76.28
+            "date": "1995-12-20",
+            "value": 18.87
           },
           {
-            "date": "2023-03-21",
-            "value": 69.4
+            "date": "1996-09-19",
+            "value": 23.45
           },
           {
-            "date": "2023-04-19",
-            "value": 79.18
+            "date": "1997-08-01",
+            "value": 20.27
           },
           {
-            "date": "2023-05-17",
-            "value": 72.78
+            "date": "1998-04-24",
+            "value": 13.23
           },
           {
-            "date": "2023-06-15",
-            "value": 70.61
+            "date": "1999-01-05",
+            "value": 12.04
           },
           {
-            "date": "2023-07-17",
-            "value": 74.17
+            "date": "1999-12-22",
+            "value": 25.51
           },
           {
-            "date": "2023-08-14",
-            "value": 82.5
+            "date": "2000-09-08",
+            "value": 33.62
           },
           {
-            "date": "2023-09-12",
-            "value": 88.87
+            "date": "2001-05-25",
+            "value": 28.08
           },
           {
-            "date": "2023-10-11",
-            "value": 83.7
+            "date": "2002-02-14",
+            "value": 21.19
           },
           {
-            "date": "2023-11-08",
-            "value": 75.85
+            "date": "2002-10-21",
+            "value": 28.31
           },
           {
-            "date": "2023-12-08",
-            "value": 70.87
+            "date": "2003-10-23",
+            "value": 30.31
           },
           {
-            "date": "2024-01-09",
-            "value": 72.43
+            "date": "2004-10-11",
+            "value": 53.65
           },
           {
-            "date": "2024-02-07",
-            "value": 74.26
+            "date": "2005-07-07",
+            "value": 60.76
           },
           {
-            "date": "2024-03-07",
-            "value": 79.81
+            "date": "2006-04-17",
+            "value": 70.3
           },
           {
-            "date": "2024-04-05",
-            "value": 87.69
+            "date": "2006-12-22",
+            "value": 61.81
           },
           {
-            "date": "2024-05-03",
-            "value": 79.65
+            "date": "2007-08-17",
+            "value": 71.9
           },
           {
-            "date": "2024-06-03",
-            "value": 75.26
+            "date": "2008-04-07",
+            "value": 108.91
           },
           {
-            "date": "2024-07-02",
-            "value": 84.09
+            "date": "2008-11-19",
+            "value": 53.64
           },
           {
-            "date": "2024-07-31",
-            "value": 79.36
+            "date": "2009-07-13",
+            "value": 59.69
           },
           {
-            "date": "2024-08-28",
-            "value": 75.49
+            "date": "2010-03-02",
+            "value": 79.62
           },
           {
-            "date": "2024-09-26",
-            "value": 68.28
+            "date": "2010-10-15",
+            "value": 81.23
           },
           {
-            "date": "2024-10-25",
-            "value": 72.02
+            "date": "2011-08-01",
+            "value": 94.98
           },
           {
-            "date": "2024-11-25",
-            "value": 69.41
+            "date": "2012-03-19",
+            "value": 108.09
           },
           {
-            "date": "2024-12-24",
-            "value": 70.87
+            "date": "2012-11-01",
+            "value": 87.05
           },
           {
-            "date": "2025-01-27",
-            "value": 73.51
+            "date": "2013-06-24",
+            "value": 95.07
           },
           {
-            "date": "2025-02-25",
-            "value": 69.15
+            "date": "2014-02-11",
+            "value": 99.96
           },
           {
-            "date": "2025-03-25",
-            "value": 69.48
+            "date": "2014-09-29",
+            "value": 94.53
           },
           {
-            "date": "2025-04-23",
-            "value": 62.64
+            "date": "2015-06-04",
+            "value": 58.0
           },
           {
-            "date": "2025-05-21",
-            "value": 62.93
+            "date": "2016-01-21",
+            "value": 29.55
           },
           {
-            "date": "2025-06-20",
-            "value": 75.72
+            "date": "2016-09-07",
+            "value": 45.47
           },
           {
-            "date": "2025-07-21",
+            "date": "2017-04-26",
+            "value": 49.22
+          },
+          {
+            "date": "2017-12-12",
+            "value": 57.12
+          },
+          {
+            "date": "2018-08-01",
+            "value": 68.8
+          },
+          {
+            "date": "2019-03-25",
+            "value": 58.71
+          },
+          {
+            "date": "2019-11-08",
+            "value": 57.02
+          },
+          {
+            "date": "2020-06-30",
+            "value": 39.27
+          },
+          {
+            "date": "2021-02-18",
+            "value": 60.4
+          },
+          {
+            "date": "2021-10-05",
+            "value": 79.17
+          },
+          {
+            "date": "2022-05-24",
+            "value": 112.55
+          },
+          {
+            "date": "2023-01-11",
+            "value": 77.46
+          },
+          {
+            "date": "2023-08-30",
+            "value": 81.64
+          },
+          {
+            "date": "2024-04-22",
+            "value": 83.82
+          },
+          {
+            "date": "2024-12-10",
+            "value": 68.85
+          },
+          {
+            "date": "2025-08-01",
             "value": 68.39
           },
           {
-            "date": "2025-08-18",
-            "value": 64.51
+            "date": "2026-03-24",
+            "value": 93.18
           },
           {
-            "date": "2025-09-16",
-            "value": 64.89
-          },
-          {
-            "date": "2025-10-15",
-            "value": 59.08
-          },
-          {
-            "date": "2025-11-13",
-            "value": 59.54
-          },
-          {
-            "date": "2025-12-12",
-            "value": 57.61
-          },
-          {
-            "date": "2026-01-13",
-            "value": 60.85
-          },
-          {
-            "date": "2026-02-11",
-            "value": 64.8
-          },
-          {
-            "date": "2026-03-12",
-            "value": 95.61
-          },
-          {
-            "date": "2026-04-10",
-            "value": 98.34
-          },
-          {
-            "date": "2026-05-08",
-            "value": 98.87
-          },
-          {
-            "date": "2026-06-08",
-            "value": 95.0
-          },
-          {
-            "date": "2026-07-08",
-            "value": 74.56
-          },
-          {
-            "date": "2026-08-05",
-            "value": 76.78
-          },
-          {
-            "date": "2026-09-02",
-            "value": 92.15
-          },
-          {
-            "date": "2026-10-01",
-            "value": 99.77
-          },
-          {
-            "date": "2026-10-29",
-            "value": 105.51
-          },
-          {
-            "date": "2026-11-27",
-            "value": 83.44
+            "date": "2026-11-09",
+            "value": 90.4
           },
           {
             "date": "2026-12-08",
             "value": 84.21
           }
         ],
-        "median": 77.475,
-        "window": "5y"
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": true,
-        "cheap_band_max_percentile": 20.0,
-        "episode_count": 8,
-        "longest_duration_months": 8,
-        "median_duration_months": 2,
-        "worst_further_change_pct_across_episodes": -15.76,
-        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
-      },
-      "cheap_episodes_compact": "Cheap lasted up to 8 mo (median 2 mo, 8 episodes)",
-      "portfolio_disclosure": {
-        "holdings": [],
-        "thesis": null
-      },
-      "context": null
-    },
-    {
-      "id": "uk-cape",
-      "name": "United Kingdom",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 17.1,
-      "value_display": "17.1",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 75.1,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "expensive",
-      "band_label": "Expensive vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 United Kingdom",
-      "hist_median": 14.9,
-      "hist_min": 6.4,
-      "hist_max": 27.0,
-      "history_chart": {
-        "points": [],
-        "median": 14.9,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
-      "portfolio_disclosure": {
-        "holdings": [],
-        "thesis": null
-      },
-      "context": null
-    },
-    {
-      "id": "gold-nominal",
-      "name": "Gold (COMEX futures, USD)",
-      "kind": "indicator",
-      "metric": "Gold futures (USD)",
-      "value": 3743.7,
-      "value_display": "$3,744",
-      "unit": "USD",
-      "as_of": "2026-12-11",
-      "percentile": 76.3,
-      "history_window": "the last 5 years",
-      "band": "expensive",
-      "band_label": "Expensive vs own history",
-      "source_provider": "Yahoo Finance",
-      "source_name": "Yahoo Finance GC=F",
-      "source_url": "https://finance.yahoo.com/quote/GC=F/",
-      "series_id": "GC=F",
-      "indicator_id": "gold",
-      "indicator_href": "/indicators/gold/",
-      "history_chart": {
-        "points": [
-          {
-            "date": "2021-12-13",
-            "value": 1788.3
-          },
-          {
-            "date": "2022-01-11",
-            "value": 1818.5
-          },
-          {
-            "date": "2022-02-09",
-            "value": 1836.6
-          },
-          {
-            "date": "2022-03-10",
-            "value": 2000.4
-          },
-          {
-            "date": "2022-04-07",
-            "value": 1937.8
-          },
-          {
-            "date": "2022-05-06",
-            "value": 1882.8
-          },
-          {
-            "date": "2022-06-06",
-            "value": 1843.7
-          },
-          {
-            "date": "2022-07-06",
-            "value": 1736.5
-          },
-          {
-            "date": "2022-08-03",
-            "value": 1776.4
-          },
-          {
-            "date": "2022-08-31",
-            "value": 1726.2
-          },
-          {
-            "date": "2022-09-29",
-            "value": 1668.6
-          },
-          {
-            "date": "2022-10-27",
-            "value": 1665.6
-          },
-          {
-            "date": "2022-11-25",
-            "value": 1754.0
-          },
-          {
-            "date": "2022-12-23",
-            "value": 1804.2
-          },
-          {
-            "date": "2023-01-25",
-            "value": 1942.6
-          },
-          {
-            "date": "2023-02-23",
-            "value": 1826.8
-          },
-          {
-            "date": "2023-03-23",
-            "value": 1995.9
-          },
-          {
-            "date": "2023-04-21",
-            "value": 1990.5
-          },
-          {
-            "date": "2023-05-19",
-            "value": 1981.6
-          },
-          {
-            "date": "2023-06-20",
-            "value": 1947.7
-          },
-          {
-            "date": "2023-07-19",
-            "value": 1980.8
-          },
-          {
-            "date": "2023-08-16",
-            "value": 1928.3
-          },
-          {
-            "date": "2023-09-14",
-            "value": 1932.8
-          },
-          {
-            "date": "2023-10-12",
-            "value": 1883.0
-          },
-          {
-            "date": "2023-11-09",
-            "value": 1969.8
-          },
-          {
-            "date": "2023-12-07",
-            "value": 2046.4
-          },
-          {
-            "date": "2024-01-08",
-            "value": 2033.5
-          },
-          {
-            "date": "2024-02-06",
-            "value": 2051.3999
-          },
-          {
-            "date": "2024-03-06",
-            "value": 2158.2
-          },
-          {
-            "date": "2024-04-04",
-            "value": 2308.5
-          },
-          {
-            "date": "2024-05-02",
-            "value": 2309.6001
-          },
-          {
-            "date": "2024-05-31",
-            "value": 2322.8999
-          },
-          {
-            "date": "2024-07-01",
-            "value": 2338.8999
-          },
-          {
-            "date": "2024-07-30",
-            "value": 2405.0
-          },
-          {
-            "date": "2024-08-27",
-            "value": 2552.8999
-          },
-          {
-            "date": "2024-09-25",
-            "value": 2684.7
-          },
-          {
-            "date": "2024-10-23",
-            "value": 2729.3999
-          },
-          {
-            "date": "2024-11-20",
-            "value": 2651.7
-          },
-          {
-            "date": "2024-12-19",
-            "value": 2608.1001
-          },
-          {
-            "date": "2025-01-21",
-            "value": 2759.2
-          },
-          {
-            "date": "2025-02-19",
-            "value": 2936.1001
-          },
-          {
-            "date": "2025-03-19",
-            "value": 3041.2
-          },
-          {
-            "date": "2025-04-16",
-            "value": 3346.3999
-          },
-          {
-            "date": "2025-05-15",
-            "value": 3226.6001
-          },
-          {
-            "date": "2025-06-13",
-            "value": 3452.8
-          },
-          {
-            "date": "2025-07-14",
-            "value": 3359.1001
-          },
-          {
-            "date": "2025-08-11",
-            "value": 3404.7
-          },
-          {
-            "date": "2025-09-09",
-            "value": 3682.2
-          },
-          {
-            "date": "2025-10-07",
-            "value": 4004.3999
-          },
-          {
-            "date": "2025-11-04",
-            "value": 3960.5
-          },
-          {
-            "date": "2025-12-03",
-            "value": 4232.5
-          },
-          {
-            "date": "2026-01-02",
-            "value": 4329.6001
-          },
-          {
-            "date": "2026-02-02",
-            "value": 4652.6001
-          },
-          {
-            "date": "2026-03-03",
-            "value": 5123.7002
-          },
-          {
-            "date": "2026-03-31",
-            "value": 4647.6001
-          },
-          {
-            "date": "2026-04-29",
-            "value": 4561.5
-          },
-          {
-            "date": "2026-05-28",
-            "value": 4499.2998
-          },
-          {
-            "date": "2026-06-26",
-            "value": 4096.2998
-          },
-          {
-            "date": "2026-07-27",
-            "value": 4077.0
-          },
-          {
-            "date": "2026-08-24",
-            "value": 4697.7998
-          },
-          {
-            "date": "2026-09-22",
-            "value": 4376.3999
-          },
-          {
-            "date": "2026-10-20",
-            "value": 4142.6001
-          },
-          {
-            "date": "2026-11-17",
-            "value": 3864.2
-          },
-          {
-            "date": "2026-12-11",
-            "value": 3743.7
-          }
-        ],
-        "median": 2330.8999,
-        "window": "5y"
+        "median": 53.645,
+        "window": "full"
       },
       "lower_is_cheaper": true,
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
         "episode_count": 1,
-        "longest_duration_months": 4,
-        "median_duration_months": 4,
-        "worst_further_change_pct_across_episodes": -4.08,
+        "longest_duration_months": 10,
+        "median_duration_months": 10,
+        "worst_further_change_pct_across_episodes": -8.99,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
         "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
       },
-      "cheap_episodes_compact": "Cheap lasted up to 4 mo (median 4 mo, 1 episodes)",
+      "cheap_episodes_compact": "Cheap lasted up to 10 mo (median 10 mo, 1 episodes)",
       "portfolio_disclosure": {
-        "holdings": [
-          "SGLD"
-        ],
-        "thesis": "gold"
-      },
-      "context": null
-    },
-    {
-      "id": "us-shiller-cape",
-      "name": "US Shiller CAPE",
-      "kind": "indicator",
-      "metric": "Shiller CAPE (US)",
-      "value": 38.33,
-      "value_display": "38.33",
-      "unit": "ratio",
-      "as_of": "2026-12",
-      "percentile": 76.7,
-      "history_window": "the last 5 years",
-      "band": "expensive",
-      "band_label": "Expensive vs own history",
-      "source_provider": "Shiller",
-      "source_name": "Robert Shiller (shillerdata.com)",
-      "source_url": "https://www.shillerdata.com/ie_data.htm",
-      "series_id": "Shiller ie_data.xls col CAPE",
-      "indicator_id": "cape",
-      "indicator_href": "/indicators/cape/",
-      "history_chart": {
-        "points": [
-          {
-            "date": "2022-01",
-            "value": 36.9368
-          },
-          {
-            "date": "2022-02",
-            "value": 35.2871
-          },
-          {
-            "date": "2022-03",
-            "value": 34.2708
-          },
-          {
-            "date": "2022-04",
-            "value": 33.8892
-          },
-          {
-            "date": "2022-05",
-            "value": 30.6732
-          },
-          {
-            "date": "2022-06",
-            "value": 29.0477
-          },
-          {
-            "date": "2022-07",
-            "value": 29.0046
-          },
-          {
-            "date": "2022-08",
-            "value": 30.6988
-          },
-          {
-            "date": "2022-09",
-            "value": 28.2299
-          },
-          {
-            "date": "2022-10",
-            "value": 27.0808
-          },
-          {
-            "date": "2022-11",
-            "value": 28.3789
-          },
-          {
-            "date": "2022-12",
-            "value": 28.3169
-          },
-          {
-            "date": "2023-01",
-            "value": 28.3348
-          },
-          {
-            "date": "2023-02",
-            "value": 28.9198
-          },
-          {
-            "date": "2023-03",
-            "value": 27.9381
-          },
-          {
-            "date": "2023-04",
-            "value": 28.7648
-          },
-          {
-            "date": "2023-05",
-            "value": 28.7621
-          },
-          {
-            "date": "2023-06",
-            "value": 29.94
-          },
-          {
-            "date": "2023-07",
-            "value": 30.8917
-          },
-          {
-            "date": "2023-08",
-            "value": 30.3047
-          },
-          {
-            "date": "2023-09",
-            "value": 29.7997
-          },
-          {
-            "date": "2023-10",
-            "value": 28.7691
-          },
-          {
-            "date": "2023-11",
-            "value": 30.0132
-          },
-          {
-            "date": "2023-12",
-            "value": 31.4523
-          },
-          {
-            "date": "2024-01",
-            "value": 32.0451
-          },
-          {
-            "date": "2024-02",
-            "value": 33.0372
-          },
-          {
-            "date": "2024-03",
-            "value": 33.7549
-          },
-          {
-            "date": "2024-04",
-            "value": 33.1416
-          },
-          {
-            "date": "2024-05",
-            "value": 33.7736
-          },
-          {
-            "date": "2024-06",
-            "value": 34.8105
-          },
-          {
-            "date": "2024-07",
-            "value": 35.4436
-          },
-          {
-            "date": "2024-08",
-            "value": 34.9196
-          },
-          {
-            "date": "2024-09",
-            "value": 35.6602
-          },
-          {
-            "date": "2024-10",
-            "value": 36.5872
-          },
-          {
-            "date": "2024-11",
-            "value": 37.3502
-          },
-          {
-            "date": "2024-12",
-            "value": 37.7112
-          },
-          {
-            "date": "2025-01",
-            "value": 37.1292
-          },
-          {
-            "date": "2025-02",
-            "value": 37.1872
-          },
-          {
-            "date": "2025-03",
-            "value": 34.7848
-          },
-          {
-            "date": "2025-04",
-            "value": 32.6213
-          },
-          {
-            "date": "2025-05",
-            "value": 35.0767
-          },
-          {
-            "date": "2025-06",
-            "value": 36.1111
-          },
-          {
-            "date": "2025-07",
-            "value": 37.4742
-          },
-          {
-            "date": "2025-08",
-            "value": 37.8461
-          },
-          {
-            "date": "2025-09",
-            "value": 38.5804
-          },
-          {
-            "date": "2025-10",
-            "value": 39.2057
-          },
-          {
-            "date": "2025-11",
-            "value": 39.1526
-          },
-          {
-            "date": "2025-12",
-            "value": 39.5908
-          },
-          {
-            "date": "2026-01",
-            "value": 39.6591
-          },
-          {
-            "date": "2026-02",
-            "value": 39.0501
-          },
-          {
-            "date": "2026-03",
-            "value": 37.0914
-          },
-          {
-            "date": "2026-04",
-            "value": 38.2345
-          },
-          {
-            "date": "2026-05",
-            "value": 40.246
-          },
-          {
-            "date": "2026-06",
-            "value": 40.3455
-          },
-          {
-            "date": "2026-07",
-            "value": 40.2609
-          },
-          {
-            "date": "2026-08",
-            "value": 41.0871
-          },
-          {
-            "date": "2026-09",
-            "value": 40.3366
-          },
-          {
-            "date": "2026-10",
-            "value": 40.2669
-          },
-          {
-            "date": "2026-11",
-            "value": 38.3717
-          },
-          {
-            "date": "2026-12",
-            "value": 38.3314
-          }
-        ],
-        "median": 34.865,
-        "window": "5y"
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": true,
-        "cheap_band_max_percentile": 20.0,
-        "episode_count": 2,
-        "longest_duration_months": 204,
-        "median_duration_months": 160,
-        "worst_further_change_pct_across_episodes": -48.37,
-        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
-      },
-      "cheap_episodes_compact": "Cheap lasted up to 204 mo (median 160 mo, 2 episodes)",
-      "portfolio_disclosure": {
-        "holdings": [
-          "CSPX",
-          "CNDX"
-        ],
-        "thesis": null,
-        "note": "Feeds the fictional portfolio valuation dial (\u00a75)."
-      },
-      "context": null
-    },
-    {
-      "id": "europe-cape",
-      "name": "Europe",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 20.4,
-      "value_display": "20.4",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 80.3,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "expensive",
-      "band_label": "Expensive vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 Europe",
-      "hist_median": 17.3,
-      "hist_min": 6.6,
-      "hist_max": 39.5,
-      "history_chart": {
-        "points": [],
-        "median": 17.3,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
-      "portfolio_disclosure": {
-        "holdings": [
-          "EUNK"
-        ],
+        "holdings": [],
         "thesis": null
       },
       "context": null
-    },
-    {
-      "id": "india-cape",
-      "name": "India",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 33.1,
-      "value_display": "33.1",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 82.8,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "expensive",
-      "band_label": "Expensive vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 India",
-      "hist_median": 23.2,
-      "hist_min": 15.8,
-      "hist_max": 50.3,
-      "history_chart": {
-        "points": [],
-        "median": 23.2,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
-      "portfolio_disclosure": {
-        "holdings": [
-          "NDIA"
-        ],
-        "thesis": "emerging-growth-india"
-      },
-      "context": null
-    },
-    {
-      "id": "em-cape",
-      "name": "Emerging markets",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 20.5,
-      "value_display": "20.5",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 83.3,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "expensive",
-      "band_label": "Expensive vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 Emerging Markets",
-      "hist_median": 15.5,
-      "hist_min": 11.6,
-      "hist_max": 32.4,
-      "history_chart": {
-        "points": [],
-        "median": 15.5,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
-      "portfolio_disclosure": {
-        "holdings": [
-          "EIMI"
-        ],
-        "thesis": null
-      },
-      "context": {
-        "last_reviewed": "2026-12-12",
-        "structural_bullets": [
-          {
-            "text": "Emerging markets mix commodity exporters, manufacturing hubs, and capital-importers with different rate sensitivities.",
-            "sources": [
-              {
-                "title": "IMF \u2014 World Economic Outlook",
-                "url": "https://www.imf.org/en/Publications/WEO"
-              }
-            ]
-          },
-          {
-            "text": "A strong US dollar and high US real yields have historically tightened EM financial conditions.",
-            "sources": [
-              {
-                "title": "BIS \u2014 EM debt statistics",
-                "url": "https://www.bis.org/statistics/totaltopic.htm"
-              }
-            ]
-          }
-        ],
-        "what_would_change": "Sustained dollar weakness, lower US real yields, and domestic reform in large constituents (China, India, Brazil).",
-        "not_a_trap_signals": [
-          {
-            "text": "Local-currency EM equities outperform USD hedged when the DXY trend flattens.",
-            "sources": [
-              {
-                "title": "FRED \u2014 Trade-weighted US dollar index",
-                "url": "https://fred.stlouisfed.org/series/DTWEXBGS"
-              }
-            ]
-          }
-        ],
-        "opinions": []
-      }
     },
     {
       "id": "brent-oil",
@@ -2046,8 +1205,8 @@
       "value_display": "101.36 USD/bbl",
       "unit": "",
       "as_of": "2026-12-08",
-      "percentile": 83.8,
-      "history_window": "the last 5 years",
+      "percentile": 86.0,
+      "history_window": "full history since 1987 (62 monthly points)",
       "band": "expensive",
       "band_label": "Expensive vs own history",
       "source_provider": "FRED",
@@ -2059,268 +1218,269 @@
       "history_chart": {
         "points": [
           {
-            "date": "2021-12-09",
-            "value": 74.1
+            "date": "1987-05-20",
+            "value": 18.63
           },
           {
-            "date": "2022-01-11",
-            "value": 84.98
+            "date": "1987-12-22",
+            "value": 16.7
           },
           {
-            "date": "2022-02-09",
-            "value": 94.95
+            "date": "1988-08-02",
+            "value": 15.35
           },
           {
-            "date": "2022-03-10",
-            "value": 114.54
+            "date": "1989-03-09",
+            "value": 17.8
           },
           {
-            "date": "2022-04-08",
-            "value": 101.26
+            "date": "1989-10-16",
+            "value": 19.38
           },
           {
-            "date": "2022-05-12",
-            "value": 108.06
+            "date": "1990-05-25",
+            "value": 15.95
           },
           {
-            "date": "2022-06-13",
-            "value": 128.44
+            "date": "1990-12-27",
+            "value": 27.05
           },
           {
-            "date": "2022-07-12",
-            "value": 106.98
+            "date": "1991-08-02",
+            "value": 19.4
           },
           {
-            "date": "2022-08-10",
-            "value": 105.06
+            "date": "1992-03-16",
+            "value": 17.73
           },
           {
-            "date": "2022-09-09",
-            "value": 91.68
+            "date": "1992-11-02",
+            "value": 19.25
           },
           {
-            "date": "2022-10-11",
-            "value": 95.17
+            "date": "1993-06-16",
+            "value": 17.33
           },
           {
-            "date": "2022-11-09",
-            "value": 93.05
+            "date": "1994-04-26",
+            "value": 16.05
           },
           {
-            "date": "2022-12-08",
-            "value": 76.02
+            "date": "1995-07-18",
+            "value": 15.68
           },
           {
-            "date": "2023-01-11",
-            "value": 81.11
+            "date": "1996-06-27",
+            "value": 19.38
           },
           {
-            "date": "2023-02-09",
-            "value": 83.46
+            "date": "1997-04-02",
+            "value": 17.97
           },
           {
-            "date": "2023-03-10",
-            "value": 82.3
+            "date": "1998-02-04",
+            "value": 14.56
           },
           {
-            "date": "2023-04-12",
-            "value": 88.31
+            "date": "1998-12-01",
+            "value": 9.87
           },
           {
-            "date": "2023-05-15",
-            "value": 75.46
+            "date": "1999-10-21",
+            "value": 21.68
           },
           {
-            "date": "2023-06-14",
-            "value": 73.39
+            "date": "2000-07-14",
+            "value": 30.82
           },
           {
-            "date": "2023-07-13",
-            "value": 81.31
+            "date": "2001-05-07",
+            "value": 27.71
           },
           {
-            "date": "2023-08-11",
-            "value": 87.93
+            "date": "2002-02-19",
+            "value": 20.18
           },
           {
-            "date": "2023-09-12",
-            "value": 93.58
+            "date": "2002-11-29",
+            "value": 25.74
           },
           {
-            "date": "2023-10-11",
-            "value": 87.58
+            "date": "2003-08-15",
+            "value": 29.18
           },
           {
-            "date": "2023-11-09",
-            "value": 81.74
+            "date": "2004-05-07",
+            "value": 37.25
           },
           {
-            "date": "2023-12-08",
-            "value": 75.94
+            "date": "2004-12-20",
+            "value": 42.67
           },
           {
-            "date": "2024-01-11",
-            "value": 80.21
+            "date": "2005-09-01",
+            "value": 66.79
           },
           {
-            "date": "2024-02-09",
-            "value": 83.58
+            "date": "2006-05-22",
+            "value": 66.52
           },
           {
-            "date": "2024-03-11",
-            "value": 83.44
+            "date": "2006-12-20",
+            "value": 63.13
           },
           {
-            "date": "2024-04-11",
-            "value": 91.49
+            "date": "2007-08-07",
+            "value": 70.42
           },
           {
-            "date": "2024-05-13",
-            "value": 83.18
+            "date": "2008-03-17",
+            "value": 104.41
           },
           {
-            "date": "2024-06-12",
-            "value": 80.52
+            "date": "2008-10-21",
+            "value": 65.99
           },
           {
-            "date": "2024-07-11",
-            "value": 86.49
+            "date": "2009-06-01",
+            "value": 66.6
           },
           {
-            "date": "2024-08-09",
-            "value": 81.07
+            "date": "2010-01-06",
+            "value": 80.14
           },
           {
-            "date": "2024-09-10",
-            "value": 70.34
+            "date": "2010-08-13",
+            "value": 75.14
           },
           {
-            "date": "2024-10-09",
-            "value": 77.06
+            "date": "2011-03-22",
+            "value": 115.63
           },
           {
-            "date": "2024-11-07",
-            "value": 75.73
+            "date": "2011-10-31",
+            "value": 108.43
           },
           {
-            "date": "2024-12-06",
-            "value": 73.78
+            "date": "2012-06-14",
+            "value": 96.46
           },
           {
-            "date": "2025-01-09",
-            "value": 78.44
+            "date": "2013-01-22",
+            "value": 112.72
           },
           {
-            "date": "2025-02-07",
-            "value": 74.68
+            "date": "2013-08-28",
+            "value": 116.27
           },
           {
-            "date": "2025-03-10",
-            "value": 71.08
+            "date": "2014-04-04",
+            "value": 106.41
           },
           {
-            "date": "2025-04-08",
-            "value": 64.86
+            "date": "2014-11-10",
+            "value": 82.9
           },
           {
-            "date": "2025-05-12",
-            "value": 65.28
+            "date": "2015-06-18",
+            "value": 61.37
           },
           {
-            "date": "2025-06-11",
-            "value": 71.29
+            "date": "2016-01-21",
+            "value": 27.59
           },
           {
-            "date": "2025-07-10",
-            "value": 70.38
+            "date": "2016-08-25",
+            "value": 49.25
           },
           {
-            "date": "2025-08-08",
-            "value": 67.17
+            "date": "2017-03-30",
+            "value": 52.25
           },
           {
-            "date": "2025-09-09",
-            "value": 67.97
+            "date": "2017-10-31",
+            "value": 61.35
           },
           {
-            "date": "2025-10-08",
-            "value": 67.42
+            "date": "2018-06-11",
+            "value": 74.58
           },
           {
-            "date": "2025-11-06",
-            "value": 63.41
+            "date": "2019-01-16",
+            "value": 59.81
           },
           {
-            "date": "2025-12-05",
-            "value": 64.42
+            "date": "2019-08-20",
+            "value": 59.03
           },
           {
-            "date": "2026-01-08",
-            "value": 63.34
+            "date": "2020-03-23",
+            "value": 23.75
           },
           {
-            "date": "2026-02-06",
-            "value": 70.45
+            "date": "2020-10-28",
+            "value": 37.86
           },
           {
-            "date": "2026-03-09",
-            "value": 94.35
+            "date": "2021-06-07",
+            "value": 70.89
           },
           {
-            "date": "2026-04-09",
-            "value": 119.03
+            "date": "2022-01-10",
+            "value": 81.56
           },
           {
-            "date": "2026-05-11",
-            "value": 106.11
+            "date": "2022-08-16",
+            "value": 95.36
           },
           {
-            "date": "2026-06-10",
-            "value": 95.73
+            "date": "2023-03-23",
+            "value": 74.31
           },
           {
-            "date": "2026-07-09",
-            "value": 74.46
+            "date": "2023-10-31",
+            "value": 86.82
           },
           {
-            "date": "2026-08-07",
-            "value": 87.62
+            "date": "2024-06-10",
+            "value": 79.59
           },
           {
-            "date": "2026-09-08",
-            "value": 106.12
+            "date": "2025-01-14",
+            "value": 82.39
           },
           {
-            "date": "2026-10-07",
-            "value": 126.0
+            "date": "2025-08-20",
+            "value": 67.61
           },
           {
-            "date": "2026-11-05",
-            "value": 97.96
+            "date": "2026-03-26",
+            "value": 113.39
           },
           {
-            "date": "2026-12-04",
-            "value": 96.89
+            "date": "2026-11-02",
+            "value": 107.39
           },
           {
             "date": "2026-12-08",
             "value": 101.36
           }
         ],
-        "median": 82.74,
-        "window": "5y"
+        "median": 59.42,
+        "window": "full"
       },
       "lower_is_cheaper": true,
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
-        "episode_count": 2,
+        "episode_count": 1,
         "longest_duration_months": 11,
-        "median_duration_months": 6,
+        "median_duration_months": 11,
         "worst_further_change_pct_across_episodes": -32.21,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
         "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
       },
-      "cheap_episodes_compact": "Cheap lasted up to 11 mo (median 6 mo, 2 episodes)",
+      "cheap_episodes_compact": "Cheap lasted up to 11 mo (median 11 mo, 1 episodes)",
       "portfolio_disclosure": {
         "holdings": [],
         "thesis": "energy-transition-materials",
@@ -2338,7 +1498,7 @@
       "unit": "ratio",
       "as_of": "2026-12",
       "percentile": 89.6,
-      "history_window": "monthly ratio since 2000",
+      "history_window": "full history since 2000 (317 monthly points)",
       "band": "expensive",
       "band_label": "Expensive vs own history",
       "source_provider": "Yahoo Finance",
@@ -2348,480 +1508,636 @@
       "history_chart": {
         "points": [
           {
-            "date": "2017-01",
-            "value": 69.0155
+            "date": "2000-08",
+            "value": 55.6266
+          },
+          {
+            "date": "2000-10",
+            "value": 55.7215
+          },
+          {
+            "date": "2000-12",
+            "value": 59.3239
+          },
+          {
+            "date": "2001-02",
+            "value": 59.6601
+          },
+          {
+            "date": "2001-04",
+            "value": 61.1111
+          },
+          {
+            "date": "2001-06",
+            "value": 63.0475
+          },
+          {
+            "date": "2001-08",
+            "value": 65.9298
+          },
+          {
+            "date": "2001-10",
+            "value": 66.3265
+          },
+          {
+            "date": "2001-12",
+            "value": 60.8648
+          },
+          {
+            "date": "2002-02",
+            "value": 65.9773
+          },
+          {
+            "date": "2002-04",
+            "value": 68.1598
+          },
+          {
+            "date": "2002-06",
+            "value": 64.8665
+          },
+          {
+            "date": "2002-08",
+            "value": 70.4079
+          },
+          {
+            "date": "2002-10",
+            "value": 70.6824
+          },
+          {
+            "date": "2002-12",
+            "value": 72.4016
+          },
+          {
+            "date": "2003-02",
+            "value": 76.3795
+          },
+          {
+            "date": "2003-04",
+            "value": 73.1134
+          },
+          {
+            "date": "2003-06",
+            "value": 75.9271
+          },
+          {
+            "date": "2003-08",
+            "value": 73.5369
+          },
+          {
+            "date": "2003-10",
+            "value": 76.0032
+          },
+          {
+            "date": "2003-12",
+            "value": 69.8303
+          },
+          {
+            "date": "2004-02",
+            "value": 59.1995
+          },
+          {
+            "date": "2004-04",
+            "value": 63.6723
+          },
+          {
+            "date": "2004-06",
+            "value": 67.9709
+          },
+          {
+            "date": "2004-08",
+            "value": 60.6114
+          },
+          {
+            "date": "2004-10",
+            "value": 58.763
+          },
+          {
+            "date": "2004-12",
+            "value": 64.2721
+          },
+          {
+            "date": "2005-02",
+            "value": 59.3151
+          },
+          {
+            "date": "2005-04",
+            "value": 63.0252
+          },
+          {
+            "date": "2005-06",
+            "value": 62.0233
+          },
+          {
+            "date": "2005-08",
+            "value": 63.9729
+          },
+          {
+            "date": "2005-10",
+            "value": 61.6026
+          },
+          {
+            "date": "2005-12",
+            "value": 58.6281
+          },
+          {
+            "date": "2006-02",
+            "value": 57.7778
+          },
+          {
+            "date": "2006-04",
+            "value": 48.2457
+          },
+          {
+            "date": "2006-06",
+            "value": 56.2328
+          },
+          {
+            "date": "2006-08",
+            "value": 48.5194
+          },
+          {
+            "date": "2006-10",
+            "value": 49.4677
+          },
+          {
+            "date": "2006-12",
+            "value": 49.5553
+          },
+          {
+            "date": "2007-02",
+            "value": 47.4752
+          },
+          {
+            "date": "2007-04",
+            "value": 50.6136
+          },
+          {
+            "date": "2007-06",
+            "value": 52.465
+          },
+          {
+            "date": "2007-08",
+            "value": 55.7904
+          },
+          {
+            "date": "2007-10",
+            "value": 55.088
+          },
+          {
+            "date": "2007-12",
+            "value": 56.4236
+          },
+          {
+            "date": "2008-02",
+            "value": 49.0761
+          },
+          {
+            "date": "2008-04",
+            "value": 52.2846
+          },
+          {
+            "date": "2008-06",
+            "value": 53.1688
+          },
+          {
+            "date": "2008-08",
+            "value": 60.9466
+          },
+          {
+            "date": "2008-10",
+            "value": 73.6691
+          },
+          {
+            "date": "2008-12",
+            "value": 78.4028
+          },
+          {
+            "date": "2009-02",
+            "value": 71.9526
+          },
+          {
+            "date": "2009-04",
+            "value": 72.3852
+          },
+          {
+            "date": "2009-06",
+            "value": 68.2997
+          },
+          {
+            "date": "2009-08",
+            "value": 63.8811
+          },
+          {
+            "date": "2009-10",
+            "value": 63.9973
+          },
+          {
+            "date": "2009-12",
+            "value": 65.1052
+          },
+          {
+            "date": "2010-02",
+            "value": 67.7758
+          },
+          {
+            "date": "2010-04",
+            "value": 63.4087
+          },
+          {
+            "date": "2010-06",
+            "value": 66.7077
+          },
+          {
+            "date": "2010-08",
+            "value": 64.352
+          },
+          {
+            "date": "2010-10",
+            "value": 55.2565
+          },
+          {
+            "date": "2010-12",
+            "value": 45.9754
+          },
+          {
+            "date": "2011-02",
+            "value": 41.6903
+          },
+          {
+            "date": "2011-04",
+            "value": 32.027
+          },
+          {
+            "date": "2011-06",
+            "value": 43.1547
+          },
+          {
+            "date": "2011-08",
+            "value": 43.85
+          },
+          {
+            "date": "2011-10",
+            "value": 50.2141
+          },
+          {
+            "date": "2011-12",
+            "value": 56.1722
+          },
+          {
+            "date": "2012-02",
+            "value": 49.4434
+          },
+          {
+            "date": "2012-04",
+            "value": 53.7291
+          },
+          {
+            "date": "2012-06",
+            "value": 58.14
+          },
+          {
+            "date": "2012-08",
+            "value": 53.701
+          },
+          {
+            "date": "2012-10",
+            "value": 53.1931
+          },
+          {
+            "date": "2012-12",
+            "value": 55.5066
+          },
+          {
+            "date": "2013-02",
+            "value": 55.5626
+          },
+          {
+            "date": "2013-04",
+            "value": 60.9758
+          },
+          {
+            "date": "2013-06",
+            "value": 62.9171
+          },
+          {
+            "date": "2013-08",
+            "value": 59.5022
+          },
+          {
+            "date": "2013-10",
+            "value": 60.6266
+          },
+          {
+            "date": "2013-12",
+            "value": 62.149
+          },
+          {
+            "date": "2014-02",
+            "value": 62.3184
+          },
+          {
+            "date": "2014-04",
+            "value": 67.7651
+          },
+          {
+            "date": "2014-06",
+            "value": 62.9219
+          },
+          {
+            "date": "2014-08",
+            "value": 66.2852
+          },
+          {
+            "date": "2014-10",
+            "value": 72.8432
+          },
+          {
+            "date": "2014-12",
+            "value": 76.0617
+          },
+          {
+            "date": "2015-02",
+            "value": 73.433
+          },
+          {
+            "date": "2015-04",
+            "value": 73.3317
+          },
+          {
+            "date": "2015-06",
+            "value": 75.3328
+          },
+          {
+            "date": "2015-08",
+            "value": 77.6291
+          },
+          {
+            "date": "2015-10",
+            "value": 73.3329
+          },
+          {
+            "date": "2015-12",
+            "value": 76.9728
+          },
+          {
+            "date": "2016-02",
+            "value": 82.8343
+          },
+          {
+            "date": "2016-04",
+            "value": 72.4718
+          },
+          {
+            "date": "2016-06",
+            "value": 70.9504
+          },
+          {
+            "date": "2016-08",
+            "value": 70.1804
+          },
+          {
+            "date": "2016-10",
+            "value": 71.5854
+          },
+          {
+            "date": "2016-12",
+            "value": 72.1637
           },
           {
             "date": "2017-02",
             "value": 68.0022
           },
           {
-            "date": "2017-03",
-            "value": 68.4014
-          },
-          {
             "date": "2017-04",
             "value": 73.649
-          },
-          {
-            "date": "2017-05",
-            "value": 73.2381
           },
           {
             "date": "2017-06",
             "value": 74.8853
           },
           {
-            "date": "2017-07",
-            "value": 75.6179
-          },
-          {
             "date": "2017-08",
             "value": 75.2975
-          },
-          {
-            "date": "2017-09",
-            "value": 77.1663
           },
           {
             "date": "2017-10",
             "value": 76.119
           },
           {
-            "date": "2017-11",
-            "value": 77.7194
-          },
-          {
             "date": "2017-12",
             "value": 76.5709
-          },
-          {
-            "date": "2018-01",
-            "value": 77.8307
           },
           {
             "date": "2018-02",
             "value": 80.5869
           },
           {
-            "date": "2018-03",
-            "value": 81.5386
-          },
-          {
             "date": "2018-04",
             "value": 80.6891
-          },
-          {
-            "date": "2018-05",
-            "value": 79.2647
           },
           {
             "date": "2018-06",
             "value": 77.7012
           },
           {
-            "date": "2018-07",
-            "value": 78.9484
-          },
-          {
             "date": "2018-08",
             "value": 83.1348
-          },
-          {
-            "date": "2018-09",
-            "value": 81.4812
           },
           {
             "date": "2018-10",
             "value": 85.1992
           },
           {
-            "date": "2018-11",
-            "value": 86.5758
-          },
-          {
             "date": "2018-12",
             "value": 82.829
-          },
-          {
-            "date": "2019-01",
-            "value": 82.368
           },
           {
             "date": "2019-02",
             "value": 84.4896
           },
           {
-            "date": "2019-03",
-            "value": 85.8566
-          },
-          {
             "date": "2019-04",
             "value": 86.094
-          },
-          {
-            "date": "2019-05",
-            "value": 89.8692
           },
           {
             "date": "2019-06",
             "value": 92.4212
           },
           {
-            "date": "2019-07",
-            "value": 87.2446
-          },
-          {
             "date": "2019-08",
             "value": 83.5359
-          },
-          {
-            "date": "2019-09",
-            "value": 86.7381
           },
           {
             "date": "2019-10",
             "value": 83.9014
           },
           {
-            "date": "2019-11",
-            "value": 86.3693
-          },
-          {
             "date": "2019-12",
             "value": 85.2311
-          },
-          {
-            "date": "2020-01",
-            "value": 88.0759
           },
           {
             "date": "2020-02",
             "value": 95.4476
           },
           {
-            "date": "2020-03",
-            "value": 112.3138
-          },
-          {
             "date": "2020-04",
             "value": 113.0487
-          },
-          {
-            "date": "2020-05",
-            "value": 94.9946
           },
           {
             "date": "2020-06",
             "value": 97.1091
           },
           {
-            "date": "2020-07",
-            "value": 81.1443
-          },
-          {
             "date": "2020-08",
             "value": 69.5784
-          },
-          {
-            "date": "2020-09",
-            "value": 80.8902
           },
           {
             "date": "2020-10",
             "value": 79.5994
           },
           {
-            "date": "2020-11",
-            "value": 78.8009
-          },
-          {
             "date": "2020-12",
             "value": 71.9695
-          },
-          {
-            "date": "2021-01",
-            "value": 68.6729
           },
           {
             "date": "2021-02",
             "value": 65.4799
           },
           {
-            "date": "2021-03",
-            "value": 69.9025
-          },
-          {
             "date": "2021-04",
             "value": 68.375
-          },
-          {
-            "date": "2021-05",
-            "value": 67.9634
           },
           {
             "date": "2021-06",
             "value": 67.7088
           },
           {
-            "date": "2021-07",
-            "value": 71.0044
-          },
-          {
             "date": "2021-08",
             "value": 75.8806
-          },
-          {
-            "date": "2021-09",
-            "value": 79.7875
           },
           {
             "date": "2021-10",
             "value": 74.4999
           },
           {
-            "date": "2021-11",
-            "value": 77.9091
-          },
-          {
             "date": "2021-12",
             "value": 78.3865
-          },
-          {
-            "date": "2022-01",
-            "value": 80.1518
           },
           {
             "date": "2022-02",
             "value": 78.0222
           },
           {
-            "date": "2022-03",
-            "value": 77.5924
-          },
-          {
             "date": "2022-04",
             "value": 82.9731
-          },
-          {
-            "date": "2022-05",
-            "value": 85.1092
           },
           {
             "date": "2022-06",
             "value": 89.1086
           },
           {
-            "date": "2022-07",
-            "value": 87.4628
-          },
-          {
             "date": "2022-08",
             "value": 97.185
-          },
-          {
-            "date": "2022-09",
-            "value": 88.1857
           },
           {
             "date": "2022-10",
             "value": 85.7882
           },
           {
-            "date": "2022-11",
-            "value": 81.0209
-          },
-          {
             "date": "2022-12",
             "value": 76.5317
-          },
-          {
-            "date": "2023-01",
-            "value": 81.249
           },
           {
             "date": "2023-02",
             "value": 87.6246
           },
           {
-            "date": "2023-03",
-            "value": 81.7827
-          },
-          {
             "date": "2023-04",
             "value": 79.9672
-          },
-          {
-            "date": "2023-05",
-            "value": 83.6628
           },
           {
             "date": "2023-06",
             "value": 84.5857
           },
           {
-            "date": "2023-07",
-            "value": 79.283
-          },
-          {
             "date": "2023-08",
             "value": 80.3326
-          },
-          {
-            "date": "2023-09",
-            "value": 83.9225
           },
           {
             "date": "2023-10",
             "value": 87.3123
           },
           {
-            "date": "2023-11",
-            "value": 80.5796
-          },
-          {
             "date": "2023-12",
             "value": 86.857
-          },
-          {
-            "date": "2024-01",
-            "value": 88.8638
           },
           {
             "date": "2024-02",
             "value": 90.6512
           },
           {
-            "date": "2024-03",
-            "value": 89.4221
-          },
-          {
             "date": "2024-04",
             "value": 87.2608
-          },
-          {
-            "date": "2024-05",
-            "value": 76.671
           },
           {
             "date": "2024-06",
             "value": 80.0219
           },
           {
-            "date": "2024-07",
-            "value": 84.3179
-          },
-          {
             "date": "2024-08",
             "value": 87.9747
-          },
-          {
-            "date": "2024-09",
-            "value": 85.3356
           },
           {
             "date": "2024-10",
             "value": 84.1975
           },
           {
-            "date": "2024-11",
-            "value": 86.5895
-          },
-          {
             "date": "2024-12",
             "value": 91.2578
-          },
-          {
-            "date": "2025-01",
-            "value": 87.5405
           },
           {
             "date": "2025-02",
             "value": 91.2425
           },
           {
-            "date": "2025-03",
-            "value": 90.6289
-          },
-          {
             "date": "2025-04",
             "value": 102.0288
-          },
-          {
-            "date": "2025-05",
-            "value": 99.9909
           },
           {
             "date": "2025-06",
             "value": 92.2598
           },
           {
-            "date": "2025-07",
-            "value": 90.0963
-          },
-          {
             "date": "2025-08",
             "value": 87.4652
-          },
-          {
-            "date": "2025-09",
-            "value": 83.7394
           },
           {
             "date": "2025-10",
             "value": 83.2708
           },
           {
-            "date": "2025-11",
-            "value": 75.38
-          },
-          {
             "date": "2025-12",
             "value": 61.8972
-          },
-          {
-            "date": "2026-01",
-            "value": 60.6093
           },
           {
             "date": "2026-02",
             "value": 56.6226
           },
           {
-            "date": "2026-03",
-            "value": 62.2252
-          },
-          {
             "date": "2026-04",
             "value": 62.9586
-          },
-          {
-            "date": "2026-05",
-            "value": 60.7411
           },
           {
             "date": "2026-06",
             "value": 67.9002
           },
           {
-            "date": "2026-07",
-            "value": 71.3132
-          },
-          {
             "date": "2026-08",
             "value": 67.6749
           },
           {
-            "date": "2026-09",
-            "value": 69.6646
-          },
-          {
             "date": "2026-10",
             "value": 79.4122
-          },
-          {
-            "date": "2026-11",
-            "value": 85.414
           },
           {
             "date": "2026-12",
@@ -2836,13 +2152,14 @@
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
-        "episode_count": 14,
-        "longest_duration_months": 20,
-        "median_duration_months": 1,
+        "episode_count": 5,
+        "longest_duration_months": 22,
+        "median_duration_months": 8,
         "worst_further_change_pct_across_episodes": -34.82,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
         "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
       },
-      "cheap_episodes_compact": "Cheap lasted up to 20 mo (median 1 mo, 14 episodes)",
+      "cheap_episodes_compact": "Cheap lasted up to 22 mo (median 8 mo, 5 episodes)",
       "portfolio_disclosure": {
         "holdings": [
           "SGLD"
@@ -2853,32 +2170,32 @@
         "last_reviewed": "2026-12-12",
         "structural_bullets": [
           {
-            "text": "Gold often embeds real-rate and geopolitical risk premia; silver has a larger industrial (solar, electronics) demand component.",
+            "text": "Silver has a larger industrial share (solar, electronics) than gold; when PMIs weaken, silver can lag even if gold looks expensive on this ratio.",
             "sources": [
               {
-                "title": "World Gold Council \u2014 supply & demand",
-                "url": "https://www.gold.org/goldhub/data/gold-demand-trends"
+                "title": "Silver Institute \u2014 World Silver Survey summary",
+                "url": "https://www.silverinstitute.org/silver-supply-demand/"
               }
             ]
           },
           {
-            "text": "When manufacturing PMIs weaken, silver can lag gold even if the ratio looks \u2018cheap\u2019 for gold buyers.",
+            "text": "Gold often embeds real-rate and geopolitical risk premia that move on a different clock than industrial metals.",
             "sources": [
               {
-                "title": "Silver Institute \u2014 demand trends",
-                "url": "https://www.silverinstitute.org/silver-supply-demand/"
+                "title": "World Gold Council \u2014 Gold Demand Trends (latest full-year PDF)",
+                "url": "https://www.gold.org/download/file/7721/GDT_Q4_2024.pdf"
               }
             ]
           }
         ],
-        "what_would_change": "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster (beta).",
+        "what_would_change": "A disinflationary boom in industrial demand, or a financial shock that lifts both metals but silver faster.",
         "not_a_trap_signals": [
           {
             "text": "Silver inventory draws at exchanges alongside rising solar installation data.",
             "sources": [
               {
-                "title": "IEA \u2014 Solar PV market update",
-                "url": "https://www.iea.org/reports/solar-pv-global-supply-chains"
+                "title": "IEA \u2014 Solar PV Global Supply Chains (executive summary)",
+                "url": "https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary"
               }
             ]
           }
@@ -2891,6 +2208,888 @@
       }
     },
     {
+      "id": "us-shiller-cape",
+      "name": "US Shiller CAPE",
+      "kind": "indicator",
+      "metric": "Shiller CAPE (US)",
+      "value": 38.33,
+      "value_display": "38.33",
+      "unit": "ratio",
+      "as_of": "2026-12",
+      "percentile": 91.2,
+      "history_window": "full history since 1881 (1752 monthly points)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Shiller",
+      "source_name": "Robert Shiller (shillerdata.com)",
+      "source_url": "https://www.shillerdata.com/ie_data.htm",
+      "series_id": "Shiller ie_data.xls col CAPE",
+      "indicator_id": "cape",
+      "indicator_href": "/indicators/cape/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "1881-01",
+            "value": 18.473952301404942
+          },
+          {
+            "date": "1882-03",
+            "value": 15.091670299486744
+          },
+          {
+            "date": "1883-05",
+            "value": 15.335497637337065
+          },
+          {
+            "date": "1884-07",
+            "value": 13.043931585991668
+          },
+          {
+            "date": "1885-09",
+            "value": 15.116285028724246
+          },
+          {
+            "date": "1886-11",
+            "value": 18.968312634942844
+          },
+          {
+            "date": "1888-01",
+            "value": 15.358662514259906
+          },
+          {
+            "date": "1889-03",
+            "value": 16.065045360769286
+          },
+          {
+            "date": "1890-05",
+            "value": 17.786430487858606
+          },
+          {
+            "date": "1891-07",
+            "value": 15.617919238645987
+          },
+          {
+            "date": "1892-09",
+            "value": 18.6942718095882
+          },
+          {
+            "date": "1893-11",
+            "value": 15.942411400571679
+          },
+          {
+            "date": "1895-01",
+            "value": 16.52444393516272
+          },
+          {
+            "date": "1896-03",
+            "value": 17.23236271229861
+          },
+          {
+            "date": "1897-05",
+            "value": 17.04775512922938
+          },
+          {
+            "date": "1898-07",
+            "value": 19.85894301416731
+          },
+          {
+            "date": "1899-09",
+            "value": 20.59114051411379
+          },
+          {
+            "date": "1900-11",
+            "value": 19.41958460376076
+          },
+          {
+            "date": "1902-01",
+            "value": 22.34029079603357
+          },
+          {
+            "date": "1903-03",
+            "value": 19.88456038487283
+          },
+          {
+            "date": "1904-05",
+            "value": 15.52582089625463
+          },
+          {
+            "date": "1905-07",
+            "value": 19.205883309548057
+          },
+          {
+            "date": "1906-09",
+            "value": 19.200993682001357
+          },
+          {
+            "date": "1907-11",
+            "value": 10.59117755918978
+          },
+          {
+            "date": "1909-01",
+            "value": 14.764418456441357
+          },
+          {
+            "date": "1910-03",
+            "value": 14.050006965077825
+          },
+          {
+            "date": "1911-05",
+            "value": 15.04766059168504
+          },
+          {
+            "date": "1912-07",
+            "value": 13.802876645015782
+          },
+          {
+            "date": "1913-09",
+            "value": 11.843316826625971
+          },
+          {
+            "date": "1914-11",
+            "value": 10.516917642992121
+          },
+          {
+            "date": "1916-01",
+            "value": 12.543563692516177
+          },
+          {
+            "date": "1917-03",
+            "value": 10.32715708010788
+          },
+          {
+            "date": "1918-05",
+            "value": 6.582363231621084
+          },
+          {
+            "date": "1919-07",
+            "value": 7.052837165446313
+          },
+          {
+            "date": "1920-09",
+            "value": 5.297162770108061
+          },
+          {
+            "date": "1921-11",
+            "value": 5.838196993200895
+          },
+          {
+            "date": "1923-01",
+            "value": 8.154200483069161
+          },
+          {
+            "date": "1924-03",
+            "value": 8.058077044116095
+          },
+          {
+            "date": "1925-05",
+            "value": 9.729007694021327
+          },
+          {
+            "date": "1926-07",
+            "value": 11.869694058481278
+          },
+          {
+            "date": "1927-09",
+            "value": 17.818723713516416
+          },
+          {
+            "date": "1928-11",
+            "value": 25.121984571109586
+          },
+          {
+            "date": "1930-01",
+            "value": 22.310724294336847
+          },
+          {
+            "date": "1931-03",
+            "value": 18.579561032791286
+          },
+          {
+            "date": "1932-05",
+            "value": 6.390857289881443
+          },
+          {
+            "date": "1933-07",
+            "value": 13.754304493874535
+          },
+          {
+            "date": "1934-09",
+            "value": 10.909954083288854
+          },
+          {
+            "date": "1935-11",
+            "value": 16.129605163251142
+          },
+          {
+            "date": "1937-01",
+            "value": 21.618741582953504
+          },
+          {
+            "date": "1938-03",
+            "value": 12.377286234697683
+          },
+          {
+            "date": "1939-05",
+            "value": 14.502929499657771
+          },
+          {
+            "date": "1940-07",
+            "value": 13.369884763210061
+          },
+          {
+            "date": "1941-09",
+            "value": 12.279729272093078
+          },
+          {
+            "date": "1942-11",
+            "value": 9.661334152171653
+          },
+          {
+            "date": "1944-01",
+            "value": 11.052412763977468
+          },
+          {
+            "date": "1945-03",
+            "value": 12.323310311389331
+          },
+          {
+            "date": "1946-05",
+            "value": 16.013723170832186
+          },
+          {
+            "date": "1947-07",
+            "value": 11.696446553354368
+          },
+          {
+            "date": "1948-09",
+            "value": 10.553013689399164
+          },
+          {
+            "date": "1949-11",
+            "value": 10.215861011650642
+          },
+          {
+            "date": "1951-01",
+            "value": 11.895759839437057
+          },
+          {
+            "date": "1952-03",
+            "value": 12.36233908739037
+          },
+          {
+            "date": "1953-05",
+            "value": 12.141970791867788
+          },
+          {
+            "date": "1954-07",
+            "value": 13.833009564245339
+          },
+          {
+            "date": "1955-09",
+            "value": 18.843960654261327
+          },
+          {
+            "date": "1956-11",
+            "value": 17.120339736628257
+          },
+          {
+            "date": "1958-01",
+            "value": 13.788431552307634
+          },
+          {
+            "date": "1959-03",
+            "value": 18.200871845485626
+          },
+          {
+            "date": "1960-05",
+            "value": 17.256170578727918
+          },
+          {
+            "date": "1961-07",
+            "value": 20.14664373682733
+          },
+          {
+            "date": "1962-09",
+            "value": 17.321461147465474
+          },
+          {
+            "date": "1963-11",
+            "value": 20.720399335339703
+          },
+          {
+            "date": "1965-01",
+            "value": 23.269335081922463
+          },
+          {
+            "date": "1966-03",
+            "value": 22.61111258229
+          },
+          {
+            "date": "1967-05",
+            "value": 21.948477389658404
+          },
+          {
+            "date": "1968-07",
+            "value": 21.753537415670944
+          },
+          {
+            "date": "1969-09",
+            "value": 18.39804634467697
+          },
+          {
+            "date": "1970-11",
+            "value": 14.950761908791726
+          },
+          {
+            "date": "1972-01",
+            "value": 17.26299679703517
+          },
+          {
+            "date": "1973-03",
+            "value": 17.412142058290332
+          },
+          {
+            "date": "1974-05",
+            "value": 11.995436947329654
+          },
+          {
+            "date": "1975-07",
+            "value": 10.902767048238573
+          },
+          {
+            "date": "1976-09",
+            "value": 11.805990949539787
+          },
+          {
+            "date": "1977-11",
+            "value": 9.766299983660199
+          },
+          {
+            "date": "1979-01",
+            "value": 9.257636919139973
+          },
+          {
+            "date": "1980-03",
+            "value": 8.081150900785497
+          },
+          {
+            "date": "1981-05",
+            "value": 8.818483466548065
+          },
+          {
+            "date": "1982-07",
+            "value": 6.6386531002087565
+          },
+          {
+            "date": "1983-09",
+            "value": 9.984202458028774
+          },
+          {
+            "date": "1984-11",
+            "value": 9.691973221783087
+          },
+          {
+            "date": "1986-01",
+            "value": 11.715007584487985
+          },
+          {
+            "date": "1987-03",
+            "value": 16.43334397606992
+          },
+          {
+            "date": "1988-05",
+            "value": 14.03189134802777
+          },
+          {
+            "date": "1989-07",
+            "value": 17.013407650499126
+          },
+          {
+            "date": "1990-09",
+            "value": 15.301285443522625
+          },
+          {
+            "date": "1991-11",
+            "value": 18.28886816930134
+          },
+          {
+            "date": "1993-01",
+            "value": 20.32341080299571
+          },
+          {
+            "date": "1994-03",
+            "value": 20.833375889460406
+          },
+          {
+            "date": "1995-05",
+            "value": 22.195426698019947
+          },
+          {
+            "date": "1996-07",
+            "value": 24.85841133234839
+          },
+          {
+            "date": "1997-09",
+            "value": 32.666581341708614
+          },
+          {
+            "date": "1998-11",
+            "value": 37.36939188392096
+          },
+          {
+            "date": "2000-01",
+            "value": 43.77257814693803
+          },
+          {
+            "date": "2001-03",
+            "value": 32.32583723617874
+          },
+          {
+            "date": "2002-05",
+            "value": 28.128107508688345
+          },
+          {
+            "date": "2003-07",
+            "value": 24.867329101268776
+          },
+          {
+            "date": "2004-09",
+            "value": 25.66840677635769
+          },
+          {
+            "date": "2005-11",
+            "value": 25.931783309069033
+          },
+          {
+            "date": "2007-01",
+            "value": 27.207536656807147
+          },
+          {
+            "date": "2008-03",
+            "value": 22.606810842249345
+          },
+          {
+            "date": "2009-05",
+            "value": 15.996355755263153
+          },
+          {
+            "date": "2010-07",
+            "value": 19.6686604707177
+          },
+          {
+            "date": "2011-09",
+            "value": 19.69811456887771
+          },
+          {
+            "date": "2012-11",
+            "value": 20.898162059573693
+          },
+          {
+            "date": "2014-01",
+            "value": 24.8596090936327
+          },
+          {
+            "date": "2015-03",
+            "value": 26.728605452928473
+          },
+          {
+            "date": "2016-05",
+            "value": 25.694709923449974
+          },
+          {
+            "date": "2017-07",
+            "value": 30.00222074401857
+          },
+          {
+            "date": "2018-09",
+            "value": 32.6228911205002
+          },
+          {
+            "date": "2019-11",
+            "value": 29.83686765908344
+          },
+          {
+            "date": "2021-01",
+            "value": 34.51243229410691
+          },
+          {
+            "date": "2022-03",
+            "value": 34.27079869329175
+          },
+          {
+            "date": "2023-05",
+            "value": 28.76205134313123
+          },
+          {
+            "date": "2024-07",
+            "value": 35.44355307890723
+          },
+          {
+            "date": "2025-09",
+            "value": 38.58038732538844
+          },
+          {
+            "date": "2026-11",
+            "value": 38.3716630360165
+          },
+          {
+            "date": "2026-12",
+            "value": 38.33139198048194
+          }
+        ],
+        "median": 16.6237,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 12,
+        "longest_duration_months": 170,
+        "median_duration_months": 17,
+        "worst_further_change_pct_across_episodes": -65.58,
+        "episode_rule": "Monthly expanding percentile \u2264 20.0%; gaps under 3 months merged; episodes shorter than 3 months dropped.",
+        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+      },
+      "cheap_episodes_compact": "Cheap lasted up to 170 mo (median 17 mo, 12 episodes)",
+      "portfolio_disclosure": {
+        "holdings": [
+          "CSPX",
+          "CNDX"
+        ],
+        "thesis": null,
+        "note": "Feeds the fictional portfolio valuation dial (\u00a75)."
+      },
+      "context": {
+        "last_reviewed": "2026-12-12",
+        "structural_bullets": [
+          {
+            "text": "CAPE smooths earnings over a decade but still embeds prior profit margins; a structural margin compression can keep multiples elevated while fair value falls.",
+            "sources": [
+              {
+                "title": "Robert Shiller \u2014 ie_data.xls",
+                "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+              }
+            ]
+          },
+          {
+            "text": "US profit concentration in mega-cap platforms can lift the index CAPE even when median stocks look cheaper.",
+            "sources": [
+              {
+                "title": "McKinsey Global Institute \u2014 The rising US profit pool and shifting mix (Feb 2024)",
+                "url": "https://www.mckinsey.com/mgi/our-research/the-rising-us-profit-pool-and-shifting-mix"
+              }
+            ]
+          }
+        ],
+        "what_would_change": "A sustained earnings down-cycle without a credit crisis, or structurally higher real rates that compress equity risk premia.",
+        "not_a_trap_signals": [
+          {
+            "text": "Earnings yields rise while credit spreads stay orderly (profits grow into the multiple).",
+            "sources": [
+              {
+                "title": "FRED \u2014 ICE BofA US High Yield OAS",
+                "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+              }
+            ]
+          }
+        ],
+        "opinions": []
+      }
+    },
+    {
+      "id": "gold-nominal",
+      "name": "Gold (COMEX futures, USD)",
+      "kind": "indicator",
+      "metric": "Gold futures (USD)",
+      "value": 3743.7,
+      "value_display": "$3,744",
+      "unit": "USD",
+      "as_of": "2026-12-11",
+      "percentile": 95.2,
+      "history_window": "full history since 2000 (62 monthly points)",
+      "band": "expensive",
+      "band_label": "Expensive vs own history",
+      "source_provider": "Yahoo Finance",
+      "source_name": "Yahoo Finance GC=F",
+      "source_url": "https://finance.yahoo.com/quote/GC=F/",
+      "series_id": "GC=F",
+      "indicator_id": "gold",
+      "indicator_href": "/indicators/gold/",
+      "history_chart": {
+        "points": [
+          {
+            "date": "2000-08-30",
+            "value": 273.9
+          },
+          {
+            "date": "2001-02-07",
+            "value": 262.8
+          },
+          {
+            "date": "2001-07-16",
+            "value": 266.9
+          },
+          {
+            "date": "2001-12-26",
+            "value": 279.7
+          },
+          {
+            "date": "2002-06-04",
+            "value": 327.8
+          },
+          {
+            "date": "2002-11-07",
+            "value": 320.5
+          },
+          {
+            "date": "2003-04-17",
+            "value": 327.2
+          },
+          {
+            "date": "2003-09-23",
+            "value": 385.9
+          },
+          {
+            "date": "2004-03-04",
+            "value": 392.9
+          },
+          {
+            "date": "2004-08-10",
+            "value": 400.0
+          },
+          {
+            "date": "2005-01-18",
+            "value": 423.2
+          },
+          {
+            "date": "2005-06-27",
+            "value": 440.3
+          },
+          {
+            "date": "2005-12-02",
+            "value": 503.3
+          },
+          {
+            "date": "2006-05-11",
+            "value": 719.8
+          },
+          {
+            "date": "2006-10-16",
+            "value": 594.7
+          },
+          {
+            "date": "2007-03-26",
+            "value": 663.4
+          },
+          {
+            "date": "2007-08-29",
+            "value": 666.3
+          },
+          {
+            "date": "2008-02-05",
+            "value": 885.9
+          },
+          {
+            "date": "2008-07-11",
+            "value": 959.5
+          },
+          {
+            "date": "2008-12-15",
+            "value": 835.4
+          },
+          {
+            "date": "2009-05-22",
+            "value": 958.5
+          },
+          {
+            "date": "2009-10-27",
+            "value": 1034.7
+          },
+          {
+            "date": "2010-04-06",
+            "value": 1135.1
+          },
+          {
+            "date": "2010-09-09",
+            "value": 1248.9
+          },
+          {
+            "date": "2011-02-14",
+            "value": 1364.6
+          },
+          {
+            "date": "2011-07-21",
+            "value": 1586.8
+          },
+          {
+            "date": "2011-12-23",
+            "value": 1604.7
+          },
+          {
+            "date": "2012-06-01",
+            "value": 1620.5
+          },
+          {
+            "date": "2012-11-07",
+            "value": 1713.2
+          },
+          {
+            "date": "2013-04-17",
+            "value": 1382.2
+          },
+          {
+            "date": "2013-09-20",
+            "value": 1332.5
+          },
+          {
+            "date": "2014-02-27",
+            "value": 1331.6
+          },
+          {
+            "date": "2014-08-04",
+            "value": 1287.7
+          },
+          {
+            "date": "2015-01-08",
+            "value": 1208.4
+          },
+          {
+            "date": "2015-06-16",
+            "value": 1180.5
+          },
+          {
+            "date": "2015-11-18",
+            "value": 1068.8
+          },
+          {
+            "date": "2016-04-27",
+            "value": 1249.2
+          },
+          {
+            "date": "2016-09-30",
+            "value": 1313.3
+          },
+          {
+            "date": "2017-03-13",
+            "value": 1202.4
+          },
+          {
+            "date": "2017-08-16",
+            "value": 1276.9
+          },
+          {
+            "date": "2018-01-23",
+            "value": 1335.7
+          },
+          {
+            "date": "2018-06-29",
+            "value": 1251.3
+          },
+          {
+            "date": "2018-12-04",
+            "value": 1241.1
+          },
+          {
+            "date": "2019-05-14",
+            "value": 1294.7
+          },
+          {
+            "date": "2019-10-17",
+            "value": 1492.3
+          },
+          {
+            "date": "2020-03-25",
+            "value": 1632.3
+          },
+          {
+            "date": "2020-08-28",
+            "value": 1974.9
+          },
+          {
+            "date": "2021-02-04",
+            "value": 1791.2
+          },
+          {
+            "date": "2021-07-13",
+            "value": 1809.9
+          },
+          {
+            "date": "2021-12-15",
+            "value": 1764.5
+          },
+          {
+            "date": "2022-05-23",
+            "value": 1847.8
+          },
+          {
+            "date": "2022-10-27",
+            "value": 1665.6
+          },
+          {
+            "date": "2023-04-05",
+            "value": 2035.6
+          },
+          {
+            "date": "2023-09-12",
+            "value": 1935.1
+          },
+          {
+            "date": "2024-02-15",
+            "value": 2014.9
+          },
+          {
+            "date": "2024-07-24",
+            "value": 2415.7
+          },
+          {
+            "date": "2024-12-27",
+            "value": 2631.8999
+          },
+          {
+            "date": "2025-06-05",
+            "value": 3375.1001
+          },
+          {
+            "date": "2025-11-07",
+            "value": 4009.8
+          },
+          {
+            "date": "2026-04-17",
+            "value": 4879.6001
+          },
+          {
+            "date": "2026-09-23",
+            "value": 4318.3999
+          },
+          {
+            "date": "2026-12-11",
+            "value": 3743.7
+          }
+        ],
+        "median": 1264.1,
+        "window": "full"
+      },
+      "lower_is_cheaper": true,
+      "cheap_episodes": {
+        "available": true,
+        "cheap_band_max_percentile": 20.0,
+        "episode_count": 0,
+        "longest_duration_months": 0,
+        "median_duration_months": 0,
+        "worst_further_change_pct_across_episodes": null,
+        "note": "No past episodes in the cheap band for this series (expanding percentile)."
+      },
+      "cheap_episodes_compact": "No past cheap-band episodes in history",
+      "portfolio_disclosure": {
+        "holdings": [
+          "SGLD"
+        ],
+        "thesis": "gold"
+      },
+      "context": null
+    },
+    {
       "id": "us-buffett",
       "name": "Buffett indicator (US)",
       "kind": "indicator",
@@ -2899,8 +3098,8 @@
       "value_display": "254.7% of GDP",
       "unit": "",
       "as_of": "2026-Q3",
-      "percentile": 95.0,
-      "history_window": "the last 5 years",
+      "percentile": 100.0,
+      "history_window": "full history since 1947 (62 monthly points)",
       "band": "expensive",
       "band_label": "Expensive vs own history",
       "source_provider": "FRED",
@@ -2912,187 +3111,310 @@
       "history_chart": {
         "points": [
           {
-            "date": "2021-10-01",
-            "value": 219.8199
+            "date": "1947-10-01",
+            "value": 36.619
+          },
+          {
+            "date": "1952-01-01",
+            "value": 42.0941
+          },
+          {
+            "date": "1953-04-01",
+            "value": 34.1586
+          },
+          {
+            "date": "1954-07-01",
+            "value": 49.1015
+          },
+          {
+            "date": "1955-10-01",
+            "value": 55.8743
+          },
+          {
+            "date": "1957-01-01",
+            "value": 54.0729
+          },
+          {
+            "date": "1958-04-01",
+            "value": 59.0208
+          },
+          {
+            "date": "1959-07-01",
+            "value": 64.7339
+          },
+          {
+            "date": "1960-10-01",
+            "value": 67.5987
+          },
+          {
+            "date": "1962-01-01",
+            "value": 72.0407
+          },
+          {
+            "date": "1963-04-01",
+            "value": 74.4779
+          },
+          {
+            "date": "1964-07-01",
+            "value": 76.4349
+          },
+          {
+            "date": "1965-10-01",
+            "value": 80.8196
+          },
+          {
+            "date": "1967-01-01",
+            "value": 74.1031
+          },
+          {
+            "date": "1968-04-01",
+            "value": 78.2489
+          },
+          {
+            "date": "1969-07-01",
+            "value": 72.2317
+          },
+          {
+            "date": "1970-10-01",
+            "value": 64.5303
+          },
+          {
+            "date": "1972-01-01",
+            "value": 70.878
+          },
+          {
+            "date": "1973-04-01",
+            "value": 63.9255
+          },
+          {
+            "date": "1974-07-01",
+            "value": 34.6471
+          },
+          {
+            "date": "1975-10-01",
+            "value": 42.8473
+          },
+          {
+            "date": "1977-01-01",
+            "value": 43.1002
+          },
+          {
+            "date": "1978-04-01",
+            "value": 35.735
+          },
+          {
+            "date": "1979-07-01",
+            "value": 36.7812
+          },
+          {
+            "date": "1980-10-01",
+            "value": 45.1012
+          },
+          {
+            "date": "1982-01-01",
+            "value": 33.3029
+          },
+          {
+            "date": "1983-04-01",
+            "value": 48.5272
+          },
+          {
+            "date": "1984-07-01",
+            "value": 37.7851
+          },
+          {
+            "date": "1985-10-01",
+            "value": 43.1501
+          },
+          {
+            "date": "1987-01-01",
+            "value": 57.3754
+          },
+          {
+            "date": "1988-04-01",
+            "value": 48.4793
+          },
+          {
+            "date": "1989-07-01",
+            "value": 53.6852
+          },
+          {
+            "date": "1990-10-01",
+            "value": 49.2444
+          },
+          {
+            "date": "1992-01-01",
+            "value": 61.5158
+          },
+          {
+            "date": "1993-04-01",
+            "value": 66.3133
+          },
+          {
+            "date": "1994-07-01",
+            "value": 65.9327
+          },
+          {
+            "date": "1995-10-01",
+            "value": 82.9836
+          },
+          {
+            "date": "1997-01-01",
+            "value": 89.1417
+          },
+          {
+            "date": "1998-04-01",
+            "value": 122.4728
+          },
+          {
+            "date": "1999-07-01",
+            "value": 131.142
+          },
+          {
+            "date": "2000-10-01",
+            "value": 128.0518
+          },
+          {
+            "date": "2002-01-01",
+            "value": 111.3281
+          },
+          {
+            "date": "2003-04-01",
+            "value": 91.6598
+          },
+          {
+            "date": "2004-07-01",
+            "value": 100.5578
+          },
+          {
+            "date": "2005-10-01",
+            "value": 107.0065
+          },
+          {
+            "date": "2007-01-01",
+            "value": 117.4318
+          },
+          {
+            "date": "2008-04-01",
+            "value": 104.1587
+          },
+          {
+            "date": "2009-07-01",
+            "value": 90.0698
+          },
+          {
+            "date": "2010-10-01",
+            "value": 101.971
+          },
+          {
+            "date": "2012-01-01",
+            "value": 106.162
+          },
+          {
+            "date": "2013-04-01",
+            "value": 119.9369
+          },
+          {
+            "date": "2014-07-01",
+            "value": 137.0354
+          },
+          {
+            "date": "2015-10-01",
+            "value": 132.6602
+          },
+          {
+            "date": "2017-01-01",
+            "value": 142.0358
+          },
+          {
+            "date": "2018-04-01",
+            "value": 150.6066
+          },
+          {
+            "date": "2019-07-01",
+            "value": 151.6168
+          },
+          {
+            "date": "2020-10-01",
+            "value": 199.2267
           },
           {
             "date": "2022-01-01",
             "value": 203.797
           },
           {
-            "date": "2022-04-01",
-            "value": 164.406
-          },
-          {
-            "date": "2022-07-01",
-            "value": 153.8659
-          },
-          {
-            "date": "2022-10-01",
-            "value": 157.6274
-          },
-          {
-            "date": "2023-01-01",
-            "value": 167.173
-          },
-          {
             "date": "2023-04-01",
             "value": 178.0374
-          },
-          {
-            "date": "2023-07-01",
-            "value": 167.3658
-          },
-          {
-            "date": "2023-10-01",
-            "value": 181.7422
-          },
-          {
-            "date": "2024-01-01",
-            "value": 196.7785
-          },
-          {
-            "date": "2024-04-01",
-            "value": 199.2454
           },
           {
             "date": "2024-07-01",
             "value": 207.7396
           },
           {
-            "date": "2024-10-01",
-            "value": 209.8771
-          },
-          {
-            "date": "2025-01-01",
-            "value": 196.9954
-          },
-          {
-            "date": "2025-04-01",
-            "value": 213.5195
-          },
-          {
-            "date": "2025-07-01",
-            "value": 226.2106
-          },
-          {
             "date": "2025-10-01",
             "value": 229.4054
-          },
-          {
-            "date": "2026-01-01",
-            "value": 220.2359
-          },
-          {
-            "date": "2026-04-01",
-            "value": 258.9495
           },
           {
             "date": "2026-07-01",
             "value": 254.6617
           }
         ],
-        "median": 201.5212,
-        "window": "5y"
+        "median": 73.1674,
+        "window": "full"
       },
       "lower_is_cheaper": true,
       "cheap_episodes": {
         "available": true,
         "cheap_band_max_percentile": 20.0,
-        "episode_count": 3,
-        "longest_duration_months": 1,
-        "median_duration_months": 1,
-        "worst_further_change_pct_across_episodes": 0.0,
-        "note": "Cheap band = expanding-window percentile at or below 20. Worst further change is the largest % move deeper into cheap from first month of each episode (negative = valuation fell further while still cheap)."
+        "episode_count": 0,
+        "longest_duration_months": 0,
+        "median_duration_months": 0,
+        "worst_further_change_pct_across_episodes": null,
+        "note": "No past episodes in the cheap band for this series (expanding percentile)."
       },
-      "cheap_episodes_compact": "Cheap lasted up to 1 mo (median 1 mo, 3 episodes)",
-      "context": null
-    },
-    {
-      "id": "us-large-cape",
-      "name": "US large cap",
-      "kind": "regional_cape",
-      "metric": "Research Affiliates CAPE (via Portfolio Lab)",
-      "value": 38.0,
-      "value_display": "38.0",
-      "unit": "CAPE ratio",
-      "as_of": "NOVEMBER 30, 2026",
-      "percentile": 97.5,
-      "history_window": "each market\u2019s full history (Research Affiliates, republished on Portfolio Lab)",
-      "band": "expensive",
-      "band_label": "Expensive vs own history",
-      "source_provider": "Research Affiliates / Portfolio Lab",
-      "source_name": "Portfolio Lab Global CAPE tool",
-      "source_url": "https://www.portfoliolab.app/tools/global-cape-valuations",
-      "series_id": "RA CAPE \u2014 US Large",
-      "hist_median": 16.6,
-      "hist_min": 4.7,
-      "hist_max": 45.6,
-      "history_chart": {
-        "points": [],
-        "median": 16.6,
-        "window": "snapshot",
-        "note": "Time series not republished; chart shows long-run min / median / max and today\u2019s CAPE from the same source."
-      },
-      "lower_is_cheaper": true,
-      "cheap_episodes": {
-        "available": false,
-        "reason": "No dated history series pinned for this market; percentile comes from the provider\u2019s table only."
-      },
+      "cheap_episodes_compact": "No past cheap-band episodes in history",
       "portfolio_disclosure": {
         "holdings": [
-          "CSPX"
+          "CSPX",
+          "CNDX",
+          "EUNK",
+          "EIMI"
         ],
-        "thesis": null
+        "thesis": null,
+        "note": "Relates to our US / global equity core (market cap vs GDP proxy)."
       },
       "context": {
         "last_reviewed": "2026-12-12",
         "structural_bullets": [
           {
-            "text": "US large-cap profits are concentrated in a handful of mega-cap technology and platform firms.",
+            "text": "The FRED equity-liabilities-to-GDP ratio mixes financial structures unlike the classic Wilshire/GDP chart, but still captures how elevated aggregate equity claims are versus output.",
             "sources": [
               {
-                "title": "McKinsey \u2014 US profit pool concentration (2024)",
-                "url": "https://www.mckinsey.com/mgi/our-research"
+                "title": "FRED \u2014 Nonfinancial corporate business; corporate equities; liability, Level",
+                "url": "https://fred.stlouisfed.org/series/NCBEILQ027S"
               }
             ]
           },
           {
-            "text": "Buybacks and margin expansion lifted EPS faster than GDP for much of the 2010s, keeping multiples elevated.",
+            "text": "High ratios persisted in the 2020s partly because nominal GDP grew slowly while asset prices rebounded quickly after crises.",
             "sources": [
               {
-                "title": "S&P Global \u2014 US corporate buybacks research",
-                "url": "https://www.spglobal.com/spdji/en/landing/topic/us-equity-market-structure/"
-              }
-            ]
-          },
-          {
-            "text": "When the Fed keeps policy tight, equity risk premiums compress until something breaks in credit or labour markets.",
-            "sources": [
-              {
-                "title": "Federal Reserve \u2014 FOMC statements & SEP",
-                "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+                "title": "FRED \u2014 Gross Domestic Product",
+                "url": "https://fred.stlouisfed.org/series/GDP"
               }
             ]
           }
         ],
-        "what_would_change": "A durable earnings down-cycle, structurally higher real rates, or regulation that caps platform margins.",
-        "not_a_trap_signals": [
-          {
-            "text": "Earnings yields rise without a financial crisis (profits grow into the multiple).",
-            "sources": [
-              {
-                "title": "Robert Shiller data \u2014 earnings series",
-                "url": "https://www.shillerdata.com/ie_data.htm"
-              }
-            ]
-          }
-        ],
+        "what_would_change": "A deep earnings recession that cuts market value faster than GDP, or a long period of GDP outpacing equity issuance.",
         "opinions": []
       }
     }
   ],
   "not_covered": [
+    {
+      "name": "Regional CAPE (US large/small, Europe, Japan, EM, China, India, \u2026)",
+      "reason": "Not covered: data licence does not allow republishing (Research Affiliates / Portfolio Lab tables and Siblis cross-check rows were removed from this repo)."
+    },
     {
       "name": "Frontier markets (aggregate)",
       "reason": "No reliable free published CAPE or P/E history for a frontier aggregate in our pinned sources."
@@ -3100,11 +3422,8 @@
     {
       "name": "Global sector P/E (e.g. tech, utilities)",
       "reason": "No free, citable long history series in the indicator pipeline; MSCI sector forward P/E is proprietary."
-    },
-    {
-      "name": "Regional forward P/E",
-      "reason": "We do not republish third-party forward estimates (see site trailing P/E methodology)."
     }
   ],
-  "method_note": "Percentiles use the empirical share of historical readings less than or equal to today\u2019s value (same approach as the indicators dashboard). For CAPE and P/E, a **low** percentile means cheaper vs past. Regional CAPE percentiles are taken from Research Affiliates tables republished on Portfolio Lab (not recomputed here). Tie-break when sorting: lower percentile first; missing percentiles last."
+  "method_note": "Each row ranks within that item\u2019s **full available monthly history** (window shown on the item). Percentile = empirical share of past readings **less than or equal to** today\u2019s value (same \u2264 rule as the indicators dashboard). Lower percentile \u21d2 cheaper vs own past. Cheap episodes use expanding-window percentiles on the same full series; see each item for the episode rule.",
+  "source_terms_note": "Shiller ie_data.xls: academic redistribution via shillerdata.com direct download (personal/research use). FRED series: public-domain US government data via fred.stlouisfed.org. Yahoo Finance COMEX futures: displayed under Yahoo terms (no redistribution of bulk history beyond this site\u2019s pinned JSON)."
 }

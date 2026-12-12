@@ -1286,16 +1286,26 @@ tr:last-child td {
   background: #2d6a4f;
   border-radius: 0.25rem;
 }
+.cheap-history-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
 .cheap-history-table table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
+  table-layout: fixed;
 }
 .cheap-history-table th,
 .cheap-history-table td {
   text-align: left;
   padding: 0.45rem 0.35rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.cheap-history-table__window {
+  font-size: 0.8rem;
 }
 .cheap-chart__svg {
   width: 100%;

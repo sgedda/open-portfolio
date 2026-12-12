@@ -2,7 +2,9 @@
 import Layout from "../../components/Layout.astro";
 import Disclaimer from "../../components/Disclaimer.astro";
 import { loadJson } from "../../lib/md";
+import { renderMarkdown } from "../../lib/markdown";
 import type { CheapVsHistoryPayload } from "../../lib/cheap_vs_history";
+import { formatPercentileLabel } from "../../lib/cheap_vs_history";
 
 const data = loadJson<CheapVsHistoryPayload>("cheap_vs_history.json");
 const items = [...(data.items || [])].filter((i) => i.percentile != null);
@@ -15,16 +17,17 @@ items.sort((a, b) => (a.percentile as number) - (b.percentile as number));
   {data.section_explainer && (
     <aside class="cheap-history__explainer card" role="note">
       <p class="cheap-history__explainer-title"><strong>{data.section_explainer.title}</strong></p>
-      <p>{data.section_explainer.body}</p>
+      <p set:html={renderMarkdown(data.section_explainer.body)} />
       <blockquote class="cheap-history__quote">
         “{data.section_explainer.quote}”
         <cite>— {data.section_explainer.quote_attribution}</cite>
       </blockquote>
-      <p set:html={data.section_explainer.rules_wait} />
+      <p class="markdown-body" set:html={renderMarkdown(data.section_explainer.rules_wait)} />
     </aside>
   )}
   <p class="lead">{data.disclaimer}</p>
-  <p class="muted">{data.method_note}</p>
+  <p class="muted markdown-body">{data.method_note}</p>
+  {data.source_terms_note && <p class="muted markdown-body">{data.source_terms_note}</p>}
 
   <div class="cheap-history-table card">
     <table>
@@ -33,6 +36,7 @@ items.sort((a, b) => (a.percentile as number) - (b.percentile as number));
           <th scope="col">Item</th>
           <th scope="col">Now</th>
           <th scope="col">Percentile</th>
+          <th scope="col">History window</th>
           <th scope="col">Vs history</th>
         </tr>
       </thead>
@@ -42,7 +46,8 @@ items.sort((a, b) => (a.percentile as number) - (b.percentile as number));
             <tr>
               <td><a href={`/cheap-vs-history/${item.id}/`}>{item.name}</a></td>
               <td>{item.value_display} {item.unit}</td>
-              <td>{item.percentile}th</td>
+              <td>{formatPercentileLabel(item.percentile)}</td>
+              <td class="muted cheap-history-table__window">{item.history_window}</td>
               <td><span class:list={["cheap-history__band", `cheap-history__band--${item.band}`]}>{item.band_label}</span></td>
             </tr>
           ))

@@ -1,5 +1,7 @@
 ---
 import type { CheapVsHistoryPayload } from "../lib/cheap_vs_history";
+import { formatPercentileLabel } from "../lib/cheap_vs_history";
+import { renderMarkdown } from "../lib/markdown";
 
 type Props = {
   data: CheapVsHistoryPayload;
@@ -16,12 +18,12 @@ const top = items.slice(0, 12);
   {data.section_explainer && (
     <aside class="cheap-history__explainer" role="note">
       <p class="cheap-history__explainer-title"><strong>{data.section_explainer.title}</strong></p>
-      <p>{data.section_explainer.body}</p>
+      <p set:html={renderMarkdown(data.section_explainer.body)} />
       <blockquote class="cheap-history__quote">
         “{data.section_explainer.quote}”
         <cite>— {data.section_explainer.quote_attribution}</cite>
       </blockquote>
-      <p set:html={data.section_explainer.rules_wait} />
+      <p class="markdown-body" set:html={renderMarkdown(data.section_explainer.rules_wait)} />
     </aside>
   )}
   <p class="muted cheap-history__lead">
@@ -39,7 +41,7 @@ const top = items.slice(0, 12);
           <div class="cheap-history__bar-wrap" aria-hidden="true">
             <span class="cheap-history__bar" style={`width: ${Math.max(4, 100 - (item.percentile as number))}%`} />
           </div>
-          <span class="cheap-history__pct muted">{item.percentile}th pct</span>
+          <span class="cheap-history__pct muted">{formatPercentileLabel(item.percentile as number)}</span>
           {item.cheap_episodes_compact && (
             <span class="cheap-history__ep muted">{item.cheap_episodes_compact}</span>
           )}
@@ -47,7 +49,4 @@ const top = items.slice(0, 12);
       ))
     }
   </ol>
-  {data.regional_source_as_of && (
-    <p class="muted cheap-history__meta">Regional CAPE tables as of {data.regional_source_as_of} (Portfolio Lab / Research Affiliates).</p>
-  )}
 </section>

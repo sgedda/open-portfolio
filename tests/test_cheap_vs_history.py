@@ -41,6 +41,53 @@ def test_value_context_bullets_have_citations():
                     assert url_re.match(s.get("url", "")), f"{iid} bad url"
 
 
+GENERIC_URL_PATTERNS = [
+    re.compile(r"shillerdata\.com/ie_data\.htm$"),
+    re.compile(r"bis\.org/statistics/totaltopic\.htm$"),
+    re.compile(r"gold\.org/goldhub/data/gold-demand-trends$"),
+    re.compile(r"stats\.gov\.cn/english/?$"),
+    re.compile(r"msci\.com/msci-china-index/?$"),
+    re.compile(r"mckinsey\.com/mgi/our-research/?$"),
+    re.compile(r"oecd\.org/economy/china-economic-snapshot/?$"),
+    re.compile(r"lseg\.com/en/data-analytics/financial-data/indices/?$"),
+]
+
+
+def test_value_context_urls_not_generic_landings():
+    ctx = yaml.safe_load(open(CTX))
+
+    def bad(url: str) -> bool:
+        return any(p.search(url.rstrip("/")) for p in GENERIC_URL_PATTERNS)
+
+    for iid, block in (ctx.get("items") or {}).items():
+        for key in ("structural_bullets", "not_a_trap_signals"):
+            for bullet in block.get(key) or []:
+                for s in bullet.get("sources") or []:
+                    assert not bad(s.get("url", "")), f"{iid} generic url: {s.get('url')}"
+
+
+def test_no_regional_cape_items_in_payload():
+    d = json.load(open(DATA))
+    kinds = {it["kind"] for it in d["items"]}
+    assert "regional_cape" not in kinds
+    assert any("Research Affiliates" in n["reason"] for n in d.get("not_covered") or [])
+
+
+def test_shiller_cape_full_series_episode_stats():
+    import sys
+
+    sys.path.insert(0, os.path.join(ROOT, "engine"))
+    from config import load_portfolio
+    from cheap_episodes import compute_cheap_episodes
+    from cheap_indicator_history import shiller_cape_monthly
+
+    cfg = load_portfolio("open-portfolio")
+    ep = compute_cheap_episodes(shiller_cape_monthly(cfg))
+    assert ep["episode_count"] == 12
+    assert ep["longest_duration_months"] == 170
+    assert ep["worst_further_change_pct_across_episodes"] == -65.58
+
+
 def test_rebuild_matches_committed():
     import sys
 
@@ -58,3 +105,5 @@ def test_rebuild_matches_committed():
         p = by_id[it["id"]]
         assert it["percentile"] == p["percentile"]
         assert it["band"] == p["band"]
+        if it["id"] == "us-shiller-cape":
+            assert it["cheap_episodes"]["episode_count"] == p["cheap_episodes"]["episode_count"]

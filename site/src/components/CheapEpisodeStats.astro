@@ -43,6 +43,7 @@ const { stats, compact = false } = Astro.props;
           )}
         </ul>
       )}
+      {stats.episode_rule && <p class="muted">{stats.episode_rule}</p>}
       {stats.note && stats.episode_count !== 0 && <p class="muted">{stats.note}</p>}
     </section>
   )

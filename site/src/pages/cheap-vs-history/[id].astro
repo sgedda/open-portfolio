@@ -4,7 +4,8 @@ import Disclaimer from "../../components/Disclaimer.astro";
 import CheapVsHistoryChart from "../../components/CheapVsHistoryChart.astro";
 import CheapEpisodeStats from "../../components/CheapEpisodeStats.astro";
 import { loadJson } from "../../lib/md";
-import type { CheapVsHistoryItem, CheapVsHistoryPayload, ValueContextBullet } from "../../lib/cheap_vs_history";
+import type { CheapVsHistoryItem, ValueContextBullet } from "../../lib/cheap_vs_history";
+import { formatPercentileLabel, opinionText } from "../../lib/cheap_vs_history";
 
 export function getStaticPaths() {
   const data = loadJson<CheapVsHistoryPayload>("cheap_vs_history.json");
@@ -31,7 +32,7 @@ function renderBullets(bullets: ValueContextBullet[] | undefined) {
   <h1>{item.name}</h1>
   <p class="lead">
     <span class:list={["cheap-history__band", `cheap-history__band--${item.band}`]}>{item.band_label}</span>
-    — {item.percentile}th percentile within {item.history_window}.
+    — {formatPercentileLabel(item.percentile)} within {item.history_window}.
   </p>
 
   <div class="card cheap-detail__stats">
@@ -67,14 +68,20 @@ function renderBullets(bullets: ValueContextBullet[] | undefined) {
   <CheapEpisodeStats stats={item.cheap_episodes} />
 
   {
-    disc && (disc.holdings?.length || disc.thesis || disc.note) && (
+    disc && (
       <aside class="card cheap-detail__conflict" role="note">
         <h2>Our fictional portfolio disclosure</h2>
-        {disc.holdings && disc.holdings.length > 0 && <p>We hold (paper): {disc.holdings.join(", ")}.</p>}
-        {disc.thesis && (
+        {disc.holdings && disc.holdings.length > 0 ? (
+          <p>We hold (paper): {disc.holdings.join(", ")}.</p>
+        ) : (
+          <p>We do not hold a dedicated sleeve mapped to this reading.</p>
+        )}
+        {disc.thesis ? (
           <p>
             Related theme write-up: <a href={`/theses/${disc.thesis}/`}>{disc.thesis.replace(/-/g, " ")}</a>.
           </p>
+        ) : (
+          <p class="muted">No separate theme write-up for this item.</p>
         )}
         {disc.note && <p>{disc.note}</p>}
       </aside>
@@ -117,8 +124,8 @@ function renderBullets(bullets: ValueContextBullet[] | undefined) {
           </>
         )}
         {ctx.opinions?.map((o) => (
-          <p class="muted">
-            <em>{o}</em>
+          <p class="cheap-detail__opinion" role="note">
+            <strong>Our read (opinion):</strong> <em>{opinionText(o)}</em>
           </p>
         ))}
       </section>
