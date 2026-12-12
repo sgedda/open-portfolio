@@ -16,8 +16,14 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 a {
@@ -33,6 +39,18 @@ a:hover {
   max-width: 1120px;
   margin: 0 auto;
   padding: 1.25rem 1.25rem 2.5rem;
+  min-width: 0;
+}
+
+.markdown-body {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.markdown-body pre,
+.markdown-body code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .wrap--footer {
@@ -298,6 +316,15 @@ tr:last-child td {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+}
+
+#official-out,
+#whatif-out {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 @media (max-width: 800px) {
@@ -802,9 +829,11 @@ tr:last-child td {
 }
 
 .fear-greed-gauge__score {
+  margin: 0.15rem 0 0;
   font-size: 1.35rem;
   font-weight: 700;
-  fill: currentColor;
+  text-align: center;
+  line-height: 1.1;
 }
 
 .fear-greed-gauge--compact .fear-greed-gauge__score {
@@ -812,9 +841,11 @@ tr:last-child td {
 }
 
 .fear-greed-gauge__label {
-  font-size: 0.85rem;
+  margin: 0.35rem 0 0;
+  font-size: max(13px, 0.85rem);
   font-weight: 600;
-  fill: currentColor;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .fear-greed-panel__history {
@@ -1001,4 +1032,377 @@ tr:last-child td {
 .indicator-box__range {
   font-size: 0.85rem;
   margin: 0.35rem 0 0;
+}
+
+/* —— Learn hub —— */
+.learn-links ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+.learn-links__title {
+  margin: 0;
+}
+
+/* —— Market home —— */
+.market-hero {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  min-width: 0;
+}
+@media (min-width: 720px) {
+  .market-hero {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+}
+.market-hero__summary {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  margin: 0.75rem 0 0;
+}
+.market-hero__gauge {
+  text-align: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.market-hero__gauge-meta {
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+.fear-greed-gauge__svg {
+  max-width: 100%;
+  height: auto;
+}
+.market-hero__gauge .fear-greed-gauge {
+  padding-bottom: 0.15rem;
+}
+.rule-stance {
+  margin-bottom: 1.5rem;
+  min-width: 0;
+}
+.rule-stance__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.rule-stance__sub {
+  margin: 0.35rem 0 0;
+  max-width: 40rem;
+}
+.rule-stance__score {
+  margin: 0;
+  text-align: right;
+}
+.rule-stance__score-num {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.rule-stance__score-label {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.rule-stance__scale-track {
+  position: relative;
+  height: 0.65rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(
+    90deg,
+    #8b3a62 0%,
+    #b87333 22%,
+    #5a6270 44%,
+    #2d6a4f 72%,
+    #1b4332 100%
+  );
+  margin: 0.5rem 0 0.35rem;
+}
+.rule-stance__scale-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.rule-stance__marker-dot {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--fg, #111);
+  border: 3px solid var(--bg, #fff);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.rule-stance__ticks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+}
+@media (max-width: 520px) {
+  .rule-stance__ticks {
+    font-size: 0.62rem;
+  }
+}
+.rule-stance__range-hint {
+  font-size: 0.8rem;
+  margin: 0.35rem 0 0;
+}
+.rule-stance__cash {
+  margin: 1.25rem 0;
+}
+.rule-stance__cash-title {
+  margin: 0 0 0.5rem;
+}
+.rule-stance__cash-bar {
+  display: flex;
+  min-height: 2rem;
+  border-radius: 0.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.rule-stance__cash-inv,
+.rule-stance__cash-dep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0 0.35rem;
+  min-width: 2.5rem;
+}
+.rule-stance__cash-inv {
+  background: #dbe4ef;
+  color: #1a2634;
+}
+.rule-stance__cash-dep {
+  background: #e8f0e6;
+  color: #1b4332;
+}
+.rule-stance__drivers ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+}
+.rule-stance__drivers-title {
+  margin: 0;
+  font-size: 1rem;
+}
+.rule-stance__asof {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+}
+.rule-stance__method {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.rule-stance__method-body p {
+  margin: 0.5rem 0 0;
+  line-height: 1.45;
+}
+.rule-stance__components {
+  font-size: 0.88rem;
+  margin: 0 0 0.75rem;
+  line-height: 1.4;
+}
+
+.market-home-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  min-width: 0;
+}
+@media (min-width: 720px) {
+  .market-home-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.market-section {
+  margin-bottom: 2rem;
+}
+.market-section__intro {
+  max-width: 42rem;
+  margin-bottom: 0.75rem;
+}
+.market-metric-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.market-metric-card {
+  min-width: 0;
+  overflow: hidden;
+}
+.market-metric-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+  min-width: 0;
+}
+.mini-sparkline {
+  flex: 0 1 auto;
+  max-width: 46%;
+}
+.mini-sparkline--empty {
+  display: block;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: var(--text-muted);
+  max-width: 7rem;
+}
+.market-metric-card__name {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+.market-metric-card__value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+.market-metric-card__dig {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+.market-band {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  white-space: normal;
+  text-align: right;
+  line-height: 1.25;
+  flex: 0 1 52%;
+  max-width: 52%;
+}
+.market-band--low {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.market-band--typical {
+  background: #f8fafc;
+  color: #334155;
+}
+.market-band--high {
+  background: #fef2f2;
+  color: #991b1b;
+}
+.cape-thermometer__body {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-width: 0;
+}
+.cape-thermometer__copy {
+  min-width: 0;
+}
+.cape-thermometer__badge {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: max(12px, 0.75rem);
+}
+.cape-thermometer__pct-detail {
+  font-size: 0.8rem;
+  margin: 0.35rem 0 0;
+  line-height: 1.35;
+}
+.outlook-tally-bars {
+  min-width: 0;
+  overflow: hidden;
+}
+.outlook-tally-bars__label {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+.cape-thermometer__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+.outlook-tally-bars__row {
+  margin-bottom: 0.85rem;
+}
+.outlook-tally-bars__bar {
+  display: flex;
+  height: 1.1rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #f1f5f9;
+}
+.outlook-tally-bars__seg--sup {
+  background: #2563eb;
+}
+.outlook-tally-bars__seg--neu {
+  background: #94a3b8;
+}
+.outlook-tally-bars__seg--head {
+  background: #6d28d9;
+}
+.outlook-tally-bars__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  margin-top: 0.5rem;
+}
+.outlook-tally-bars__key::before {
+  content: "";
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.3rem;
+  vertical-align: middle;
+}
+.outlook-tally-bars__key--sup::before {
+  background: #2563eb;
+}
+.outlook-tally-bars__key--neu::before {
+  background: #94a3b8;
+}
+.outlook-tally-bars__key--head::before {
+  background: #6d28d9;
+}
+.portfolio-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.portfolio-subnav__link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: #334155;
+}
+.portfolio-subnav__link.is-active {
+  background: #1e293b;
+  color: #fff;
+  border-color: #1e293b;
+}
+.market-portfolio-teaser {
+  margin-top: 2rem;
 }

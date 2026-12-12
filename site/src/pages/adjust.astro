@@ -2,10 +2,12 @@
 import Layout from "../components/Layout.astro";
 import InShort from "../components/InShort.astro";
 import { loadJson } from "../lib/md";
+import PortfolioSubnav from "../components/PortfolioSubnav.astro";
 const meta = loadJson<any>("meta.json");
 const params = meta.adjustable?.params || [];
 ---
 <Layout title="Adjust (what-if)">
+  <PortfolioSubnav />
   <h1>Adjust (what-if)</h1>
   <InShort>
     Move sliders to see how different rule settings would have looked on past prices. The official ledger never changes — this is a browser-only experiment.

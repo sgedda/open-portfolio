@@ -1,0 +1,145 @@
+---
+import { renderMarkdown } from "../lib/markdown";
+
+/** MAR-safe: fictional portfolio rule pressure from pinned build data — not reader advice. */
+export type RuleStanceDriver = {
+  text: string;
+  contribution: number;
+  rulebook_href: string;
+};
+
+export type RuleStanceData = {
+  as_of: string;
+  inputs_as_of?: Record<string, string>;
+  score: number;
+  stance_label: string;
+  invested_pct: number;
+  deployable_cash_pct: number;
+  dial_target_pct: number;
+  vix: number;
+  method: string;
+  drivers: RuleStanceDriver[];
+  components?: {
+    fear: number;
+    tranches_raw?: number;
+    tranches: number;
+    trims: number;
+    dial: number;
+  };
+  scale_labels: { min: number; max: number; name: string }[];
+};
+
+type Props = {
+  stance: RuleStanceData;
+};
+
+const { stance } = Astro.props;
+const score = stance.score;
+const markerPct = Math.max(0, Math.min(100, ((score + 100) / 200) * 100));
+const invested = stance.invested_pct;
+const deploy = stance.deployable_cash_pct;
+const barTotal = Math.max(invested + deploy, 1);
+const investedShare = (invested / barTotal) * 100;
+const deployShare = (deploy / barTotal) * 100;
+const ticks = ["Taking profit", "Trimming", "Holding", "Buying", "Buying hard"];
+const comp = stance.components;
+const inputs = stance.inputs_as_of || {};
+const methodHtml = renderMarkdown(stance.method);
+---
+
+<section class="card rule-stance" aria-labelledby="rule-stance-heading">
+  <header class="rule-stance__head">
+    <div>
+      <h2 id="rule-stance-heading">What our rules are doing now</h2>
+      <p class="muted rule-stance__sub">
+        Our portfolio’s rule stance — pressure from v2.2 rules on this fictional ledger, not advice for you.
+        This is a reading of current rule state, not a forecast.
+      </p>
+    </div>
+    <p class="rule-stance__score" aria-label={`Stance score ${score}, labelled ${stance.stance_label}`}>
+      <span class="rule-stance__score-num">{score}</span>
+      <span class="rule-stance__score-label">{stance.stance_label}</span>
+    </p>
+  </header>
+
+  {
+    comp && (
+      <p class="rule-stance__components muted">
+        Score parts: fear {comp.fear > 0 ? "+" : ""}
+        {comp.fear}, tranches{" "}
+        {comp.tranches_raw != null && comp.tranches_raw !== comp.tranches
+          ? `(raw +${comp.tranches_raw}, capped +${comp.tranches})`
+          : `${comp.tranches > 0 ? "+" : ""}${comp.tranches}`}
+        , trims {comp.trims}, dial {comp.dial > 0 ? "+" : ""}
+        {comp.dial} → {score}
+      </p>
+    )
+  }
+
+  <div class="rule-stance__scale-wrap">
+    <div
+      class="rule-stance__scale"
+      role="img"
+      aria-label={`Rule stance from Taking profit on the left to Buying hard on the right; current label ${stance.stance_label}, score ${score}`}
+    >
+      <div class="rule-stance__scale-track">
+        <div class="rule-stance__scale-marker" style={`left: ${markerPct}%`}>
+          <span class="rule-stance__marker-dot" aria-hidden="true"></span>
+        </div>
+      </div>
+      <ol class="rule-stance__ticks">
+        {ticks.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ol>
+    </div>
+    <p class="muted rule-stance__range-hint">← more trim / profit-taking bias · more staged buying bias →</p>
+  </div>
+
+  <div class="rule-stance__cash">
+    <p class="rule-stance__cash-title">
+      <strong>Cash ready to deploy vs invested</strong> <span class="muted">(approximate, from snapshot)</span>
+    </p>
+    <div
+      class="rule-stance__cash-bar"
+      role="img"
+      aria-label={`Invested about ${invested} percent, deployable reserve and overflow about ${deploy} percent`}
+    >
+      <span class="rule-stance__cash-inv" style={`width: ${investedShare}%`}>Invested {invested}%</span>
+      <span class="rule-stance__cash-dep" style={`width: ${deployShare}%`}>Deployable {deploy}%</span>
+    </div>
+    <p class="muted rule-stance__cash-meta">
+      Dial target invested share: {stance.dial_target_pct}%. VIX close (pinned): {stance.vix}.
+    </p>
+  </div>
+
+  <div class="rule-stance__drivers">
+    <h3 class="rule-stance__drivers-title">Drivers</h3>
+    <ul>
+      {stance.drivers.map((d) => (
+        <li>
+          <a href={d.rulebook_href}>{d.text}</a>
+          {d.contribution !== 0 && (
+            <span class="rule-stance__contrib muted">
+              {" "}({d.contribution > 0 ? "+" : ""}
+              {d.contribution})
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <p class="muted rule-stance__asof">
+    Inputs as of: snapshot {inputs.snapshot_weights || "—"}, VIX {inputs.vix_close || "—"}, triggers{" "}
+    {inputs.volatility_triggers || "—"}.
+  </p>
+
+  <details class="rule-stance__method">
+    <summary>How this is calculated</summary>
+    <div class="rule-stance__method-body markdown-body" set:html={methodHtml} />
+    <p>
+      <a href="/glossary/#rule-stance">Glossary: rule stance</a> · <a href="/rulebook/">Full rulebook</a>
+    </p>
+  </details>
+</section>
