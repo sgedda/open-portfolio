@@ -1,15 +1,18 @@
 ---
+import { glossaryEntry, glossaryTip } from "../lib/glossary";
+
 interface Props {
   term: string;
   glossary?: Record<string, string>;
 }
 const { term, glossary = {} } = Astro.props;
-const tip = glossary[term] ?? "";
+const entry = glossaryEntry(term);
+const tip = glossaryTip(term, glossary);
 ---
-{tip ? (
-  <abbr class="jargon" title={tip}>
+{entry || tip ? (
+  <a class="jargon" href={entry ? `/glossary/#${entry.id}` : "/glossary/"} title={tip}>
     {term}
-  </abbr>
+  </a>
 ) : (
   <span>{term}</span>
 )}
