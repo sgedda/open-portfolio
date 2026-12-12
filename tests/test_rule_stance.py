@@ -1,0 +1,60 @@
+"""Rule stance score matches engine.rule_stance_build (site build artefact)."""
+import json
+import os
+
+import pytest
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+sys_path = os.path.join(ROOT, "engine")
+
+
+@pytest.fixture(scope="module")
+def cfg():
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from config import load_portfolio
+
+    return load_portfolio("open-portfolio")
+
+
+def test_rule_stance_json_matches_recompute(cfg):
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from rule_stance_build import compute_rule_stance
+
+    out_dir = os.path.join(ROOT, "site", "public", "data")
+    built = json.load(open(os.path.join(out_dir, "rule_stance.json")))
+    vol = json.load(open(os.path.join(cfg["_data"], "volatility.json")))
+    snap = json.load(open(os.path.join(out_dir, "snapshot.json")))
+    ind = json.load(open(os.path.join(out_dir, "indicators.json")))
+    fresh = compute_rule_stance(vol, snap, ind, cfg)
+    assert fresh["score"] == built["score"]
+    assert fresh["stance_label"] == built["stance_label"]
+    assert fresh["components"] == built["components"]
+
+
+def test_rule_stance_score_bounds(cfg):
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from rule_stance_build import _fear_points, _label
+
+    assert _label(-60) == "Taking profit"
+    assert _label(0) == "Holding"
+    assert _label(55) == "Buying hard"
+    pts, d = _fear_points(26.0, 20.0)
+    assert pts == 0.0
+    assert "F1 at 28" in d.text
+    pts2, _ = _fear_points(29.0, 20.0)
+    assert pts2 == 12.0
+
+
+def test_market_home_includes_rule_stance_artifact():
+    path = os.path.join(ROOT, "site", "public", "data", "rule_stance.json")
+    assert os.path.isfile(path)
+    data = json.load(open(path))
+    assert -100 <= data["score"] <= 100
+    assert data.get("method")
+    assert len(data.get("drivers") or []) >= 1

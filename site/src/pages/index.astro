@@ -6,6 +6,7 @@ import MiniSparkline from "../components/MiniSparkline.astro";
 import CapeThermometer from "../components/CapeThermometer.astro";
 import MarketMetricCard from "../components/MarketMetricCard.astro";
 import OutlookTallyBars from "../components/OutlookTallyBars.astro";
+import RuleStanceDial from "../components/RuleStanceDial.astro";
 import { loadJson } from "../lib/md";
 import { formatDataAsOfStockholm } from "../lib/format_datetimes";
 import { loadAllSparklines, sparklineForIndicator } from "../lib/market_sparklines";
@@ -16,6 +17,7 @@ import {
 } from "../lib/market_dashboard";
 
 const data = loadJson<any>("indicators.json");
+const ruleStance = loadJson<any>("rule_stance.json");
 const indicators = data.indicators || [];
 const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
 const fg = data.fear_greed;
@@ -69,6 +71,8 @@ const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
       </div>
     )}
   </header>
+
+  {ruleStance?.score != null && <RuleStanceDial stance={ruleStance} />}
 
   <div class="market-home-grid">
     {cape && (

@@ -1,0 +1,75 @@
+{
+  "method": "Score range \u2212100 (trimming / profit-taking bias) to +100 (drop-buying and fear-buy pressure). Each block is capped; total is clamped.\n\n1. **VIX fear tranche (rulebook \u00a74a)** \u2014 uses pinned VIX close only:\n   \u2022 VIX \u2265 45 \u2192 +35; \u2265 35 \u2192 +24; \u2265 28 \u2192 +12 (highest tier only, not stacked).\n   \u2022 VIX < 20 \u2192 \u22128 (fear-unwind threshold; no new fear buys while low).\n\n2. **Drop tranches (\u00a74)** \u2014 per instrument with a vol-scaled trigger (from volatility.json):\n   For drawdown d = max(0, \u2212drawdown_from_52w_high) and trigger t:\n   \u2022 Each of T1/T2/T3 at 1.0\u00d7, 1.5\u00d7, 2.0\u00d7 t: if d \u2265 level, add +10/+7/+5.\n   \u2022 If T2 or T3 would fire but last close < 200-day average (variant B), add +70% of those points and mark *waiting*.\n   \u2022 If d < t but within 3 pp of T1 \u2192 +2 approaching.\n   Sum capped at +45.\n\n3. **Trims & caps (\u00a78 / profit-taking)** \u2014 from snapshot weights vs cap_pct:\n   \u2022 weight > 1.5\u00d7 cap \u2192 \u221214 trim due; > 1.25\u00d7 cap \u2192 \u22127 elevated; > cap \u2192 \u22123 above cap.\n   Sum capped at \u221245.\n\n4. **Invested-share dial (\u00a75)** \u2014 from snapshot invested_share_pct vs dial_target_invested_pct:\n   \u2022 dial target \u2264 55% \u2192 \u221210 (defensive dial).\n   \u2022 invested \u2212 dial target > 15 pp \u2192 \u22126 (already above dial allocation from launch/tranches).\n   \u2022 Benchmark drawdown \u2265 10% from 52w high \u2192 +8 dial boost deploy context.\n\n5. **Dry powder** \u2014 XEON reserve weight as % NAV (information bar only; does not change score).\n\n**Labels** (text always shown): score \u2264 \u221255 Taking profit; \u2264 \u221220 Trimming; \u2264 +18 Holding; \u2264 +48 Buying; else Buying hard.\n\n**Tie-break:** equal driver magnitude \u2192 fear, then largest single-instrument tranche, then dial, then trim.\n\nNo holdings are traded on this page; the dial describes rule *pressure*, not a recommendation.",
+  "as_of": "2026-12-11",
+  "score": 39,
+  "stance_label": "Buying",
+  "invested_pct": 80.0,
+  "deployable_cash_pct": 35.62,
+  "dial_target_pct": 60.2,
+  "vix": 26.23,
+  "components": {
+    "fear": 0.0,
+    "tranches": 45.0,
+    "trims": 0.0,
+    "dial": -6.0
+  },
+  "drivers": [
+    {
+      "text": "VIX 26.23: no fear tranche yet (F1 at 28)",
+      "contribution": 0.0,
+      "rulebook_href": "/rulebook/#4a-the-fear-tranche-vix--extra-buy-when-measurable-panic-peaks"
+    },
+    {
+      "text": "Invested 80.0% vs dial target 60.2% \u2014 above dial from launch/tranches",
+      "contribution": -6.0,
+      "rulebook_href": "/rulebook/#5-the-invested-share-dial--per-region-valuation"
+    },
+    {
+      "text": "VVSM: T1 crossed (31.1% vs 30.0% trigger) \u2014 buy signal",
+      "contribution": 10.0,
+      "rulebook_href": "/rulebook/#4-drop-buying-tranches"
+    },
+    {
+      "text": "VPN: T1 crossed (22.8% vs 19.1% trigger) \u2014 buy signal",
+      "contribution": 10.0,
+      "rulebook_href": "/rulebook/#4-drop-buying-tranches"
+    },
+    {
+      "text": "NUKL: T1 crossed (40.1% vs 29.7% trigger) \u2014 buy signal",
+      "contribution": 10.0,
+      "rulebook_href": "/rulebook/#4-drop-buying-tranches"
+    },
+    {
+      "text": "COPX: T1 crossed (31.8% vs 30.0% trigger) \u2014 buy signal",
+      "contribution": 10.0,
+      "rulebook_href": "/rulebook/#4-drop-buying-tranches"
+    }
+  ],
+  "scale_labels": [
+    {
+      "min": -100,
+      "max": -55,
+      "name": "Taking profit"
+    },
+    {
+      "min": -54,
+      "max": -20,
+      "name": "Trimming"
+    },
+    {
+      "min": -19,
+      "max": 18,
+      "name": "Holding"
+    },
+    {
+      "min": 19,
+      "max": 48,
+      "name": "Buying"
+    },
+    {
+      "min": 49,
+      "max": 100,
+      "name": "Buying hard"
+    }
+  ]
+}

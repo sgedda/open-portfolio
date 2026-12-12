@@ -137,6 +137,23 @@ def main():
                 print("ERROR: adjust_grid regeneration failed:", e, file=sys.stderr)
             sys.exit(1)
 
+    indicators_path = os.path.join(OUT, "indicators.json")
+    snapshot_path = os.path.join(OUT, "snapshot.json")
+    stance_path = os.path.join(OUT, "rule_stance.json")
+    if not os.path.isfile(indicators_path):
+        print("WARN: indicators.json missing; skipping rule_stance.json", file=sys.stderr)
+    else:
+        from rule_stance_build import build_and_write
+
+        try:
+            build_and_write(cfg, OUT, indicators_path, snapshot_path)
+        except FileNotFoundError as e:
+            if os.environ.get("OP_SKIP_FETCH") == "1" and os.path.isfile(stance_path):
+                print("WARN: rule stance inputs missing; keeping committed", stance_path, file=sys.stderr)
+            else:
+                print("ERROR:", e, file=sys.stderr)
+                sys.exit(1)
+
     print("wrote", OUT, "as_of", as_of)
 
 

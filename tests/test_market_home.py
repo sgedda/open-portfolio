@@ -30,3 +30,5 @@ def test_home_page_has_no_no_chart_placeholder():
     assert r.returncode == 0, r.stderr[-1500:]
     html = DIST_HOME.read_text(encoding="utf-8")
     assert "No chart" not in html
+    assert "What our rules are doing now" in html
+    assert "rule stance" in html.lower()

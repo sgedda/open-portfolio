@@ -1053,6 +1053,139 @@ tr:last-child td {
 .market-hero__gauge .fear-greed-gauge {
   padding-bottom: 0.15rem;
 }
+.rule-stance {
+  margin-bottom: 1.5rem;
+  min-width: 0;
+}
+.rule-stance__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.rule-stance__sub {
+  margin: 0.35rem 0 0;
+  max-width: 40rem;
+}
+.rule-stance__score {
+  margin: 0;
+  text-align: right;
+}
+.rule-stance__score-num {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.rule-stance__score-label {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.rule-stance__scale-track {
+  position: relative;
+  height: 0.65rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(
+    90deg,
+    #8b3a62 0%,
+    #b87333 22%,
+    #5a6270 44%,
+    #2d6a4f 72%,
+    #1b4332 100%
+  );
+  margin: 0.5rem 0 0.35rem;
+}
+.rule-stance__scale-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.rule-stance__marker-dot {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--fg, #111);
+  border: 3px solid var(--bg, #fff);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.rule-stance__ticks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+}
+@media (max-width: 520px) {
+  .rule-stance__ticks {
+    font-size: 0.62rem;
+  }
+}
+.rule-stance__range-hint {
+  font-size: 0.8rem;
+  margin: 0.35rem 0 0;
+}
+.rule-stance__cash {
+  margin: 1.25rem 0;
+}
+.rule-stance__cash-title {
+  margin: 0 0 0.5rem;
+}
+.rule-stance__cash-bar {
+  display: flex;
+  min-height: 2rem;
+  border-radius: 0.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.rule-stance__cash-inv,
+.rule-stance__cash-dep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0 0.35rem;
+  min-width: 2.5rem;
+}
+.rule-stance__cash-inv {
+  background: #dbe4ef;
+  color: #1a2634;
+}
+.rule-stance__cash-dep {
+  background: #e8f0e6;
+  color: #1b4332;
+}
+.rule-stance__drivers ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+}
+.rule-stance__drivers-title {
+  margin: 0;
+  font-size: 1rem;
+}
+.rule-stance__asof {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+}
+.rule-stance__method {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.rule-stance__method-body p {
+  margin: 0.5rem 0 0;
+  line-height: 1.45;
+}
+
 .market-home-grid {
   display: grid;
   gap: 1rem;

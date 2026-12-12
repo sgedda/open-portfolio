@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""Deterministic 'rule stance' score for the Markets home page (educational, not advice).
+
+Reads pinned volatility.json, ledger snapshot export, and indicators.json summary.
+See METHOD_DOC in output JSON and tests/test_rule_stance.py.
+"""
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass
+
+METHOD_DOC = """
+Score range −100 (trimming / profit-taking bias) to +100 (drop-buying and fear-buy pressure). Each block is capped; total is clamped.
+
+1. **VIX fear tranche (rulebook §4a)** — uses pinned VIX close only:
+   • VIX ≥ 45 → +35; ≥ 35 → +24; ≥ 28 → +12 (highest tier only, not stacked).
+   • VIX < 20 → −8 (fear-unwind threshold; no new fear buys while low).
+
+2. **Drop tranches (§4)** — per instrument with a vol-scaled trigger (from volatility.json):
+   For drawdown d = max(0, −drawdown_from_52w_high) and trigger t:
+   • Each of T1/T2/T3 at 1.0×, 1.5×, 2.0× t: if d ≥ level, add +10/+7/+5.
+   • If T2 or T3 would fire but last close < 200-day average (variant B), add +70% of those points and mark *waiting*.
+   • If d < t but within 3 pp of T1 → +2 approaching.
+   Sum capped at +45.
+
+3. **Trims & caps (§8 / profit-taking)** — from snapshot weights vs cap_pct:
+   • weight > 1.5× cap → −14 trim due; > 1.25× cap → −7 elevated; > cap → −3 above cap.
+   Sum capped at −45.
+
+4. **Invested-share dial (§5)** — from snapshot invested_share_pct vs dial_target_invested_pct:
+   • dial target ≤ 55% → −10 (defensive dial).
+   • invested − dial target > 15 pp → −6 (already above dial allocation from launch/tranches).
+   • Benchmark drawdown ≥ 10% from 52w high → +8 dial boost deploy context.
+
+5. **Dry powder** — XEON reserve weight as % NAV (information bar only; does not change score).
+
+**Labels** (text always shown): score ≤ −55 Taking profit; ≤ −20 Trimming; ≤ +18 Holding; ≤ +48 Buying; else Buying hard.
+
+**Tie-break:** equal driver magnitude → fear, then largest single-instrument tranche, then dial, then trim.
+
+No holdings are traded on this page; the dial describes rule *pressure*, not a recommendation.
+""".strip()
+
+LABELS = [
+    (-100, -55, "Taking profit"),
+    (-54, -20, "Trimming"),
+    (-19, 18, "Holding"),
+    (19, 48, "Buying"),
+    (49, 100, "Buying hard"),
+]
+
+TRANCHE_MULTS = (("T1", 1.0, 10), ("T2", 1.5, 7), ("T3", 2.0, 5))
+FEAR_TIERS = ((45, 35), (35, 24), (28, 12))
+RULEBOOK = {
+    "fear": "/rulebook/#4a-the-fear-tranche-vix--extra-buy-when-measurable-panic-peaks",
+    "tranche": "/rulebook/#4-drop-buying-tranches",
+    "dial": "/rulebook/#5-the-invested-share-dial--per-region-valuation",
+    "trim": "/rulebook/#8-position-limits-trims-and-unwinds",
+    "trend": "/rulebook/#4-drop-buying-tranches",
+}
+
+
+@dataclass
+class Driver:
+    text: str
+    contribution: float
+    rulebook_href: str
+
+    def as_dict(self):
+        return dict(text=self.text, contribution=round(self.contribution, 1), rulebook_href=self.rulebook_href)
+
+
+def _label(score: int) -> str:
+    for lo, hi, name in LABELS:
+        if lo <= score <= hi:
+            return name
+    return "Holding"
+
+
+def _fear_points(vix: float, unwind: float) -> tuple[float, Driver]:
+    if vix < unwind:
+        return -8.0, Driver(
+            f"VIX {vix:.2f}: below {unwind:.0f} fear-unwind — fear tranche exit rule applies",
+            -8.0,
+            RULEBOOK["fear"],
+        )
+    if vix >= 45:
+        return 35.0, Driver(f"VIX {vix:.2f}: F3 tier active (≥45)", 35.0, RULEBOOK["fear"])
+    if vix >= 35:
+        return 24.0, Driver(f"VIX {vix:.2f}: F2 tier active (F3 at 45)", 24.0, RULEBOOK["fear"])
+    if vix >= 28:
+        return 12.0, Driver(f"VIX {vix:.2f}: F1 tier active (F2 at 35)", 12.0, RULEBOOK["fear"])
+    return 0.0, Driver(f"VIX {vix:.2f}: no fear tranche yet (F1 at 28)", 0.0, RULEBOOK["fear"])
+
+
+def _tranche_points(inst_id: str, row: dict, cap_pct: float | None) -> tuple[float, list[Driver]]:
+    if row.get("error") or "trigger" not in row:
+        return 0.0, []
+    dd = max(0.0, -float(row["drawdown_from_52w_high"]))
+    t = float(row["trigger"])
+    above_ma = float(row["last_close"]) > float(row.get("sma200") or 0)
+    pts = 0.0
+    drivers: list[Driver] = []
+    name = row.get("name", inst_id)
+    short = inst_id
+
+    for label, mult, weight in TRANCHE_MULTS:
+        level = mult * t
+        if dd >= level:
+            add = float(weight)
+            wait = label != "T1" and not above_ma
+            if wait:
+                add *= 0.7
+                drivers.append(
+                    Driver(
+                        f"{short}: {label} crossed ({dd*100:.1f}% drawdown) — waiting for 200-day average (variant B)",
+                        add,
+                        RULEBOOK["trend"],
+                    )
+                )
+            else:
+                drivers.append(
+                    Driver(
+                        f"{short}: {label} crossed ({dd*100:.1f}% vs {level*100:.1f}% trigger) — buy signal",
+                        add,
+                        RULEBOOK["tranche"],
+                    )
+                )
+            pts += add
+        elif label == "T1" and dd < t and (t - dd) <= 0.03:
+            drivers.append(
+                Driver(f"{short}: {((t-dd)*100):.1f} pp from T1 trigger ({t*100:.1f}%)", 2.0, RULEBOOK["tranche"])
+            )
+            pts += 2.0
+    return pts, drivers
+
+
+def _trim_points(inst_id: str, weight: float, cap_pct: float) -> tuple[float, Driver | None]:
+    if cap_pct <= 0:
+        return 0.0, None
+    ratio = weight / cap_pct
+    if ratio > 1.5:
+        return -14.0, Driver(f"{inst_id}: {ratio*100:.0f}% of cap — 1.5× trim rule applies", -14.0, RULEBOOK["trim"])
+    if ratio > 1.25:
+        return -7.0, Driver(f"{inst_id}: {ratio*100:.0f}% of cap — approaching 1.25× trim band", -7.0, RULEBOOK["trim"])
+    if ratio > 1.0:
+        return -3.0, Driver(f"{inst_id}: {((ratio-1)*100):.1f}% above cap — trim not due yet", -3.0, RULEBOOK["trim"])
+    if ratio > 0.97:
+        return 0.0, Driver(f"{inst_id}: near cap ({weight:.1f}% vs {cap_pct:.1f}% cap) — trim not due", 0.0, RULEBOOK["trim"])
+    return 0.0, None
+
+
+def compute_rule_stance(
+    volatility: dict,
+    snapshot: dict,
+    indicators: dict,
+    cfg: dict,
+) -> dict:
+    fz = cfg.get("fear_tranche") or {}
+    unwind = float(fz.get("unwind_below", 20))
+    vix_box = next((i for i in indicators.get("indicators", []) if i.get("id") == "vix"), None)
+    vix = float(vix_box["value"]) if vix_box else None
+    if vix is None:
+        raise ValueError("indicators.json missing vix value")
+
+    total = snapshot.get("total") or {}
+    positions = {p["instrument_id"]: p for p in snapshot.get("positions", []) if p.get("instrument_id")}
+    inv = float(total.get("invested_share_pct") or 0)
+    dial_tgt = float(total.get("dial_target_invested_pct") or 60.2)
+
+    vol_inst = volatility.get("instruments") or {}
+    bench = vol_inst.get("BENCH") or {}
+    bench_dd = max(0.0, -float(bench.get("drawdown_from_52w_high", 0)))
+
+    score = 0.0
+    drivers: list[Driver] = []
+
+    fp, fd = _fear_points(vix, unwind)
+    score += fp
+    if fd:
+        drivers.append(fd)
+
+    tranche_sum = 0.0
+    for iid, row in vol_inst.items():
+        if iid in ("XEON", "BENCH") or iid not in positions:
+            continue
+        cap = float(positions[iid].get("cap_pct") or 0)
+        tpts, tdrv = _tranche_points(iid, row, cap)
+        tranche_sum += tpts
+        drivers.extend(tdrv)
+    tranche_sum = min(tranche_sum, 45.0)
+    score += tranche_sum
+
+    trim_sum = 0.0
+    for pid, pos in positions.items():
+        if pos.get("row_type") == "RESERVE":
+            continue
+        w = float(pos.get("weight_pct") or 0)
+        cap = float(pos.get("cap_pct") or 0)
+        tp, td = _trim_points(pid, w, cap)
+        trim_sum += tp
+        if td and tp != 0:
+            drivers.append(td)
+        elif td and tp == 0 and pid in ("SGLD", "BTCW"):
+            drivers.append(td)
+    trim_sum = max(trim_sum, -45.0)
+    score += trim_sum
+
+    dial_pts = 0.0
+    if dial_tgt <= 55:
+        dial_pts -= 10
+        drivers.append(Driver(f"Dial target {dial_tgt:.1f}% invested — defensive CAPE mix (§5)", -10.0, RULEBOOK["dial"]))
+    if inv - dial_tgt > 15:
+        dial_pts -= 6
+        drivers.append(
+            Driver(f"Invested {inv:.1f}% vs dial target {dial_tgt:.1f}% — above dial from launch/tranches", -6.0, RULEBOOK["dial"])
+        )
+    if bench_dd >= 0.10:
+        dial_pts += 8
+        drivers.append(
+            Driver(f"Benchmark {bench_dd*100:.1f}% below 52w high — dial drawdown boost zone (§5.2)", 8.0, RULEBOOK["dial"])
+        )
+    score += dial_pts
+
+    score_i = int(max(-100, min(100, round(score))))
+    label = _label(score_i)
+
+    xeon = float(positions.get("XEON", {}).get("weight_pct") or 0)
+    overflow_ids = {"ZPRV", "AVWS", "ZPRX"}
+    overflow_w = sum(float(positions.get(o, {}).get("weight_pct") or 0) for o in overflow_ids)
+    deployable_pct = round(xeon + overflow_w, 2)
+    invested_pct = round(inv, 2)
+
+    fear_d = next((d for d in drivers if "VIX" in d.text), None)
+    dial_drivers = [d for d in drivers if "Dial" in d.text or "Invested" in d.text or "Benchmark" in d.text]
+    trim_info = [d for d in drivers if "cap" in d.text.lower() and d.contribution == 0]
+    tranche_drivers = [d for d in drivers if d not in dial_drivers and d is not fear_d and d not in trim_info]
+    tranche_drivers.sort(key=lambda d: -abs(d.contribution))
+
+    top: list[Driver] = []
+    if fear_d:
+        top.append(fear_d)
+    for d in dial_drivers:
+        if d not in top:
+            top.append(d)
+    if trim_info:
+        top.append(trim_info[0])
+    for d in tranche_drivers:
+        if len(top) >= 6:
+            break
+        if d not in top:
+            top.append(d)
+
+    as_of = vol_inst.get("CSPX", {}).get("last_date") or total.get("snapshot_date") or ""
+    if vix_box:
+        as_of = max(as_of, vix_box.get("as_of", ""))
+
+    return dict(
+        method=METHOD_DOC,
+        as_of=as_of,
+        score=score_i,
+        stance_label=label,
+        invested_pct=invested_pct,
+        deployable_cash_pct=deployable_pct,
+        dial_target_pct=round(dial_tgt, 1),
+        vix=round(vix, 2),
+        components=dict(
+            fear=round(fp, 1),
+            tranches=round(tranche_sum, 1),
+            trims=round(trim_sum, 1),
+            dial=round(dial_pts, 1),
+        ),
+        drivers=[d.as_dict() for d in top],
+        scale_labels=[{"min": lo, "max": hi, "name": name} for lo, hi, name in LABELS],
+    )
+
+
+def build_and_write(cfg, site_out: str, indicators_path: str, snapshot_path: str):
+    data_dir = cfg["_data"]
+    vol_path = os.path.join(data_dir, "volatility.json")
+    if not os.path.isfile(vol_path):
+        raise FileNotFoundError(f"missing {vol_path} (run: python engine/cli.py triggers)")
+    volatility = json.load(open(vol_path))
+    snapshot = json.load(open(snapshot_path))
+    indicators = json.load(open(indicators_path))
+    out = compute_rule_stance(volatility, snapshot, indicators, cfg)
+    out_path = os.path.join(site_out, "rule_stance.json")
+    json.dump(out, open(out_path, "w"), indent=2)
+    return out_path, out

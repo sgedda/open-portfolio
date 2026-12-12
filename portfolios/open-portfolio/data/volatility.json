@@ -1,0 +1,567 @@
+{
+ "source": "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart), daily close, range=2y, Xetra EUR listings",
+ "fetched_at": "2026-12-12T16:43:56+01:00",
+ "params": {
+  "base_drop": 0.1,
+  "floor": 0.08,
+  "cap": 0.3
+ },
+ "instruments": {
+  "CSPX": {
+   "name": "iShares Core S&P 500 UCITS ETF USD (Acc)",
+   "symbol": "SXR8.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 713.6199951171875,
+   "vol_1y": 0.13353925833087943,
+   "high_52w": 754.6799926757812,
+   "drawdown_from_52w_high": -0.05440716324413486,
+   "sma200": 696.6923983764649,
+   "max_abs_daily_logret": 0.03569234382375415,
+   "stale_days_zero_return": 0,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 0.9799666942281808,
+   "trigger": 0.0979966694228181,
+   "trigger_levels": {
+    "T1": 0.0979966694228181,
+    "T2": 0.14699500413422714,
+    "T3": 0.1959933388456362
+   },
+   "trigger_prices": {
+    "T1": 680.723866913518,
+    "T2": 643.7458040323862,
+    "T3": 606.7677411512547
+   }
+  },
+  "CNDX": {
+   "name": "iShares Nasdaq 100 UCITS ETF (Acc)",
+   "symbol": "SXRV.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 254,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 1410.4000244140625,
+   "vol_1y": 0.21312329855638829,
+   "high_52w": 1598.0,
+   "drawdown_from_52w_high": -0.11739673065452905,
+   "sma200": 1421.9490020751953,
+   "max_abs_daily_logret": 0.05958103306180131,
+   "stale_days_zero_return": 0,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.5639875266628946,
+   "trigger": 0.15639875266628947,
+   "trigger_levels": {
+    "T1": 0.15639875266628947,
+    "T2": 0.23459812899943422,
+    "T3": 0.31279750533257894
+   },
+   "trigger_prices": {
+    "T1": 1348.0747932392694,
+    "T2": 1223.1121898589042,
+    "T3": 1098.149586478539
+   }
+  },
+  "EUNK": {
+   "name": "iShares Core MSCI Europe UCITS ETF EUR (Acc)",
+   "symbol": "EUNK.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 105.18000030517578,
+   "vol_1y": 0.13523650432133777,
+   "high_52w": 108.27999877929688,
+   "drawdown_from_52w_high": -0.028629465358969042,
+   "sma200": 102.27059997558594,
+   "max_abs_daily_logret": 0.03917161747289732,
+   "stale_days_zero_return": 1,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 0.9924217921772825,
+   "trigger": 0.09924217921772827,
+   "trigger_levels": {
+    "T1": 0.09924217921772827,
+    "T2": 0.1488632688265924,
+    "T3": 0.19848435843545653
+   },
+   "trigger_prices": {
+    "T1": 97.5340557347465,
+    "T2": 92.16108421247131,
+    "T3": 86.78811269019612
+   }
+  },
+  "IJPA": {
+   "name": "iShares Core MSCI Japan IMI UCITS ETF (Acc)",
+   "symbol": "EUNN.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 70.23999786376953,
+   "vol_1y": 0.20406992725076403,
+   "high_52w": 75.97000122070312,
+   "drawdown_from_52w_high": -0.07542455265055426,
+   "sma200": 69.34439985275269,
+   "max_abs_daily_logret": 0.048143830043247196,
+   "stale_days_zero_return": 1,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.4975501174628967,
+   "trigger": 0.14975501174628966,
+   "trigger_levels": {
+    "T1": 0.14975501174628966,
+    "T2": 0.22463251761943448,
+    "T3": 0.2995100234925793
+   },
+   "trigger_prices": {
+    "T1": 64.59311279553108,
+    "T2": 58.90466858294507,
+    "T3": 53.21622437035905
+   }
+  },
+  "EIMI": {
+   "name": "iShares Core MSCI Emerging Markets IMI UCITS ETF (Acc)",
+   "symbol": "IS3N.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 43.94300079345703,
+   "vol_1y": 0.25025335555398304,
+   "high_52w": 50.68600082397461,
+   "drawdown_from_52w_high": -0.13303476149035853,
+   "sma200": 45.713669834136965,
+   "max_abs_daily_logret": 0.0657661686607826,
+   "stale_days_zero_return": 0,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.836463348883505,
+   "trigger": 0.1836463348883505,
+   "trigger_levels": {
+    "T1": 0.1836463348883505,
+    "T2": 0.27546950233252576,
+    "T3": 0.367292669776701
+   },
+   "trigger_prices": {
+    "T1": 41.37770254250376,
+    "T2": 36.723553401768335,
+    "T3": 32.069404261032915
+   }
+  },
+  "VVSM": {
+   "name": "VanEck Semiconductor UCITS ETF",
+   "symbol": "VVSM.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 75.23999786376953,
+   "vol_1y": 0.4810215750546139,
+   "high_52w": 109.16000366210938,
+   "drawdown_from_52w_high": -0.31073657622195416,
+   "sma200": 85.80619995117188,
+   "max_abs_daily_logret": 0.12330278267749338,
+   "stale_days_zero_return": 1,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 3.5299366542138446,
+   "trigger": 0.3,
+   "trigger_levels": {
+    "T1": 0.3,
+    "T2": 0.44999999999999996,
+    "T3": 0.6
+   },
+   "trigger_prices": {
+    "T1": 76.41200256347656,
+    "T2": 60.03800201416016,
+    "T3": 43.66400146484375
+   }
+  },
+  "GRID": {
+   "name": "First Trust Nasdaq Clean Edge Smart Grid Infrastructure UCITS ETF Acc",
+   "symbol": "GRID.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 49.64500045776367,
+   "vol_1y": 0.2629474722522437,
+   "high_52w": 59.650001525878906,
+   "drawdown_from_52w_high": -0.16772842937438326,
+   "sma200": 53.79087493896484,
+   "max_abs_daily_logret": 0.05763085885594492,
+   "stale_days_zero_return": 0,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.9296180640768323,
+   "trigger": 0.19296180640768323,
+   "trigger_levels": {
+    "T1": 0.19296180640768323,
+    "T2": 0.28944270961152485,
+    "T3": 0.38592361281536647
+   },
+   "trigger_prices": {
+    "T1": 48.139829479224254,
+    "T2": 42.384743455896924,
+    "T3": 36.629657432569594
+   }
+  },
+  "VPN": {
+   "name": "Global X Data Center REITs & Digital Infrastructure UCITS ETF USD Acc",
+   "symbol": "V9N.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 19.775999069213867,
+   "vol_1y": 0.26077431134488027,
+   "high_52w": 25.614999771118164,
+   "drawdown_from_52w_high": -0.22795240109617254,
+   "sma200": 21.77131004333496,
+   "max_abs_daily_logret": 0.051006665106876625,
+   "stale_days_zero_return": 3,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.9136705042578455,
+   "trigger": 0.19136705042578456,
+   "trigger_levels": {
+    "T1": 0.19136705042578456,
+    "T2": 0.28705057563867686,
+    "T3": 0.3827341008515691
+   },
+   "trigger_prices": {
+    "T1": 20.713132818262135,
+    "T2": 18.26219934183412,
+    "T3": 15.811265865406105
+   }
+  },
+  "NUKL": {
+   "name": "VanEck Uranium and Nuclear Technologies UCITS ETF A",
+   "symbol": "NUKL.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 34.974998474121094,
+   "vol_1y": 0.4044222104197335,
+   "high_52w": 58.41999816894531,
+   "drawdown_from_52w_high": -0.4013180491211831,
+   "sma200": 45.83984998703003,
+   "max_abs_daily_logret": 0.07439832651420338,
+   "stale_days_zero_return": 3,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 2.9678186143245595,
+   "trigger": 0.29678186143245594,
+   "trigger_levels": {
+    "T1": 0.29678186143245594,
+    "T2": 0.4451727921486839,
+    "T3": 0.5935637228649119
+   },
+   "trigger_prices": {
+    "T1": 41.08200236748505,
+    "T2": 32.41300446675493,
+    "T3": 23.744006566024797
+   }
+  },
+  "COPX": {
+   "name": "Global X Copper Miners UCITS ETF USD Accumulating",
+   "symbol": "4COP.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 44.31999969482422,
+   "vol_1y": 0.466126436650695,
+   "high_52w": 64.98999786376953,
+   "drawdown_from_52w_high": -0.31804891288461445,
+   "sma200": 54.78477518081665,
+   "max_abs_daily_logret": 0.07742617632242454,
+   "stale_days_zero_return": 0,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 3.4206299250601426,
+   "trigger": 0.3,
+   "trigger_levels": {
+    "T1": 0.3,
+    "T2": 0.44999999999999996,
+    "T3": 0.6
+   },
+   "trigger_prices": {
+    "T1": 45.49299850463867,
+    "T2": 35.744498825073244,
+    "T3": 25.995999145507813
+   }
+  },
+  "HEAL": {
+   "name": "iShares Healthcare Innovation UCITS ETF",
+   "symbol": "2B78.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 10.416000366210938,
+   "vol_1y": 0.1760488961453105,
+   "high_52w": 10.680000305175781,
+   "drawdown_from_52w_high": -0.024719094702357225,
+   "sma200": 8.649015016555786,
+   "max_abs_daily_logret": 0.038204308883890876,
+   "stale_days_zero_return": 1,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.291920120977237,
+   "trigger": 0.1291920120977237,
+   "trigger_levels": {
+    "T1": 0.1291920120977237,
+    "T2": 0.19378801814658558,
+    "T3": 0.2583840241954474
+   },
+   "trigger_prices": {
+    "T1": 9.300229576545819,
+    "T2": 8.610344212230837,
+    "T3": 7.920458847915857
+   }
+  },
+  "NDIA": {
+   "name": "iShares MSCI India UCITS ETF USD (Acc)",
+   "symbol": "QDV5.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 8.869000434875488,
+   "vol_1y": 0.17262678534619585,
+   "high_52w": 8.869000434875488,
+   "drawdown_from_52w_high": 0.0,
+   "sma200": 7.642915000915528,
+   "max_abs_daily_logret": 0.045607855250164156,
+   "stale_days_zero_return": 0,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.2668072466883773,
+   "trigger": 0.12668072466883773,
+   "trigger_levels": {
+    "T1": 0.12668072466883773,
+    "T2": 0.1900210870032566,
+    "T3": 0.25336144933767546
+   },
+   "trigger_prices": {
+    "T1": 7.745469032697224,
+    "T2": 7.1837033316080925,
+    "T3": 6.621937630518961
+   }
+  },
+  "BTCW": {
+   "name": "WisdomTree Physical Bitcoin (ETP; physically backed)",
+   "symbol": "BTCW.L",
+   "currency": "USD",
+   "exchange": "LSE",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 11.145000457763672,
+   "vol_1y": 0.4397018383678417,
+   "high_52w": 23.260000228881836,
+   "drawdown_from_52w_high": -0.5208512318101797,
+   "sma200": 16.98335000514984,
+   "max_abs_daily_logret": 0.09090474645643898,
+   "stale_days_zero_return": 1,
+   "price_gaps_over_5d": 0,
+   "vol_ratio": 3.2267152175110487,
+   "trigger": 0.3,
+   "trigger_levels": {
+    "T1": 0.3,
+    "T2": 0.44999999999999996,
+    "T3": 0.6
+   },
+   "trigger_prices": {
+    "T1": 16.282000160217283,
+    "T2": 12.79300012588501,
+    "T3": 9.304000091552735
+   },
+   "vol_1y_eur_converted_check": 0.436714093811444
+  },
+  "SGLD": {
+   "name": "Invesco Physical Gold ETC (physically backed)",
+   "symbol": "8PSG.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 331.0,
+   "vol_1y": 0.2691793275692465,
+   "high_52w": 435.6400146484375,
+   "drawdown_from_52w_high": -0.24019835444382265,
+   "sma200": 362.0663999938965,
+   "max_abs_daily_logret": 0.06570740214139673,
+   "stale_days_zero_return": 0,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.9753500138438425,
+   "trigger": 0.19753500138438426,
+   "trigger_levels": {
+    "T1": 0.19753500138438426,
+    "T2": 0.2963025020765764,
+    "T3": 0.3950700027687685
+   },
+   "trigger_prices": {
+    "T1": 349.5858637517652,
+    "T2": 306.5587883034291,
+    "T3": 263.5317128550929
+   }
+  },
+  "ZPRV": {
+   "name": "State Street SPDR MSCI USA Small Cap Value Weighted UCITS ETF (Acc)",
+   "symbol": "ZPRV.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 82.68000030517578,
+   "vol_1y": 0.13443825058577966,
+   "high_52w": 85.0999984741211,
+   "drawdown_from_52w_high": -0.02843711177834196,
+   "sma200": 78.74364971160888,
+   "max_abs_daily_logret": 0.038887898369273595,
+   "stale_days_zero_return": 2,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 0.9865638738080498,
+   "trigger": 0.09865638738080498,
+   "trigger_levels": {
+    "T1": 0.09865638738080498,
+    "T2": 0.1479845810712075,
+    "T3": 0.19731277476160997
+   },
+   "trigger_prices": {
+    "T1": 76.70434005855229,
+    "T2": 72.50651085076788,
+    "T3": 68.30868164298349
+   }
+  },
+  "AVWS": {
+   "name": "Avantis Global Small Cap Value UCITS ETF USD Acc (active)",
+   "symbol": "AVWS.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 24.815000534057617,
+   "vol_1y": 0.13064424396468072,
+   "high_52w": 26.0049991607666,
+   "drawdown_from_52w_high": -0.04576037935445576,
+   "sma200": 24.507525033950806,
+   "max_abs_daily_logret": 0.03783434941918075,
+   "stale_days_zero_return": 1,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 0.9587218730898354,
+   "trigger": 0.09587218730898354,
+   "trigger_levels": {
+    "T1": 0.09587218730898354,
+    "T2": 0.1438082809634753,
+    "T3": 0.1917443746179671
+   },
+   "trigger_prices": {
+    "T1": 23.511843010255628,
+    "T2": 22.26526493500014,
+    "T3": 21.01868685974465
+   }
+  },
+  "ZPRX": {
+   "name": "State Street SPDR MSCI Europe Small Cap Value Weighted UCITS ETF (Acc)",
+   "symbol": "ZPRX.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 254,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 70.63999938964844,
+   "vol_1y": 0.1449663888605901,
+   "high_52w": 72.30000305175781,
+   "drawdown_from_52w_high": -0.022959939032381804,
+   "sma200": 67.65130014419556,
+   "max_abs_daily_logret": 0.040446958477904776,
+   "stale_days_zero_return": 2,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.063823737240715,
+   "trigger": 0.10638237372407151,
+   "trigger_levels": {
+    "T1": 0.10638237372407151,
+    "T2": 0.15957356058610728,
+    "T3": 0.21276474744814303
+   },
+   "trigger_prices": {
+    "T1": 64.60855710685419,
+    "T2": 60.7628341344024,
+    "T3": 56.917111161950594
+   }
+  },
+  "XEON": {
+   "name": "Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C",
+   "symbol": "XEON.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 254,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 151.1020050048828,
+   "vol_1y": 0.0018943153429435513,
+   "high_52w": 151.1020050048828,
+   "drawdown_from_52w_high": 0.0,
+   "sma200": 149.76349502563477,
+   "max_abs_daily_logret": 0.0006485163406652108,
+   "stale_days_zero_return": 2,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 0.013901274933326864,
+   "trigger": 0.08,
+   "trigger_levels": {
+    "T1": 0.08,
+    "T2": 0.12,
+    "T3": 0.16
+   },
+   "trigger_prices": {
+    "T1": 139.0138446044922,
+    "T2": 132.96976440429688,
+    "T3": 126.92568420410156
+   }
+  },
+  "BENCH": {
+   "name": "iShares MSCI ACWI UCITS ETF USD (Acc)",
+   "symbol": "IUSQ.DE",
+   "currency": "EUR",
+   "exchange": "XETRA",
+   "n_prices_1y": 253,
+   "first_date_1y": "2025-12-11",
+   "last_date": "2026-12-11",
+   "last_close": 105.68000030517578,
+   "vol_1y": 0.13626918049092943,
+   "high_52w": 111.13999938964844,
+   "drawdown_from_52w_high": -0.049127218953189944,
+   "sma200": 104.00105003356934,
+   "max_abs_daily_logret": 0.035050760855954044,
+   "stale_days_zero_return": 1,
+   "price_gaps_over_5d": 1,
+   "vol_ratio": 1.0,
+   "trigger": 0.1,
+   "trigger_levels": {
+    "T1": 0.1,
+    "T2": 0.15000000000000002,
+    "T3": 0.2
+   },
+   "trigger_prices": {
+    "T1": 100.0259994506836,
+    "T2": 94.46899948120117,
+    "T3": 88.91199951171876
+   }
+  }
+ },
+ "fx_eursek_last": {
+  "date": "2026-12-12",
+  "rate": 11.267499923706055
+ }
+}
