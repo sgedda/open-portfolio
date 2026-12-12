@@ -1,0 +1,78 @@
+---
+export interface Indicator {
+  id: string;
+  name: string;
+  tagline?: string;
+  value_display: string;
+  as_of: string;
+  source_name: string;
+  source_url: string;
+  change_1m_label?: string | null;
+  change_1y_label?: string | null;
+  context_line?: string;
+  state?: string;
+  feeds_rules?: boolean;
+  rulebook_href?: string;
+  info_only?: boolean;
+  sparkline?: { date: string; value: number }[];
+  read_more_href?: string;
+}
+interface Props {
+  ind: Indicator;
+  compact?: boolean;
+}
+const { ind, compact = false } = Astro.props;
+const stateClass = ind.state || "normal";
+function sparkPath(pts: { value: number }[] | undefined) {
+  if (!pts?.length) return "";
+  const vals = pts.map((p) => p.value);
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const w = 120;
+  const h = 28;
+  return pts
+    .map((p, i) => {
+      const x = (i / (pts.length - 1)) * w;
+      const y = h - ((p.value - lo) / (hi - lo || 1)) * h;
+      return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+}
+---
+<article class:list={["indicator-box", `indicator-box--${stateClass}`, compact && "indicator-box--compact"]}>
+  <header class="indicator-box__head">
+    <h3 class="indicator-box__title">{ind.name}</h3>
+    {ind.tagline && <p class="indicator-box__tagline">{ind.tagline}</p>}
+  </header>
+  <p class="indicator-box__value">{ind.value_display}</p>
+  <p class="indicator-box__meta muted">
+    As of {ind.as_of} · <a href={ind.source_url} rel="noopener noreferrer">{ind.source_name}</a>
+  </p>
+  <p class="indicator-box__changes">
+    {ind.change_1m_label && <span>{ind.change_1m_label}</span>}
+    {ind.change_1y_label && <span>{ind.change_1y_label}</span>}
+  </p>
+  {ind.sparkline?.length ? (
+    <svg class="indicator-box__spark" viewBox="0 0 120 28" aria-hidden="true">
+      <path d={sparkPath(ind.sparkline)} fill="none" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+  ) : null}
+  {ind.context_line && <p class="indicator-box__context muted">{ind.context_line}</p>}
+  <p class="indicator-box__badge">
+    {ind.feeds_rules ? (
+      <span class="badge badge--rule">Feeds portfolio rules</span>
+    ) : (
+      <span class="badge badge--info">Information only</span>
+    )}
+    <span class:list={["badge", `badge--${stateClass}`]}>{stateClass}</span>
+  </p>
+  <p class="indicator-box__more">
+    <a href={ind.read_more_href || `/indicators/#${ind.id}`}>Read more</a>
+    {ind.feeds_rules && ind.rulebook_href && (
+      <>
+        {" "}
+        · <a href={ind.rulebook_href}>Rulebook</a>
+      </>
+    )}
+  </p>
+</article>

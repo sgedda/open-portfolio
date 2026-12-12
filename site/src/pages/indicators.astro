@@ -1,0 +1,96 @@
+---
+import Layout from "../components/Layout.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import IndicatorBox from "../components/IndicatorBox.astro";
+import { loadJson } from "../lib/md";
+const data = loadJson<any>("indicators.json");
+const indicators = data.indicators || [];
+---
+<Layout title="Economic indicators">
+  <h1>Economic indicators</h1>
+  <p class="lead">
+    Big-picture numbers for learning — <strong>not buy or sell signals</strong> and not investment advice.
+    Only <strong>Shiller CAPE</strong> and the <strong>VIX</strong> feed Open Portfolio’s published rules (v2.2); everything else is context.
+  </p>
+  <p class="muted card">
+    {data.label} Indicator colours (calm / normal / stretched) use where today’s reading sits versus history since 1990 — neutral labels, not recommendations.
+    {data.valuation_note && <> {data.valuation_note}</>}
+  </p>
+
+  <div class="indicator-grid">
+    {indicators.map((ind: any) => (
+      <IndicatorBox ind={ind} />
+    ))}
+  </div>
+
+  <section class="indicator-read-more">
+    <h2>Read more</h2>
+    {indicators.map((ind: any) => {
+      const rm = ind.read_more || {};
+      return (
+        <article class="card indicator-detail" id={ind.id}>
+          <h3>{ind.name}</h3>
+          {ind.tagline && <p class="indicator-box__tagline">{ind.tagline}</p>}
+          <p><strong>Current snapshot:</strong> {ind.value_display} (as of {ind.as_of}, <a href={ind.source_url}>{ind.source_name}</a>)</p>
+          {rm.measure && (
+            <>
+              <h4>What it measures</h4>
+              <p>{rm.measure}</p>
+            </>
+          )}
+          {rm.how_to_read && (
+            <>
+              <h4>How to read it</h4>
+              <p>{rm.how_to_read}</p>
+            </>
+          )}
+          {rm.history && (
+            <>
+              <h4>What history shows</h4>
+              <p>{rm.history}</p>
+            </>
+          )}
+          {rm.limits && (
+            <>
+              <h4>Limits and when it misleads</h4>
+              <p>{rm.limits}</p>
+            </>
+          )}
+          {rm.portfolio && (
+            <>
+              <h4>Open Portfolio</h4>
+              <p>
+                {rm.portfolio}
+                {ind.feeds_rules && ind.rulebook_href && (
+                  <>
+                    {" "}
+                    <a href={ind.rulebook_href}>See rulebook</a>.
+                  </>
+                )}
+              </p>
+            </>
+          )}
+          <p class="muted">
+            <strong>Sources:</strong>{" "}
+            <a href={ind.source_url} rel="noopener noreferrer">{ind.source_name}</a>
+            {ind.series_id ? ` (FRED ${ind.series_id})` : null}
+          </p>
+        </article>
+      );
+    })}
+  </section>
+
+  {data.skipped?.length ? (
+    <section class="card muted">
+      <h3>Series not shown</h3>
+      <ul>
+        {data.skipped.map((s: any) => (
+          <li>
+            <code>{s.id}</code>: {s.reason}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null}
+  <Disclaimer />
+</Layout>

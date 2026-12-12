@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-12T09:50:38Z",
+  "indicator_count": 18,
+  "skipped": [
+    {
+      "id": "riksbank_policy",
+      "reason": "Riksbank API not wired in this build; no free pinned series committed"
+    }
+  ],
+  "note": "Computed dashboard stats only; raw full series remain in gitignored cache when fetched."
+}

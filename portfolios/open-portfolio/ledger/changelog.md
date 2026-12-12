@@ -46,3 +46,13 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Effective:** 2026-12-11
 - **Affects past results?** No
 - **Commit:** (set on merge)
+
+## [2026-12-12] Economic indicators dashboard
+- **Type:** feature
+- **What changed:** Site `/indicators/` and a home-page context strip: beginner taglines, calm/normal/stretched bands, sparklines, and “Read more” sections (anchored per indicator). Data from `engine/cli.py indicators` → pinned `site/public/data/indicators.json` (Shiller, FRED, Yahoo). Only Shiller CAPE and VIX link to rulebook rules; other series are information only. No rulebook version change (still v2.2).
+- **Why:** Plain-language macro context for learners without adding new trading rules.
+- **Proposed by:** AI agent
+- **Approved by:** Sebastian Gedda (2026-12-12)
+- **Effective:** 2026-12-12
+- **Affects past results?** No
+- **Commit:** (set on merge)

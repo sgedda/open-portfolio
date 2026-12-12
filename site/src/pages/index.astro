@@ -3,7 +3,10 @@ import Layout from "../components/Layout.astro";
 import { loadJson } from "../lib/md";
 import { loadInstruments, getInstrument } from "../lib/instruments";
 import Jargon from "../components/Jargon.astro";
+import IndicatorBox from "../components/IndicatorBox.astro";
 const snap = loadJson<any>("snapshot.json");
+const indicatorsData = loadJson<any>("indicators.json");
+const homeIndicators = (indicatorsData.indicators || []).filter((i: any) => ["cape", "vix", "yield_curve", "baa_spread"].includes(i.id));
 const meta = loadJson<any>("meta.json");
 const trades = loadJson<any[]>("trades.json");
 const glossary = meta.glossary || {};
@@ -96,6 +99,22 @@ const latestBuys = (trades || [])
           <p><a href="/trades">All trades →</a></p>
         </div>
       </div>
+
+      {homeIndicators.length > 0 && (
+        <section class="indicator-strip" aria-label="Economic indicators">
+          <div class="indicator-strip__head">
+            <h2 style="margin:0">Economic context</h2>
+            <p class="muted" style="margin:0.35rem 0 0">
+              Not advice — only <strong>CAPE</strong> and <strong>VIX</strong> feed our rules. <a href="/indicators/">All indicators →</a>
+            </p>
+          </div>
+          <div class="indicator-grid indicator-grid--strip">
+            {homeIndicators.map((ind: any) => (
+              <IndicatorBox ind={ind} compact />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section class="teaser card">
         <h2 style="margin-top:0">How it works (60 seconds)</h2>

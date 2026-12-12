@@ -1,0 +1,145 @@
+# Static copy for Economic indicators (merged into indicators.json at build). Facts are qualitative; live values come from data fetch.
+cape:
+  tagline: How expensive US stocks are compared with ten years of profits
+  read_more:
+    measure: Shiller CAPE divides the S&P 500 price by the average of inflation-adjusted earnings over the past ten years (Robert Shiller’s public spreadsheet, shillerdata.com).
+    how_to_read: A higher CAPE means prices are high relative to that long earnings history. Very high readings have often appeared near major bull-market peaks, but stocks can stay expensive for years.
+    history: US CAPE was famously elevated around the 2000 dot-com peak and again in the late 2010s (Shiller’s published series). It does not pin a date for the next crash.
+    limits: Profits can shift because of accounting, buybacks, or one-off shocks. CAPE is slow and can look “wrong” for long periods.
+    portfolio: Feeds the valuation dial in Open Portfolio rulebook §5 — it helps set how much of the strategy is invested, not whether to trade today.
+cape_earnings_yield_spread:
+  tagline: Stock earnings yield versus the real return on 10-year inflation-linked bonds
+  read_more:
+    measure: We take the rough earnings yield implied by CAPE (100 ÷ CAPE, in percent) and subtract the US 10-year TIPS yield (FRED DFII10).
+    how_to_read: A smaller or negative spread means bonds look relatively attractive on this simple comparison. A wide spread means equities offer more yield on paper — before growth and risk.
+    history: The spread tightened in periods when bond yields rose sharply, including 2022 when long-term rates moved up quickly (FRED series).
+    limits: Ignores growth, buybacks, taxes, and sector composition. Not a timing tool.
+    portfolio: For information only — does not trigger trades in Open Portfolio v2.2.
+vix:
+  tagline: How much volatility investors expect in US stocks over the next month
+  read_more:
+    measure: The Cboe Volatility Index (VIX) is derived from S&P 500 option prices (FRED VIXCLS / Cboe methodology).
+    how_to_read: Higher VIX means more fear and larger expected daily moves. Spikes often occur during selloffs but can stay high while markets bounce or fall further.
+    history: The VIX reached extreme levels during the 2008 financial crisis and again in March 2020 as COVID news shocked markets (FRED daily history). It also spiked in 2022 during the bond-and-equity drawdown.
+    limits: The VIX measures expected volatility, not direction. A falling VIX does not mean stocks must rise.
+    portfolio: Feeds the fear tranche in rulebook §4a when the index closes at or above set thresholds (28, 35, 45).
+wti_oil:
+  tagline: The US benchmark price for a barrel of crude oil
+  read_more:
+    measure: West Texas Intermediate spot price in USD per barrel (FRED DCOILWTICO).
+    how_to_read: Rising oil often feeds inflation worries; falling oil can help consumers but hurt producers. Energy and the broad market do not always move together.
+    history: Oil surged in 2022 after Russia’s invasion of Ukraine disrupted supply expectations (widely reported; FRED shows WTI peaking that year). The 2008 episode included a sharp oil move before the GFC.
+    limits: Day-to-day oil moves are noisy and geopolitical. Not a stock-market forecast.
+    portfolio: For information only.
+brent_oil:
+  tagline: The international benchmark price for crude oil
+  read_more:
+    measure: Brent crude spot price in USD per barrel (FRED DCOILBRENTEU).
+    how_to_read: Similar to WTI but more representative of global seaborne crude. European energy costs track Brent closely.
+    history: Brent rose alongside WTI in the 2022 energy shock (FRED). It fell sharply in early 2020 as demand collapsed during COVID lockdowns.
+    limits: Exchange-rate and tax differences mean pump prices do not match Brent one-for-one.
+    portfolio: For information only.
+us10y:
+  tagline: How much yield investors earn on a 10-year US government bond
+  read_more:
+    measure: Market yield on constant-maturity 10-year US Treasury notes (FRED DGS10).
+    how_to_read: Higher yields mean cheaper bond prices and tighter financial conditions. Growth and long-duration stocks are often sensitive, but the link is imperfect.
+    history: Yields fell to very low levels after the GFC and again in 2020; they rose sharply in 2022 when inflation surprised markets (FRED).
+    limits: One rate does not capture the whole economy. The Fed and markets can move in opposite directions short term.
+    portfolio: For information only.
+fed_funds:
+  tagline: The short-term interest rate the Federal Reserve targets
+  read_more:
+    measure: Effective federal funds rate (FRED DFF).
+    how_to_read: Higher rates make cash and short bonds more attractive and can slow borrowing. Markets often price future hikes before they happen.
+    history: The Fed cut rates to near zero in 2020 and raised them aggressively from 2022 to combat inflation (FRED).
+    limits: “Don’t fight the Fed” is a slogan, not a law. Equities can rise during hiking cycles.
+    portfolio: For information only.
+ecb_deposit:
+  tagline: The interest rate the ECB pays on bank deposits in euros
+  read_more:
+    measure: ECB deposit facility rate (FRED ECBDFR).
+    how_to_read: It anchors short euro-area rates. Negative rates meant banks paid to park cash; positive rates returned after inflation picked up.
+    history: The ECB kept rates very low for years after the euro-area debt crisis, then tightened from 2022 along with inflation (FRED / ECB press releases).
+    limits: One rate does not describe every country in the euro area.
+    portfolio: For information only.
+baa_spread:
+  tagline: Extra yield on medium-quality corporate bonds over government bonds
+  read_more:
+    measure: Moody's seasoned Baa corporate bond yield minus the 10-year Treasury yield (FRED BAA10Y).
+    how_to_read: A wider spread means investors demand more compensation for credit risk — often in stress. Tighter spreads mean complacency or strong profits.
+    history: Spreads widened sharply in 2008 and again in March 2020 (FRED). They remained elevated in parts of 2022 as rates rose.
+    limits: Ratings migrations and composition changes make long-run comparisons imperfect.
+    portfolio: For information only.
+yield_curve:
+  tagline: Whether long-term US rates are above or below short-term rates
+  read_more:
+    measure: 10-year Treasury yield minus 2-year yield (FRED T10Y2Y).
+    how_to_read: A negative spread is an inversion — long rates below short rates. Research by the Federal Reserve and others links inversions to higher recession risk, usually with a long and variable lag.
+    history: The curve inverted before the 2008 recession and again in 2019–2020 ahead of the COVID downturn (FRED). Not every inversion causes a recession, and timing is uncertain.
+    limits: The curve can re-steepen without a soft landing. It is context, not a timing signal for this site.
+    portfolio: For information only.
+dxy:
+  tagline: How strong the US dollar is against a basket of trading partners
+  read_more:
+    measure: Federal Reserve broad trade-weighted US dollar index (FRED DTWEXBGS).
+    how_to_read: A rising index means a stronger dollar. That can pinch US exporters and emerging markets that borrow in dollars.
+    history: The dollar surged in 2022 as the Fed tightened and safe-haven flows were strong (FRED). It weakened at times during the post-2008 global recovery cycles.
+    limits: “King dollar” headlines often oversimplify trade and earnings effects.
+    portfolio: For information only.
+us_unemployment:
+  tagline: The share of US workers who are unemployed and looking for work
+  read_more:
+    measure: Civilian unemployment rate, percent (FRED UNRATE).
+    how_to_read: Low unemployment usually means a strong labour market; rapid increases signal recession. The series is revised and lags fast-moving headlines.
+    history: Unemployment peaked after the 2008 crisis and spiked briefly to double digits in April 2020 (FRED, a COVID statistical artifact). It fell gradually thereafter.
+    limits: Does not count discouraged workers or under-employment. One number cannot capture labour quality.
+    portfolio: For information only.
+sahm:
+  tagline: A rule-of-thumb recession alarm based on unemployment
+  read_more:
+    measure: Sahm rule recession indicator (FRED SAHMREALTIME), from Claudia Sahm’s published methodology.
+    how_to_read: When the indicator crosses thresholds designed in real time, it flags that a recession may have started. It is meant for policy debate, not trading.
+    history: The indicator moved in 2020 during the COVID shock (FRED). It is maintained with official unemployment data revisions.
+    limits: Can signal late or during unusual labour shocks. Not used by Open Portfolio.
+    portfolio: For information only.
+stress_fsi:
+  tagline: A blended score of stress in US financial markets
+  read_more:
+    measure: St. Louis Fed Financial Stress Index (FRED STLFSI4), combining rates, spreads, and volatility components (STL Fed documentation).
+    how_to_read: Values above zero suggest above-average stress. Large spikes coincide with crises but are not buy signals by themselves.
+    history: The index jumped in 2008 and 2020 (FRED / STL Fed charts).
+    limits: US-centric and model-based. Short spikes can mean little for long-term investors.
+    portfolio: For information only.
+us_cpi_yoy:
+  tagline: How fast US consumer prices rose over the past year
+  read_more:
+    measure: Year-on-year percent change in the Consumer Price Index for All Urban Consumers (computed from FRED CPIAUCSL).
+    how_to_read: Higher inflation erodes cash and can push the Fed to raise rates. Markets react to surprises versus expectations, not the level alone.
+    history: US CPI YoY reached multi-decade highs in 2022 (Bureau of Labor Statistics / FRED). It was very low in the years after 2008.
+    limits: CPI is not your personal basket. Shelter and used cars can dominate months.
+    portfolio: For information only.
+ea_hicp_yoy:
+  tagline: How fast consumer prices rose in the euro area over the past year
+  read_more:
+    measure: Year-on-year change in the harmonised index of consumer prices (Eurostat series via FRED CP0000EZ19M086NEST).
+    how_to_read: Parallel to US CPI for Europe. Drove ECB policy from 2022 onward.
+    history: Euro-area inflation accelerated in 2022 after years of low readings (Eurostat / FRED).
+    limits: Aggregates diverse countries. Energy swings move the headline.
+    portfolio: For information only.
+bitcoin:
+  tagline: The market price of one bitcoin in US dollars
+  read_more:
+    measure: USD price from FRED CBBTCUSD when available, else Yahoo Finance BTC-USD daily close.
+    how_to_read: Extremely volatile. Drawdown from the high in the spark window shows how far price sits below a recent peak.
+    history: Bitcoin fell sharply in 2022 alongside risk assets and rallied before that in 2020–2021 (public price histories). Past swings do not forecast the next.
+    limits: Not cash, not a government bond. Regulation and liquidity matter.
+    portfolio: For information only. Open Portfolio holds a small bitcoin ETF under separate rules, not this headline price.
+gold:
+  tagline: The market price of gold in US dollars
+  read_more:
+    measure: COMEX gold futures continuous close (Yahoo Finance GC=F).
+    how_to_read: Often discussed as a crisis hedge; it can fall when real rates rise or when investors sell everything for cash.
+    history: Gold made new highs in 2020 during COVID uncertainty and again attracted attention during the 2022 inflation period (public futures data).
+    limits: Futures price is not the coin in your pocket. No coupon or earnings.
+    portfolio: For information only. The portfolio’s gold ETC follows separate thesis rules, not this dashboard box.
