@@ -3,10 +3,12 @@ import Layout from "../components/Layout.astro";
 import InShort from "../components/InShort.astro";
 import Jargon from "../components/Jargon.astro";
 import { loadJson } from "../lib/md";
+import PortfolioSubnav from "../components/PortfolioSubnav.astro";
 const meta = loadJson<any>("meta.json");
 const glossary = meta.glossary || {};
 ---
 <Layout title="How it works">
+  <PortfolioSubnav />
   <h1>How it works</h1>
   <InShort>
     We pretend to invest with fixed rules, report every trade, and compare to a global stock <Jargon term="benchmark" glossary={glossary} /> using the same monthly savings — so you can learn from the journey, not copy it as advice.

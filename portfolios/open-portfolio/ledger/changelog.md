@@ -84,6 +84,15 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Affects past results?** No (rulebook v2.2 unchanged)
 - **Commit:** (set on merge)
 
+## [2026-12-12] Market-first home & portfolio section (site IA)
+- **Type:** feature
+- **What changed:** New **Markets** start page (`/`) — visual market-conditions dashboard (fear &amp; greed gauge, CAPE thermometer, grouped metric cards with sparklines and history bands, outlook tally bars) built only from pinned `indicators.json`. Portfolio overview, allocation, trades teaser, and guides moved to **`/portfolio/`** with subsection nav; top nav is Markets · Portfolio · Crash lab · Rulebook · Learn · Changelog. Legacy URLs (`/holdings/`, `/trades/`, `/indicators/`, etc.) unchanged.
+- **Requested by:** Sebastian Gedda (2026-12-12)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-12
+- **Affects past results?** No (site only; rulebook v2.2 and ledger rules unchanged)
+- **Commit:** (set on merge)
+
 ## [2026-12-12] Indicators review fixes (pinned data regen)
 - **Type:** maintenance
 - **What changed:** Daily-series change windows, outlook stance vs unconditional base rates (n≥10), meta.json build idempotence, mobile nav/table layout, compact `/indicators/` dashboard — see PR on `cursor/indicators-dashboard-7d71`. Pinned count: **48** series in `indicators.json` (excluding skipped placeholders).

@@ -1,0 +1,55 @@
+---
+import MiniSparkline from "./MiniSparkline.astro";
+import type { BandTone } from "../lib/market_dashboard";
+import { bandLabel } from "../lib/market_dashboard";
+
+interface Props {
+  name: string;
+  tagline?: string;
+  valueDisplay: string;
+  asOf: string;
+  sourceName: string;
+  sourceUrl: string;
+  state?: string;
+  tone: BandTone;
+  href: string;
+  sparkPoints?: { date: string; value: number }[];
+  percentile?: number;
+}
+const {
+  name,
+  tagline,
+  valueDisplay,
+  asOf,
+  sourceName,
+  sourceUrl,
+  state,
+  tone,
+  href,
+  sparkPoints = [],
+  percentile,
+} = Astro.props;
+const band = bandLabel(state, tone);
+const badgeClass =
+  state === "high" ? "market-band--high" : state === "low" ? "market-band--low" : "market-band--typical";
+---
+<article class="market-metric-card card">
+  <div class="market-metric-card__top">
+    <MiniSparkline points={sparkPoints} ariaLabel={`${name} recent trend`} />
+    <span class:list={["market-band", badgeClass]}>{band}</span>
+  </div>
+  <h3 class="market-metric-card__name">
+    <a href={href}>{name}</a>
+  </h3>
+  {tagline && <p class="muted market-metric-card__tag">{tagline}</p>}
+  <p class="market-metric-card__value">{valueDisplay}</p>
+  {percentile != null && (
+    <p class="muted market-metric-card__pct">{percentile.toFixed(0)}th percentile vs its history window</p>
+  )}
+  <p class="muted market-metric-card__meta">
+    As of {asOf} · <a href={sourceUrl}>{sourceName}</a>
+  </p>
+  <p class="market-metric-card__dig">
+    <a href={href}>Dig in →</a>
+  </p>
+</article>

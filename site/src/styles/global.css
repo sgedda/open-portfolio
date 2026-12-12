@@ -1002,3 +1002,168 @@ tr:last-child td {
   font-size: 0.85rem;
   margin: 0.35rem 0 0;
 }
+
+/* —— Market home —— */
+.market-hero {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 720px) {
+  .market-hero {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+}
+.market-hero__summary {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  margin: 0.75rem 0 0;
+}
+.market-hero__gauge {
+  text-align: center;
+}
+.market-home-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 720px) {
+  .market-home-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.market-section {
+  margin-bottom: 2rem;
+}
+.market-section__intro {
+  max-width: 42rem;
+  margin-bottom: 0.75rem;
+}
+.market-metric-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.market-metric-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.market-metric-card__name {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+.market-metric-card__value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+.market-metric-card__dig {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+.market-band {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.market-band--low {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.market-band--typical {
+  background: #f8fafc;
+  color: #334155;
+}
+.market-band--high {
+  background: #fef2f2;
+  color: #991b1b;
+}
+.cape-thermometer__body {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.cape-thermometer__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+.outlook-tally-bars__row {
+  margin-bottom: 0.85rem;
+}
+.outlook-tally-bars__bar {
+  display: flex;
+  height: 1.1rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #f1f5f9;
+}
+.outlook-tally-bars__seg--sup {
+  background: #64748b;
+}
+.outlook-tally-bars__seg--neu {
+  background: #cbd5e1;
+}
+.outlook-tally-bars__seg--head {
+  background: #1e293b;
+}
+.outlook-tally-bars__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  margin-top: 0.5rem;
+}
+.outlook-tally-bars__key::before {
+  content: "";
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.3rem;
+  vertical-align: middle;
+}
+.outlook-tally-bars__key--sup::before {
+  background: #64748b;
+}
+.outlook-tally-bars__key--neu::before {
+  background: #cbd5e1;
+}
+.outlook-tally-bars__key--head::before {
+  background: #1e293b;
+}
+.portfolio-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.portfolio-subnav__link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: #334155;
+}
+.portfolio-subnav__link.is-active {
+  background: #1e293b;
+  color: #fff;
+  border-color: #1e293b;
+}
+.market-portfolio-teaser {
+  margin-top: 2rem;
+}

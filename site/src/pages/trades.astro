@@ -5,6 +5,7 @@ import { loadInstruments, getInstrument } from "../lib/instruments";
 import InstrumentDisplay from "../components/InstrumentDisplay.astro";
 import InShort from "../components/InShort.astro";
 import { tradePlainSentence } from "../lib/trade_plain";
+import PortfolioSubnav from "../components/PortfolioSubnav.astro";
 
 const trades = loadJson<any[]>("trades.json");
 const meta = loadJson<any>("meta.json");
@@ -13,6 +14,7 @@ const rows = (trades || []).filter((t) => !(t.instrument_id === "XEON" && t.side
 ---
 
 <Layout title="Trades">
+  <PortfolioSubnav />
   <h1>Trade ledger</h1>
   <InShort>
     Every buy and sell the rules recorded in public, with the rule that triggered it and where the price came from. Nothing is hidden or rewritten.
