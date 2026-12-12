@@ -48,9 +48,9 @@ us10y:
     limits: One rate does not capture the whole economy. The Fed and markets can move in opposite directions short term.
     portfolio: For information only.
 fed_funds:
-  tagline: The short-term interest rate the Federal Reserve targets
+  tagline: The effective US federal funds rate — overnight lending, kept near the Fed’s target
   read_more:
-    measure: Effective federal funds rate (FRED DFF).
+    measure: Effective federal funds rate (FRED DFF) — the market rate on overnight loans between banks; the Federal Reserve steers it toward its target range.
     how_to_read: Higher rates make cash and short bonds more attractive and can slow borrowing. Markets often price future hikes before they happen.
     history: The Fed cut rates to near zero in 2020 and raised them aggressively from 2022 to combat inflation (FRED).
     limits: “Don’t fight the Fed” is a slogan, not a law. Equities can rise during hiking cycles.
@@ -96,10 +96,10 @@ us_unemployment:
     limits: Does not count discouraged workers or under-employment. One number cannot capture labour quality.
     portfolio: For information only.
 sahm:
-  tagline: A rule-of-thumb recession alarm based on unemployment
+  tagline: Whether unemployment has risen quickly from its recent low
   read_more:
-    measure: Sahm rule recession indicator (FRED SAHMREALTIME), from Claudia Sahm’s published methodology.
-    how_to_read: When the indicator crosses thresholds designed in real time, it flags that a recession may have started. It is meant for policy debate, not trading.
+    measure: Sahm rule indicator (FRED SAHMREALTIME), from Claudia Sahm’s published methodology.
+    how_to_read: In its usual form, the rule compares the three-month average unemployment rate to its low over the prior 12 months. A rise of 0.5 percentage points is the widely cited threshold discussed in policy research — not a trading signal here.
     history: The indicator moved in 2020 during the COVID shock (FRED). It is maintained with official unemployment data revisions.
     limits: Can signal late or during unusual labour shocks. Not used by Open Portfolio.
     portfolio: For information only.
@@ -135,6 +135,14 @@ bitcoin:
     history: Bitcoin fell sharply in 2022 alongside risk assets and rallied before that in 2020–2021 (public price histories). Past swings do not forecast the next.
     limits: Not cash, not a government bond. Regulation and liquidity matter.
     portfolio: For information only. Open Portfolio holds a small bitcoin ETF under separate rules, not this headline price.
+riksbank_policy:
+  tagline: Sweden’s main policy interest rate set by the Riksbank
+  read_more:
+    measure: Policy rate SECBREPOEFF from Sveriges Riksbank SWEA API (formerly the repo rate).
+    how_to_read: Steers short Swedish rates and influences SEK borrowing costs. Moves in steps at policy meetings and between them when markets reprice.
+    history: The Riksbank cut rates during the 2020 shock and raised them again when inflation picked up in the early 2020s (Riksbank published SWEA history).
+    limits: Swedish rates do not map one-for-one to the portfolio’s euro or US instruments.
+    portfolio: For information only.
 gold:
   tagline: The market price of gold in US dollars
   read_more:

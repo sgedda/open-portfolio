@@ -1,11 +1,190 @@
 {
-  "generated_at": "2026-12-12T09:50:38Z",
-  "indicator_count": 18,
-  "skipped": [
-    {
-      "id": "riksbank_policy",
-      "reason": "Riksbank API not wired in this build; no free pinned series committed"
+  "generated_at": "2026-12-12T10:12:38Z",
+  "indicator_count": 19,
+  "skipped": [],
+  "series": {
+    "cape": {
+      "provider": "Shiller",
+      "series_id": "CAPE",
+      "source_url": "https://www.shillerdata.com/ie_data.htm",
+      "download_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1881-01",
+      "last_observation": "2026-12"
+    },
+    "cape_earnings_yield_spread": {
+      "cape": {
+        "provider": "Shiller",
+        "series_id": "CAPE",
+        "source_url": "https://www.shillerdata.com/ie_data.htm",
+        "download_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
+        "fetched_at": "2026-12-12T10:12:38Z",
+        "first_observation": "1881-01",
+        "last_observation": "2026-12"
+      },
+      "real_yield": {
+        "provider": "FRED",
+        "series_id": "DFII10",
+        "source_url": "https://fred.stlouisfed.org/series/DFII10",
+        "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
+        "fetched_at": "2026-12-12T10:12:38Z",
+        "first_observation": "2003-01-02",
+        "last_observation": "2026-12-10"
+      },
+      "fetched_at": "2026-12-12T10:12:38Z"
+    },
+    "vix": {
+      "provider": "FRED",
+      "series_id": "VIXCLS",
+      "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1990-01-02",
+      "last_observation": "2026-12-10"
+    },
+    "wti_oil": {
+      "provider": "FRED",
+      "series_id": "DCOILWTICO",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1986-01-02",
+      "last_observation": "2026-12-08"
+    },
+    "brent_oil": {
+      "provider": "FRED",
+      "series_id": "DCOILBRENTEU",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1987-05-20",
+      "last_observation": "2026-12-08"
+    },
+    "us10y": {
+      "provider": "FRED",
+      "series_id": "DGS10",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1962-01-02",
+      "last_observation": "2026-12-10"
+    },
+    "fed_funds": {
+      "provider": "FRED",
+      "series_id": "DFF",
+      "source_url": "https://fred.stlouisfed.org/series/DFF",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1954-07-01",
+      "last_observation": "2026-12-10"
+    },
+    "ecb_deposit": {
+      "provider": "FRED",
+      "series_id": "ECBDFR",
+      "source_url": "https://fred.stlouisfed.org/series/ECBDFR",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1999-01-01",
+      "last_observation": "2026-12-11"
+    },
+    "baa_spread": {
+      "provider": "FRED",
+      "series_id": "BAA10Y",
+      "source_url": "https://fred.stlouisfed.org/series/BAA10Y",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1986-01-02",
+      "last_observation": "2026-12-10"
+    },
+    "yield_curve": {
+      "provider": "FRED",
+      "series_id": "T10Y2Y",
+      "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1976-06-01",
+      "last_observation": "2026-12-11"
+    },
+    "dxy": {
+      "provider": "FRED",
+      "series_id": "DTWEXBGS",
+      "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "2006-01-02",
+      "last_observation": "2026-12-04"
+    },
+    "us_unemployment": {
+      "provider": "FRED",
+      "series_id": "UNRATE",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1948-01-01",
+      "last_observation": "2026-11-01"
+    },
+    "sahm": {
+      "provider": "FRED",
+      "series_id": "SAHMREALTIME",
+      "source_url": "https://fred.stlouisfed.org/series/SAHMREALTIME",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SAHMREALTIME",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1959-12-01",
+      "last_observation": "2026-11-01"
+    },
+    "stress_fsi": {
+      "provider": "FRED",
+      "series_id": "STLFSI4",
+      "source_url": "https://fred.stlouisfed.org/series/STLFSI4",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1993-12-31",
+      "last_observation": "2026-12-04"
+    },
+    "us_cpi_yoy": {
+      "provider": "FRED",
+      "series_id": "CPIAUCSL",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1948-01",
+      "last_observation": "2026-11"
+    },
+    "ea_hicp_yoy": {
+      "provider": "FRED",
+      "series_id": "CP0000EZ19M086NEST",
+      "source_url": "https://fred.stlouisfed.org/series/CP0000EZ19M086NEST",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP0000EZ19M086NEST",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1997-12",
+      "last_observation": "2026-10"
+    },
+    "bitcoin": {
+      "provider": "FRED",
+      "series_id": "CBBTCUSD",
+      "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CBBTCUSD",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "2014-12-01",
+      "last_observation": "2026-12-11"
+    },
+    "gold": {
+      "provider": "Yahoo Finance",
+      "series_id": "GC=F",
+      "source_url": "https://finance.yahoo.com/quote/GC=F/",
+      "download_url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=max&interval=1d",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "2000-09-01",
+      "last_observation": "2026-12-11"
+    },
+    "riksbank_policy": {
+      "provider": "Sveriges Riksbank",
+      "series_id": "SECBREPOEFF",
+      "source_url": "https://www.riksbank.se/en-gb/statistics/swea/",
+      "download_url": "https://api.riksbank.se/swea/v1/Observations/SECBREPOEFF/1994-06-01/2026-12-12",
+      "fetched_at": "2026-12-12T10:12:38Z",
+      "first_observation": "1994-06-01",
+      "last_observation": "2026-12-11"
     }
-  ],
-  "note": "Computed dashboard stats only; raw full series remain in gitignored cache when fetched."
+  }
 }

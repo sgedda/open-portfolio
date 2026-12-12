@@ -22,7 +22,8 @@ interface Props {
   compact?: boolean;
 }
 const { ind, compact = false } = Astro.props;
-const stateClass = ind.state || "normal";
+const stateClass = ind.state || "typical";
+const stateLabel = { low: "low vs history", typical: "typical vs history", high: "high vs history" }[stateClass] || stateClass;
 function sparkPath(pts: { value: number }[] | undefined) {
   if (!pts?.length) return "";
   const vals = pts.map((p) => p.value);
@@ -48,10 +49,11 @@ function sparkPath(pts: { value: number }[] | undefined) {
   <p class="indicator-box__meta muted">
     As of {ind.as_of} · <a href={ind.source_url} rel="noopener noreferrer">{ind.source_name}</a>
   </p>
-  <p class="indicator-box__changes">
-    {ind.change_1m_label && <span>{ind.change_1m_label}</span>}
-    {ind.change_1y_label && <span>{ind.change_1y_label}</span>}
-  </p>
+  {(ind.change_1m_label || ind.change_1y_label) && (
+    <p class="indicator-box__changes">
+      {[ind.change_1m_label, ind.change_1y_label].filter(Boolean).join(" · ")}
+    </p>
+  )}
   {ind.sparkline?.length ? (
     <svg class="indicator-box__spark" viewBox="0 0 120 28" aria-hidden="true">
       <path d={sparkPath(ind.sparkline)} fill="none" stroke="currentColor" stroke-width="1.5" />
@@ -64,7 +66,7 @@ function sparkPath(pts: { value: number }[] | undefined) {
     ) : (
       <span class="badge badge--info">Information only</span>
     )}
-    <span class:list={["badge", `badge--${stateClass}`]}>{stateClass}</span>
+    <span class:list={["badge", `badge--${stateClass}`]}>{stateLabel}</span>
   </p>
   <p class="indicator-box__more">
     <a href={ind.read_more_href || `/indicators/#${ind.id}`}>Read more</a>

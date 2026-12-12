@@ -5,13 +5,32 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "engine"))
 
-from indicators import merge_content, percentile_since_1990, state_band
+from indicator_math import changes_on_monthly_series, state_band, yoy_from_monthly_levels, levels_by_calendar_month
+from indicators import merge_content
+from rulebook_anchors import all_rulebook_slug_ids, href_for_subsection
+
+
+def test_yoy_skips_missing_calendar_month():
+    """Regression: missing Oct 2025 must not shift YoY comparison to 11 rows back."""
+    by_month = {f"2024-{m:02d}": 100.0 for m in range(1, 13)}
+    by_month.update({f"2025-{m:02d}": 101.0 for m in range(1, 10)})  # through Sep, no Oct
+    by_month["2025-11"] = 102.0
+    yoy = yoy_from_monthly_levels(by_month)
+    assert any(d == "2025-11" for d, _ in yoy)
+    nov_yoy = next(v for d, v in yoy if d == "2025-11")
+    assert abs(nov_yoy - 2.0) < 0.02  # 102 vs 100 in Nov 2024, not a mis-indexed row
+    assert not any(d == "2025-10" for d, _ in yoy)
+    ch_m, ch_y, _ = changes_on_monthly_series(yoy, "2025-11")
+    assert ch_m is None  # October 2025 YoY absent → no 1-month change
+    assert ch_y is not None
 
 
 def test_indicators_json_schema():
     path = os.path.join(HERE, "site", "public", "data", "indicators.json")
     data = json.load(open(path))
     assert data["indicators"], "pinned indicators.json must list at least one series"
+    rb = os.path.join(HERE, "portfolios", "open-portfolio", "rulebook.md")
+    slugs = all_rulebook_slug_ids(rb)
     required = {
         "id",
         "name",
@@ -19,20 +38,30 @@ def test_indicators_json_schema():
         "as_of",
         "source_name",
         "source_url",
+        "source_provider",
         "tagline",
         "read_more_href",
         "read_more",
         "state",
+        "history_since",
     }
     for box in data["indicators"]:
         missing = required - set(box.keys())
         assert not missing, f"{box['id']} missing {missing}"
         assert box["read_more_href"] == f"/indicators/#{box['id']}"
+        assert box["state"] in ("low", "typical", "high")
+        href = box.get("rulebook_href")
+        if href:
+            assert href.split("#", 1)[1] in slugs, href
         rm = box["read_more"]
         for key in ("measure", "how_to_read", "history", "limits", "portfolio"):
             assert rm.get(key), f"{box['id']} read_more.{key}"
+        if box["id"] == "us_cpi_yoy" and box.get("change_1m_label"):
+            assert "1 mo:" in box["change_1m_label"] and "pp" in box["change_1m_label"]
     feeds = [b["id"] for b in data["indicators"] if b.get("feeds_rules")]
     assert set(feeds) == {"cape", "vix"}
+    vix = next(b for b in data["indicators"] if b["id"] == "vix")
+    assert href_for_subsection(rb, "fear tranche") == vix["rulebook_href"]
 
 
 def test_merge_content_attaches_yaml():
@@ -45,6 +74,8 @@ def test_merge_content_attaches_yaml():
 
 def test_percentile_bands():
     series = [(f"2020-01-{i:02d}", float(i)) for i in range(1, 101)]
-    p = percentile_since_1990(series, 50.0)
-    assert 40 < p < 60
-    assert state_band(p) in ("calm", "normal", "stretched")
+    from indicator_math import percentile_in_history
+
+    pct, since = percentile_in_history(series, 50.0)
+    assert 40 < pct < 60
+    assert state_band(pct) in ("low", "typical", "high")

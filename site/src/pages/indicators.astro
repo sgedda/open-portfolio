@@ -13,7 +13,7 @@ const indicators = data.indicators || [];
     Only <strong>Shiller CAPE</strong> and the <strong>VIX</strong> feed Open Portfolio’s published rules (v2.2); everything else is context.
   </p>
   <p class="muted card">
-    {data.label} Indicator colours (calm / normal / stretched) use where today’s reading sits versus history since 1990 — neutral labels, not recommendations.
+    {data.label} Intensity labels (low / typical / high) show where today’s reading sits versus each series’ own history — neutral, not recommendations.
     {data.valuation_note && <> {data.valuation_note}</>}
   </p>
 
@@ -72,8 +72,9 @@ const indicators = data.indicators || [];
           )}
           <p class="muted">
             <strong>Sources:</strong>{" "}
-            <a href={ind.source_url} rel="noopener noreferrer">{ind.source_name}</a>
-            {ind.series_id ? ` (FRED ${ind.series_id})` : null}
+            <a href={ind.source_url} rel="noopener noreferrer">{ind.source_provider || ind.source_name}</a>
+            {ind.series_id ? ` · ${ind.series_id}` : null}
+            {ind.history_since ? ` · percentile history from ${ind.history_since}` : null}
           </p>
         </article>
       );

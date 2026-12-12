@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T09:50:38Z",
+ "generated_at": "2026-12-12T10:12:38Z",
  "label": "Macro context only \u2014 not investment advice. Only VIX and Shiller CAPE feed Open Portfolio rules (v2.2).",
  "valuation_note": "We do not show forward P/E: consistent free long-history forward estimates are not available. Forward P/E uses next-year expected earnings (noisy and revised often); CAPE uses ten years of real earnings.",
  "indicators": [
@@ -11,13 +11,14 @@
    "value_display": "38.33",
    "unit": "ratio",
    "as_of": "2026-12",
+   "source_provider": "Shiller",
    "source_name": "Robert Shiller (shillerdata.com)",
-   "source_url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls",
+   "source_url": "https://www.shillerdata.com/ie_data.htm",
    "series_id": "Shiller ie_data.xls col CAPE",
-   "change_1m": -0.04,
-   "change_1y": -1.26,
-   "change_1m_label": "-0.04",
-   "change_1y_label": "-1.26",
+   "change_1m": -0.0403,
+   "change_1y": -1.2594,
+   "change_1m_label": "1 mo: -0.04",
+   "change_1y_label": "1 yr: -1.26",
    "sparkline": [
     {
      "date": "2016-12",
@@ -504,13 +505,14 @@
      "value": 38.3314
     }
    ],
-   "percentile_since_1990": 91.4,
-   "context_line": "higher than 91% of readings since 1990",
-   "state": "stretched",
    "feeds_rules": true,
-   "rulebook_href": "/rulebook#5-valuation-dial-and-invested-share",
+   "rulebook_href": "/rulebook#5-the-invested-share-dial--per-region-valuation",
    "info_only": false,
    "explanation": "CAPE compares the S&P 500 price to ten years of inflation-adjusted earnings \u2014 a slow, historical lens on how expensive US stocks look. Open Portfolio uses it in the valuation dial (rulebook \u00a75). It can mislead for years if profits shift or if markets simply stay expensive.",
+   "percentile_since_1990": 91.4,
+   "history_since": "1990",
+   "context_line": "higher than 91% of readings since 1990",
+   "state": "high",
    "tagline": "How expensive US stocks are compared with ten years of profits",
    "read_more": {
     "measure": "Shiller CAPE divides the S&P 500 price by the average of inflation-adjusted earnings over the past ten years (Robert Shiller\u2019s public spreadsheet, shillerdata.com).",
@@ -528,14 +530,15 @@
    "value": -0.19,
    "value_display": "-0.19 pp",
    "unit": "percentage points",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12",
+   "source_provider": "Shiller + FRED",
    "source_name": "Shiller CAPE + FRED DFII10",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
-   "series_id": "DFII10 + Shiller",
-   "change_1m": null,
-   "change_1y": -0.79,
-   "change_1m_label": null,
-   "change_1y_label": "-0.79 pp",
+   "source_url": "https://fred.stlouisfed.org/series/DFII10",
+   "series_id": "DFII10 + Shiller CAPE",
+   "change_1m": -0.0173,
+   "change_1y": -0.787,
+   "change_1m_label": "1 mo: -0.02 pp",
+   "change_1y_label": "1 yr: -0.79 pp",
    "sparkline": [
     {
      "date": "2016-12",
@@ -1022,12 +1025,13 @@
      "value": -0.1912
     }
    ],
-   "percentile_since_1990": 0.7,
-   "context_line": "lower than 99% of readings since 1990",
-   "state": "calm",
    "feeds_rules": false,
    "info_only": true,
    "explanation": "Compares the earnings-yield implied by CAPE (roughly 1\u00f7CAPE) to the inflation-linked US 10-year yield. When the spread is low or negative, bonds look competitive versus equities on this simple metric \u2014 but it ignores growth, taxes and timing, and is not a trading signal for Open Portfolio.",
+   "percentile_since_1990": 0.7,
+   "history_since": "2003",
+   "context_line": "lower than 99% of readings since 2003",
+   "state": "low",
    "tagline": "Stock earnings yield versus the real return on 10-year inflation-linked bonds",
    "read_more": {
     "measure": "We take the rough earnings yield implied by CAPE (100 \u00f7 CAPE, in percent) and subtract the US 10-year TIPS yield (FRED DFII10).",
@@ -1046,13 +1050,14 @@
    "value_display": "26.23",
    "unit": "",
    "as_of": "2026-12-10",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+   "source_provider": "FRED",
+   "source_name": "FRED VIXCLS",
+   "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
    "series_id": "VIXCLS",
    "change_1m": 6.77,
    "change_1y": 10.46,
-   "change_1m_label": "+6.77",
-   "change_1y_label": "+10.46",
+   "change_1m_label": "1 mo: +6.77",
+   "change_1y_label": "1 yr: +10.46",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -1391,13 +1396,14 @@
      "value": 26.23
     }
    ],
-   "percentile_since_1990": 85.9,
-   "context_line": "higher than 86% of readings since 1990",
-   "state": "stretched",
    "feeds_rules": true,
-   "rulebook_href": "/rulebook#4a-vix-fear-tranche",
+   "rulebook_href": "/rulebook#4a-the-fear-tranche-vix--extra-buy-when-measurable-panic-peaks",
    "info_only": false,
    "explanation": "Cboe\u2019s measure of expected near-term US stock volatility. Open Portfolio\u2019s fear tranche (rulebook \u00a74a) can add equity exposure when the VIX is very high. Spikes often coincide with panic, but a high VIX does not mean the bottom is in.",
+   "percentile_since_1990": 85.9,
+   "history_since": "1990",
+   "context_line": "higher than 86% of readings since 1990",
+   "state": "high",
    "tagline": "How much volatility investors expect in US stocks over the next month",
    "read_more": {
     "measure": "The Cboe Volatility Index (VIX) is derived from S&P 500 option prices (FRED VIXCLS / Cboe methodology).",
@@ -1416,13 +1422,14 @@
    "value_display": "84.21 USD/bbl",
    "unit": "",
    "as_of": "2026-12-08",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+   "source_provider": "FRED",
+   "source_name": "FRED DCOILWTICO",
+   "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO",
    "series_id": "DCOILWTICO",
-   "change_1m": -10.16,
-   "change_1y": 25.17,
-   "change_1m_label": "-10.16",
-   "change_1y_label": "+25.17",
+   "change_1m": -928.8385826771654,
+   "change_1y": 234.564958283671,
+   "change_1m_label": "1 mo: -928.8%",
+   "change_1y_label": "1 yr: +234.6%",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -1753,13 +1760,14 @@
      "value": 84.21
     }
    ],
-   "percentile_since_1990": 81.7,
-   "context_line": "higher than 82% of readings since 1990",
-   "state": "stretched",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "US benchmark crude price. Feeds transport and inflation expectations; moves with geopolitics and can diverge from stocks for long stretches.",
+   "percentile_since_1990": 81.7,
+   "history_since": "1990",
+   "context_line": "higher than 82% of readings since 1990",
+   "state": "high",
    "tagline": "The US benchmark price for a barrel of crude oil",
    "read_more": {
     "measure": "West Texas Intermediate spot price in USD per barrel (FRED DCOILWTICO).",
@@ -1778,13 +1786,14 @@
    "value_display": "101.36 USD/bbl",
    "unit": "",
    "as_of": "2026-12-08",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+   "source_provider": "FRED",
+   "source_name": "FRED DCOILBRENTEU",
+   "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
    "series_id": "DCOILBRENTEU",
-   "change_1m": 3.53,
-   "change_1y": 38.06,
-   "change_1m_label": "+3.53",
-   "change_1y_label": "+38.06",
+   "change_1m": 2771.388101983003,
+   "change_1y": 166.31634261692065,
+   "change_1m_label": "1 mo: +2771.4%",
+   "change_1y_label": "1 yr: +166.3%",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -2119,13 +2128,14 @@
      "value": 101.36
     }
    ],
-   "percentile_since_1990": 86.3,
-   "context_line": "higher than 86% of readings since 1990",
-   "state": "stretched",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "International crude benchmark. Similar drivers to WTI; useful context for Europe-linked inflation and energy shocks.",
+   "percentile_since_1990": 86.3,
+   "history_since": "1990",
+   "context_line": "higher than 86% of readings since 1990",
+   "state": "high",
    "tagline": "The international benchmark price for crude oil",
    "read_more": {
     "measure": "Brent crude spot price in USD per barrel (FRED DCOILBRENTEU).",
@@ -2144,13 +2154,14 @@
    "value_display": "4.93%",
    "unit": "",
    "as_of": "2026-12-10",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+   "source_provider": "FRED",
+   "source_name": "FRED DGS10",
+   "source_url": "https://fred.stlouisfed.org/series/DGS10",
    "series_id": "DGS10",
    "change_1m": -0.05,
    "change_1y": 0.8,
-   "change_1m_label": "-0.05",
-   "change_1y_label": "+0.80",
+   "change_1m_label": "1 mo: -0.05 pp",
+   "change_1y_label": "1 yr: +0.80 pp",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -2481,13 +2492,14 @@
      "value": 4.93
     }
    ],
-   "percentile_since_1990": 66.6,
-   "context_line": "higher than 67% of readings since 1990",
-   "state": "normal",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "Benchmark long US government borrowing rate. When it rises quickly, growth stocks often wobble \u2014 but the relationship is not one-to-one.",
+   "percentile_since_1990": 66.6,
+   "history_since": "1990",
+   "context_line": "higher than 67% of readings since 1990",
+   "state": "typical",
    "tagline": "How much yield investors earn on a 10-year US government bond",
    "read_more": {
     "measure": "Market yield on constant-maturity 10-year US Treasury notes (FRED DGS10).",
@@ -2501,18 +2513,19 @@
   {
    "id": "fed_funds",
    "category": "rates",
-   "name": "US Fed funds effective rate",
+   "name": "US effective federal funds rate",
    "value": 4.14,
    "value_display": "4.14%",
    "unit": "",
    "as_of": "2026-12-10",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF",
+   "source_provider": "FRED",
+   "source_name": "FRED DFF",
+   "source_url": "https://fred.stlouisfed.org/series/DFF",
    "series_id": "DFF",
    "change_1m": 0.26,
    "change_1y": 0.25,
-   "change_1m_label": "+0.26",
-   "change_1y_label": "+0.25",
+   "change_1m_label": "1 mo: +0.26 pp",
+   "change_1y_label": "1 yr: +0.25 pp",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -2847,16 +2860,17 @@
      "value": 4.14
     }
    ],
-   "percentile_since_1990": 62.5,
-   "context_line": "higher than 63% of readings since 1990",
-   "state": "normal",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
-   "explanation": "Short-term policy rate set by the Federal Reserve. It steers financial conditions; markets often move before or after the Fed, not with it.",
-   "tagline": "The short-term interest rate the Federal Reserve targets",
+   "explanation": "The effective federal funds rate is the market rate on overnight loans; the Federal Reserve keeps it near its target range.",
+   "percentile_since_1990": 62.5,
+   "history_since": "1990",
+   "context_line": "higher than 63% of readings since 1990",
+   "state": "typical",
+   "tagline": "The effective US federal funds rate \u2014 overnight lending, kept near the Fed\u2019s target",
    "read_more": {
-    "measure": "Effective federal funds rate (FRED DFF).",
+    "measure": "Effective federal funds rate (FRED DFF) \u2014 the market rate on overnight loans between banks; the Federal Reserve steers it toward its target range.",
     "how_to_read": "Higher rates make cash and short bonds more attractive and can slow borrowing. Markets often price future hikes before they happen.",
     "history": "The Fed cut rates to near zero in 2020 and raised them aggressively from 2022 to combat inflation (FRED).",
     "limits": "\u201cDon\u2019t fight the Fed\u201d is a slogan, not a law. Equities can rise during hiking cycles.",
@@ -2872,13 +2886,14 @@
    "value_display": "2.50%",
    "unit": "",
    "as_of": "2026-12-11",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR",
+   "source_provider": "FRED",
+   "source_name": "FRED ECBDFR",
+   "source_url": "https://fred.stlouisfed.org/series/ECBDFR",
    "series_id": "ECBDFR",
    "change_1m": 0.0,
    "change_1y": 0.5,
-   "change_1m_label": "+0.00",
-   "change_1y_label": "+0.50",
+   "change_1m_label": "1 mo: +0.00 pp",
+   "change_1y_label": "1 yr: +0.50 pp",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -3213,13 +3228,14 @@
      "value": 2.5
     }
    ],
-   "percentile_since_1990": 81.0,
-   "context_line": "higher than 81% of readings since 1990",
-   "state": "stretched",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "Key euro-area policy rate. Matters for European assets and EUR cash returns; Open Portfolio does not trade on it directly.",
+   "percentile_since_1990": 81.0,
+   "history_since": "1999",
+   "context_line": "higher than 81% of readings since 1999",
+   "state": "high",
    "tagline": "The interest rate the ECB pays on bank deposits in euros",
    "read_more": {
     "measure": "ECB deposit facility rate (FRED ECBDFR).",
@@ -3238,13 +3254,14 @@
    "value_display": "1.56%",
    "unit": "",
    "as_of": "2026-12-10",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+   "source_provider": "FRED",
+   "source_name": "FRED BAA10Y",
+   "source_url": "https://fred.stlouisfed.org/series/BAA10Y",
    "series_id": "BAA10Y",
    "change_1m": 0.05,
    "change_1y": -0.2,
-   "change_1m_label": "+0.05",
-   "change_1y_label": "-0.20",
+   "change_1m_label": "1 mo: +0.05 pp",
+   "change_1y_label": "1 yr: -0.20 pp",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -3575,13 +3592,14 @@
      "value": 1.56
     }
    ],
-   "percentile_since_1990": 10.4,
-   "context_line": "lower than 90% of readings since 1990",
-   "state": "calm",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "Extra yield on riskier corporate bonds over Treasuries. Wider spreads signal credit stress; can rise before or during recessions without timing the market.",
+   "percentile_since_1990": 10.4,
+   "history_since": "1990",
+   "context_line": "lower than 90% of readings since 1990",
+   "state": "low",
    "tagline": "Extra yield on medium-quality corporate bonds over government bonds",
    "read_more": {
     "measure": "Moody's seasoned Baa corporate bond yield minus the 10-year Treasury yield (FRED BAA10Y).",
@@ -3600,13 +3618,14 @@
    "value_display": "0.14 pp",
    "unit": "",
    "as_of": "2026-12-11",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
+   "source_provider": "FRED",
+   "source_name": "FRED T10Y2Y",
+   "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
    "series_id": "T10Y2Y",
    "change_1m": -0.11,
    "change_1y": -0.48,
-   "change_1m_label": "-0.11",
-   "change_1y_label": "-0.48",
+   "change_1m_label": "1 mo: -0.11 pp",
+   "change_1y_label": "1 yr: -0.48 pp",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -3937,13 +3956,14 @@
      "value": 0.14
     }
    ],
-   "percentile_since_1990": 18.0,
-   "context_line": "lower than 82% of readings since 1990",
-   "state": "calm",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "When negative, the curve is inverted: long rates below short rates. Inversions have often preceded recessions, but with long and variable lags \u2014 context only, not a trigger.",
+   "percentile_since_1990": 18.0,
+   "history_since": "1990",
+   "context_line": "lower than 82% of readings since 1990",
+   "state": "low",
    "tagline": "Whether long-term US rates are above or below short-term rates",
    "read_more": {
     "measure": "10-year Treasury yield minus 2-year yield (FRED T10Y2Y).",
@@ -3962,13 +3982,14 @@
    "value_display": "124.59",
    "unit": "",
    "as_of": "2026-12-04",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+   "source_provider": "FRED",
+   "source_name": "FRED DTWEXBGS",
+   "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
    "series_id": "DTWEXBGS",
    "change_1m": 3.1909,
    "change_1y": 3.9126,
-   "change_1m_label": "+3.19",
-   "change_1y_label": "+3.91",
+   "change_1m_label": "1 mo: +3.19",
+   "change_1y_label": "1 yr: +3.91",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -4299,13 +4320,14 @@
      "value": 124.5892
     }
    ],
-   "percentile_since_1990": 96.9,
-   "context_line": "higher than 97% of readings since 1990",
-   "state": "stretched",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "Trade-weighted dollar strength. A stronger dollar can hurt US exporters and tighten global conditions; link to your portfolio is indirect.",
+   "percentile_since_1990": 96.9,
+   "history_since": "2006",
+   "context_line": "higher than 97% of readings since 2006",
+   "state": "high",
    "tagline": "How strong the US dollar is against a basket of trading partners",
    "read_more": {
     "measure": "Federal Reserve broad trade-weighted US dollar index (FRED DTWEXBGS).",
@@ -4324,13 +4346,14 @@
    "value_display": "4.00%",
    "unit": "",
    "as_of": "2026-11-01",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+   "source_provider": "FRED",
+   "source_name": "FRED UNRATE",
+   "source_url": "https://fred.stlouisfed.org/series/UNRATE",
    "series_id": "UNRATE",
    "change_1m": -0.1,
    "change_1y": -0.5,
-   "change_1m_label": "-0.10",
-   "change_1y_label": "-0.50",
+   "change_1m_label": "1 mo: -0.10 pp",
+   "change_1y_label": "1 yr: -0.50 pp",
    "sparkline": [
     {
      "date": "2016-11-01",
@@ -4813,13 +4836,14 @@
      "value": 4.0
     }
    ],
-   "percentile_since_1990": 15.4,
-   "context_line": "lower than 85% of readings since 1990",
-   "state": "calm",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "Share of the labour force without work. Rises lag recessions; low unemployment can coincide with late-cycle euphoria. Lagging, not predictive by itself.",
+   "percentile_since_1990": 15.4,
+   "history_since": "1990",
+   "context_line": "lower than 85% of readings since 1990",
+   "state": "low",
    "tagline": "The share of US workers who are unemployed and looking for work",
    "read_more": {
     "measure": "Civilian unemployment rate, percent (FRED UNRATE).",
@@ -4833,18 +4857,19 @@
   {
    "id": "sahm",
    "category": "labour",
-   "name": "Sahm rule (recession signal)",
+   "name": "Sahm rule indicator",
    "value": -0.03,
    "value_display": "-0.03 pp",
    "unit": "",
    "as_of": "2026-11-01",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SAHMREALTIME",
+   "source_provider": "FRED",
+   "source_name": "FRED SAHMREALTIME",
+   "source_url": "https://fred.stlouisfed.org/series/SAHMREALTIME",
    "series_id": "SAHMREALTIME",
    "change_1m": -0.03,
    "change_1y": -0.46,
-   "change_1m_label": "-0.03",
-   "change_1y_label": "-0.46",
+   "change_1m_label": "1 mo: -0.03 pp",
+   "change_1y_label": "1 yr: -0.46 pp",
    "sparkline": [
     {
      "date": "2016-11-01",
@@ -5327,17 +5352,18 @@
      "value": -0.03
     }
    ],
-   "percentile_since_1990": 34.4,
-   "context_line": "lower than 66% of readings since 1990",
-   "state": "normal",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
-   "explanation": "Realtime recession indicator based on unemployment momentum. Flagged when it crosses thresholds \u2014 useful context, not an Open Portfolio rule.",
-   "tagline": "A rule-of-thumb recession alarm based on unemployment",
+   "explanation": "Claudia Sahm\u2019s real-time indicator based on unemployment. It is designed to flag when the three-month average unemployment rate has risen 0.5 percentage points above its prior 12-month low \u2014 context for recessions, not an Open Portfolio rule.",
+   "percentile_since_1990": 34.4,
+   "history_since": "1990",
+   "context_line": "lower than 66% of readings since 1990",
+   "state": "typical",
+   "tagline": "Whether unemployment has risen quickly from its recent low",
    "read_more": {
-    "measure": "Sahm rule recession indicator (FRED SAHMREALTIME), from Claudia Sahm\u2019s published methodology.",
-    "how_to_read": "When the indicator crosses thresholds designed in real time, it flags that a recession may have started. It is meant for policy debate, not trading.",
+    "measure": "Sahm rule indicator (FRED SAHMREALTIME), from Claudia Sahm\u2019s published methodology.",
+    "how_to_read": "In its usual form, the rule compares the three-month average unemployment rate to its low over the prior 12 months. A rise of 0.5 percentage points is the widely cited threshold discussed in policy research \u2014 not a trading signal here.",
     "history": "The indicator moved in 2020 during the COVID shock (FRED). It is maintained with official unemployment data revisions.",
     "limits": "Can signal late or during unusual labour shocks. Not used by Open Portfolio.",
     "portfolio": "For information only."
@@ -5352,13 +5378,14 @@
    "value_display": "-0.45",
    "unit": "",
    "as_of": "2026-12-04",
-   "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4",
+   "source_provider": "FRED",
+   "source_name": "FRED STLFSI4",
+   "source_url": "https://fred.stlouisfed.org/series/STLFSI4",
    "series_id": "STLFSI4",
    "change_1m": 0.0687,
    "change_1y": -0.0728,
-   "change_1m_label": "+0.07",
-   "change_1y_label": "-0.07",
+   "change_1m_label": "1 mo: +0.07",
+   "change_1y_label": "1 yr: -0.07",
    "sparkline": [
     {
      "date": "2016-12-02",
@@ -5713,13 +5740,14 @@
      "value": -0.4519
     }
    ],
-   "percentile_since_1990": 30.9,
-   "context_line": "lower than 69% of readings since 1990",
-   "state": "calm",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "Combines several market stress measures. High readings mean strained conditions; still not a buy/sell signal for this site.",
+   "percentile_since_1990": 30.9,
+   "history_since": "1993",
+   "context_line": "lower than 69% of readings since 1993",
+   "state": "low",
    "tagline": "A blended score of stress in US financial markets",
    "read_more": {
     "measure": "St. Louis Fed Financial Stress Index (FRED STLFSI4), combining rates, spreads, and volatility components (STL Fed documentation).",
@@ -5736,500 +5764,500 @@
    "name": "US CPI inflation (year on year)",
    "value": 3.73,
    "value_display": "3.73%",
-   "as_of": "2026-11-01",
+   "as_of": "2026-11",
+   "source_provider": "FRED",
    "source_name": "FRED CPIAUCSL",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+   "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
    "series_id": "CPIAUCSL",
-   "change_1m_label": "-0.35 pp vs ~1m",
-   "change_1y_label": "+0.74 pp vs ~1y",
+   "change_1m": null,
+   "change_1y": 1.0361,
+   "change_1m_label": "1 mo: n/a (missing 2026-10 in published series)",
+   "change_1y_label": "1 yr: +1.04 pp",
    "sparkline": [
     {
-     "date": "2016-11-01",
+     "date": "2016-11",
      "value": 1.6843
     },
     {
-     "date": "2016-12-01",
+     "date": "2016-12",
      "value": 2.0508
     },
     {
-     "date": "2017-01-01",
+     "date": "2017-01",
      "value": 2.5104
     },
     {
-     "date": "2017-02-01",
+     "date": "2017-02",
      "value": 2.8104
     },
     {
-     "date": "2017-03-01",
+     "date": "2017-03",
      "value": 2.4412
     },
     {
-     "date": "2017-04-01",
+     "date": "2017-04",
      "value": 2.1762
     },
     {
-     "date": "2017-05-01",
+     "date": "2017-05",
      "value": 1.8563
     },
     {
-     "date": "2017-06-01",
+     "date": "2017-06",
      "value": 1.6406
     },
     {
-     "date": "2017-07-01",
+     "date": "2017-07",
      "value": 1.7251
     },
     {
-     "date": "2017-08-01",
+     "date": "2017-08",
      "value": 1.9281
     },
     {
-     "date": "2017-09-01",
+     "date": "2017-09",
      "value": 2.1806
     },
     {
-     "date": "2017-10-01",
+     "date": "2017-10",
      "value": 2.0208
     },
     {
-     "date": "2017-11-01",
+     "date": "2017-11",
      "value": 2.1725
     },
     {
-     "date": "2017-12-01",
+     "date": "2017-12",
      "value": 2.1299
     },
     {
-     "date": "2018-01-01",
+     "date": "2018-01",
      "value": 2.1513
     },
     {
-     "date": "2018-02-01",
+     "date": "2018-02",
      "value": 2.2635
     },
     {
-     "date": "2018-03-01",
+     "date": "2018-03",
      "value": 2.3309
     },
     {
-     "date": "2018-04-01",
+     "date": "2018-04",
      "value": 2.471
     },
     {
-     "date": "2018-05-01",
+     "date": "2018-05",
      "value": 2.7819
     },
     {
-     "date": "2018-06-01",
+     "date": "2018-06",
      "value": 2.8076
     },
     {
-     "date": "2018-07-01",
+     "date": "2018-07",
      "value": 2.8541
     },
     {
-     "date": "2018-08-01",
+     "date": "2018-08",
      "value": 2.6429
     },
     {
-     "date": "2018-09-01",
+     "date": "2018-09",
      "value": 2.3321
     },
     {
-     "date": "2018-10-01",
+     "date": "2018-10",
      "value": 2.492
     },
     {
-     "date": "2018-11-01",
+     "date": "2018-11",
      "value": 2.1473
     },
     {
-     "date": "2018-12-01",
+     "date": "2018-12",
      "value": 2.0024
     },
     {
-     "date": "2019-01-01",
+     "date": "2019-01",
      "value": 1.4876
     },
     {
-     "date": "2019-02-01",
+     "date": "2019-02",
      "value": 1.5189
     },
     {
-     "date": "2019-03-01",
+     "date": "2019-03",
      "value": 1.8832
     },
     {
-     "date": "2019-04-01",
+     "date": "2019-04",
      "value": 2.0006
     },
     {
-     "date": "2019-05-01",
+     "date": "2019-05",
      "value": 1.7959
     },
     {
-     "date": "2019-06-01",
+     "date": "2019-06",
      "value": 1.6712
     },
     {
-     "date": "2019-07-01",
+     "date": "2019-07",
      "value": 1.8263
     },
     {
-     "date": "2019-08-01",
+     "date": "2019-08",
      "value": 1.7376
     },
     {
-     "date": "2019-09-01",
+     "date": "2019-09",
      "value": 1.6845
     },
     {
-     "date": "2019-10-01",
+     "date": "2019-10",
      "value": 1.734
     },
     {
-     "date": "2019-11-01",
+     "date": "2019-11",
      "value": 2.0923
     },
     {
-     "date": "2019-12-01",
+     "date": "2019-12",
      "value": 2.3195
     },
     {
-     "date": "2020-01-01",
+     "date": "2020-01",
      "value": 2.5998
     },
     {
-     "date": "2020-02-01",
+     "date": "2020-02",
      "value": 2.3413
     },
     {
-     "date": "2020-03-01",
+     "date": "2020-03",
      "value": 1.494
     },
     {
-     "date": "2020-04-01",
+     "date": "2020-04",
      "value": 0.313
     },
     {
-     "date": "2020-05-01",
+     "date": "2020-05",
      "value": 0.1982
     },
     {
-     "date": "2020-06-01",
+     "date": "2020-06",
      "value": 0.7167
     },
     {
-     "date": "2020-07-01",
+     "date": "2020-07",
      "value": 0.9969
     },
     {
-     "date": "2020-08-01",
+     "date": "2020-08",
      "value": 1.2811
     },
     {
-     "date": "2020-09-01",
+     "date": "2020-09",
      "value": 1.391
     },
     {
-     "date": "2020-10-01",
+     "date": "2020-10",
      "value": 1.2304
     },
     {
-     "date": "2020-11-01",
+     "date": "2020-11",
      "value": 1.1757
     },
     {
-     "date": "2020-12-01",
+     "date": "2020-12",
      "value": 1.3204
     },
     {
-     "date": "2021-01-01",
+     "date": "2021-01",
      "value": 1.3738
     },
     {
-     "date": "2021-02-01",
+     "date": "2021-02",
      "value": 1.6698
     },
     {
-     "date": "2021-03-01",
+     "date": "2021-03",
      "value": 2.6678
     },
     {
-     "date": "2021-04-01",
+     "date": "2021-04",
      "value": 4.1331
     },
     {
-     "date": "2021-05-01",
+     "date": "2021-05",
      "value": 4.9183
     },
     {
-     "date": "2021-06-01",
+     "date": "2021-06",
      "value": 5.2956
     },
     {
-     "date": "2021-07-01",
+     "date": "2021-07",
      "value": 5.2452
     },
     {
-     "date": "2021-08-01",
+     "date": "2021-08",
      "value": 5.152
     },
     {
-     "date": "2021-09-01",
+     "date": "2021-09",
      "value": 5.3512
     },
     {
-     "date": "2021-10-01",
+     "date": "2021-10",
      "value": 6.235
     },
     {
-     "date": "2021-11-01",
+     "date": "2021-11",
      "value": 6.902
     },
     {
-     "date": "2021-12-01",
+     "date": "2021-12",
      "value": 7.1743
     },
     {
-     "date": "2022-01-01",
+     "date": "2022-01",
      "value": 7.5588
     },
     {
-     "date": "2022-02-01",
+     "date": "2022-02",
      "value": 7.9373
     },
     {
-     "date": "2022-03-01",
+     "date": "2022-03",
      "value": 8.5722
     },
     {
-     "date": "2022-04-01",
+     "date": "2022-04",
      "value": 8.2318
     },
     {
-     "date": "2022-05-01",
+     "date": "2022-05",
      "value": 8.5382
     },
     {
-     "date": "2022-06-01",
+     "date": "2022-06",
      "value": 8.9794
     },
     {
-     "date": "2022-07-01",
+     "date": "2022-07",
      "value": 8.4626
     },
     {
-     "date": "2022-08-01",
+     "date": "2022-08",
      "value": 8.2226
     },
     {
-     "date": "2022-09-01",
+     "date": "2022-09",
      "value": 8.1921
     },
     {
-     "date": "2022-10-01",
+     "date": "2022-10",
      "value": 7.7588
     },
     {
-     "date": "2022-11-01",
+     "date": "2022-11",
      "value": 7.1229
     },
     {
-     "date": "2022-12-01",
+     "date": "2022-12",
      "value": 6.4046
     },
     {
-     "date": "2023-01-01",
+     "date": "2023-01",
      "value": 6.3272
     },
     {
-     "date": "2023-02-01",
+     "date": "2023-02",
      "value": 5.9578
     },
     {
-     "date": "2023-03-01",
+     "date": "2023-03",
      "value": 4.9177
     },
     {
-     "date": "2023-04-01",
+     "date": "2023-04",
      "value": 4.9501
     },
     {
-     "date": "2023-05-01",
+     "date": "2023-05",
      "value": 4.1319
     },
     {
-     "date": "2023-06-01",
+     "date": "2023-06",
      "value": 3.0706
     },
     {
-     "date": "2023-07-01",
+     "date": "2023-07",
      "value": 3.2877
     },
     {
-     "date": "2023-08-01",
+     "date": "2023-08",
      "value": 3.7225
     },
     {
-     "date": "2023-09-01",
+     "date": "2023-09",
      "value": 3.6872
     },
     {
-     "date": "2023-10-01",
+     "date": "2023-10",
      "value": 3.2513
     },
     {
-     "date": "2023-11-01",
+     "date": "2023-11",
      "value": 3.1333
     },
     {
-     "date": "2023-12-01",
+     "date": "2023-12",
      "value": 3.3159
     },
     {
-     "date": "2024-01-01",
+     "date": "2024-01",
      "value": 3.0883
     },
     {
-     "date": "2024-02-01",
+     "date": "2024-02",
      "value": 3.1571
     },
     {
-     "date": "2024-03-01",
+     "date": "2024-03",
      "value": 3.4868
     },
     {
-     "date": "2024-04-01",
+     "date": "2024-04",
      "value": 3.3608
     },
     {
-     "date": "2024-05-01",
+     "date": "2024-05",
      "value": 3.2443
     },
     {
-     "date": "2024-06-01",
+     "date": "2024-06",
      "value": 2.9703
     },
     {
-     "date": "2024-07-01",
+     "date": "2024-07",
      "value": 2.9415
     },
     {
-     "date": "2024-08-01",
+     "date": "2024-08",
      "value": 2.6071
     },
     {
-     "date": "2024-09-01",
+     "date": "2024-09",
      "value": 2.4265
     },
     {
-     "date": "2024-10-01",
+     "date": "2024-10",
      "value": 2.5788
     },
     {
-     "date": "2024-11-01",
+     "date": "2024-11",
      "value": 2.7195
     },
     {
-     "date": "2024-12-01",
+     "date": "2024-12",
      "value": 2.8707
     },
     {
-     "date": "2025-01-01",
+     "date": "2025-01",
      "value": 2.991
     },
     {
-     "date": "2025-02-01",
+     "date": "2025-02",
      "value": 2.8016
     },
     {
-     "date": "2025-03-01",
+     "date": "2025-03",
      "value": 2.382
     },
     {
-     "date": "2025-04-01",
+     "date": "2025-04",
      "value": 2.3254
     },
     {
-     "date": "2025-05-01",
+     "date": "2025-05",
      "value": 2.3773
     },
     {
-     "date": "2025-06-01",
+     "date": "2025-06",
      "value": 2.6805
     },
     {
-     "date": "2025-07-01",
+     "date": "2025-07",
      "value": 2.7426
     },
     {
-     "date": "2025-08-01",
+     "date": "2025-08",
      "value": 2.9386
     },
     {
-     "date": "2025-09-01",
+     "date": "2025-09",
      "value": 3.0226
     },
     {
-     "date": "2025-11-01",
-     "value": 2.9883
+     "date": "2025-11",
+     "value": 2.6964
     },
     {
-     "date": "2025-12-01",
-     "value": 3.0023
+     "date": "2025-12",
+     "value": 2.6533
     },
     {
-     "date": "2026-01-01",
-     "value": 2.8287
+     "date": "2026-01",
+     "value": 2.3912
     },
     {
-     "date": "2026-02-01",
-     "value": 2.6646
+     "date": "2026-02",
+     "value": 2.434
     },
     {
-     "date": "2026-03-01",
-     "value": 3.3202
+     "date": "2026-03",
+     "value": 3.286
     },
     {
-     "date": "2026-04-01",
-     "value": 3.947
+     "date": "2026-04",
+     "value": 3.7792
     },
     {
-     "date": "2026-05-01",
-     "value": 4.27
+     "date": "2026-05",
+     "value": 4.1666
     },
     {
-     "date": "2026-06-01",
-     "value": 3.7265
+     "date": "2026-06",
+     "value": 3.4635
     },
     {
-     "date": "2026-07-01",
-     "value": 3.5398
+     "date": "2026-07",
+     "value": 3.3039
     },
     {
-     "date": "2026-08-01",
-     "value": 3.713
+     "date": "2026-08",
+     "value": 3.353
     },
     {
-     "date": "2026-09-01",
-     "value": 4.0233
+     "date": "2026-09",
+     "value": 3.7173
     },
     {
-     "date": "2026-10-01",
-     "value": 4.0806
-    },
-    {
-     "date": "2026-11-01",
+     "date": "2026-11",
      "value": 3.7325
     }
    ],
-   "percentile_since_1990": 83.7,
-   "context_line": "higher than 84% of readings since 1990",
-   "state": "stretched",
    "feeds_rules": false,
    "info_only": true,
    "explanation": "How fast US consumer prices rose over the past twelve months. High inflation erodes cash and can push central banks to raise rates, which affects bonds and stocks \u2014 but the link to short-term returns is messy and not a trading input here.",
+   "percentile_since_1990": 84.1,
+   "history_since": "1990",
+   "context_line": "higher than 84% of readings since 1990",
+   "state": "high",
    "tagline": "How fast US consumer prices rose over the past year",
    "read_more": {
     "measure": "Year-on-year percent change in the Consumer Price Index for All Urban Consumers (computed from FRED CPIAUCSL).",
@@ -6246,503 +6274,508 @@
    "name": "Euro area HICP inflation (year on year)",
    "value": 4.01,
    "value_display": "4.01%",
-   "as_of": "2026-10-01",
+   "as_of": "2026-10",
+   "source_provider": "FRED",
    "source_name": "FRED CP0000EZ19M086NEST",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP0000EZ19M086NEST",
+   "source_url": "https://fred.stlouisfed.org/series/CP0000EZ19M086NEST",
    "series_id": "CP0000EZ19M086NEST",
-   "change_1y_label": null,
+   "change_1m": 0.2503,
+   "change_1y": 1.9333,
+   "change_1m_label": "1 mo: +0.25 pp",
+   "change_1y_label": "1 yr: +1.93 pp",
    "sparkline": [
     {
-     "date": "2016-10-01",
+     "date": "2016-10",
      "value": 0.5125
     },
     {
-     "date": "2016-11-01",
+     "date": "2016-11",
      "value": 0.579
     },
     {
-     "date": "2016-12-01",
+     "date": "2016-12",
      "value": 1.0935
     },
     {
-     "date": "2017-01-01",
+     "date": "2017-01",
      "value": 1.7367
     },
     {
-     "date": "2017-02-01",
+     "date": "2017-02",
      "value": 1.9554
     },
     {
-     "date": "2017-03-01",
+     "date": "2017-03",
      "value": 1.545
     },
     {
-     "date": "2017-04-01",
+     "date": "2017-04",
      "value": 1.8885
     },
     {
-     "date": "2017-05-01",
+     "date": "2017-05",
      "value": 1.3946
     },
     {
-     "date": "2017-06-01",
+     "date": "2017-06",
      "value": 1.3027
     },
     {
-     "date": "2017-07-01",
+     "date": "2017-07",
      "value": 1.3347
     },
     {
-     "date": "2017-08-01",
+     "date": "2017-08",
      "value": 1.5391
     },
     {
-     "date": "2017-09-01",
+     "date": "2017-09",
      "value": 1.5587
     },
     {
-     "date": "2017-10-01",
+     "date": "2017-10",
      "value": 1.3767
     },
     {
-     "date": "2017-11-01",
+     "date": "2017-11",
      "value": 1.5223
     },
     {
-     "date": "2017-12-01",
+     "date": "2017-12",
      "value": 1.3489
     },
     {
-     "date": "2018-01-01",
+     "date": "2018-01",
      "value": 1.2964
     },
     {
-     "date": "2018-02-01",
+     "date": "2018-02",
      "value": 1.1252
     },
     {
-     "date": "2018-03-01",
+     "date": "2018-03",
      "value": 1.3947
     },
     {
-     "date": "2018-04-01",
+     "date": "2018-04",
      "value": 1.2357
     },
     {
-     "date": "2018-05-01",
+     "date": "2018-05",
      "value": 1.9432
     },
     {
-     "date": "2018-06-01",
+     "date": "2018-06",
      "value": 1.9667
     },
     {
-     "date": "2018-07-01",
+     "date": "2018-07",
      "value": 2.2036
     },
     {
-     "date": "2018-08-01",
+     "date": "2018-08",
      "value": 2.0841
     },
     {
-     "date": "2018-09-01",
+     "date": "2018-09",
      "value": 2.0757
     },
     {
-     "date": "2018-10-01",
+     "date": "2018-10",
      "value": 2.2759
     },
     {
-     "date": "2018-11-01",
+     "date": "2018-11",
      "value": 1.9279
     },
     {
-     "date": "2018-12-01",
+     "date": "2018-12",
      "value": 1.5193
     },
     {
-     "date": "2019-01-01",
+     "date": "2019-01",
      "value": 1.3811
     },
     {
-     "date": "2019-02-01",
+     "date": "2019-02",
      "value": 1.492
     },
     {
-     "date": "2019-03-01",
+     "date": "2019-03",
      "value": 1.4005
     },
     {
-     "date": "2019-04-01",
+     "date": "2019-04",
      "value": 1.7188
     },
     {
-     "date": "2019-05-01",
+     "date": "2019-05",
      "value": 1.2254
     },
     {
-     "date": "2019-06-01",
+     "date": "2019-06",
      "value": 1.2735
     },
     {
-     "date": "2019-07-01",
+     "date": "2019-07",
      "value": 1.0161
     },
     {
-     "date": "2019-08-01",
+     "date": "2019-08",
      "value": 1.0146
     },
     {
-     "date": "2019-09-01",
+     "date": "2019-09",
      "value": 0.8381
     },
     {
-     "date": "2019-10-01",
+     "date": "2019-10",
      "value": 0.7254
     },
     {
-     "date": "2019-11-01",
+     "date": "2019-11",
      "value": 0.9643
     },
     {
-     "date": "2019-12-01",
+     "date": "2019-12",
      "value": 1.3358
     },
     {
-     "date": "2020-01-01",
+     "date": "2020-01",
      "value": 1.3623
     },
     {
-     "date": "2020-02-01",
+     "date": "2020-02",
      "value": 1.2209
     },
     {
-     "date": "2020-03-01",
+     "date": "2020-03",
      "value": 0.7399
     },
     {
-     "date": "2020-04-01",
+     "date": "2020-04",
      "value": 0.3184
     },
     {
-     "date": "2020-05-01",
+     "date": "2020-05",
      "value": 0.0856
     },
     {
-     "date": "2020-06-01",
+     "date": "2020-06",
      "value": 0.2686
     },
     {
-     "date": "2020-07-01",
+     "date": "2020-07",
      "value": 0.3925
     },
     {
-     "date": "2020-08-01",
+     "date": "2020-08",
      "value": -0.1715
     },
     {
-     "date": "2020-09-01",
+     "date": "2020-09",
      "value": -0.3178
     },
     {
-     "date": "2020-10-01",
+     "date": "2020-10",
      "value": -0.2685
     },
     {
-     "date": "2020-11-01",
+     "date": "2020-11",
      "value": -0.2939
     },
     {
-     "date": "2020-12-01",
+     "date": "2020-12",
      "value": -0.2807
     },
     {
-     "date": "2021-01-01",
+     "date": "2021-01",
      "value": 0.9125
     },
     {
-     "date": "2021-02-01",
+     "date": "2021-02",
      "value": 0.9354
     },
     {
-     "date": "2021-03-01",
+     "date": "2021-03",
      "value": 1.3343
     },
     {
-     "date": "2021-04-01",
+     "date": "2021-04",
      "value": 1.6111
     },
     {
-     "date": "2021-05-01",
+     "date": "2021-05",
      "value": 1.9792
     },
     {
-     "date": "2021-06-01",
+     "date": "2021-06",
      "value": 1.8994
     },
     {
-     "date": "2021-07-01",
+     "date": "2021-07",
      "value": 2.1628
     },
     {
-     "date": "2021-08-01",
+     "date": "2021-08",
      "value": 2.9448
     },
     {
-     "date": "2021-09-01",
+     "date": "2021-09",
      "value": 3.3595
     },
     {
-     "date": "2021-10-01",
+     "date": "2021-10",
      "value": 4.0509
     },
     {
-     "date": "2021-11-01",
+     "date": "2021-11",
      "value": 4.8754
     },
     {
-     "date": "2021-12-01",
+     "date": "2021-12",
      "value": 4.9694
     },
     {
-     "date": "2022-01-01",
+     "date": "2022-01",
      "value": 5.1075
     },
     {
-     "date": "2022-02-01",
+     "date": "2022-02",
      "value": 5.8773
     },
     {
-     "date": "2022-03-01",
+     "date": "2022-03",
      "value": 7.4414
     },
     {
-     "date": "2022-04-01",
+     "date": "2022-04",
      "value": 7.4474
     },
     {
-     "date": "2022-05-01",
+     "date": "2022-05",
      "value": 8.0508
     },
     {
-     "date": "2022-06-01",
+     "date": "2022-06",
      "value": 8.639
     },
     {
-     "date": "2022-07-01",
+     "date": "2022-07",
      "value": 8.8626
     },
     {
-     "date": "2022-08-01",
+     "date": "2022-08",
      "value": 9.1538
     },
     {
-     "date": "2022-09-01",
+     "date": "2022-09",
      "value": 9.9288
     },
     {
-     "date": "2022-10-01",
+     "date": "2022-10",
      "value": 10.621
     },
     {
-     "date": "2022-11-01",
+     "date": "2022-11",
      "value": 10.0468
     },
     {
-     "date": "2022-12-01",
+     "date": "2022-12",
      "value": 9.2001
     },
     {
-     "date": "2023-01-01",
+     "date": "2023-01",
      "value": 8.6375
     },
     {
-     "date": "2023-02-01",
+     "date": "2023-02",
      "value": 8.4994
     },
     {
-     "date": "2023-03-01",
+     "date": "2023-03",
      "value": 6.881
     },
     {
-     "date": "2023-04-01",
+     "date": "2023-04",
      "value": 6.9424
     },
     {
-     "date": "2023-05-01",
+     "date": "2023-05",
      "value": 6.0982
     },
     {
-     "date": "2023-06-01",
+     "date": "2023-06",
      "value": 5.5103
     },
     {
-     "date": "2023-07-01",
+     "date": "2023-07",
      "value": 5.2846
     },
     {
-     "date": "2023-08-01",
+     "date": "2023-08",
      "value": 5.2086
     },
     {
-     "date": "2023-09-01",
+     "date": "2023-09",
      "value": 4.3164
     },
     {
-     "date": "2023-10-01",
+     "date": "2023-10",
      "value": 2.8708
     },
     {
-     "date": "2023-11-01",
+     "date": "2023-11",
      "value": 2.3728
     },
     {
-     "date": "2023-12-01",
+     "date": "2023-12",
      "value": 2.9044
     },
     {
-     "date": "2024-01-01",
+     "date": "2024-01",
      "value": 2.7608
     },
     {
-     "date": "2024-02-01",
+     "date": "2024-02",
      "value": 2.5687
     },
     {
-     "date": "2024-03-01",
+     "date": "2024-03",
      "value": 2.409
     },
     {
-     "date": "2024-04-01",
+     "date": "2024-04",
      "value": 2.3521
     },
     {
-     "date": "2024-05-01",
+     "date": "2024-05",
      "value": 2.5499
     },
     {
-     "date": "2024-06-01",
+     "date": "2024-06",
      "value": 2.5018
     },
     {
-     "date": "2024-07-01",
+     "date": "2024-07",
      "value": 2.5775
     },
     {
-     "date": "2024-08-01",
+     "date": "2024-08",
      "value": 2.1588
     },
     {
-     "date": "2024-09-01",
+     "date": "2024-09",
      "value": 1.7275
     },
     {
-     "date": "2024-10-01",
+     "date": "2024-10",
      "value": 1.9948
     },
     {
-     "date": "2024-11-01",
+     "date": "2024-11",
      "value": 2.2347
     },
     {
-     "date": "2024-12-01",
+     "date": "2024-12",
      "value": 2.4281
     },
     {
-     "date": "2025-01-01",
+     "date": "2025-01",
      "value": 2.4992
     },
     {
-     "date": "2025-02-01",
+     "date": "2025-02",
      "value": 2.2974
     },
     {
-     "date": "2025-03-01",
+     "date": "2025-03",
      "value": 2.1674
     },
     {
-     "date": "2025-04-01",
+     "date": "2025-04",
      "value": 2.155
     },
     {
-     "date": "2025-05-01",
+     "date": "2025-05",
      "value": 1.8649
     },
     {
-     "date": "2025-06-01",
+     "date": "2025-06",
      "value": 1.9628
     },
     {
-     "date": "2025-07-01",
+     "date": "2025-07",
      "value": 2.0142
     },
     {
-     "date": "2025-08-01",
+     "date": "2025-08",
      "value": 2.0217
     },
     {
-     "date": "2025-09-01",
+     "date": "2025-09",
      "value": 2.2168
     },
     {
-     "date": "2025-10-01",
+     "date": "2025-10",
      "value": 2.0774
     },
     {
-     "date": "2025-11-01",
+     "date": "2025-11",
      "value": 2.1147
     },
     {
-     "date": "2025-12-01",
+     "date": "2025-12",
      "value": 1.935
     },
     {
-     "date": "2026-01-01",
+     "date": "2026-01",
      "value": 1.6357
     },
     {
-     "date": "2026-02-01",
+     "date": "2026-02",
      "value": 1.8715
     },
     {
-     "date": "2026-03-01",
+     "date": "2026-03",
      "value": 2.5337
     },
     {
-     "date": "2026-04-01",
+     "date": "2026-04",
      "value": 2.9994
     },
     {
-     "date": "2026-05-01",
+     "date": "2026-05",
      "value": 3.1413
     },
     {
-     "date": "2026-06-01",
+     "date": "2026-06",
      "value": 2.7329
     },
     {
-     "date": "2026-07-01",
+     "date": "2026-07",
      "value": 2.9318
     },
     {
-     "date": "2026-08-01",
+     "date": "2026-08",
      "value": 3.2264
     },
     {
-     "date": "2026-09-01",
+     "date": "2026-09",
      "value": 3.7604
     },
     {
-     "date": "2026-10-01",
+     "date": "2026-10",
      "value": 4.0107
     }
    ],
-   "percentile_since_1990": 92.5,
-   "context_line": "higher than 93% of readings since 1990",
-   "state": "stretched",
    "feeds_rules": false,
    "info_only": true,
    "explanation": "Euro-area consumer inflation. Parallel to US CPI for European context; does not drive Open Portfolio rules.",
+   "percentile_since_1990": 92.5,
+   "history_since": "1997",
+   "context_line": "higher than 93% of readings since 1997",
+   "state": "high",
    "tagline": "How fast consumer prices rose in the euro area over the past year",
    "read_more": {
     "measure": "Year-on-year change in the harmonised index of consumer prices (Eurostat series via FRED CP0000EZ19M086NEST).",
@@ -6761,13 +6794,15 @@
    "value_display": "$47,243",
    "unit": "USD",
    "as_of": "2026-12-11",
+   "source_provider": "FRED",
    "source_name": "FRED",
-   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CBBTCUSD",
+   "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD",
    "series_id": "CBBTCUSD",
-   "change_1m_label": "-36.0% vs ~1m",
-   "change_1y_label": "-48.5% vs ~1y",
+   "change_1m": -278.04175237256794,
+   "change_1y": -206.06288038511042,
+   "change_1m_label": "1 mo: -278.0%",
+   "change_1y_label": "1 yr: -206.1%",
    "drawdown_from_high_pct": 62.1,
-   "context_line": "higher than 72% of readings since 1990 \u00b7 62.1% below all-time high in this window",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -7102,12 +7137,14 @@
      "value": 47242.56
     }
    ],
-   "percentile_since_1990": 71.8,
-   "state": "stretched",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "Digital asset price in USD. Highly volatile; not part of Open Portfolio\u2019s VIX/CAPE rules on this page.",
+   "percentile_since_1990": 71.8,
+   "history_since": "2014",
+   "context_line": "higher than 72% of readings since 2014 (only 13 years of free history in this feed) \u00b7 62.1% below peak in this history window",
+   "state": "high",
    "tagline": "The market price of one bitcoin in US dollars",
    "read_more": {
     "measure": "USD price from FRED CBBTCUSD when available, else Yahoo Finance BTC-USD daily close.",
@@ -7126,353 +7163,441 @@
    "value_display": "$3,744",
    "unit": "USD",
    "as_of": "2026-12-11",
+   "source_provider": "Yahoo Finance",
    "source_name": "Yahoo Finance GC=F",
-   "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=10y&interval=1d",
+   "source_url": "https://finance.yahoo.com/quote/GC=F/",
    "series_id": "GC=F",
-   "change_1m_label": "-6.4% vs ~1m",
-   "change_1y_label": "-13.2% vs ~1y",
-   "drawdown_from_high_pct": 29.6,
-   "context_line": "higher than 88% of readings since 1990 \u00b7 29.6% below all-time high in this window",
+   "change_1m": -2512.1778035901257,
+   "change_1y": -726.6654376475456,
+   "change_1m_label": "1 mo: -2512.2%",
+   "change_1y_label": "1 yr: -726.7%",
+   "drawdown_from_high_pct": 21.1,
    "sparkline": [
     {
-     "date": "2016-12-12",
-     "value": 1163.5
+     "date": "2016-12-01",
+     "value": 1150.0
     },
     {
-     "date": "2017-01-27",
-     "value": 1188.1
+     "date": "2017-02-01",
+     "value": 1252.6
     },
     {
-     "date": "2017-03-14",
-     "value": 1201.9
+     "date": "2017-03-01",
+     "value": 1247.3
     },
     {
-     "date": "2017-04-27",
-     "value": 1263.7
-    },
-    {
-     "date": "2017-06-12",
+     "date": "2017-04-01",
      "value": 1266.1
     },
     {
-     "date": "2017-07-26",
-     "value": 1249.0
+     "date": "2017-05-01",
+     "value": 1272.0
     },
     {
-     "date": "2017-09-08",
-     "value": 1346.0
+     "date": "2017-06-01",
+     "value": 1240.7
     },
     {
-     "date": "2017-10-23",
-     "value": 1277.7
+     "date": "2017-07-01",
+     "value": 1266.6
     },
     {
-     "date": "2017-12-06",
-     "value": 1262.8
+     "date": "2017-08-01",
+     "value": 1316.2
     },
     {
-     "date": "2018-01-23",
-     "value": 1335.7
+     "date": "2017-09-01",
+     "value": 1281.5
     },
     {
-     "date": "2018-03-09",
-     "value": 1322.4
+     "date": "2017-11-01",
+     "value": 1273.2
     },
     {
-     "date": "2018-04-24",
-     "value": 1331.4
+     "date": "2017-12-01",
+     "value": 1306.3
     },
     {
-     "date": "2018-06-07",
-     "value": 1298.7
+     "date": "2018-01-01",
+     "value": 1339.0
     },
     {
-     "date": "2018-07-23",
-     "value": 1224.0
+     "date": "2018-02-01",
+     "value": 1315.5
     },
     {
-     "date": "2018-09-05",
-     "value": 1194.9
+     "date": "2018-03-01",
+     "value": 1322.8
     },
     {
-     "date": "2018-10-18",
-     "value": 1226.5
+     "date": "2018-05-01",
+     "value": 1300.1
     },
     {
-     "date": "2018-12-03",
-     "value": 1233.9
+     "date": "2018-06-01",
+     "value": 1251.3
     },
     {
-     "date": "2019-01-18",
-     "value": 1281.3
+     "date": "2018-08-01",
+     "value": 1200.3
     },
     {
-     "date": "2019-03-06",
-     "value": 1284.9
+     "date": "2018-09-01",
+     "value": 1191.5
     },
     {
-     "date": "2019-04-18",
-     "value": 1271.9
+     "date": "2018-10-01",
+     "value": 1212.3
     },
     {
-     "date": "2019-06-04",
-     "value": 1323.4
+     "date": "2018-11-01",
+     "value": 1220.2
     },
     {
-     "date": "2019-07-18",
+     "date": "2018-12-01",
+     "value": 1278.3
+    },
+    {
+     "date": "2019-01-01",
+     "value": 1319.7
+    },
+    {
+     "date": "2019-02-01",
+     "value": 1312.8
+    },
+    {
+     "date": "2019-03-01",
+     "value": 1293.0
+    },
+    {
+     "date": "2019-04-01",
+     "value": 1282.8
+    },
+    {
+     "date": "2019-05-01",
+     "value": 1305.8
+    },
+    {
+     "date": "2019-06-01",
+     "value": 1409.7
+    },
+    {
+     "date": "2019-07-01",
      "value": 1426.1
     },
     {
-     "date": "2019-08-30",
+     "date": "2019-08-01",
      "value": 1519.1
     },
     {
-     "date": "2019-10-15",
-     "value": 1477.6
+     "date": "2019-10-01",
+     "value": 1511.4
     },
     {
-     "date": "2019-11-27",
-     "value": 1453.4
+     "date": "2019-11-01",
+     "value": 1465.6
     },
     {
-     "date": "2020-01-14",
-     "value": 1542.4
+     "date": "2020-01-01",
+     "value": 1582.9
     },
     {
-     "date": "2020-02-28",
+     "date": "2020-02-01",
      "value": 1564.1
     },
     {
-     "date": "2020-04-14",
-     "value": 1756.7
+     "date": "2020-04-01",
+     "value": 1684.2
     },
     {
-     "date": "2020-05-28",
-     "value": 1713.3
+     "date": "2020-05-01",
+     "value": 1751.7
     },
     {
-     "date": "2020-07-13",
-     "value": 1814.1
+     "date": "2020-06-01",
+     "value": 1800.5
     },
     {
-     "date": "2020-08-25",
-     "value": 1923.1
+     "date": "2020-07-01",
+     "value": 1962.8
     },
     {
-     "date": "2020-10-08",
+     "date": "2020-08-01",
+     "value": 1978.6
+    },
+    {
+     "date": "2020-09-01",
+     "value": 1895.5
+    },
+    {
+     "date": "2020-10-01",
+     "value": 1879.9
+    },
+    {
+     "date": "2020-12-01",
      "value": 1895.1
     },
     {
-     "date": "2020-11-20",
-     "value": 1872.4
+     "date": "2021-01-01",
+     "value": 1847.3
     },
     {
-     "date": "2021-01-07",
-     "value": 1913.6
+     "date": "2021-02-01",
+     "value": 1728.8
     },
     {
-     "date": "2021-02-23",
-     "value": 1805.9
+     "date": "2021-03-01",
+     "value": 1713.8
     },
     {
-     "date": "2021-04-08",
-     "value": 1758.2
+     "date": "2021-04-01",
+     "value": 1767.7
     },
     {
-     "date": "2021-05-21",
-     "value": 1876.7
+     "date": "2021-05-01",
+     "value": 1902.5
     },
     {
-     "date": "2021-07-07",
-     "value": 1802.1
+     "date": "2021-06-01",
+     "value": 1771.6
     },
     {
-     "date": "2021-08-19",
-     "value": 1783.1
+     "date": "2021-07-01",
+     "value": 1812.6
     },
     {
-     "date": "2021-10-04",
-     "value": 1767.6
+     "date": "2021-09-01",
+     "value": 1757.0
     },
     {
-     "date": "2021-11-16",
-     "value": 1854.1
+     "date": "2021-10-01",
+     "value": 1783.9
     },
     {
-     "date": "2021-12-31",
+     "date": "2021-11-01",
+     "value": 1773.6
+    },
+    {
+     "date": "2021-12-01",
      "value": 1828.6
     },
     {
-     "date": "2022-02-15",
-     "value": 1856.2
+     "date": "2022-01-01",
+     "value": 1795.0
     },
     {
-     "date": "2022-03-31",
+     "date": "2022-02-01",
+     "value": 1900.7
+    },
+    {
+     "date": "2022-03-01",
      "value": 1949.2
     },
     {
-     "date": "2022-05-16",
-     "value": 1814.0
+     "date": "2022-04-01",
+     "value": 1911.7
     },
     {
-     "date": "2022-06-30",
+     "date": "2022-06-01",
      "value": 1807.3
     },
     {
-     "date": "2022-08-15",
-     "value": 1798.1
+     "date": "2022-07-01",
+     "value": 1762.9
     },
     {
-     "date": "2022-09-28",
-     "value": 1670.0
+     "date": "2022-08-01",
+     "value": 1726.2
     },
     {
-     "date": "2022-11-10",
-     "value": 1753.7
+     "date": "2022-09-01",
+     "value": 1672.0
     },
     {
-     "date": "2022-12-27",
-     "value": 1823.1
+     "date": "2022-10-01",
+     "value": 1640.7
     },
     {
-     "date": "2023-02-10",
-     "value": 1874.5
+     "date": "2022-11-01",
+     "value": 1746.0
     },
     {
-     "date": "2023-03-28",
-     "value": 1973.5
+     "date": "2022-12-01",
+     "value": 1826.2
     },
     {
-     "date": "2023-05-11",
-     "value": 2020.5
+     "date": "2023-02-01",
+     "value": 1836.7
     },
     {
-     "date": "2023-06-27",
-     "value": 1923.8
+     "date": "2023-03-01",
+     "value": 1969.0
     },
     {
-     "date": "2023-08-10",
-     "value": 1948.9
+     "date": "2023-04-01",
+     "value": 1999.1
     },
     {
-     "date": "2023-09-25",
-     "value": 1936.6
+     "date": "2023-05-01",
+     "value": 1963.9
     },
     {
-     "date": "2023-11-07",
-     "value": 1973.5
+     "date": "2023-06-01",
+     "value": 1929.4
     },
     {
-     "date": "2023-12-20",
-     "value": 2047.7
+     "date": "2023-07-01",
+     "value": 1970.5
     },
     {
-     "date": "2024-02-06",
-     "value": 2051.3999
+     "date": "2023-08-01",
+     "value": 1965.9
     },
     {
-     "date": "2024-03-21",
-     "value": 2184.7
+     "date": "2023-09-01",
+     "value": 1866.1
     },
     {
-     "date": "2024-05-06",
-     "value": 2331.2
+     "date": "2023-11-01",
+     "value": 2038.1
     },
     {
-     "date": "2024-06-20",
-     "value": 2369.0
+     "date": "2023-12-01",
+     "value": 2071.8
     },
     {
-     "date": "2024-08-05",
-     "value": 2444.3999
+     "date": "2024-01-01",
+     "value": 2048.3999
     },
     {
-     "date": "2024-09-18",
-     "value": 2598.6001
+     "date": "2024-02-01",
+     "value": 2054.7
     },
     {
-     "date": "2024-10-31",
+     "date": "2024-03-01",
+     "value": 2217.3999
+    },
+    {
+     "date": "2024-04-01",
+     "value": 2302.8999
+    },
+    {
+     "date": "2024-05-01",
+     "value": 2322.8999
+    },
+    {
+     "date": "2024-06-01",
+     "value": 2339.6001
+    },
+    {
+     "date": "2024-07-01",
+     "value": 2426.5
+    },
+    {
+     "date": "2024-08-01",
+     "value": 2527.6001
+    },
+    {
+     "date": "2024-10-01",
      "value": 2749.3
     },
     {
-     "date": "2024-12-16",
-     "value": 2670.0
+     "date": "2024-11-01",
+     "value": 2657.0
     },
     {
-     "date": "2025-01-31",
+     "date": "2025-01-01",
      "value": 2812.5
     },
     {
-     "date": "2025-03-18",
-     "value": 3040.8
+     "date": "2025-02-01",
+     "value": 2848.5
+    },
+    {
+     "date": "2025-03-01",
+     "value": 3122.8
+    },
+    {
+     "date": "2025-04-01",
+     "value": 3319.1001
     },
     {
      "date": "2025-05-01",
-     "value": 3222.2
+     "value": 3288.8999
     },
     {
-     "date": "2025-06-16",
-     "value": 3417.3
+     "date": "2025-07-01",
+     "value": 3293.2
     },
     {
-     "date": "2025-07-30",
-     "value": 3295.8
+     "date": "2025-08-01",
+     "value": 3516.1001
     },
     {
-     "date": "2025-09-12",
-     "value": 3686.3999
+     "date": "2025-09-01",
+     "value": 3873.2
     },
     {
-     "date": "2025-10-27",
-     "value": 4019.7
+     "date": "2025-10-01",
+     "value": 3996.5
     },
     {
-     "date": "2025-12-10",
-     "value": 4224.7002
+     "date": "2025-11-01",
+     "value": 4254.8999
     },
     {
-     "date": "2026-01-27",
-     "value": 5082.6001
+     "date": "2025-12-01",
+     "value": 4341.1001
     },
     {
-     "date": "2026-03-12",
-     "value": 5125.7998
+     "date": "2026-01-01",
+     "value": 4745.1001
     },
     {
-     "date": "2026-04-27",
-     "value": 4693.7002
+     "date": "2026-04-01",
+     "value": 4629.6001
     },
     {
-     "date": "2026-06-10",
-     "value": 4133.2998
+     "date": "2026-05-01",
+     "value": 4593.0
     },
     {
-     "date": "2026-07-27",
-     "value": 4077.0
+     "date": "2026-06-01",
+     "value": 4038.5
     },
     {
-     "date": "2026-09-09",
-     "value": 4460.7002
+     "date": "2026-07-01",
+     "value": 4107.0
     },
     {
-     "date": "2026-10-22",
-     "value": 4060.3999
+     "date": "2026-08-01",
+     "value": 4481.5
     },
     {
-     "date": "2026-12-07",
-     "value": 3784.8
+     "date": "2026-09-01",
+     "value": 4186.7002
+    },
+    {
+     "date": "2026-10-01",
+     "value": 3898.8999
+    },
+    {
+     "date": "2026-12-01",
+     "value": 3743.7
     },
     {
      "date": "2026-12-11",
      "value": 3743.7
     }
    ],
-   "percentile_since_1990": 88.2,
-   "state": "stretched",
    "feeds_rules": false,
    "rulebook_href": null,
    "info_only": true,
    "explanation": "Gold priced in USD via COMEX futures. Often discussed in crises; can rise or fall when stocks fall.",
+   "percentile_since_1990": 95.6,
+   "history_since": "2000",
+   "context_line": "higher than 96% of readings since 2000 \u00b7 21.1% below peak in this history window",
+   "state": "high",
    "tagline": "The market price of gold in US dollars",
    "read_more": {
     "measure": "COMEX gold futures continuous close (Yahoo Finance GC=F).",
@@ -7482,17 +7607,378 @@
     "portfolio": "For information only. The portfolio\u2019s gold ETC follows separate thesis rules, not this dashboard box."
    },
    "read_more_href": "/indicators/#gold"
-  }
- ],
- "skipped": [
+  },
   {
    "id": "riksbank_policy",
-   "reason": "Riksbank API not wired in this build; no free pinned series committed"
+   "category": "rates",
+   "name": "Riksbank policy rate",
+   "value": 2.0,
+   "value_display": "2.00%",
+   "as_of": "2026-12-11",
+   "source_provider": "Sveriges Riksbank",
+   "source_name": "Riksbank SWEA (SECBREPOEFF)",
+   "source_url": "https://www.riksbank.se/en-gb/statistics/swea/",
+   "series_id": "SECBREPOEFF",
+   "change_1m": 0.0,
+   "change_1y": 0.25,
+   "change_1m_label": "1 mo: +0.00 pp",
+   "change_1y_label": "1 yr: +0.25 pp",
+   "sparkline": [
+    {
+     "date": "2016-12-01",
+     "value": -0.5
+    },
+    {
+     "date": "2017-01-17",
+     "value": -0.5
+    },
+    {
+     "date": "2017-03-01",
+     "value": -0.5
+    },
+    {
+     "date": "2017-04-13",
+     "value": -0.5
+    },
+    {
+     "date": "2017-06-01",
+     "value": -0.5
+    },
+    {
+     "date": "2017-07-18",
+     "value": -0.5
+    },
+    {
+     "date": "2017-08-30",
+     "value": -0.5
+    },
+    {
+     "date": "2017-10-12",
+     "value": -0.5
+    },
+    {
+     "date": "2017-11-24",
+     "value": -0.5
+    },
+    {
+     "date": "2018-01-11",
+     "value": -0.5
+    },
+    {
+     "date": "2018-02-23",
+     "value": -0.5
+    },
+    {
+     "date": "2018-04-11",
+     "value": -0.5
+    },
+    {
+     "date": "2018-05-28",
+     "value": -0.5
+    },
+    {
+     "date": "2018-07-12",
+     "value": -0.5
+    },
+    {
+     "date": "2018-08-24",
+     "value": -0.5
+    },
+    {
+     "date": "2018-10-08",
+     "value": -0.5
+    },
+    {
+     "date": "2018-11-20",
+     "value": -0.5
+    },
+    {
+     "date": "2019-01-09",
+     "value": -0.25
+    },
+    {
+     "date": "2019-02-21",
+     "value": -0.25
+    },
+    {
+     "date": "2019-04-05",
+     "value": -0.25
+    },
+    {
+     "date": "2019-05-23",
+     "value": -0.25
+    },
+    {
+     "date": "2019-07-10",
+     "value": -0.25
+    },
+    {
+     "date": "2019-08-22",
+     "value": -0.25
+    },
+    {
+     "date": "2019-10-04",
+     "value": -0.25
+    },
+    {
+     "date": "2019-11-18",
+     "value": -0.25
+    },
+    {
+     "date": "2020-01-08",
+     "value": 0.0
+    },
+    {
+     "date": "2020-02-20",
+     "value": 0.0
+    },
+    {
+     "date": "2020-04-03",
+     "value": 0.0
+    },
+    {
+     "date": "2020-05-22",
+     "value": 0.0
+    },
+    {
+     "date": "2020-07-07",
+     "value": 0.0
+    },
+    {
+     "date": "2020-08-19",
+     "value": 0.0
+    },
+    {
+     "date": "2020-10-01",
+     "value": 0.0
+    },
+    {
+     "date": "2020-11-13",
+     "value": 0.0
+    },
+    {
+     "date": "2020-12-30",
+     "value": 0.0
+    },
+    {
+     "date": "2021-02-16",
+     "value": 0.0
+    },
+    {
+     "date": "2021-03-31",
+     "value": 0.0
+    },
+    {
+     "date": "2021-05-18",
+     "value": 0.0
+    },
+    {
+     "date": "2021-07-01",
+     "value": 0.0
+    },
+    {
+     "date": "2021-08-13",
+     "value": 0.0
+    },
+    {
+     "date": "2021-09-27",
+     "value": 0.0
+    },
+    {
+     "date": "2021-11-09",
+     "value": 0.0
+    },
+    {
+     "date": "2021-12-22",
+     "value": 0.0
+    },
+    {
+     "date": "2022-02-08",
+     "value": 0.0
+    },
+    {
+     "date": "2022-03-23",
+     "value": 0.0
+    },
+    {
+     "date": "2022-05-09",
+     "value": 0.25
+    },
+    {
+     "date": "2022-06-23",
+     "value": 0.25
+    },
+    {
+     "date": "2022-08-08",
+     "value": 0.75
+    },
+    {
+     "date": "2022-09-20",
+     "value": 0.75
+    },
+    {
+     "date": "2022-11-02",
+     "value": 1.75
+    },
+    {
+     "date": "2022-12-15",
+     "value": 2.5
+    },
+    {
+     "date": "2023-01-31",
+     "value": 2.5
+    },
+    {
+     "date": "2023-03-15",
+     "value": 3.0
+    },
+    {
+     "date": "2023-05-02",
+     "value": 3.0
+    },
+    {
+     "date": "2023-06-16",
+     "value": 3.5
+    },
+    {
+     "date": "2023-08-01",
+     "value": 3.75
+    },
+    {
+     "date": "2023-09-13",
+     "value": 3.75
+    },
+    {
+     "date": "2023-10-26",
+     "value": 4.0
+    },
+    {
+     "date": "2023-12-08",
+     "value": 4.0
+    },
+    {
+     "date": "2024-01-25",
+     "value": 4.0
+    },
+    {
+     "date": "2024-03-08",
+     "value": 4.0
+    },
+    {
+     "date": "2024-04-24",
+     "value": 4.0
+    },
+    {
+     "date": "2024-06-11",
+     "value": 3.75
+    },
+    {
+     "date": "2024-07-25",
+     "value": 3.75
+    },
+    {
+     "date": "2024-09-06",
+     "value": 3.5
+    },
+    {
+     "date": "2024-10-21",
+     "value": 3.25
+    },
+    {
+     "date": "2024-12-03",
+     "value": 2.75
+    },
+    {
+     "date": "2025-01-23",
+     "value": 2.5
+    },
+    {
+     "date": "2025-03-07",
+     "value": 2.25
+    },
+    {
+     "date": "2025-04-23",
+     "value": 2.25
+    },
+    {
+     "date": "2025-06-10",
+     "value": 2.25
+    },
+    {
+     "date": "2025-07-24",
+     "value": 2.0
+    },
+    {
+     "date": "2025-09-05",
+     "value": 2.0
+    },
+    {
+     "date": "2025-10-20",
+     "value": 1.75
+    },
+    {
+     "date": "2025-12-02",
+     "value": 1.75
+    },
+    {
+     "date": "2026-01-22",
+     "value": 1.75
+    },
+    {
+     "date": "2026-03-06",
+     "value": 1.75
+    },
+    {
+     "date": "2026-04-22",
+     "value": 1.75
+    },
+    {
+     "date": "2026-06-08",
+     "value": 1.75
+    },
+    {
+     "date": "2026-07-22",
+     "value": 1.75
+    },
+    {
+     "date": "2026-09-03",
+     "value": 1.75
+    },
+    {
+     "date": "2026-10-16",
+     "value": 1.75
+    },
+    {
+     "date": "2026-11-30",
+     "value": 2.0
+    },
+    {
+     "date": "2026-12-11",
+     "value": 2.0
+    }
+   ],
+   "feeds_rules": false,
+   "info_only": true,
+   "explanation": "Sweden\u2019s main policy interest rate (SWEA series SECBREPOEFF). Context for SEK and Nordic rates; not an Open Portfolio trading input.",
+   "percentile_since_1990": 54.3,
+   "history_since": "1994",
+   "context_line": "higher than 54% of readings since 1994",
+   "state": "typical",
+   "tagline": "Sweden\u2019s main policy interest rate set by the Riksbank",
+   "read_more": {
+    "measure": "Policy rate SECBREPOEFF from Sveriges Riksbank SWEA API (formerly the repo rate).",
+    "how_to_read": "Steers short Swedish rates and influences SEK borrowing costs. Moves in steps at policy meetings and between them when markets reprice.",
+    "history": "The Riksbank cut rates during the 2020 shock and raised them again when inflation picked up in the early 2020s (Riksbank published SWEA history).",
+    "limits": "Swedish rates do not map one-for-one to the portfolio\u2019s euro or US instruments.",
+    "portfolio": "For information only."
+   },
+   "read_more_href": "/indicators/#riksbank_policy"
   }
  ],
+ "skipped": [],
  "state_legend": {
-  "calm": "Below ~33rd percentile since 1990",
-  "normal": "Middle third",
-  "stretched": "Above ~67th percentile"
+  "low": "Below ~33rd percentile vs this series\u2019 history",
+  "typical": "Middle third",
+  "high": "Above ~67th percentile vs this series\u2019 history"
  }
 }
