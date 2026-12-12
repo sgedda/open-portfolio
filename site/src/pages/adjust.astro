@@ -1,11 +1,15 @@
 ---
 import Layout from "../components/Layout.astro";
+import InShort from "../components/InShort.astro";
 import { loadJson } from "../lib/md";
 const meta = loadJson<any>("meta.json");
 const params = meta.adjustable?.params || [];
 ---
 <Layout title="Adjust (what-if)">
   <h1>Adjust (what-if)</h1>
+  <InShort>
+    Move sliders to see how different rule settings would have looked on past prices. The official ledger never changes — this is a browser-only experiment.
+  </InShort>
   <p class="lead">
     Slide the rules in your browser only — the official ledger never changes. Hindsight numbers are pinned to the ledger snapshot date shown below.
   </p>
@@ -99,6 +103,7 @@ const params = meta.adjustable?.params || [];
         row.className = "slider-row";
         const lab = document.createElement("label");
         lab.textContent = `${p.label}: `;
+        if (p.detail) lab.title = p.detail;
         const val = document.createElement("span");
         const input = document.createElement("input");
         input.type = "range";

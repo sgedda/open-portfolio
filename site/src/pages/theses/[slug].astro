@@ -21,5 +21,11 @@ const html = renderMarkdown(readPortfolioMd(`theses/${slug}.md`));
 ---
 <Layout title={slug}>
   <p><a href="/theses">← All theses</a></p>
+  {slug === "ai-infrastructure" && (
+    <p class="card muted">
+      For slow-moving macro evidence on productivity, power use, semiconductors, and software investment versus hype, see the{" "}
+      <a href="/indicators/#group-ai_watch">AI watch</a> indicator group (information only, not thesis rules).
+    </p>
+  )}
   <MarkdownArticle html={html} />
 </Layout>

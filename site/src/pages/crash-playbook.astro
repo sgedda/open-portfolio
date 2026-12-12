@@ -3,10 +3,14 @@ import Layout from "../components/Layout.astro";
 import { readPortfolioMd } from "../lib/md";
 import { renderMarkdown } from "../lib/markdown";
 import MarkdownArticle from "../components/MarkdownArticle.astro";
+import InShort from "../components/InShort.astro";
 
 const html = renderMarkdown(readPortfolioMd("crash-playbook.md"));
 ---
 <Layout title="Crash playbook">
   <h1>Crash playbook</h1>
+  <InShort>
+    Narrative notes on how drop and fear rules are meant to behave in a severe selloff — companion to the rulebook, not a forecast.
+  </InShort>
   <MarkdownArticle html={html} />
 </Layout>

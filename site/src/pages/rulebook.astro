@@ -1,18 +1,26 @@
 ---
 import Layout from "../components/Layout.astro";
 import { readPortfolioMd } from "../lib/md";
-import { extractRulebookDraftingNote, extractNumberedToc, renderMarkdown } from "../lib/markdown";
+import { extractRulebookDraftingNote, extractNumberedToc, injectRulebookPlainSummaries, renderMarkdown } from "../lib/markdown";
+import { RULEBOOK_IN_SHORT } from "../lib/rulebook_plain";
+import InShort from "../components/InShort.astro";
 import MarkdownArticle from "../components/MarkdownArticle.astro";
 import MarkdownToc from "../components/MarkdownToc.astro";
 
 const raw = readPortfolioMd("rulebook.md");
 const { body, drafting } = extractRulebookDraftingNote(raw);
 const toc = extractNumberedToc(body);
-const bodyHtml = renderMarkdown(body.replace(/^# [^\n]+\n+/, ""));
+const bodyHtml = injectRulebookPlainSummaries(
+  renderMarkdown(body.replace(/^# [^\n]+\n+/, "")),
+  RULEBOOK_IN_SHORT
+);
 const draftingHtml = drafting ? renderMarkdown(drafting) : "";
 ---
 
 <Layout title="Rulebook">
+  <InShort>
+    The full, official rule text for the fictional portfolio (v2.2). Grey boxes above each numbered section are plain summaries — if they disagree, the section text wins.
+  </InShort>
   <p class="lead">Public rules for the fictional paper-money portfolio (v2.2). Same text as the repository; formatted for reading.</p>
   <p class="card muted">Educational backtests of §4 drop rules in past crashes: <a href="/crash-lab">Crash lab</a> (hypothetical, not the ledger).</p>
   <MarkdownToc items={toc} />

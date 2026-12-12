@@ -3,6 +3,7 @@ import Layout from "../components/Layout.astro";
 import { loadJson } from "../lib/md";
 import { loadInstruments, getInstrument } from "../lib/instruments";
 import InstrumentDisplay from "../components/InstrumentDisplay.astro";
+import InShort from "../components/InShort.astro";
 
 const snap = loadJson<any>("snapshot.json");
 const meta = loadJson<any>("meta.json");
@@ -13,6 +14,9 @@ const total = snap.total || {};
 
 <Layout title="Holdings">
   <h1>Holdings</h1>
+  <InShort>
+    What the paper portfolio holds right now: each fund&apos;s name, role, and weight — not just ticker codes.
+  </InShort>
   <p class="lead">
     Snapshot <strong>{total.snapshot_date}</strong>. Every line shows the fund name, what it invests in, and its role — not just a ticker.
   </p>

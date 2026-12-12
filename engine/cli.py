@@ -12,6 +12,7 @@
   python engine/cli.py longrun          multi-decade robustness test of the trend-filter variants (proxy histories fetched into the cache) -> longrun-trend-test.md
   python engine/cli.py adjust --set k=v  WHAT-IF hindsight + day-one for visitor slider values (bounds in config "adjustable"; never touches ledger)
   python engine/cli.py backtest         Crash Lab: historical crash backtests -> site/public/data/crash_lab.json (use --fetch to refresh prices)
+  python engine/cli.py indicators       Economic indicators dashboard -> site/public/data/indicators.json (use with live fetch; CI uses pinned file)
 
 Options: --portfolio NAME|PATH (default open-portfolio).  Market data cache: $OP_DATA_DIR or ~/.cache/open-portfolio/<name> (not committed).
 """
@@ -30,7 +31,7 @@ def fetch_vix(cfg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["fetch-prices", "triggers", "dial", "dayone", "snapshot", "returns", "hindsight", "crash-playbook", "adjust", "longrun", "backtest"])
+    ap.add_argument("command", choices=["fetch-prices", "triggers", "dial", "dayone", "snapshot", "returns", "hindsight", "crash-playbook", "adjust", "longrun", "backtest", "indicators"])
     ap.add_argument("--portfolio", default="open-portfolio")
     ap.add_argument("--write-ledger", action="store_true", help="dayone: append launch rows to ledger/ (real prices required)")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="adjust: adjustable parameter and value (repeatable)")
@@ -66,6 +67,17 @@ def main():
         run_script("run_hindsight.py", cfg)
     elif a.command == "crash-playbook":
         run_script("crash_playbook.py", cfg)
+    elif a.command == "indicators":
+        import indicators as ind
+        p = os.path.join(HERE, "..", "site", "public", "data", "indicators.json")
+        if os.environ.get("OP_SKIP_FETCH") == "1" and "--fetch" not in sys.argv:
+            if os.path.exists(p):
+                data = json.load(open(p))
+                data = ind.merge_content(data, cfg["_dir"])
+                json.dump(data, open(p, "w"), indent=1)
+                print("OP_SKIP_FETCH=1: refreshed copy on committed", p)
+                sys.exit(0)
+        ind.write_site_json(fetch=True, portfolio_dir=cfg["_dir"])
     elif a.command == "backtest":
         import crash_lab_build
         extra = []

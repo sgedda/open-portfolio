@@ -1,0 +1,62 @@
+---
+import FearGreedGauge from "./FearGreedGauge.astro";
+
+interface Snapshot {
+  value: number;
+  label: string;
+  as_of: string;
+}
+interface Props {
+  data: any;
+  compact?: boolean;
+  showHistory?: boolean;
+  showNote?: boolean;
+}
+const { data, compact = false, showHistory = true, showNote = true } = Astro.props;
+const snaps = data.history_snapshots || {};
+const rows: { title: string; snap?: Snapshot | null }[] = [
+  { title: "Previous close", snap: snaps.previous_close },
+  { title: "1 week ago", snap: snaps.one_week },
+  { title: "1 month ago", snap: snaps.one_month },
+  { title: "1 year ago", snap: snaps.one_year },
+];
+---
+<div class:list={["fear-greed-panel", compact && "fear-greed-panel--compact", "card"]}>
+  <header class="fear-greed-panel__head">
+    <h3 class="fear-greed-panel__title">{data.name}</h3>
+    {showNote && (
+      <p class="muted fear-greed-panel__note">
+        {compact ? (
+          <> <strong>In short:</strong> A 0–100 fear-vs-greed score from public data — not CNN&apos;s index; does not trade the portfolio.</>
+        ) : (
+          <>{data.disclaimer_cnn} Information only — does not feed portfolio rules.</>
+        )}
+      </p>
+    )}
+  </header>
+  <div class="fear-greed-panel__gauge-wrap">
+    <FearGreedGauge score={data.composite} label={data.label} compact={compact} />
+  </div>
+  {showHistory && (
+    <dl class="fear-greed-panel__history">
+      {rows.map(({ title, snap }) => (
+        <div class="fear-greed-panel__history-row">
+          <dt>{title}</dt>
+          <dd>
+            {snap ? (
+              <>
+                <strong>{snap.value}</strong> · {snap.label}
+                <span class="muted"> ({snap.as_of})</span>
+              </>
+            ) : (
+              <span class="muted">n/a</span>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  <p class="fear-greed-panel__more">
+    <a href={data.read_more_href || "/indicators/fear-greed/"}>How this gauge works →</a>
+  </p>
+</div>

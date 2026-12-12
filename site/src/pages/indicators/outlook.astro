@@ -1,0 +1,115 @@
+---
+import Layout from "../../components/Layout.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import ResponsiveStackTable, { type StackRow } from "../../components/ResponsiveStackTable.astro";
+import { loadJson } from "../../lib/md";
+import InShort from "../../components/InShort.astro";
+const data = loadJson<any>("indicators.json");
+const ol = data.outlook;
+
+function tallyRows(tally: any) {
+  return ["supportive", "neutral", "headwind"].flatMap((k) =>
+    (tally[k] || []).map((r: any) => ({ ...r, stance: k }))
+  );
+}
+
+function horizonTableRows(h: any): StackRow[] {
+  const inTally = tallyRows(h.tally);
+  const excluded = (h.rows || []).filter((r: any) => r.stance === "not_enough_history");
+  const all = [...inTally, ...excluded];
+  return all.map((r: any) => {
+    const stanceLabel =
+      r.stance === "not_enough_history" ? "not enough history" : r.stance;
+    return {
+      cells: [
+        { label: "Stance", value: stanceLabel },
+        { label: "Measure", value: r.measure },
+        { label: "Today", value: r.value_display ?? "—" },
+        { label: "As of", value: r.as_of ?? "—" },
+        { label: "Why (rules)", value: r.why },
+      ],
+      why: r.why,
+    };
+  });
+}
+---
+<Layout title="Macro outlook (rule-generated)">
+  {!ol ? (
+    <p class="muted">Outlook block not in pinned data. Regenerate with <code>OP_REGENERATE_OUTLOOK=1</code>.</p>
+  ) : (
+    <>
+      <h1>{ol.title}</h1>
+      <InShort>
+        A rule-built summary of what today&apos;s public data suggests across three time horizons. Every number comes from pinned indicators — this is not a forecast and does not change trading rules.
+      </InShort>
+      <p class="lead">{ol.disclaimer}</p>
+      <p class="muted">Generated {ol.generated_at} · Rulebook v{ol.rulebook_version} unchanged · Does not feed trading rules.</p>
+      <p><a href="/indicators/">← Back to indicators</a></p>
+
+      <section class="card">
+        <h2>How this is written</h2>
+        <ul>
+          {ol.how_written.map((line: string) => <li>{line}</li>)}
+        </ul>
+      </section>
+
+      {Object.values(ol.horizons).map((h: any) => (
+        <section class="card outlook-horizon" id={h.id}>
+          <h2>{h.title}</h2>
+          <p class="muted">{h.horizon_note}</p>
+          <p>{h.conclusion}</p>
+          {h.excluded_not_counted && (
+            <p class="muted outlook-excluded">{h.excluded_not_counted}</p>
+          )}
+          <ResponsiveStackTable rows={horizonTableRows(h)} />
+        </section>
+      ))}
+
+      <section class="card">
+        <h2>Scenarios for the next 12 months (what to watch)</h2>
+        <p class="muted">No probabilities — only which readings would fit each story.</p>
+        {ol.scenarios.map((s: any) => (
+          <article class="outlook-scenario">
+            <h3>{s.title}</h3>
+            <ul>
+              {s.what_to_watch.map((w: string) => <li>{w}</li>)}
+            </ul>
+            <p class="muted">Confirming boxes on this site: {s.confirming_ids.join(", ")}</p>
+          </article>
+        ))}
+      </section>
+
+      <section class="card">
+        <h2>What we don&apos;t know</h2>
+        <ul>
+          {ol.what_we_dont_know.map((x: any) => (
+            <li><strong>{x.topic}:</strong> {x.detail}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>What we can&apos;t see (licensed or missing free data)</h2>
+        <ul>
+          {ol.what_we_cant_see.map((x: any) => (
+            <li><strong>{x.topic}:</strong> {x.reason}</li>
+          ))}
+        </ul>
+      </section>
+    </>
+  )}
+  <Disclaimer />
+</Layout>
+
+<style>
+  .outlook-scenario h3 {
+    margin-bottom: 0.35rem;
+  }
+  .outlook-scenario {
+    margin-bottom: 1.25rem;
+  }
+  .outlook-excluded {
+    font-size: 0.92rem;
+    margin-bottom: 0.75rem;
+  }
+</style>

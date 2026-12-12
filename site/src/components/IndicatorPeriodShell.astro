@@ -1,0 +1,33 @@
+---
+interface Props {
+  scopeId: string;
+}
+const { scopeId } = Astro.props;
+const name = `comparison-period-${scopeId}`;
+const periods = [
+  { id: "1y", label: "1Y" },
+  { id: "5y", label: "5Y", default: true },
+  { id: "10y", label: "10Y" },
+  { id: "full", label: "Full" },
+];
+---
+<div class="indicator-period-scope" data-scope={scopeId}>
+  <div class="indicator-period-switch" role="group" aria-label="Comparison period for indicator stats">
+    {periods.map((p) => (
+      <>
+        <input
+          type="radio"
+          class="indicator-period-input visually-hidden"
+          name={name}
+          id={`${scopeId}-${p.id}`}
+          value={p.id}
+          checked={p.default || undefined}
+        />
+        <label class="indicator-period-label" for={`${scopeId}-${p.id}`}>
+          {p.label}
+        </label>
+      </>
+    ))}
+  </div>
+  <slot />
+</div>

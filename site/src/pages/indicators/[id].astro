@@ -1,0 +1,108 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import Layout from "../../components/Layout.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import IndicatorBox from "../../components/IndicatorBox.astro";
+import IndicatorPeriodShell from "../../components/IndicatorPeriodShell.astro";
+import MarkdownArticle from "../../components/MarkdownArticle.astro";
+import { loadJson } from "../../lib/md";
+import { renderMarkdown } from "../../lib/markdown";
+
+export function getStaticPaths() {
+  const data = loadJson<any>("indicators.json");
+  return (data.indicators || []).map((ind: any) => ({
+    params: { id: ind.id },
+    props: { ind, groups: data.groups || [] },
+  }));
+}
+
+const { ind, groups } = Astro.props as { ind: any; groups: any[] };
+const group = groups.find((g: any) => g.id === ind.group_id);
+const rm = ind.read_more || {};
+const perspectiveLink = "/indicators/why-the-past-may-not-repeat/";
+const sparkFile = path.join(process.cwd(), "public/data/indicators/sparklines", `${ind.group_id}.json`);
+let sparkSeries: Record<string, unknown> | null = null;
+if (fs.existsSync(sparkFile)) {
+  try {
+    const groupFile = JSON.parse(fs.readFileSync(sparkFile, "utf8"));
+    sparkSeries = groupFile[ind.id] || null;
+  } catch {
+    sparkSeries = null;
+  }
+}
+---
+<Layout title={ind.name}>
+  <p class="muted">
+    <a href="/indicators/">Economic indicators</a>
+    {group && (
+      <>
+        {" "}
+        · <a href={`/indicators/#${group.anchor}`}>{group.title}</a>
+      </>
+    )}
+  </p>
+  <h1>{ind.name}</h1>
+  {ind.region && <p class="indicator-box__region muted">{ind.region}</p>}
+  {ind.tagline && <p class="lead">{ind.tagline}</p>}
+
+  <IndicatorPeriodShell scopeId={`indicator-detail-${ind.id}`}>
+    <div class="indicator-detail-chart card">
+      <IndicatorBox ind={ind} />
+      {sparkSeries && (
+        <script type="application/json" id="detail-spark-json" data-indicator-id={ind.id}>
+          {JSON.stringify(sparkSeries)}
+        </script>
+      )}
+    </div>
+  </IndicatorPeriodShell>
+
+  <article class="indicator-detail-page card">
+    <h2>What it measures</h2>
+    <MarkdownArticle html={renderMarkdown(rm.measure || "")} />
+    <h2>How to read it</h2>
+    <MarkdownArticle html={renderMarkdown(rm.how_to_read || "")} />
+    <h2>What history shows</h2>
+    <MarkdownArticle html={renderMarkdown(rm.history || "")} />
+    <h2>Limits and when it misleads</h2>
+    <MarkdownArticle html={renderMarkdown(rm.limits || "")} />
+    <h2>Open Portfolio</h2>
+    <MarkdownArticle html={renderMarkdown(rm.portfolio || "")} />
+    {ind.id === "cape" && rm.forward_pe_note && (
+      <>
+        <h2>Why CAPE and forward P/E tell different stories</h2>
+        <MarkdownArticle html={renderMarkdown(rm.forward_pe_note)} />
+      </>
+    )}
+    {ind.feeds_rules && ind.rulebook_href && (
+      <p>
+        <a href={ind.rulebook_href}>See rulebook</a>
+      </p>
+    )}
+    {ind.id === "cape" && (
+      <p class="muted">
+        Long-history perspective: <a href={perspectiveLink}>Why the past may not repeat</a> (education only).
+      </p>
+    )}
+    <p class="muted">
+      <strong>Sources:</strong>{" "}
+      {ind.source_links?.length ? (
+        ind.source_links.map((s: { label: string; url: string }, i: number) => (
+          <>
+            {i > 0 ? " · " : ""}
+            <a href={s.url} rel="noopener noreferrer">{s.label}</a>
+          </>
+        ))
+      ) : (
+        <a href={ind.source_url} rel="noopener noreferrer">{ind.source_provider || ind.source_name}</a>
+      )}
+      {ind.series_id ? ` · ${ind.series_id}` : null}
+      {ind.history_since ? ` · percentile history from ${ind.history_since}` : null}
+    </p>
+  </article>
+
+  <p><a href="/indicators/">← All indicators</a></p>
+  <Disclaimer />
+  <script src="/scripts/indicator-sparklines.js" defer />
+  <script src="/scripts/indicator-detail-spark.js" defer />
+</Layout>

@@ -3,10 +3,14 @@ import Layout from "../components/Layout.astro";
 import { readPortfolioMd } from "../lib/md";
 import { renderMarkdown } from "../lib/markdown";
 import MarkdownArticle from "../components/MarkdownArticle.astro";
+import InShort from "../components/InShort.astro";
 
 const html = renderMarkdown(readPortfolioMd("ledger/changelog.md"));
 ---
 <Layout title="Changelog">
   <h1>Changelog</h1>
+  <InShort>
+    A dated list of rule and site changes. Old entries are never edited — you can see exactly what applied on each day.
+  </InShort>
   <MarkdownArticle html={html} />
 </Layout>

@@ -41,10 +41,21 @@ function linkifyCodeFiles(html: string): string {
   });
 }
 
+function headingPlainText(inner: string): string {
+  return inner
+    .replace(/<[^>]+>/g, "")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .trim();
+}
+
 function addHeadingIds(html: string): string {
   const slugger = new GithubSlugger();
   return html.replace(/<h([2-4])>([\s\S]*?)<\/h\1>/g, (_m, level: string, inner: string) => {
-    const text = inner.replace(/<[^>]+>/g, "").trim();
+    const text = headingPlainText(inner);
     const id = slugger.slug(text);
     return `<h${level} id="${id}"><a class="heading-anchor" href="#${id}" aria-hidden="true">#</a> ${inner}</h${level}>`;
   });
@@ -74,14 +85,25 @@ export function renderMarkdown(source: string): string {
   return wrapTables(addHeadingIds(linkifyCodeFiles(raw)));
 }
 
+/** Insert plain “In short” cards after rulebook h2 headings (does not alter binding text below). */
+export function injectRulebookPlainSummaries(html: string, plainById: Record<string, string>): string {
+  return html.replace(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g, (full, id: string) => {
+    const text = plainById[id];
+    if (!text) return full;
+    return `${full}<div class="rule-plain in-short card" role="note"><p><strong>In short:</strong> ${text}</p></div>`;
+  });
+}
+
 export type TocItem = { num: string; title: string; id: string };
 
 export function extractNumberedToc(md: string): TocItem[] {
   const slugger = new GithubSlugger();
   const items: TocItem[] = [];
-  for (const m of md.matchAll(/^## (\d+)\.\s+(.+)$/gm)) {
+  for (const m of md.matchAll(/^## ([\d]+a?)\.\s+(.+)$/gm)) {
+    const num = m[1];
     const title = m[2].trim();
-    items.push({ num: m[1], title, id: slugger.slug(title) });
+    const id = slugger.slug(`${num}. ${title}`);
+    items.push({ num, title, id });
   }
   return items;
 }

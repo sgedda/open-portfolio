@@ -1,0 +1,30 @@
+---
+interface Props {
+  outlook: any;
+}
+const { outlook } = Astro.props;
+if (!outlook) return null;
+const tally = outlook.horizons?.six_twelve_months?.tally;
+---
+<section class="outlook-summary card" aria-labelledby="outlook-summary-heading">
+  <h2 id="outlook-summary-heading" class="outlook-summary__title">{outlook.title}</h2>
+  <p class="muted">{outlook.disclaimer}</p>
+  <p>{outlook.summary_blurb}</p>
+  {tally && (
+    <p class="muted outlook-summary__tally">
+      Next 6–12 months tally: {tally.supportive?.length ?? 0} supportive · {tally.neutral?.length ?? 0} neutral · {tally.headwind?.length ?? 0} headwind
+    </p>
+  )}
+  <p>
+    <a href={outlook.outlook_href || "/indicators/outlook/"}>Full outlook (three horizons, scenarios) →</a>
+  </p>
+</section>
+
+<style>
+  .outlook-summary__title {
+    margin-top: 0;
+  }
+  .outlook-summary__tally {
+    font-size: 0.95rem;
+  }
+</style>

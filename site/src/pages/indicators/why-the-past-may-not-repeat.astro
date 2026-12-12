@@ -1,0 +1,20 @@
+---
+import Layout from "../../components/Layout.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import MarkdownArticle from "../../components/MarkdownArticle.astro";
+import { readPortfolioMd } from "../../lib/md";
+import { renderMarkdown } from "../../lib/markdown";
+const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-not-repeat.md"));
+---
+<Layout title="Why the past may not repeat">
+  <p class="indicator-perspective__label">Perspective · education only (not live data or advice)</p>
+  <h1>Why the past may not repeat</h1>
+  <p class="lead muted">
+    How long historical percentiles (for example Shiller CAPE since <strong>1881</strong>) can disagree with how the economy feels today — without claiming that “this time is different” is correct.
+  </p>
+  <div class="indicator-essay">
+    <MarkdownArticle html={perspectiveHtml} />
+  </div>
+  <p><a href="/indicators/">← Back to economic indicators</a></p>
+  <Disclaimer />
+</Layout>

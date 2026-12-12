@@ -1,0 +1,63 @@
+---
+/** Semicircle speedometer — server-rendered inline SVG (no JS required). */
+interface Band {
+  min: number;
+  max: number;
+  label: string;
+  color: string;
+}
+interface Props {
+  score: number;
+  label: string;
+  compact?: boolean;
+}
+const { score, label, compact = false } = Astro.props;
+const clamped = Math.max(0, Math.min(100, score));
+const cx = 100;
+const cy = 95;
+const r = 78;
+const bands: Band[] = [
+  { min: 0, max: 25, label: "Extreme fear", color: "#dc2626" },
+  { min: 25, max: 45, label: "Fear", color: "#ea580c" },
+  { min: 45, max: 55, label: "Neutral", color: "#ca8a04" },
+  { min: 55, max: 75, label: "Greed", color: "#65a30d" },
+  { min: 75, max: 100, label: "Extreme greed", color: "#16a34a" },
+];
+function arcPath(p0: number, p1: number) {
+  const a0 = Math.PI - (p0 / 100) * Math.PI;
+  const a1 = Math.PI - (p1 / 100) * Math.PI;
+  const x0 = cx + r * Math.cos(a0);
+  const y0 = cy - r * Math.sin(a0);
+  const x1 = cx + r * Math.cos(a1);
+  const y1 = cy - r * Math.sin(a1);
+  const large = p1 - p0 > 50 ? 1 : 0;
+  return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+}
+const needleAngle = Math.PI - (clamped / 100) * Math.PI;
+const nx = cx + (r - 12) * Math.cos(needleAngle);
+const ny = cy - (r - 12) * Math.sin(needleAngle);
+const w = compact ? 200 : 280;
+const h = compact ? 120 : 160;
+---
+<figure class:list={["fear-greed-gauge", compact && "fear-greed-gauge--compact"]} role="img" aria-label={`Fear and greed gauge reading ${clamped}, ${label}`}>
+  <svg viewBox="0 0 200 130" width={w} height={h} class="fear-greed-gauge__svg" aria-hidden="true">
+    {bands.map((b) => (
+      <path
+        d={arcPath(b.min, b.max)}
+        fill="none"
+        stroke={b.color}
+        stroke-width={compact ? 14 : 18}
+        stroke-linecap="butt"
+      />
+    ))}
+    <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+    <circle cx={cx} cy={cy} r="6" fill="currentColor" />
+    <text x={cx} y={cy + (compact ? 22 : 28)} text-anchor="middle" class="fear-greed-gauge__score">
+      {clamped}
+    </text>
+    <text x={cx} y={cy + (compact ? 38 : 46)} text-anchor="middle" class="fear-greed-gauge__label">
+      {label}
+    </text>
+  </svg>
+  <figcaption class="visually-hidden">{clamped} — {label}</figcaption>
+</figure>
