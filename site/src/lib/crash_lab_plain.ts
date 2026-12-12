@@ -38,10 +38,12 @@ export function crashTakeawayOneLine(title: string, m: {
     rr > br + 0.002 ? "slightly ahead of" : rr < br - 0.002 ? "behind" : "about even with";
   const vsSt =
     rr > sr + 0.002 ? "ahead of" : rr < sr - 0.002 ? "behind" : "about even with";
+  /** Values are negative fractions; more negative = deeper fall. */
+  const tol = 0.005;
   const fallCmp =
-    m.max_drawdown >= m.bh_max_drawdown - 0.005 && m.max_drawdown <= m.bh_max_drawdown + 0.005
+    m.max_drawdown >= m.bh_max_drawdown - tol && m.max_drawdown <= m.bh_max_drawdown + tol
       ? "about as far as"
-      : m.max_drawdown > m.bh_max_drawdown
+      : m.max_drawdown < m.bh_max_drawdown - tol
         ? "farther than"
         : "less far than";
   return (

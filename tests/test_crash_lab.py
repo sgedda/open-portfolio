@@ -102,3 +102,16 @@ def test_simulate_runs_on_synthetic_prices():
     trade = [d for d in dates if d >= peak]
     out = simulate(px, vix, dates, tbill, dates, trade, cfg, params, nav_start=1_000_000)
     assert "static_8020_total_return" in out["metrics"]
+
+
+def test_crash_takeaway_drawdown_wording():
+    import subprocess
+
+    site = os.path.join(HERE, "site")
+    r = subprocess.run(
+        ["npx", "tsx", "scripts/crash-takeaway-selftest.ts"],
+        cwd=site,
+        capture_output=True,
+        text=True,
+    )
+    assert r.returncode == 0, r.stdout + r.stderr
