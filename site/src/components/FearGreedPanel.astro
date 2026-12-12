@@ -24,8 +24,14 @@ const rows: { title: string; snap?: Snapshot | null }[] = [
 <div class:list={["fear-greed-panel", compact && "fear-greed-panel--compact", "card"]}>
   <header class="fear-greed-panel__head">
     <h3 class="fear-greed-panel__title">{data.name}</h3>
-    {!compact && showNote && (
-      <p class="muted fear-greed-panel__note">{data.disclaimer_cnn} Information only — does not feed portfolio rules.</p>
+    {showNote && (
+      <p class="muted fear-greed-panel__note">
+        {compact ? (
+          <> <strong>In short:</strong> A 0–100 fear-vs-greed score from public data — not CNN&apos;s index; does not trade the portfolio.</>
+        ) : (
+          <>{data.disclaimer_cnn} Information only — does not feed portfolio rules.</>
+        )}
+      </p>
     )}
   </header>
   <div class="fear-greed-panel__gauge-wrap">

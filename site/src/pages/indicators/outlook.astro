@@ -2,6 +2,7 @@
 import Layout from "../../components/Layout.astro";
 import Disclaimer from "../../components/Disclaimer.astro";
 import { loadJson } from "../../lib/md";
+import InShort from "../../components/InShort.astro";
 const data = loadJson<any>("indicators.json");
 const ol = data.outlook;
 function tallyRows(tally: any) {
@@ -16,6 +17,9 @@ function tallyRows(tally: any) {
   ) : (
     <>
       <h1>{ol.title}</h1>
+      <InShort>
+        A rule-built summary of what today&apos;s public data suggests across three time horizons. Every number comes from pinned indicators — this is not a forecast and does not change trading rules.
+      </InShort>
       <p class="lead">{ol.disclaimer}</p>
       <p class="muted">Generated {ol.generated_at} · Rulebook v{ol.rulebook_version} unchanged · Does not feed trading rules.</p>
       <p><a href="/indicators/">← Back to indicators</a></p>

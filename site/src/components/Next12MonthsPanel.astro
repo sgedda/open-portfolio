@@ -33,7 +33,12 @@ function fmt(s: Stat | null | undefined, horizon: string) {
 <div class:list={["next-12-panel", "card", compact && "next-12-panel--compact"]}>
   <header>
     <h2 class="next-12-panel__title">{data.title}</h2>
-    {!compact && (
+    {compact ? (
+      <p class="muted next-12-panel__lead">
+        <strong>In short:</strong> What US stocks did <em>after</em> similar months in the past — not a forecast.
+        <a href={data.read_more_href || "/indicators/next-12-months/"}>Details →</a>
+      </p>
+    ) : (
       <p class="muted next-12-panel__lead">
         Historical base rates for US large-cap <strong>price</strong> moves — not a forecast, not a recommendation.
         See <a href={data.essay_href}>Why the past may not repeat</a>.

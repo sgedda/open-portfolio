@@ -6,6 +6,7 @@ import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
 import FearGreedPanel from "../components/FearGreedPanel.astro";
 import Next12MonthsPanel from "../components/Next12MonthsPanel.astro";
 import OutlookSummary from "../components/OutlookSummary.astro";
+import InShort from "../components/InShort.astro";
 import { loadJson } from "../lib/md";
 const data = loadJson<any>("indicators.json");
 const groups = data.groups || [];
@@ -14,6 +15,9 @@ const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
 ---
 <Layout title="Economic indicators">
   <h1>Economic indicators</h1>
+  <InShort>
+    Big-picture numbers for learning how the economy and markets feel — not buy or sell signals. Only Shiller CAPE and the VIX feed the live rulebook; the rest is context.
+  </InShort>
   <p class="lead">
     Big-picture numbers for learning — <strong>not buy or sell signals</strong> and not investment advice.
     Only <strong>Shiller CAPE</strong> and the <strong>VIX</strong> feed Open Portfolio’s published rules (v2.2); everything else is context.
