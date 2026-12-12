@@ -106,30 +106,36 @@ def main():
     skip_grid = os.environ.get("OP_SKIP_FETCH") == "1" and not a.regenerate_adjust_grid
     if skip_grid:
         if not os.path.exists(grid_path):
-            json.dump(
-                {"note": "Committed adjust_grid.json missing; run build_site_data with --regenerate-adjust-grid locally."},
-                open(grid_path, "w"),
-            )
+            print("ERROR: committed adjust_grid.json missing; run build_site_data with --regenerate-adjust-grid locally.", file=sys.stderr)
+            sys.exit(1)
     else:
         if not as_of:
-            json.dump({"error": "No ledger snapshot date; cannot pin adjust grid."}, open(grid_path, "w"))
-        else:
-            try:
-                import adjust
+            print("ERROR: no ledger snapshot date; cannot regenerate adjust_grid.json.", file=sys.stderr)
+            sys.exit(1)
+        try:
+            import adjust
 
-                grid = {"as_of_date": as_of}
-                for p in cfg.get("adjustable", {}).get("params", []):
-                    pid = p["id"]
-                    grid[pid] = {}
-                    v = float(p["min"])
-                    while v <= float(p["max"]) + 1e-9:
-                        v = round(v, 6)
-                        vkey = str(int(round(v))) if pid in ("btc_weight", "ai_theme_shift", "monthly_contribution") else str(round(v, 4))
-                        grid[pid][vkey] = adjust.whatif(cfg, {pid: v}, as_of_date=as_of)
-                        v = round(v + float(p["step"]), 6)
-                json.dump(grid, open(grid_path, "w"), indent=0, default=str)
-            except Exception as e:
-                json.dump({"error": str(e), "as_of_date": as_of}, open(grid_path, "w"))
+            grid = {"as_of_date": as_of}
+            for p in cfg.get("adjustable", {}).get("params", []):
+                pid = p["id"]
+                grid[pid] = {}
+                v = float(p["min"])
+                while v <= float(p["max"]) + 1e-9:
+                    v = round(v, 6)
+                    vkey = str(int(round(v))) if pid in ("btc_weight", "ai_theme_shift", "monthly_contribution") else str(round(v, 4))
+                    grid[pid][vkey] = adjust.whatif(cfg, {pid: v}, as_of_date=as_of)
+                    v = round(v + float(p["step"]), 6)
+            json.dump(grid, open(grid_path, "w"), indent=0, default=str)
+        except Exception as e:
+            if os.path.exists(grid_path):
+                print(
+                    "ERROR: adjust_grid regeneration failed; keeping existing committed file:",
+                    e,
+                    file=sys.stderr,
+                )
+            else:
+                print("ERROR: adjust_grid regeneration failed:", e, file=sys.stderr)
+            sys.exit(1)
 
     print("wrote", OUT, "as_of", as_of)
 

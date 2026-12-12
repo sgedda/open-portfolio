@@ -383,7 +383,17 @@ def _latest_as_of(rows):
     return max(dates) if dates else ""
 
 
-def _conclude(horizon_label, tally, extra_sentences: list[str]):
+def _verb_singular_plural(n: int, singular: str, plural: str) -> str:
+    return singular if n == 1 else plural
+
+
+def _conclude(
+    horizon_label,
+    tally,
+    extra_sentences: list[str],
+    *,
+    disagreement_closing: str | None = None,
+):
     s, n, h = len(tally["supportive"]), len(tally["neutral"]), len(tally["headwind"])
     as_of = _latest_as_of(tally["supportive"] + tally["neutral"] + tally["headwind"])
     parts = [
@@ -394,9 +404,13 @@ def _conclude(horizon_label, tally, extra_sentences: list[str]):
     if s and h:
         sup_names = ", ".join(r["measure"] for r in tally["supportive"][:4])
         head_names = ", ".join(r["measure"] for r in tally["headwind"][:4])
-        parts.append(
-            f"Signals disagree: {sup_names} lean supportive while {head_names} point to headwinds — "
+        lean = _verb_singular_plural(s, "leans", "lean")
+        point = _verb_singular_plural(h, "points", "point")
+        tail = disagreement_closing or (
             "short-horizon fear and credit readings can diverge from slow valuation measures."
+        )
+        parts.append(
+            f"Signals disagree: {sup_names} {lean} supportive while {head_names} {point} to headwinds — {tail}"
         )
     elif h and not s:
         parts.append(
@@ -524,7 +538,14 @@ def build_outlook(data):
             tally=tally_6,
             rows=rows_6_12,
             excluded_not_counted=_excluded_not_counted_line(rows_6_12),
-            conclusion=_conclude("next 6–12 months", tally_6, extra_6),
+            conclusion=_conclude(
+                "next 6–12 months",
+                tally_6,
+                extra_6,
+                disagreement_closing=(
+                    "short-horizon fear and credit readings can diverge from slow valuation measures."
+                ),
+            ),
             horizon_note="Uses fast macro, credit, sentiment, and price-position measures; compare with slow valuation on longer horizons.",
         ),
         one_to_three_years=dict(
@@ -539,6 +560,9 @@ def build_outlook(data):
                 [
                     "Inflation, labour, curve, and credit spreads here move faster than Shiller CAPE but slower than VIX.",
                 ],
+                disagreement_closing=(
+                    "cyclical inflation, labour, and policy readings can disagree for quarters at a time."
+                ),
             ),
             horizon_note="Business-cycle and policy mix — not tied to monthly fear spikes alone.",
         ),
@@ -554,6 +578,9 @@ def build_outlook(data):
                 [
                     "Valuation and balance-sheet measures dominate; they can look elevated for years while shorter horizons flicker supportive.",
                 ],
+                disagreement_closing=(
+                    "valuation and real-yield measures can point in different directions for years."
+                ),
             ),
             horizon_note="Anchored on Shiller CAPE and related slow valuation series per dashboard copy.",
         ),
