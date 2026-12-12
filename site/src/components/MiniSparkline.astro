@@ -40,5 +40,5 @@ const d = path(points);
     <path d={d} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
   </svg>
 ) : (
-  <span class="muted mini-sparkline--empty">No chart</span>
+  <span class="mini-sparkline--empty" role="img" aria-label="History not available">History not available</span>
 )}

@@ -1,4 +1,6 @@
 ---
+import { capeBandTone, formatPercentileOrdinal } from "../lib/market_dashboard";
+
 interface Props {
   percentile: number;
   valueDisplay: string;
@@ -11,6 +13,12 @@ const tubeTop = 8;
 const tubeH = 104;
 const fillH = (tubeH * p) / 100;
 const fillY = tubeTop + tubeH - fillH;
+const tone = capeBandTone(p);
+const fillColor = tone === "high" ? "#dc2626" : tone === "low" ? "#059669" : "#6366f1";
+const bandClass =
+  tone === "high" ? "market-band--high" : tone === "low" ? "market-band--low" : "market-band--typical";
+const bandText =
+  tone === "high" ? "Expensive vs history" : tone === "low" ? "Cheap vs history" : "Typical vs history";
 ---
 <figure class="cape-thermometer card">
   <h3 class="cape-thermometer__title">
@@ -20,12 +28,12 @@ const fillY = tubeTop + tubeH - fillH;
   <div class="cape-thermometer__body">
     <svg viewBox="0 0 48 120" width="48" height="120" aria-hidden="true">
       <rect x="14" y={tubeTop} width="20" height={tubeH} rx="8" fill="#e2e8f0" />
-      <rect x="16" y={fillY} width="16" height={fillH} rx="6" fill="#6366f1" opacity="0.85" />
+      <rect x="16" y={fillY} width="16" height={fillH} rx="6" fill={fillColor} opacity="0.9" />
       <line x1="8" y1={fillY} x2="40" y2={fillY} stroke="currentColor" stroke-width="2" />
     </svg>
-    <div>
+    <div class="cape-thermometer__copy">
       <p class="cape-thermometer__value">{valueDisplay}</p>
-      <p class="market-band market-band--typical">{p.toFixed(0)}th percentile vs history</p>
+      <p class:list={["market-band", bandClass]}>{formatPercentileOrdinal(p)} · {bandText}</p>
       <p class="muted">As of {asOf}</p>
       <p><a href={href}>CAPE detail →</a></p>
     </div>

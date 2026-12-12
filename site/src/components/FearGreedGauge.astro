@@ -10,8 +10,9 @@ interface Props {
   score: number;
   label: string;
   compact?: boolean;
+  hideCaption?: boolean;
 }
-const { score, label, compact = false } = Astro.props;
+const { score, label, compact = false, hideCaption = false } = Astro.props;
 const clamped = Math.max(0, Math.min(100, score));
 const cx = 100;
 const cy = 95;
@@ -55,9 +56,11 @@ const h = compact ? 120 : 160;
     <text x={cx} y={cy + (compact ? 22 : 28)} text-anchor="middle" class="fear-greed-gauge__score">
       {clamped}
     </text>
-    <text x={cx} y={cy + (compact ? 38 : 46)} text-anchor="middle" class="fear-greed-gauge__label">
-      {label}
-    </text>
+    {!hideCaption && (
+      <text x={cx} y={cy + (compact ? 38 : 46)} text-anchor="middle" class="fear-greed-gauge__label">
+        {label}
+      </text>
+    )}
   </svg>
   <figcaption class="visually-hidden">{clamped} — {label}</figcaption>
 </figure>

@@ -2,20 +2,33 @@
 import Layout from "../components/Layout.astro";
 import InShort from "../components/InShort.astro";
 import FearGreedGauge from "../components/FearGreedGauge.astro";
+import MiniSparkline from "../components/MiniSparkline.astro";
 import CapeThermometer from "../components/CapeThermometer.astro";
 import MarketMetricCard from "../components/MarketMetricCard.astro";
 import OutlookTallyBars from "../components/OutlookTallyBars.astro";
 import { loadJson } from "../lib/md";
-import { MARKET_SECTIONS, sparklinePoints } from "../lib/market_dashboard";
+import { formatDataAsOfStockholm } from "../lib/format_datetimes";
+import { loadAllSparklines, sparklineForIndicator } from "../lib/market_sparklines";
+import {
+  MARKET_SECTIONS,
+  fearGreedBand,
+  resolveMarketBand,
+} from "../lib/market_dashboard";
 
 const data = loadJson<any>("indicators.json");
 const indicators = data.indicators || [];
 const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
 const fg = data.fear_greed;
 const outlook = data.outlook;
-const homeSpark = data.home_sparklines;
+const allSpark = loadAllSparklines();
 const generated = data.generated_at || outlook?.generated_at || "";
+const asOfLine = formatDataAsOfStockholm(generated);
 const summary = outlook?.summary_blurb || "";
+const fgBand = fg ? fearGreedBand(fg.composite, fg.label) : null;
+const fgSpark: { date: string; value: number }[] = (fg?.composite_sparkline || []).map((p: any) => ({
+  date: p.date,
+  value: p.value,
+}));
 
 const horizons = outlook?.horizons
   ? [
@@ -43,14 +56,14 @@ const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
         </p>
       )}
       <p class="muted market-hero__meta">
-        Data as of pinned build {generated}. <a href="/indicators/">All indicators →</a> · <a href="/indicators/outlook/">Full outlook →</a>
+        {asOfLine}. <a href="/indicators/">All indicators →</a> · <a href="/indicators/outlook/">Full outlook →</a>
       </p>
     </div>
     {fg && (
       <div class="market-hero__gauge">
         <h2 class="visually-hidden">Fear and greed</h2>
         <FearGreedGauge score={fg.composite} label={fg.label} compact />
-        <p class="muted">
+        <p class="muted market-hero__gauge-meta">
           Open Portfolio composite (not CNN). As of {fg.as_of}. <a href="/indicators/fear-greed/">Detail →</a>
         </p>
       </div>
@@ -76,11 +89,22 @@ const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
       <h2 id={`market-h-${section.id}`}>{section.title}</h2>
       <p class="muted market-section__intro">{section.intro}</p>
       <div class="market-metric-grid">
-        {section.id === "sentiment" && fg && (
+        {section.id === "sentiment" && fg && fgBand && (
           <article class="market-metric-card card">
             <div class="market-metric-card__top">
-              <FearGreedGauge score={fg.composite} label={fg.label} compact />
-              <span class="market-band market-band--typical">{fg.label}</span>
+              <MiniSparkline points={fgSpark} ariaLabel="Fear and greed composite recent trend" />
+              <span
+                class:list={[
+                  "market-band",
+                  fgBand.tone === "high"
+                    ? "market-band--high"
+                    : fgBand.tone === "low"
+                      ? "market-band--low"
+                      : "market-band--typical",
+                ]}
+              >
+                {fgBand.label}
+              </span>
             </div>
             <h3 class="market-metric-card__name">
               <a href="/indicators/fear-greed/">Fear &amp; Greed composite</a>
@@ -94,6 +118,9 @@ const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
           const ind = byId[id];
           if (!ind) return null;
           const w = ind.windows?.[ind.default_window || "5y"];
+          const rawState = w?.state || ind.state;
+          const band = resolveMarketBand(id, rawState);
+          const spark = sparklineForIndicator(allSpark, id, ind.default_window || "5y");
           return (
             <MarketMetricCard
               name={ind.name}
@@ -102,10 +129,10 @@ const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
               asOf={ind.as_of}
               sourceName={ind.source_name}
               sourceUrl={ind.source_url}
-              state={w?.state || ind.state}
-              tone={section.tone}
+              bandText={band.label}
+              bandTone={band.tone}
               href={ind.read_more_href || `/indicators/${id}/`}
-              sparkPoints={sparklinePoints(homeSpark, id)}
+              sparkPoints={spark}
               percentile={w?.percentile}
             />
           );
