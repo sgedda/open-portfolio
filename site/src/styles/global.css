@@ -219,6 +219,7 @@ main h2 {
 .jargon {
   text-decoration: underline dotted;
   text-underline-offset: 2px;
+  color: inherit;
   cursor: help;
 }
 

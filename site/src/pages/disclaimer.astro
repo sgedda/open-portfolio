@@ -3,10 +3,14 @@ import Layout from "../components/Layout.astro";
 import { readPortfolioMd } from "../lib/md";
 import { renderMarkdown } from "../lib/markdown";
 import MarkdownArticle from "../components/MarkdownArticle.astro";
+import InShort from "../components/InShort.astro";
 
 const html = renderMarkdown(readPortfolioMd("compliance.md"));
 ---
 <Layout title="Disclaimer">
   <h1>Disclaimer &amp; compliance</h1>
+  <InShort>
+    This site is education only — fictional money, not personal investment advice. The section below is the full legal and compliance text; do not treat the summary as a substitute for it.
+  </InShort>
   <MarkdownArticle html={html} />
 </Layout>

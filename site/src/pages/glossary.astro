@@ -1,0 +1,46 @@
+---
+import Layout from "../components/Layout.astro";
+import InShort from "../components/InShort.astro";
+import { GLOSSARY } from "../lib/glossary";
+---
+
+<Layout title="Glossary">
+  <h1>Glossary</h1>
+  <InShort>
+    Short definitions for words we use on this site. Numbers and official rule wording stay in the
+    <a href="/rulebook">rulebook</a> and ledger — this page is only to help you read them.
+  </InShort>
+
+  <p class="muted">Linked terms across the site point here.</p>
+
+  <dl class="glossary-list">
+    {GLOSSARY.map((e) => (
+      <div class="glossary-list__item card" id={e.id}>
+        <dt><a href={`#${e.id}`}>{e.term}</a></dt>
+        <dd>
+          <p>{e.short}</p>
+          {e.detail && (
+            <p class="muted glossary-list__detail"><strong>Details:</strong> {e.detail}</p>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</Layout>
+
+<style>
+  .glossary-list__item {
+    margin-bottom: 1rem;
+  }
+  .glossary-list dt {
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+  }
+  .glossary-list dd {
+    margin: 0;
+  }
+  .glossary-list__detail {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+  }
+</style>

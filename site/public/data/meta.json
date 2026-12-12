@@ -10,7 +10,8 @@
     "drawdown trigger": "Volatility-scaled drop level: how far an ETF must fall from its 52-week high before a tranche buy fires.",
     "tranche": "A slice of a buy, fired in steps when losses are large \u2014 never the full amount at once.",
     "overflow": "Extra sleeve in the cheapest-valued small-cap regions when the reserve is full.",
-    "valuation dial": "Invested share (50\u201395%) set by how expensive each region is vs its own history."
+    "valuation dial": "How much stays in stocks vs cash-like reserve, from regional expensiveness vs history.",
+    "benchmark": "The comparison portfolio: global stock ETF with the same monthly savings."
   },
   "adjustable": {
     "params": [
@@ -59,7 +60,8 @@
       },
       {
         "id": "trigger_base_drop",
-        "label": "Drop-trigger base",
+        "label": "How far prices must fall before we start buying",
+        "detail": "Drop-trigger base (%), scaled by volatility",
         "unit": "share",
         "min": 0.08,
         "max": 0.12,

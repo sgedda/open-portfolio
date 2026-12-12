@@ -3,6 +3,7 @@ import Layout from "../components/Layout.astro";
 import { loadJson } from "../lib/md";
 import { loadInstruments, getInstrument } from "../lib/instruments";
 import Jargon from "../components/Jargon.astro";
+import InShort from "../components/InShort.astro";
 import IndicatorBox from "../components/IndicatorBox.astro";
 import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
 import FearGreedPanel from "../components/FearGreedPanel.astro";
@@ -27,6 +28,9 @@ const latestBuys = (trades || [])
 
 <Layout title="Home">
   <h1>What is Open Portfolio?</h1>
+  <InShort>
+    A fictional, paper-money portfolio with public rules and trades so you can see how a systematic strategy behaves — compared honestly to a global stock-market <Jargon term="benchmark" glossary={glossary} />.
+  </InShort>
   <p class="lead">
     A <strong>fictional, paper-money</strong> teaching portfolio: clear rules, public ledger, and honest comparison to a global stock-market
     benchmark. No real money, no advice — just an experiment you can read or fork.
@@ -43,7 +47,9 @@ const latestBuys = (trades || [])
         </article>
         <article class="card">
           <div class="stat">{total.twr_cumulative_pct}%</div>
-          <div class="stat-label"><Jargon term="TWR" glossary={glossary} /> since launch vs benchmark {bench.twr_cumulative_pct}% ({total.excess_return_pp} pp)</div>
+          <div class="stat-label">
+            <Jargon term="TWR" glossary={glossary} /> since launch vs benchmark {bench.twr_cumulative_pct}% ({total.excess_return_pp} percentage points)
+          </div>
         </article>
         <article class="card">
           <div class="stat">{total.invested_share_pct}%</div>

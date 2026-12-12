@@ -1,8 +1,16 @@
 ---
 import Layout from "../components/Layout.astro";
+import InShort from "../components/InShort.astro";
+import Jargon from "../components/Jargon.astro";
+import { loadJson } from "../lib/md";
+const meta = loadJson<any>("meta.json");
+const glossary = meta.glossary || {};
 ---
 <Layout title="How it works">
-  <h2>How it works (plain language)</h2>
+  <h1>How it works</h1>
+  <InShort>
+    We pretend to invest with fixed rules, report every trade, and compare to a global stock <Jargon term="benchmark" glossary={glossary} /> using the same monthly savings — so you can learn from the journey, not copy it as advice.
+  </InShort>
   <p>
     Open Portfolio is a <strong>fictional</strong> teaching portfolio: we pretend to invest SEK 1,000,000 plus SEK 10,000 each month,
     using clear rules written in the <a href="/rulebook">rulebook</a>. Nothing is real money; prices come from public market data.
