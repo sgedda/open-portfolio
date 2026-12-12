@@ -143,7 +143,7 @@ def test_outlook_vix_stance_vs_baseline():
     st = cond.get("twelve_month") or {}
     if st.get("n", 0) >= 10 and bl:
         assert vix is not None
-        if st["median"] < bl["median"] and st["pct_positive"] < bl["pct_positive"]:
+        if st["pct_positive"] < bl["pct_positive"] and st["p10"] < bl["p10"]:
             assert vix["stance"] == "headwind"
 
 

@@ -13,6 +13,8 @@ TONE RULES (templates only — no free-form generation):
 
 from __future__ import annotations
 
+import re
+
 ESSAY_HREF = "/indicators/why-the-past-may-not-repeat/"
 
 WHAT_WE_CANT_SEE = [
@@ -73,8 +75,8 @@ MIN_PANEL_N = 10
 
 HOW_WRITTEN = [
     "Sentences are assembled from fixed templates filled only with values in indicators.json (and linked panels).",
-    "On the 6–12 month horizon, supportive / neutral / headwind compares the matched 12-month S&P 500 price-return panel "
-    f"(when n≥{MIN_PANEL_N}) to the unconditional baseline on median return, share of positive episodes, and 10th-percentile return.",
+    "On the 6–12 month horizon, supportive means both the share of positive 12-month episodes and the 10th-percentile return "
+    f"beat the unconditional baseline; headwind means both are worse; otherwise the label is neutral (mixed). Panels need n≥{MIN_PANEL_N}.",
     "Conditions with fewer than ten matched episodes are labelled not enough history and excluded from the horizon tally.",
     "Longer horizons still use slow valuation and macro percentile rules where no episode panel applies.",
     "No probabilities are invented; scenarios list what to watch, not odds.",
@@ -132,27 +134,23 @@ def _stance_from_n12_twelve(stat, baseline_stat):
             "not_enough_history",
             f"Matched episodes n={n} — below minimum {MIN_PANEL_N}; excluded from the horizon tally.",
         )
-    score = 0
-    bits = []
-    for key, label in (
-        ("median", "median"),
-        ("pct_positive", "positive share"),
-        ("p10", "10th percentile"),
-    ):
-        cv, bv = stat.get(key), baseline_stat.get(key)
-        if cv is None or bv is None:
-            continue
-        if cv > bv:
-            score += 1
-        elif cv < bv:
-            score -= 1
-        bits.append(f"{label} {cv} vs baseline {bv}")
-    cmp = "12-month panel vs unconditional baseline: " + ", ".join(bits) + f" (n={n})."
-    if score > 0:
+    pos_c, pos_b = stat.get("pct_positive"), baseline_stat.get("pct_positive")
+    p10_c, p10_b = stat.get("p10"), baseline_stat.get("p10")
+    if pos_c is None or pos_b is None or p10_c is None or p10_b is None:
+        return None, None
+    cmp = (
+        f"Positive share {pos_c}% vs baseline {pos_b}%; "
+        f"10th-percentile return {p10_c}% vs baseline {p10_b}% (n={n})."
+    )
+    pos_better = pos_c > pos_b
+    p10_better = p10_c > p10_b
+    pos_worse = pos_c < pos_b
+    p10_worse = p10_c < p10_b
+    if pos_better and p10_better:
         return "supportive", cmp
-    if score < 0:
+    if pos_worse and p10_worse:
         return "headwind", cmp
-    return "neutral", cmp
+    return "neutral", f"Mixed vs baseline: {cmp}"
 
 
 def _entry(measure, box, stance, why, base_rate_note=None, id_override=None):
@@ -355,6 +353,31 @@ def _split_tally(rows):
     return tally
 
 
+_EXCLUDED_MEASURE_LABELS = {
+    "fear_greed": "Fear & Greed",
+    "hy_spread": "Baa/HY spread",
+    "baa_spread": "Baa/HY spread",
+}
+
+
+def _excluded_not_counted_line(rows):
+    bits = []
+    for r in rows or []:
+        if not r or r.get("stance") != "not_enough_history":
+            continue
+        label = _EXCLUDED_MEASURE_LABELS.get(r.get("id") or "") or r.get("measure") or r.get("id")
+        n = None
+        why = r.get("why") or ""
+        if "n=" in why:
+            m = re.search(r"Matched episodes n=(\d+)", why)
+            if m:
+                n = m.group(1)
+        bits.append(f"{label} (n={n})" if n else label)
+    if not bits:
+        return None
+    return "Not counted, too little history: " + ", ".join(bits) + "."
+
+
 def _latest_as_of(rows):
     dates = [r["as_of"] for r in rows if r.get("as_of")]
     return max(dates) if dates else ""
@@ -372,7 +395,7 @@ def _conclude(horizon_label, tally, extra_sentences: list[str]):
         sup_names = ", ".join(r["measure"] for r in tally["supportive"][:4])
         head_names = ", ".join(r["measure"] for r in tally["headwind"][:4])
         parts.append(
-            f"Signals disagree: {sup_names} lean supportive while {head_names} lean as headwinds — "
+            f"Signals disagree: {sup_names} lean supportive while {head_names} point to headwinds — "
             "short-horizon fear and credit readings can diverge from slow valuation measures."
         )
     elif h and not s:
@@ -403,10 +426,11 @@ def _disagreement_note(n12, tally):
         st = c.get("twelve_month") or c.get("six_month")
         if st and (best is None or st.get("n", 0) > best.get("n", 0)):
             best = st
-    if best and bl_n:
+    if bl_n and bl.get("median") is not None:
         return (
-            f"Where horizons conflict, the unconditional S&P 500 base rate uses n={bl_n}; "
-            f"the largest condition panel shown here uses n={best.get('n')} for its matched episodes."
+            f"For comparison, across all {bl_n} past periods in the unconditional panel, "
+            f"the S&P 500 had a median {bl['median']}% 12-month price return, "
+            f"{bl['pct_positive']}% positive episodes, and a 10th-percentile return of {bl['p10']}%."
         )
     return None
 
@@ -498,6 +522,8 @@ def build_outlook(data):
             id="six_twelve_months",
             title="Next 6–12 months",
             tally=tally_6,
+            rows=rows_6_12,
+            excluded_not_counted=_excluded_not_counted_line(rows_6_12),
             conclusion=_conclude("next 6–12 months", tally_6, extra_6),
             horizon_note="Uses fast macro, credit, sentiment, and price-position measures; compare with slow valuation on longer horizons.",
         ),
@@ -505,6 +531,8 @@ def build_outlook(data):
             id="one_to_three_years",
             title="1–3 years",
             tally=tally_1_3,
+            rows=rows_1_3,
+            excluded_not_counted=_excluded_not_counted_line(rows_1_3),
             conclusion=_conclude(
                 "1–3 year",
                 tally_1_3,
@@ -518,6 +546,8 @@ def build_outlook(data):
             id="five_to_ten_years",
             title="5–10 years",
             tally=tally_5_10,
+            rows=rows_5_10,
+            excluded_not_counted=_excluded_not_counted_line(rows_5_10),
             conclusion=_conclude(
                 "5–10 year",
                 tally_5_10,

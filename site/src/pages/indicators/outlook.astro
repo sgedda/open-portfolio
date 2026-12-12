@@ -1,14 +1,36 @@
 ---
 import Layout from "../../components/Layout.astro";
 import Disclaimer from "../../components/Disclaimer.astro";
+import ResponsiveStackTable, { type StackRow } from "../../components/ResponsiveStackTable.astro";
 import { loadJson } from "../../lib/md";
 import InShort from "../../components/InShort.astro";
 const data = loadJson<any>("indicators.json");
 const ol = data.outlook;
+
 function tallyRows(tally: any) {
   return ["supportive", "neutral", "headwind"].flatMap((k) =>
     (tally[k] || []).map((r: any) => ({ ...r, stance: k }))
   );
+}
+
+function horizonTableRows(h: any): StackRow[] {
+  const inTally = tallyRows(h.tally);
+  const excluded = (h.rows || []).filter((r: any) => r.stance === "not_enough_history");
+  const all = [...inTally, ...excluded];
+  return all.map((r: any) => {
+    const stanceLabel =
+      r.stance === "not_enough_history" ? "not enough history" : r.stance;
+    return {
+      cells: [
+        { label: "Stance", value: stanceLabel },
+        { label: "Measure", value: r.measure },
+        { label: "Today", value: r.value_display ?? "—" },
+        { label: "As of", value: r.as_of ?? "—" },
+        { label: "Why (rules)", value: r.why },
+      ],
+      why: r.why,
+    };
+  });
 }
 ---
 <Layout title="Macro outlook (rule-generated)">
@@ -36,30 +58,10 @@ function tallyRows(tally: any) {
           <h2>{h.title}</h2>
           <p class="muted">{h.horizon_note}</p>
           <p>{h.conclusion}</p>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Stance</th>
-                  <th>Measure</th>
-                  <th>Today</th>
-                  <th>As of</th>
-                  <th>Why (rules)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {tallyRows(h.tally).map((r: any) => (
-                  <tr>
-                    <td>{r.stance}</td>
-                    <td>{r.measure}</td>
-                    <td>{r.value_display}</td>
-                    <td>{r.as_of}</td>
-                    <td>{r.why}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {h.excluded_not_counted && (
+            <p class="muted outlook-excluded">{h.excluded_not_counted}</p>
+          )}
+          <ResponsiveStackTable rows={horizonTableRows(h)} />
         </section>
       ))}
 
@@ -105,5 +107,9 @@ function tallyRows(tally: any) {
   }
   .outlook-scenario {
     margin-bottom: 1.25rem;
+  }
+  .outlook-excluded {
+    font-size: 0.92rem;
+    margin-bottom: 0.75rem;
   }
 </style>

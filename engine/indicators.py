@@ -540,10 +540,9 @@ def build_monthly_inflation_yoy(box_id, name, fred_id, explanation):
         prev_yoy_m = add_months(as_of, -1)
         missing_level = add_months(prev_yoy_m, -12)
         if fred_id == "CPIAUCSL" and missing_level not in by_month:
-            mon = dt.date(int(prev_yoy_m[:4]), int(prev_yoy_m[5:7]), 1).strftime("%b %Y")
-            base = dt.date(int(missing_level[:4]), int(missing_level[5:7]), 1).strftime("%b %Y")
+            mon = dt.date(int(missing_level[:4]), int(missing_level[5:7]), 1).strftime("%B %Y")
             ch1_label = (
-                f"1 mo: n/a (can't compute {prev_yoy_m} YoY — FRED has no {missing_level} CPI level)"
+                f"1 mo: FRED is missing the {mon} CPI level, so this change can't be computed"
             )
         else:
             ch1_label = f"1 mo: n/a (missing {add_months(as_of, -1)} YoY in published series)"

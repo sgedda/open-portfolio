@@ -2,6 +2,7 @@
 import Layout from "../../components/Layout.astro";
 import Disclaimer from "../../components/Disclaimer.astro";
 import FearGreedPanel from "../../components/FearGreedPanel.astro";
+import ResponsiveStackTable, { type StackRow } from "../../components/ResponsiveStackTable.astro";
 import MarkdownArticle from "../../components/MarkdownArticle.astro";
 import { loadJson, readPortfolioMd } from "../../lib/md";
 import { renderMarkdown } from "../../lib/markdown";
@@ -13,6 +14,23 @@ if (!fg) {
 }
 const body = renderMarkdown(readPortfolioMd("indicators/fear-greed-read-more.md"));
 const spark = fg.composite_sparkline || [];
+
+const componentRows: StackRow[] = fg.components.map((c: any) => ({
+  cells: [
+    { label: "Component", value: `${c.name} — ${c.description}` },
+    { label: "Score (0–100)", value: String(c.score) },
+    { label: "Raw reading", value: String(c.raw_value) },
+    {
+      label: "5-yr %ile",
+      value: `${c.percentile_5y}${c.inverted ? " (inv.)" : ""}`,
+    },
+    {
+      label: "Source",
+      value: c.series_id,
+      html: `<a href="${c.source_url}">${c.series_id}</a><br /><span class="muted">as of ${c.as_of}</span>`,
+    },
+  ],
+}));
 
 function sparkPath(pts: { value: number }[]) {
   if (pts.length < 2) return "";
@@ -52,38 +70,7 @@ function sparkPath(pts: { value: number }[]) {
   <section class="card indicator-detail-page">
     <MarkdownArticle html={body} />
     <h2>Components today</h2>
-    <div class="table-scroll">
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Component</th>
-          <th>Score (0–100)</th>
-          <th>Raw reading</th>
-          <th>5-yr %ile</th>
-          <th>Source</th>
-        </tr>
-      </thead>
-      <tbody>
-        {fg.components.map((c: any) => (
-          <tr>
-            <td>
-              <strong>{c.name}</strong>
-              <br />
-              <span class="muted">{c.description}</span>
-            </td>
-            <td>{c.score}</td>
-            <td>{c.raw_value}</td>
-            <td>{c.percentile_5y}{c.inverted ? " (inv.)" : ""}</td>
-            <td>
-              <a href={c.source_url}>{c.series_id}</a>
-              <br />
-              <span class="muted">as of {c.as_of}</span>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    </div>
+    <ResponsiveStackTable rows={componentRows} />
     {fg.components_skipped_notes?.length ? (
       <p class="muted">Notes: {fg.components_skipped_notes.join(" ")}</p>
     ) : null}

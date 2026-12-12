@@ -1,0 +1,99 @@
+---
+/** Desktop: normal table. Below 640px: stacked label/value cards (no horizontal scroll). */
+export interface StackRow {
+  cells: { label: string; value: string; html?: string }[];
+  why?: string;
+}
+
+interface Props {
+  rows: StackRow[];
+  tableClass?: string;
+}
+
+const { rows, tableClass = "data-table" } = Astro.props;
+const headers = rows[0]?.cells.map((c) => c.label) ?? [];
+---
+<div class="responsive-stack-table">
+  <div class="responsive-stack-table__desktop">
+    <table class:list={[tableClass, "responsive-stack-table__table"]}>
+      <thead>
+        <tr>
+          {headers.map((h) => (
+            <th>{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            {row.cells.map((c) => (
+              <td>{c.html ? <Fragment set:html={c.html} /> : c.value}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="responsive-stack-table__mobile">
+    {rows.map((row) => (
+      <article class="stack-card">
+        <dl class="stack-card__grid">
+          {row.cells
+            .filter((c) => !(row.why && /^why/i.test(c.label)))
+            .map((c) => (
+              <>
+                <dt>{c.label}</dt>
+                <dd>{c.html ? <Fragment set:html={c.html} /> : c.value}</dd>
+              </>
+            ))}
+        </dl>
+        {row.why ? <p class="stack-card__why"><strong>Why (rules):</strong> {row.why}</p> : null}
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .stack-card {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 0.65rem;
+    background: #fff;
+  }
+  .stack-card__grid {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 38%) 1fr;
+    gap: 0.2rem 0.65rem;
+    margin: 0;
+  }
+  .stack-card dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    margin: 0;
+  }
+  .stack-card dd {
+    margin: 0;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+  .stack-card__why {
+    margin: 0.5rem 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  .responsive-stack-table__mobile {
+    display: none;
+  }
+  @media (max-width: 639px) {
+    .responsive-stack-table__desktop {
+      display: none;
+    }
+    .responsive-stack-table__mobile {
+      display: block;
+    }
+  }
+</style>
