@@ -84,6 +84,12 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Affects past results?** No (rulebook v2.2 unchanged)
 - **Commit:** (set on merge)
 
+## [2026-12-12] Market home review fixes (stance dial, gauge, rulebook)
+- **Type:** correction (site / information only)
+- **What changed:** Fear &amp; Greed gauge label moved outside clipped SVG; CAPE badge ≥12px; rule-stance dial shows component breakdown, per-input dates, all tranche drivers, rulebook hrefs from slugs, “rule triggered” wording, method markdown, forecast subline; horizontal overflow uses wrap on markdown pages; **rulebook.md unchanged**.
+- **Effective:** 2026-12-12
+- **Affects past results?** No
+
 ## [2026-12-12] Market-first home & portfolio section (site IA)
 - **Type:** feature
 - **What changed:** New **Markets** start page (`/`) — visual market-conditions dashboard (fear &amp; greed gauge, CAPE thermometer, **“Our portfolio’s rule stance”** horizontal dial with −100…+100 score, deployable-cash bar, and rulebook-linked drivers from pinned `rule_stance.json`, grouped metric cards with **per-indicator sparklines** from pinned group JSON, direction-aware history bands, colour-coded outlook tally bars) built from pinned `indicators.json` plus site build output. Portfolio overview, allocation, trades teaser, and guides moved to **`/portfolio/`** with subsection nav on holdings, trades, theses (incl. `/theses/{slug}/`), adjust, and how-it-works. Top nav: Markets · **Indicators** · Portfolio · Crash lab · Rulebook · **Learn** (glossary hub + essay link) · Changelog. Hero shows plain **Stockholm-time** build stamp. Legacy URLs (`/holdings/`, `/trades/`, `/indicators/`, etc.) unchanged. Brent oil grouped under economy, not hedges.
