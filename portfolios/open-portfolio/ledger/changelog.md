@@ -36,3 +36,13 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Effective:** 2026-12-11 (documentation only)
 - **Affects past results?** No (ledger and rules unchanged)
 - **Commit:** (set on merge)
+
+## [2026-12-11] Crash lab (educational backtest pages)
+- **Type:** feature
+- **What changed:** Crash lab: `engine/cli.py backtest`, pinned `crash_lab.json` / `crash_lab_grid.json`, site `/crash-lab/` with calculator. Hypothetical replay of v2.2 drop, fear and trend-filter rules on documented equity stand-ins. No live rule or ledger changes.
+- **Why:** Pre-launch teaching tool so visitors can see how drop rules behaved in past crises (not a track record).
+- **Proposed by:** AI agent
+- **Approved by:** Sebastian Gedda (2026-12-11)
+- **Effective:** 2026-12-11
+- **Affects past results?** No
+- **Commit:** (set on merge)

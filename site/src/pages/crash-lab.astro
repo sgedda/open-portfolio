@@ -1,0 +1,331 @@
+---
+import Layout from "../components/Layout.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import { loadJson } from "../lib/md";
+const lab = loadJson<any>("crash_lab.json");
+const crashIds = Object.keys(lab.crashes);
+const gridParams = { base_drop: [0.08, 0.1, 0.12], trend_filter: [true, false], tranche_t1_size: [0.1, 0.15, 0.2] };
+
+function fmtPct(x: number) {
+  return (x * 100).toFixed(2) + "%";
+}
+function fmtPct1(x: number) {
+  return (x * 100).toFixed(1) + "%";
+}
+function fmtRec(v: number | string) {
+  return typeof v === "number" ? v + " calendar days" : v;
+}
+function fmtUnwinds(n: number) {
+  return n === 1 ? "1 unwind" : `${n} unwinds`;
+}
+
+function whatThisShows(c: any): string {
+  const m = c.metrics;
+  const rr = fmtPct(m.total_return);
+  const br = fmtPct(m.bh_total_return);
+  const sr = fmtPct(m.static_8020_total_return);
+  const rdd = fmtPct1(m.max_drawdown);
+  const bdd = fmtPct1(m.bh_max_drawdown);
+  const sdd = fmtPct1(m.static_8020_max_drawdown);
+  let parts: string[] = [];
+  parts.push(
+    `Over this window the drop rules returned ${rr} versus ${br} for 100% buy-and-hold and ${sr} for static 80/20.`
+  );
+  parts.push(
+    `Static 80/20 had a shallower portfolio drawdown (${sdd}) than the rules (${rdd}) because part of the money never went into the falling market; the rules deliberately spent reserve cash on tranche and dial buys, so they leaned into the drop instead of sitting on cash.`
+  );
+  if (m.static_8020_total_return > m.total_return) {
+    parts.push(
+      `Here static 80/20 also beat the rules on total return (${sr} vs ${rr}) — dip-buying is not guaranteed to win on every episode.`
+    );
+  } else if (m.total_return > m.bh_total_return) {
+    parts.push(
+      `The rules' slight edge over 100% buy-and-hold on return (${rr} vs ${br}) came from deploying cash when prices were lower, not from avoiding the crash.`
+    );
+  }
+  if (typeof m.recovery_days_calendar_rules === "number" && typeof m.recovery_days_calendar_bh === "number") {
+    if (m.recovery_days_calendar_rules < m.recovery_days_calendar_bh) {
+      parts.push(
+        `The rules path recovered to its peak-day NAV in ${m.recovery_days_calendar_rules} calendar days, a bit sooner than buy-and-hold (${m.recovery_days_calendar_bh} days) in this run.`
+      );
+    }
+  }
+  return parts.join(" ");
+}
+---
+<Layout title="Crash lab (hypothetical)">
+  <div class="crash-banner" role="note">
+    <strong>Hypothetical backtest only</strong> — not the live Open Portfolio ledger or track record.
+    Past performance does not predict future results.
+  </div>
+  <h1>Crash lab</h1>
+  <p class="lead">
+    Replay of <strong>v2.2 drop / fear / dial</strong> mechanics on documented equity stand-ins (not today's fund lineup).
+    {lab.cash_flow_note}
+  </p>
+
+  <section class="card what-this-shows">
+    <h2>What this shows (overall)</h2>
+    <p>
+      In every episode here, simply holding <strong>20% cash</strong> in the static 80/20 comparison cushioned peak-to-trough
+      portfolio falls more than the drop rules, because the rules put reserve cash to work when drawdowns and the VIX
+      fire tranche signals. Against <strong>100% buy-and-hold</strong>, the rules finish slightly ahead on total return in
+      these four windows (for example {fmtPct(lab.crashes.dotcom.metrics.total_return)} vs {fmtPct(lab.crashes.dotcom.metrics.bh_total_return)} dot-com,
+      {fmtPct(lab.crashes.gfc.metrics.total_return)} vs {fmtPct(lab.crashes.gfc.metrics.bh_total_return)} GFC)
+      and with somewhat smaller max drawdowns on the portfolio path, but that edge is small and comes from buying more
+      equity during the fall — not from sidestepping it. Dot-com is the clearest trade-off: static 80/20 returned
+      {fmtPct(lab.crashes.dotcom.metrics.static_8020_total_return)} versus {fmtPct(lab.crashes.dotcom.metrics.total_return)} for the rules.
+      The point of the exercise is to see <em>when</em> the rulebook would have bought, not to promise that rules always beat simpler mixes.
+    </p>
+    <p class="muted">
+      Each window ends on the first close when the stand-in price regains its pre-crash peak. That is why 100% buy-and-hold
+      often shows a total return near 0% at the end: you are back to the starting price level over a long round trip, before costs.
+    </p>
+  </section>
+
+  <section class="card" id="calculator">
+    <h2>Calculator</h2>
+    <p class="muted">
+      Precomputed grid: choose a crash with the <strong>dropdown</strong>, slide <strong>drop-trigger base</strong> and
+      <strong>T1 tranche size</strong>, and use the <strong>checkbox</strong> for trend filter variant B.
+    </p>
+    <div class="crash-sliders">
+      <label>Crash episode
+        <select id="crash-select">
+          {crashIds.map((id) => (
+            <option value={id}>{lab.crashes[id].title}</option>
+          ))}
+        </select>
+      </label>
+      <label>Drop-trigger base
+        <input type="range" id="bd" min="0" max="2" step="1" value="1" />
+        <span id="bd-val"></span>
+      </label>
+      <label>
+        <input type="checkbox" id="trend" checked />
+        Trend filter variant B (T2/T3/fear need &gt; 200d MA)
+      </label>
+      <label>T1 tranche size (% of target)
+        <input type="range" id="t1" min="0" max="2" step="1" value="1" />
+        <span id="t1-val"></span>
+      </label>
+    </div>
+    <div class="crash-chart-wrap">
+      <p class="chart-disclaimer">Hypothetical backtest — not the live ledger. Past performance does not predict future results.</p>
+      <svg id="chart" viewBox="0 0 840 340" class="crash-chart" role="img" aria-label="Drawdown chart hypothetical backtest"></svg>
+    </div>
+    <div id="metrics-table" class="results-table-wrap"></div>
+    <details class="card muted">
+      <summary>Trade log (this scenario)</summary>
+      <table class="results-table" id="calc-trades"><tbody></tbody></table>
+    </details>
+    <p id="story-out" class="story-box"></p>
+  </section>
+
+  <section>
+    <h2>Episodes (official parameters)</h2>
+    {crashIds.map((id) => {
+      const c = lab.crashes[id];
+      const m = c.metrics;
+      return (
+        <article class="card crash-episode" id={`ep-${id}`}>
+          <div class="crash-banner crash-banner--sm">Hypothetical backtest · past performance does not predict future results</div>
+          <h3>{c.title}</h3>
+          <p><strong>Stand-in:</strong> {c.stand_in_label}</p>
+          <p class="muted">
+            Warm-up from {c.window.warmup_start} (volatility + 200-day average only). Trading from {c.window.trade_start} (peak day) through {c.window.end}, when the stand-in regained its pre-crash peak.
+          </p>
+          <p>
+            <strong>Peak-to-trough</strong> on the stand-in: {m.peak_to_trough_pct}%
+            · <strong>Max drop the rules measure</strong> (from 52-week high): {m.max_rule_drawdown_pct}%
+            · T1 trigger: {c.trigger_pct}%
+          </p>
+          <div class="crash-chart-wrap">
+            <p class="chart-disclaimer">Hypothetical backtest — {c.title}</p>
+            <svg class="crash-chart static-chart" data-crash={id} viewBox="0 0 840 340" role="img" aria-label={`Drawdown chart ${c.title} hypothetical`}></svg>
+          </div>
+          <table class="results-table">
+            <thead>
+              <tr><th>Metric</th><th>Drop rules (80/20 start)</th><th>Buy &amp; hold 100%</th><th>Static 80/20 yearly</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Total return</td><td>{fmtPct(m.total_return)}</td><td>{fmtPct(m.bh_total_return)}</td><td>{fmtPct(m.static_8020_total_return)}</td></tr>
+              <tr><td>Max drawdown (portfolio value, peak to trough)</td><td>{fmtPct1(m.max_drawdown)}</td><td>{fmtPct1(m.bh_max_drawdown)}</td><td>{fmtPct1(m.static_8020_max_drawdown)}</td></tr>
+              <tr><td>Recovery ({lab.recovery_label})</td><td>{fmtRec(m.recovery_days_calendar_rules)}</td><td>{fmtRec(m.recovery_days_calendar_bh)}</td><td>{fmtRec(m.recovery_days_calendar_static_8020)}</td></tr>
+              <tr><td>Gross buys (SEK)</td><td colSpan={3}>{m.gross_buys_sek.toLocaleString()} ({m.n_buys} buys) — sells {m.gross_sells_sek.toLocaleString()} ({fmtUnwinds(m.n_sells)})</td></tr>
+              <tr><td>Net cash into equity (buys − sells)</td><td colSpan={3}>SEK {m.net_cash_into_equity_sek.toLocaleString()} (starting reserve SEK {m.starting_reserve_sek.toLocaleString()})</td></tr>
+            </tbody>
+          </table>
+          <ul class="muted comparison-notes">
+            <li>{lab.comparison_notes.rules}.</li>
+            <li>{lab.comparison_notes.bh}.</li>
+            <li>{lab.comparison_notes.static_8020}.</li>
+          </ul>
+          <h4>What this shows</h4>
+          <p class="story-box">{whatThisShows(c)}</p>
+          <details>
+            <summary>Trade log</summary>
+            <table class="results-table trade-log" data-trades={id}>
+              <thead><tr><th>Date</th><th>Side</th><th>Rule</th><th>SEK</th></tr></thead>
+              <tbody />
+            </table>
+          </details>
+          <div class="story-box muted" data-story={id}></div>
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="card muted">
+    <h3>Data &amp; methodology</h3>
+    <ul>
+      <li>Yahoo chart API (adjusted closes), FRED VIXCLS, FRED DTB3. Provenance: <code>crash_lab_provenance.json</code>.</li>
+      <li>Only computed outputs ship on the site; raw prices stay in the gitignored engine cache.</li>
+    </ul>
+  </section>
+  <Disclaimer />
+</Layout>
+
+<script define:vars={{ lab, gridParams }}>
+  const SERIES = [
+    { key: "dd", nav: "nav", label: "Drop rules", color: "#0ea5e9" },
+    { key: "bh", nav: "bh_nav", label: "Buy & hold 100%", color: "#94a3b8" },
+    { key: "st", nav: "static_8020_nav", label: "Static 80/20", color: "#a855f7" },
+  ];
+  const MARKER_COLOR = { trigger: "#f59e0b", tranche: "#22c55e", fear: "#16a34a", dial: "#6366f1", fear_signal: "#eab308", sell: "#ef4444" };
+
+  function gridKey(bdIdx, trend, t1Idx) {
+    return `bd=${gridParams.base_drop[bdIdx]}|trend=${trend ? 1 : 0}|t1=${gridParams.tranche_t1_size[t1Idx]}`;
+  }
+
+  function drawdownFromNav(curve, navKey) {
+    let peak = curve[0][navKey];
+    return curve.map((p) => {
+      peak = Math.max(peak, p[navKey]);
+      return { date: p.date, val: (p[navKey] / peak - 1) * 100 };
+    });
+  }
+
+  function drawChart(svg, curve, plotMarkers) {
+    const w = 840,
+      h = 340;
+    const padL = 52,
+      padR = 92,
+      legendH = 28,
+      padT = 40,
+      padB = 36;
+    const plotTop = padT + legendH;
+    const plotBottom = h - padB;
+    const seriesData = SERIES.map((s) => drawdownFromNav(curve, s.nav));
+    const minY = Math.min(-5, ...seriesData.flatMap((s) => s.map((x) => x.val))) - 3;
+    const n = Math.max(1, curve.length - 1);
+    const x = (i) => padL + (i / n) * (w - padL - padR);
+    const y = (v) => plotBottom - ((v - minY) / (0 - minY)) * (plotBottom - plotTop);
+    let inner = `<rect x="0" y="0" width="${w}" height="${h}" fill="#f8fafc"/>`;
+    let lx = padL;
+    for (const s of SERIES) {
+      inner += `<line x1="${lx}" y1="22" x2="${lx + 16}" y2="22" stroke="${s.color}" stroke-width="2.5"/>`;
+      inner += `<text x="${lx + 20}" y="26" font-size="11" fill="#334155">${s.label}</text>`;
+      lx += 168;
+    }
+    for (const tick of [0, -20, -40, -60]) {
+      if (tick >= minY)
+        inner += `<line x1="${padL}" y1="${y(tick)}" x2="${w - padR}" y2="${y(tick)}" stroke="#e2e8f0"/><text x="${padL - 6}" y="${y(tick) + 4}" text-anchor="end" font-size="10" fill="#64748b">${tick}%</text>`;
+    }
+    for (const s of SERIES) {
+      const pts = seriesData[SERIES.indexOf(s)];
+      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(p.val).toFixed(1)}`).join(" ");
+      inner += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.key === "dd" ? 2.2 : 1.5}"/>`;
+    }
+    const i0 = 0,
+      im = Math.floor(n / 2),
+      i1 = n;
+    inner += `<text x="${x(i0)}" y="${h - 10}" text-anchor="start" font-size="10" fill="#64748b">${curve[0].date}</text>`;
+    inner += `<text x="${x(im)}" y="${h - 10}" text-anchor="middle" font-size="10" fill="#64748b">${curve[im].date}</text>`;
+    inner += `<text x="${x(i1)}" y="${h - 10}" text-anchor="end" font-size="10" fill="#64748b">${curve[curve.length - 1].date}</text>`;
+    for (const m of plotMarkers || []) {
+      const i = m.plot_index;
+      const dd = seriesData[0][i]?.val ?? 0;
+      const col = MARKER_COLOR[m.kind] || "#334155";
+      inner += `<circle cx="${x(i).toFixed(1)}" cy="${y(dd).toFixed(1)}" r="4" fill="${col}"><title>${m.plot_date} ${m.level || m.kind} ${m.amount_sek ? "SEK " + m.amount_sek : ""}</title></circle>`;
+    }
+    svg.innerHTML = inner;
+  }
+
+  function metricsTable(m) {
+    return `<table class="results-table"><thead><tr><th>Metric</th><th>Rules</th><th>B&amp;H</th><th>Static 80/20</th></tr></thead><tbody>
+      <tr><td>Total return</td><td>${(m.total_return * 100).toFixed(2)}%</td><td>${(m.bh_total_return * 100).toFixed(2)}%</td><td>${(m.static_8020_total_return * 100).toFixed(2)}%</td></tr>
+      <tr><td>Max drawdown (portfolio value, peak to trough)</td><td>${(m.max_drawdown * 100).toFixed(1)}%</td><td>${(m.bh_max_drawdown * 100).toFixed(1)}%</td><td>${(m.static_8020_max_drawdown * 100).toFixed(1)}%</td></tr>
+      <tr><td>Recovery (calendar days)</td><td>${typeof m.recovery_days_calendar_rules === "number" ? m.recovery_days_calendar_rules : m.recovery_days_calendar_rules}</td><td>${typeof m.recovery_days_calendar_bh === "number" ? m.recovery_days_calendar_bh : m.recovery_days_calendar_bh}</td><td>${typeof m.recovery_days_calendar_static_8020 === "number" ? m.recovery_days_calendar_static_8020 : m.recovery_days_calendar_static_8020}</td></tr>
+      <tr><td>Gross buys / sells</td><td colspan="3">SEK ${m.gross_buys_sek.toLocaleString()} / ${m.gross_sells_sek.toLocaleString()} (net ${m.net_cash_into_equity_sek.toLocaleString()})</td></tr>
+    </tbody></table>`;
+  }
+
+  function storyText(c, plotMarkers) {
+    const m = c.metrics;
+    let s = `Peak-to-trough on the stand-in: ${m.peak_to_trough_pct}%. The rules look at drawdown from the 52-week high (up to ${m.max_rule_drawdown_pct}% in this window). `;
+    const buys = (plotMarkers || []).filter((x) => x.kind === "tranche" || x.kind === "fear" || x.kind === "dial");
+    const sells = (plotMarkers || []).filter((x) => x.kind === "sell");
+    if (buys.length) s += buys.slice(0, 4).map((b) => `${b.plot_date}: ${b.level || b.kind} (SEK ${b.amount_sek?.toLocaleString() || "?"}).`).join(" ");
+    if (sells.length)
+      s += ` Sells (${sells.length}): rulebook unwinds (§8b tranche / §4a fear), returning cash that can fund later buys. `;
+    return s;
+  }
+
+  function fillTradeTable(tbody, trades) {
+    tbody.innerHTML = (trades || [])
+      .map((t) => `<tr><td>${t.date}</td><td>${t.side}</td><td>${t.rule}</td><td>${t.amount.toLocaleString()}</td></tr>`)
+      .join("");
+  }
+
+  async function initCalc() {
+    const grid = await fetch("/data/crash_lab_grid.json").then((r) => r.json());
+    const bd = document.getElementById("bd");
+    const t1 = document.getElementById("t1");
+    const trend = document.getElementById("trend");
+    const sel = document.getElementById("crash-select");
+    const render = () => {
+      const id = sel.value;
+      const key = gridKey(Number(bd.value), trend.checked, Number(t1.value));
+      const cell = grid.crashes[id][key];
+      document.getElementById("bd-val").textContent = (gridParams.base_drop[bd.value] * 100).toFixed(0) + "%";
+      document.getElementById("t1-val").textContent = (gridParams.tranche_t1_size[t1.value] * 100).toFixed(0) + "%";
+      drawChart(document.getElementById("chart"), cell.curve, cell.plot_markers);
+      document.getElementById("metrics-table").innerHTML = metricsTable(cell.metrics);
+      fillTradeTable(document.querySelector("#calc-trades tbody"), cell.trades);
+      document.getElementById("story-out").textContent = storyText(lab.crashes[id], cell.plot_markers);
+    };
+    [bd, t1, trend, sel].forEach((el) => el.addEventListener("input", render));
+    render();
+  }
+
+  document.querySelectorAll(".static-chart").forEach((svg) => {
+    const id = svg.dataset.crash;
+    const c = lab.crashes[id];
+    drawChart(svg, c.curve, c.plot_markers);
+    const el = document.querySelector(`[data-story="${id}"]`);
+    if (el) el.textContent = storyText(c, c.plot_markers);
+    const tbody = document.querySelector(`[data-trades="${id}"] tbody`);
+    if (tbody) fillTradeTable(tbody, c.trades);
+  });
+
+  initCalc();
+</script>
+
+<style>
+  .chart-disclaimer {
+    font-size: 0.85rem;
+    color: #78350f;
+    background: #fffbeb;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.35rem;
+  }
+  .what-this-shows h2 {
+    margin-top: 0;
+  }
+  .comparison-notes {
+    margin: 0.75rem 0;
+    padding-left: 1.2rem;
+  }
+</style>

@@ -11,6 +11,7 @@
   python engine/cli.py crash-playbook   regenerate crash-playbook.md
   python engine/cli.py longrun          multi-decade robustness test of the trend-filter variants (proxy histories fetched into the cache) -> longrun-trend-test.md
   python engine/cli.py adjust --set k=v  WHAT-IF hindsight + day-one for visitor slider values (bounds in config "adjustable"; never touches ledger)
+  python engine/cli.py backtest         Crash Lab: historical crash backtests -> site/public/data/crash_lab.json (use --fetch to refresh prices)
 
 Options: --portfolio NAME|PATH (default open-portfolio).  Market data cache: $OP_DATA_DIR or ~/.cache/open-portfolio/<name> (not committed).
 """
@@ -29,7 +30,7 @@ def fetch_vix(cfg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["fetch-prices", "triggers", "dial", "dayone", "snapshot", "returns", "hindsight", "crash-playbook", "adjust", "longrun"])
+    ap.add_argument("command", choices=["fetch-prices", "triggers", "dial", "dayone", "snapshot", "returns", "hindsight", "crash-playbook", "adjust", "longrun", "backtest"])
     ap.add_argument("--portfolio", default="open-portfolio")
     ap.add_argument("--write-ledger", action="store_true", help="dayone: append launch rows to ledger/ (real prices required)")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="adjust: adjustable parameter and value (repeatable)")
@@ -65,6 +66,16 @@ def main():
         run_script("run_hindsight.py", cfg)
     elif a.command == "crash-playbook":
         run_script("crash_playbook.py", cfg)
+    elif a.command == "backtest":
+        import crash_lab_build
+        extra = []
+        if "--fetch" in sys.argv:
+            extra.append("--fetch")
+        if "--grid" in sys.argv:
+            extra.append("--grid")
+        r = subprocess.run([sys.executable, os.path.join(HERE, "crash_lab_build.py"), "--portfolio", a.portfolio, *extra], env=dict(os.environ, OP_DATA_DIR=cfg["_data"], OP_PORTFOLIO=cfg["_dir"]))
+        if r.returncode:
+            sys.exit(r.returncode)
 
 def show_triggers(cfg):
     v = json.load(open(os.path.join(cfg["_data"], "volatility.json")))["instruments"]
