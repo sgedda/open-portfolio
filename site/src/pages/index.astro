@@ -7,9 +7,9 @@ import IndicatorBox from "../components/IndicatorBox.astro";
 import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
 const snap = loadJson<any>("snapshot.json");
 const indicatorsData = loadJson<any>("indicators.json");
-const homeIndicators = (indicatorsData.indicators || []).filter((i: any) =>
-  ["cape", "vix", "us10y", "brent_oil", "gold", "bitcoin"].includes(i.id)
-);
+const stripIds = indicatorsData.home_strip_ids || ["cape", "vix", "us10y", "brent_oil", "gold", "bitcoin"];
+const byId = Object.fromEntries((indicatorsData.indicators || []).map((i: any) => [i.id, i]));
+const homeIndicators = stripIds.map((id: string) => byId[id]).filter(Boolean);
 const meta = loadJson<any>("meta.json");
 const trades = loadJson<any[]>("trades.json");
 const glossary = meta.glossary || {};
@@ -118,6 +118,7 @@ const latestBuys = (trades || [])
               ))}
             </div>
           </IndicatorPeriodShell>
+          <script src="/scripts/indicator-sparklines.js" defer></script>
         </section>
       )}
 

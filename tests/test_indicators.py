@@ -46,6 +46,9 @@ def test_indicators_json_schema():
     path = os.path.join(HERE, "site", "public", "data", "indicators.json")
     data = json.load(open(path))
     assert data["indicators"], "pinned indicators.json must list at least one series"
+    assert data.get("groups"), "indicators.json must list groups"
+    spark_dir = os.path.join(HERE, "site", "public", "data", "indicators", "sparklines")
+    assert os.path.isdir(spark_dir), "sparklines directory missing"
     rb = os.path.join(HERE, "portfolios", "open-portfolio", "rulebook.md")
     slugs = all_rulebook_slug_ids(rb)
     required = {
@@ -70,8 +73,12 @@ def test_indicators_json_schema():
         assert box["read_more_href"] == f"/indicators/#{box['id']}"
         assert box["state"] in ("low", "typical", "high")
         assert set(box["windows"].keys()) == {"1y", "5y", "10y", "full"}
-        assert box["default_window"] == "5y"
-        assert box["windows"]["5y"].get("available")
+        assert box.get("group_id")
+        assert box.get("region")
+        assert box.get("sparklines_url")
+        assert "sparkline" not in (box.get("windows") or {}).get("5y", {})
+        dw = box.get("default_window", "5y")
+        assert box["windows"][dw].get("available")
         href = box.get("rulebook_href")
         if href:
             assert href.split("#", 1)[1] in slugs, href

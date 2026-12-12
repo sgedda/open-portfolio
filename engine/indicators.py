@@ -48,7 +48,9 @@ from indicator_math import (
     value_on_or_before,
     yoy_from_monthly_levels,
 )
+from indicator_export import export_indicator_payload
 from indicator_windows import attach_indicator_windows, vs_avg_unit_for_box
+from indicators_build import run_build_all
 from rulebook_anchors import href_for_subsection
 
 
@@ -456,7 +458,7 @@ def build_monthly_inflation_yoy(box_id, name, fred_id, explanation):
             mon = dt.date(int(prev_yoy_m[:4]), int(prev_yoy_m[5:7]), 1).strftime("%b %Y")
             base = dt.date(int(missing_level[:4]), int(missing_level[5:7]), 1).strftime("%b %Y")
             ch1_label = (
-                f"1 mo: n/a (can't compute {mon} YoY — FRED has no {base} CPI level)"
+                f"1 mo: n/a (can't compute {prev_yoy_m} YoY — FRED has no {missing_level} CPI level)"
             )
         else:
             ch1_label = f"1 mo: n/a (missing {add_months(as_of, -1)} YoY in published series)"
@@ -512,7 +514,10 @@ def build_riksbank_policy():
         sparkline=sparkline(hist, as_of, years=10),
         feeds_rules=False,
         info_only=True,
-        explanation="Sweden’s main policy interest rate (SWEA series SECBREPOEFF). Context for SEK and Nordic rates; not an Open Portfolio trading input.",
+        explanation=(
+            "Sweden’s policy rate (SWEA SECBREPOEFF). It changes at Riksbank monetary-policy meetings, "
+            "not from day-to-day market quotes between meetings. Context for SEK; not an Open Portfolio trading input."
+        ),
         _provenance=prov_meta("Sveriges Riksbank", "SECBREPOEFF", page, api, hist),
         _hist_for_windows=hist,
     )
@@ -532,147 +537,30 @@ def finalize_indicator_windows(box):
 def build_all(fetch=True, portfolio_dir=None):
     global _BUILD_FETCHED_AT
     _BUILD_FETCHED_AT = utc_now()
-    skipped = []
-    boxes = []
-    extras = []
     portfolio_dir = portfolio_dir or os.path.join(HERE, "..", "portfolios", "open-portfolio")
-    rb_path = os.path.join(portfolio_dir, "rulebook.md")
-    fear_href = href_for_subsection(rb_path, "fear tranche")
 
-    box, err = build_cape(fetch, rulebook_path=rb_path)
-    if box:
-        boxes.append(box)
-    else:
-        skipped.append({"id": "cape", "reason": err})
+    class Ctx:
+        pass
 
-    b, err = build_cape_vs_real(fetch)
-    if b:
-        boxes.append(b)
-        extras.append(b.pop("valuation_note", None))
-    else:
-        skipped.append({"id": "cape_earnings_yield_spread", "reason": err})
-
-    fred_specs = [
-        dict(
-            id="vix",
-            category="fear",
-            name="VIX (volatility index)",
-            fred_id="VIXCLS",
-            suffix="",
-            change_unit="pts",
-            feeds_rules=True,
-            rulebook_href=fear_href,
-            explanation=(
-                "Cboe’s measure of expected near-term US stock volatility. Open Portfolio’s fear tranche (rulebook §4a) can add equity "
-                "exposure when the VIX is very high. Spikes often coincide with panic, but a high VIX does not mean the bottom is in."
-            ),
-        ),
-        dict(id="wti_oil", category="oil", name="WTI crude oil", fred_id="DCOILWTICO", suffix=" USD/bbl", change_unit="pct", explanation="US benchmark crude price. Feeds transport and inflation expectations; moves with geopolitics and can diverge from stocks for long stretches."),
-        dict(id="brent_oil", category="oil", name="Brent crude oil", fred_id="DCOILBRENTEU", suffix=" USD/bbl", change_unit="pct", explanation="International crude benchmark. Similar drivers to WTI; useful context for Europe-linked inflation and energy shocks."),
-        dict(id="us10y", category="rates", name="US 10-year Treasury yield", fred_id="DGS10", suffix="%", change_unit="pp", explanation="Benchmark long US government borrowing rate. When it rises quickly, growth stocks often wobble — but the relationship is not one-to-one."),
-        dict(
-            id="fed_funds",
-            category="rates",
-            name="US effective federal funds rate",
-            fred_id="DFF",
-            suffix="%",
-            change_unit="pp",
-            explanation="The effective federal funds rate is the market rate on overnight loans; the Federal Reserve keeps it near its target range.",
-        ),
-        dict(id="ecb_deposit", category="rates", name="ECB deposit facility rate", fred_id="ECBDFR", suffix="%", change_unit="pp", explanation="Key euro-area policy rate. Matters for European assets and EUR cash returns; Open Portfolio does not trade on it directly."),
-        dict(id="baa_spread", category="credit", name="Moody's Baa corporate vs 10y Treasury", fred_id="BAA10Y", suffix="%", change_unit="pp", explanation="Extra yield on riskier corporate bonds over Treasuries. Wider spreads signal credit stress; can rise before or during recessions without timing the market."),
-        dict(id="yield_curve", category="rates", name="10y minus 2y Treasury spread", fred_id="T10Y2Y", suffix=" pp", change_unit="pp", state_override=lambda v, p: "high" if v < 0 else state_band(p), explanation="When negative, the curve is inverted: long rates below short rates. Inversions have often preceded recessions, but with long and variable lags — context only, not a trigger."),
-        dict(id="dxy", category="fx", name="Broad US dollar index", fred_id="DTWEXBGS", suffix="", change_unit="pts", explanation="Trade-weighted dollar strength. A stronger dollar can hurt US exporters and tighten global conditions; link to your portfolio is indirect."),
-        dict(id="us_unemployment", category="labour", name="US unemployment rate", fred_id="UNRATE", suffix="%", change_unit="pp", monthly_calendar=True, explanation="Share of the labour force without work. Rises lag recessions; low unemployment can coincide with late-cycle euphoria. Lagging, not predictive by itself."),
-        dict(
-            id="sahm",
-            category="labour",
-            name="Sahm rule indicator",
-            fred_id="SAHMREALTIME",
-            suffix=" pp",
-            change_unit="pp",
-            monthly_calendar=True,
-            explanation="Claudia Sahm’s real-time indicator based on unemployment. It is designed to flag when the three-month average unemployment rate has risen 0.5 percentage points above its prior 12-month low — context for recessions, not an Open Portfolio rule.",
-        ),
-        dict(id="stress_fsi", category="credit", name="St. Louis Fed financial stress index", fred_id="STLFSI4", suffix="", change_unit="pts", explanation="Combines several market stress measures. High readings mean strained conditions; still not a buy/sell signal for this site."),
-    ]
-    for spec in fred_specs:
-        box, err = build_fred_box(spec, fetch)
-        if box:
-            boxes.append(box)
-        else:
-            skipped.append({"id": spec["id"], "reason": err})
-
-    b, err = build_monthly_inflation_yoy(
-        "us_cpi_yoy",
-        "US CPI inflation (year on year)",
-        "CPIAUCSL",
-        "How fast US consumer prices rose over the past twelve months. High inflation erodes cash and can push central banks to raise rates, which affects bonds and stocks — but the link to short-term returns is messy and not a trading input here.",
-    )
-    if b:
-        boxes.append(b)
-    else:
-        skipped.append({"id": "us_cpi_yoy", "reason": err})
-
-    b, err = build_monthly_inflation_yoy(
-        "ea_hicp_yoy",
-        "Euro area HICP inflation (year on year)",
-        "CP0000EZ19M086NEST",
-        "Euro-area consumer inflation. Parallel to US CPI for European context; does not drive Open Portfolio rules.",
-    )
-    if b:
-        boxes.append(b)
-    else:
-        skipped.append({"id": "ea_hicp_yoy", "reason": err})
-
-    for asset in (
-        dict(id="bitcoin", name="Bitcoin (USD)", fred_id="CBBTCUSD", category="crypto", usd=True, round=0, explanation="Digital asset price in USD. Highly volatile; not part of Open Portfolio’s VIX/CAPE rules on this page."),
-        dict(id="gold", name="Gold futures (USD)", yahoo="GC=F", category="commodities", source_name="Yahoo Finance GC=F", usd=True, round=0, yahoo_daily_chunked=True, yahoo_start_year=2000, explanation="Gold priced in USD via COMEX futures. Often discussed in crises; can rise or fall when stocks fall."),
-    ):
-        box, err = build_price_asset(asset)
-        if box:
-            boxes.append(box)
-        else:
-            if asset["id"] == "bitcoin" and err:
-                box, err2 = build_price_asset({**asset, "fred_id": None, "yahoo": "BTC-USD", "source_name": "Yahoo Finance BTC-USD"})
-                if box:
-                    boxes.append(box)
-                else:
-                    skipped.append({"id": "bitcoin", "reason": err2 or err})
-            else:
-                skipped.append({"id": asset["id"], "reason": err})
-
-    b, err = build_riksbank_policy()
-    if b:
-        boxes.append(b)
-    else:
-        skipped.append({"id": "riksbank_policy", "reason": err})
-
-    provenance = {}
-    for box in boxes:
-        finalize_indicator_windows(box)
-        prov = box.pop("_provenance", None)
-        if prov:
-            provenance[box["id"]] = prov
-
-    out = dict(
-        generated_at=_BUILD_FETCHED_AT,
-        label="Macro context only — not investment advice. Only VIX and Shiller CAPE feed Open Portfolio rules (v2.2).",
-        window_comparison_note=(
-            "Short windows show whether something is high or low compared with recent years; long windows show it "
-            "against history. They can disagree. Example: CAPE vs 5-yr average vs full history since 1871."
-        ),
-        valuation_note=extras[0] if extras else None,
-        indicators=boxes,
-        skipped=skipped,
-        state_legend=dict(
-            low="Below ~33rd percentile vs this series’ history",
-            typical="Middle third",
-            high="Above ~67th percentile vs this series’ history",
-        ),
-        _provenance=provenance,
-    )
-    return out
+    ctx = Ctx()
+    ctx.fetch = fetch
+    ctx.portfolio_dir = portfolio_dir
+    ctx.generated_at = _BUILD_FETCHED_AT
+    ctx.fetch_fred = fetch_fred
+    ctx.sorted_series = sorted_series
+    ctx.attach_context = attach_context
+    ctx.prov_meta = prov_meta
+    ctx.sparkline = sparkline
+    ctx.build_cape = build_cape
+    ctx.build_cape_vs_real = build_cape_vs_real
+    ctx.build_fred_box = build_fred_box
+    ctx.build_monthly_inflation_yoy = build_monthly_inflation_yoy
+    ctx.build_price_asset = build_price_asset
+    ctx.build_riksbank_policy = build_riksbank_policy
+    ctx.fetch_yahoo_daily_chunked = fetch_yahoo_daily_chunked
+    ctx.href_for_subsection = href_for_subsection
+    ctx.RIKSBANK_PAGE = RIKSBANK_PAGE
+    return run_build_all(ctx)
 
 
 def merge_content(data, cfg_dir):
@@ -682,13 +570,21 @@ def merge_content(data, cfg_dir):
     if not os.path.exists(path):
         return data
     copy = yaml.safe_load(open(path)) or {}
+    extra_path = os.path.join(cfg_dir, "indicators_content_ai.yaml")
+    if os.path.exists(extra_path):
+        copy.update(yaml.safe_load(open(extra_path)) or {})
     for box in data["indicators"]:
         cid = box["id"]
-        if cid not in copy:
-            continue
-        meta = copy[cid]
-        box["tagline"] = meta.get("tagline", "")
-        box["read_more"] = meta.get("read_more", {})
+        meta = copy.get(cid, {})
+        box["tagline"] = meta.get("tagline") or box.get("name", "")
+        rm = meta.get("read_more") or {}
+        if not rm.get("measure"):
+            rm["measure"] = box.get("formula_note") or box.get("explanation") or f"Source: {box.get('source_name', '')}."
+        rm.setdefault("how_to_read", "Use the period switch to see whether today's reading is high or low versus recent years versus longer history.")
+        rm.setdefault("history", "Historical context depends on the series; see the cited source for revisions and methodology.")
+        rm.setdefault("limits", "Macro series are revised, unevenly sampled, and never sufficient on their own for trading decisions.")
+        rm.setdefault("portfolio", "For information only — does not trigger trades in Open Portfolio v2.2.")
+        box["read_more"] = rm
         box["read_more_href"] = f"/indicators/#{cid}"
     return data
 
@@ -699,8 +595,9 @@ def write_site_json(fetch=True, out_path=None, portfolio_dir=None):
     data = build_all(fetch=fetch, portfolio_dir=portfolio_dir)
     series_prov = data.pop("_provenance", {})
     data = merge_content(data, portfolio_dir)
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    json.dump(data, open(out_path, "w"), indent=1)
+    data_dir = os.path.dirname(out_path)
+    sizes = export_indicator_payload(data, data_dir)
+    print("indicators.json bytes:", sizes["summary_bytes"], "sparklines bytes:", sizes["sparkline_bytes"])
     prov_path = os.path.join(portfolio_dir, "data", "indicators_provenance.json")
     json.dump(
         dict(

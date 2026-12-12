@@ -7,13 +7,14 @@ export interface WindowPane {
   vs_avg_label?: string;
   range_label?: string;
   state?: string;
-  sparkline?: { date: string; value: number }[];
   span_label?: string;
 }
 export interface Indicator {
   id: string;
   name: string;
   tagline?: string;
+  region?: string;
+  frequency_label?: string;
   value_display: string;
   as_of: string;
   source_name: string;
@@ -26,10 +27,10 @@ export interface Indicator {
   windows?: Record<string, WindowPane>;
   default_window?: string;
   full_history_label?: string;
+  sparklines_url?: string;
   feeds_rules?: boolean;
   rulebook_href?: string;
   info_only?: boolean;
-  sparkline?: { date: string; value: number }[];
   read_more_href?: string;
 }
 interface Props {
@@ -39,21 +40,6 @@ interface Props {
 const { ind, compact = false } = Astro.props;
 const windowKeys = ["1y", "5y", "10y", "full"] as const;
 const def = ind.default_window || "5y";
-function sparkPath(pts: { value: number }[] | undefined) {
-  if (!pts?.length) return "";
-  const vals = pts.map((p) => p.value);
-  const lo = Math.min(...vals);
-  const hi = Math.max(...vals);
-  const w = 120;
-  const h = 28;
-  return pts
-    .map((p, i) => {
-      const x = (i / (pts.length - 1)) * w;
-      const y = h - ((p.value - lo) / (hi - lo || 1)) * h;
-      return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
-}
 function stateLabel(state: string | undefined) {
   const s = state || "typical";
   return { low: "low in window", typical: "typical in window", high: "high in window" }[s] || s;
@@ -65,7 +51,6 @@ function pane(w: WindowPane | undefined, fallback: boolean) {
       available: true,
       context_line: ind.context_line,
       state: ind.state,
-      sparkline: ind.sparkline,
       vs_avg_label: undefined,
       range_label: undefined,
     } as WindowPane;
@@ -73,14 +58,22 @@ function pane(w: WindowPane | undefined, fallback: boolean) {
   return w;
 }
 ---
-<article class:list={["indicator-box", `indicator-box--${ind.state || "typical"}`, compact && "indicator-box--compact"]}>
+<article
+  class:list={["indicator-box", `indicator-box--${ind.state || "typical"}`, compact && "indicator-box--compact"]}
+  data-indicator-id={ind.id}
+  data-sparklines-url={ind.sparklines_url || ""}
+>
   <header class="indicator-box__head">
-    <h3 class="indicator-box__title">{ind.name}</h3>
+    <div class="indicator-box__title-row">
+      <h3 class="indicator-box__title">{ind.name}</h3>
+      {ind.region && <span class="indicator-box__region">{ind.region}</span>}
+    </div>
     {ind.tagline && <p class="indicator-box__tagline">{ind.tagline}</p>}
   </header>
   <p class="indicator-box__value">{ind.value_display}</p>
   <p class="indicator-box__meta muted">
-    As of {ind.as_of} ·{" "}
+    As of {ind.as_of}
+    {ind.frequency_label ? ` · ${ind.frequency_label}` : ""} ·{" "}
     {ind.source_links?.length ? (
       ind.source_links.map((s, i) => (
         <>
@@ -114,11 +107,9 @@ function pane(w: WindowPane | undefined, fallback: boolean) {
           <p class="muted indicator-window__na">{raw?.unavailable_reason || "Not enough history for this window."}</p>
         ) : (
           <>
-            {w.sparkline?.length ? (
-              <svg class="indicator-box__spark" viewBox="0 0 120 28" aria-hidden="true">
-                <path d={sparkPath(w.sparkline)} fill="none" stroke="currentColor" stroke-width="1.5" />
-              </svg>
-            ) : null}
+            <svg class="indicator-box__spark" viewBox="0 0 120 28" aria-hidden="true" data-sparkline={wk}>
+              <path d="" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
             {w.context_line && <p class="indicator-box__context muted">{w.context_line}</p>}
             {w.vs_avg_label && <p class="indicator-box__vs-avg muted">{w.vs_avg_label}</p>}
             {w.range_label && <p class="indicator-box__range muted">{w.range_label}</p>}

@@ -62,7 +62,14 @@ def changes_on_monthly_series(series, as_of: str):
 
 
 def parse_obs_date(d):
-    if len(d) == 7:
+    if len(d) == 4 and d.isdigit():
+        return dt.date(int(d), 6, 15)
+    if "-Q" in d:
+        y = int(d[:4])
+        q = int(d.split("Q", 1)[1][:1])
+        month = min(12, (q - 1) * 3 + 2)
+        return dt.date(y, month, 15)
+    if len(d) == 7 and d[4] == "-":
         return dt.date(int(d[:4]), int(d[5:7]), 1)
     return dt.date.fromisoformat(d[:10])
 

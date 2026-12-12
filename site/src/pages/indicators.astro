@@ -7,7 +7,9 @@ import MarkdownArticle from "../components/MarkdownArticle.astro";
 import { loadJson, readPortfolioMd } from "../lib/md";
 import { renderMarkdown } from "../lib/markdown";
 const data = loadJson<any>("indicators.json");
+const groups = data.groups || [];
 const indicators = data.indicators || [];
+const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
 const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-not-repeat.md"));
 ---
 <Layout title="Economic indicators">
@@ -30,12 +32,32 @@ const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-
     <MarkdownArticle html={perspectiveHtml} />
   </section>
 
-  <IndicatorPeriodShell scopeId="indicators-page">
-    <div class="indicator-grid">
-      {indicators.map((ind: any) => (
-        <IndicatorBox ind={ind} />
+  {groups.length > 0 && (
+    <nav class="indicator-group-nav" aria-label="Indicator groups">
+      {groups.map((g: any) => (
+        <a class="indicator-group-nav__chip" href={`#${g.anchor}`}>
+          {g.title}
+        </a>
       ))}
-    </div>
+    </nav>
+  )}
+
+  <IndicatorPeriodShell scopeId="indicators-page">
+    {groups.map((g: any) => {
+      const ids = indicators.filter((i: any) => i.group_id === g.id).map((i: any) => i.id);
+      if (!ids.length) return null;
+      return (
+        <section class="indicator-group-section" id={g.anchor}>
+          <h2 class="indicator-group-section__title">{g.title}</h2>
+          <p class="indicator-group-section__intro muted">{g.intro}</p>
+          <div class="indicator-grid">
+            {ids.map((id: string) => (
+              <IndicatorBox ind={byId[id]} />
+            ))}
+          </div>
+        </section>
+      );
+    })}
   </IndicatorPeriodShell>
 
   <section class="indicator-read-more">
@@ -45,9 +67,11 @@ const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-
       return (
         <article class="card indicator-detail" id={ind.id}>
           <h3>{ind.name}</h3>
+          {ind.region && <p class="indicator-box__region muted">{ind.region}</p>}
           {ind.tagline && <p class="indicator-box__tagline">{ind.tagline}</p>}
           <p>
-            <strong>Current snapshot:</strong> {ind.value_display} (as of {ind.as_of},{" "}
+            <strong>Current snapshot:</strong> {ind.value_display} (as of {ind.as_of}
+            {ind.frequency_label ? ` · ${ind.frequency_label}` : ""},{" "}
             {ind.source_links?.length ? (
               ind.source_links.map((s: { label: string; url: string }, i: number) => (
                 <>
@@ -130,5 +154,6 @@ const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-
       </ul>
     </section>
   ) : null}
+  <script src="/scripts/indicator-sparklines.js" defer></script>
   <Disclaimer />
 </Layout>

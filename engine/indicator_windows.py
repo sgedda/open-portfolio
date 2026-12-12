@@ -71,7 +71,7 @@ def _fmt_range_num(x: float) -> str:
     return f"{x:.2g}"
 
 
-def _downsample(pts, max_pts=80):
+def _downsample(pts, max_pts=60):
     if len(pts) <= max_pts:
         return pts
     step = max(1, len(pts) // max_pts)
@@ -100,7 +100,7 @@ def attach_indicator_windows(box, hist, value, as_of, *, vs_avg_unit="pts"):
             if hist and earliest > need + dt.timedelta(days=30):
                 available = False
                 unavailable_reason = f"history starts {first_year} — not enough for {key.upper()}"
-            elif len(pts) < 5:
+            elif len(pts) < 3:
                 available = False
                 unavailable_reason = f"too few readings for {key.upper()}"
             else:
