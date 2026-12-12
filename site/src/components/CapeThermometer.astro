@@ -1,5 +1,10 @@
 ---
-import { capeBandTone, formatPercentileOrdinal } from "../lib/market_dashboard";
+import {
+  capeBandTone,
+  capeValuationWord,
+  formatPercentileOrdinal,
+  formatPercentileShort,
+} from "../lib/market_dashboard";
 
 interface Props {
   percentile: number;
@@ -17,7 +22,8 @@ const tone = capeBandTone(p);
 const fillColor = tone === "high" ? "#dc2626" : tone === "low" ? "#059669" : "#6366f1";
 const bandClass =
   tone === "high" ? "market-band--high" : tone === "low" ? "market-band--low" : "market-band--typical";
-const bandText =
+const bandShort = capeValuationWord(tone);
+const bandLong =
   tone === "high" ? "Expensive vs history" : tone === "low" ? "Cheap vs history" : "Typical vs history";
 ---
 <figure class="cape-thermometer card">
@@ -33,7 +39,12 @@ const bandText =
     </svg>
     <div class="cape-thermometer__copy">
       <p class="cape-thermometer__value">{valueDisplay}</p>
-      <p class:list={["market-band", bandClass]}>{formatPercentileOrdinal(p)} · {bandText}</p>
+      <p class:list={["market-band", "cape-thermometer__badge", bandClass]}>
+        {formatPercentileShort(p)} · {bandShort}
+      </p>
+      <p class="muted cape-thermometer__pct-detail">
+        {formatPercentileOrdinal(p)} — {bandLong}
+      </p>
       <p class="muted">As of {asOf}</p>
       <p><a href={href}>CAPE detail →</a></p>
     </div>

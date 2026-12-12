@@ -62,7 +62,7 @@ const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
     {fg && (
       <div class="market-hero__gauge">
         <h2 class="visually-hidden">Fear and greed</h2>
-        <FearGreedGauge score={fg.composite} label={fg.label} compact />
+        <FearGreedGauge score={fg.composite} label={fg.label} compact relaxedCaption />
         <p class="muted market-hero__gauge-meta">
           Open Portfolio composite (not CNN). As of {fg.as_of}. <a href="/indicators/fear-greed/">Detail →</a>
         </p>

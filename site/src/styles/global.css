@@ -1050,11 +1050,8 @@ tr:last-child td {
   max-width: 100%;
   height: auto;
 }
-.fear-greed-gauge__label {
-  font-size: 0.62rem;
-}
-.fear-greed-gauge--compact .fear-greed-gauge__score {
-  font-size: 1.1rem;
+.market-hero__gauge .fear-greed-gauge {
+  padding-bottom: 0.15rem;
 }
 .market-home-grid {
   display: grid;
@@ -1149,6 +1146,18 @@ tr:last-child td {
 }
 .cape-thermometer__copy {
   min-width: 0;
+}
+.cape-thermometer__badge {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.cape-thermometer__pct-detail {
+  font-size: 0.8rem;
+  margin: 0.35rem 0 0;
+  line-height: 1.35;
 }
 .outlook-tally-bars {
   min-width: 0;

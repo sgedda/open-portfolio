@@ -83,7 +83,7 @@ const LABELS: Record<BandDirection, Record<string, string>> = {
     high: "Expensive vs history",
   },
   inverse_valuation: {
-    low: "Narrow vs history",
+    low: "Narrow vs history (expensive)",
     typical: "Typical vs history",
     high: "Wide vs history (cheaper earnings)",
   },
@@ -112,7 +112,7 @@ export function resolveMarketBand(
   const s = rawState || "typical";
   let tone: BadgeTone =
     s === "low" || s === "high" ? (s as BadgeTone) : "typical";
-  if (dir === "low_stress") {
+  if (dir === "low_stress" || dir === "inverse_valuation") {
     if (s === "low") tone = "high";
     else if (s === "high") tone = "low";
   }
@@ -138,7 +138,24 @@ export function capeBandTone(percentile: number): BadgeTone {
 }
 
 export function formatPercentileOrdinal(pct: number): string {
-  return `${formatOrdinal(pct)} percentile vs its history window`;
+  const r = Math.round(pct);
+  if (r <= 0) return "Lowest in its history window";
+  if (r >= 100) return "Highest in its history window";
+  return `${formatOrdinal(r)} percentile vs its history window`;
+}
+
+/** Short percentile for tight badges (e.g. CAPE thermometer). */
+export function formatPercentileShort(pct: number): string {
+  const r = Math.round(pct);
+  if (r <= 0) return "Lowest in window";
+  if (r >= 100) return "Highest in window";
+  return `${formatOrdinal(r)} percentile`;
+}
+
+export function capeValuationWord(tone: BadgeTone): string {
+  if (tone === "high") return "Expensive";
+  if (tone === "low") return "Cheap";
+  return "Typical";
 }
 
 /** @deprecated use sparklineForIndicator + loadAllSparklines */
