@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T10:12:38Z",
+ "generated_at": "2026-12-12T10:16:14Z",
  "label": "Macro context only \u2014 not investment advice. Only VIX and Shiller CAPE feed Open Portfolio rules (v2.2).",
  "valuation_note": "We do not show forward P/E: consistent free long-history forward estimates are not available. Forward P/E uses next-year expected earnings (noisy and revised often); CAPE uses ten years of real earnings.",
  "indicators": [
@@ -1426,10 +1426,10 @@
    "source_name": "FRED DCOILWTICO",
    "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO",
    "series_id": "DCOILWTICO",
-   "change_1m": -928.8385826771654,
-   "change_1y": 234.564958283671,
-   "change_1m_label": "1 mo: -928.8%",
-   "change_1y_label": "1 yr: +234.6%",
+   "change_1m": -10.766133305075776,
+   "change_1y": 42.632113821138205,
+   "change_1m_label": "1 mo: -10.8%",
+   "change_1y_label": "1 yr: +42.6%",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -1790,10 +1790,10 @@
    "source_name": "FRED DCOILBRENTEU",
    "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
    "series_id": "DCOILBRENTEU",
-   "change_1m": 2771.388101983003,
-   "change_1y": 166.31634261692065,
-   "change_1m_label": "1 mo: +2771.4%",
-   "change_1y_label": "1 yr: +166.3%",
+   "change_1m": 3.608300112439955,
+   "change_1y": 60.12638230647709,
+   "change_1m_label": "1 mo: +3.6%",
+   "change_1y_label": "1 yr: +60.1%",
    "sparkline": [
     {
      "date": "2016-12-01",
@@ -6795,13 +6795,13 @@
    "unit": "USD",
    "as_of": "2026-12-11",
    "source_provider": "FRED",
-   "source_name": "FRED",
+   "source_name": "FRED CBBTCUSD",
    "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD",
    "series_id": "CBBTCUSD",
-   "change_1m": -278.04175237256794,
-   "change_1y": -206.06288038511042,
-   "change_1m_label": "1 mo: -278.0%",
-   "change_1y_label": "1 yr: -206.1%",
+   "change_1m": -35.965821372756594,
+   "change_1y": -48.52887614358794,
+   "change_1m_label": "1 mo: -36.0%",
+   "change_1y_label": "1 yr: -48.5%",
    "drawdown_from_high_pct": 62.1,
    "sparkline": [
     {
@@ -7167,10 +7167,10 @@
    "source_name": "Yahoo Finance GC=F",
    "source_url": "https://finance.yahoo.com/quote/GC=F/",
    "series_id": "GC=F",
-   "change_1m": -2512.1778035901257,
-   "change_1y": -726.6654376475456,
-   "change_1m_label": "1 mo: -2512.2%",
-   "change_1y_label": "1 yr: -726.7%",
+   "change_1m": -3.980608762963611,
+   "change_1y": -13.761492088305216,
+   "change_1m_label": "1 mo: -4.0%",
+   "change_1y_label": "1 yr: -13.8%",
    "drawdown_from_high_pct": 21.1,
    "sparkline": [
     {

@@ -30,6 +30,7 @@ RIKSBANK_API = "https://api.riksbank.se/swea/v1/Observations/SECBREPOEFF/{start}
 
 from indicator_math import (
     add_months,
+    calendar_offset,
     changes_on_daily_series,
     changes_on_monthly_series,
     format_change,
@@ -41,6 +42,7 @@ from indicator_math import (
     percentile_in_history,
     state_band,
     value_at_calendar_month,
+    value_on_or_before,
     yoy_from_monthly_levels,
 )
 from rulebook_anchors import href_for_subsection
@@ -186,9 +188,12 @@ def build_fred_box(spec, fetch=True):
         monthly = [(month_key(d), v) for d, v in hist]
         ch_m, ch_y, _ = changes_on_monthly_series(monthly, month_key(as_of))
     elif ch_kind == "pct":
-        prev_m, prev_y = changes_on_daily_series(hist, as_of)
-        ch_m = 100 * (value / prev_m - 1) if prev_m else None
-        ch_y = 100 * (value / prev_y - 1) if prev_y else None
+        end = parse_obs_date(as_of)
+        _, v0 = value_on_or_before(hist, end)
+        _, v1 = value_on_or_before(hist, calendar_offset(end, months=-1))
+        _, v12 = value_on_or_before(hist, calendar_offset(end, years=-1))
+        ch_m = 100 * (v0 / v1 - 1) if v1 else None
+        ch_y = 100 * (v0 / v12 - 1) if v12 else None
     else:
         ch_m, ch_y = changes_on_daily_series(hist, as_of)
 
@@ -341,9 +346,12 @@ def build_price_asset(spec):
     as_of, value = hist[-1]
     peak = max(v for _, v in hist)
     dd = 100 * (1 - value / peak)
-    prev_m, prev_y = changes_on_daily_series(hist, as_of)
-    ch_m = 100 * (value / prev_m - 1) if prev_m else None
-    ch_y = 100 * (value / prev_y - 1) if prev_y else None
+    end = parse_obs_date(as_of)
+    _, v0 = value_on_or_before(hist, end)
+    _, v1 = value_on_or_before(hist, calendar_offset(end, months=-1))
+    _, v12 = value_on_or_before(hist, calendar_offset(end, years=-1))
+    ch_m = 100 * (v0 / v1 - 1) if v1 else None
+    ch_y = 100 * (v0 / v12 - 1) if v12 else None
     first_y = history_start_year(hist, "1990-01")
     years_span = int(as_of[:4]) - int(first_y)
     short_note = None
@@ -358,7 +366,7 @@ def build_price_asset(spec):
         unit=spec.get("unit", "USD"),
         as_of=as_of,
         source_provider=provider,
-        source_name=spec.get("source_name", provider),
+        source_name=spec.get("source_name") or (f"FRED {spec['fred_id']}" if spec.get("fred_id") else f"Yahoo Finance {spec['yahoo']}"),
         source_url=page_url,
         series_id=spec.get("fred_id") or spec["yahoo"],
         change_1m=ch_m,
