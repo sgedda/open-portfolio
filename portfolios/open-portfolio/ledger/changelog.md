@@ -49,8 +49,8 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 
 ## [2026-12-12] Economic indicators dashboard
 - **Type:** feature
-- **What changed:** Site `/indicators/` and a home-page context strip: beginner taglines, calm/normal/stretched bands, sparklines, and “Read more” sections (anchored per indicator). Data from `engine/cli.py indicators` → pinned `site/public/data/indicators.json` (Shiller, FRED, Yahoo). Only Shiller CAPE and VIX link to rulebook rules; other series are information only. No rulebook version change (still v2.2).
-- **Why:** Plain-language macro context for learners without adding new trading rules.
+- **What changed:** Site `/indicators/` and a home-page context strip: beginner taglines, low/typical/high bands, comparison windows (**1Y / 5Y / 10Y / Full**, default 5Y), sparklines, and anchored “Read more” sections. Pinned `site/public/data/indicators.json` from `engine/indicators.py` (Shiller, FRED, Yahoo, Riksbank SWEA) with precomputed window stats. Added educational essay **[Why the past may not repeat](/indicators/#why-past-may-not-repeat)** (cited sources, both sides — not data or advice), linked from CAPE read-more and Crash lab intro. Only Shiller CAPE and VIX feed published rules; everything else is information only. No rulebook version change (still v2.2).
+- **Why:** Plain-language macro context for learners without adding new trading rules, including honest limits of long historical percentiles.
 - **Proposed by:** AI agent
 - **Requested by:** Sebastian Gedda (2026-12-12)
 - **Effective:** 2026-12-12

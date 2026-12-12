@@ -2,9 +2,13 @@
 import Layout from "../components/Layout.astro";
 import Disclaimer from "../components/Disclaimer.astro";
 import IndicatorBox from "../components/IndicatorBox.astro";
-import { loadJson } from "../lib/md";
+import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
+import MarkdownArticle from "../components/MarkdownArticle.astro";
+import { loadJson, readPortfolioMd } from "../lib/md";
+import { renderMarkdown } from "../lib/markdown";
 const data = loadJson<any>("indicators.json");
 const indicators = data.indicators || [];
+const perspectiveHtml = renderMarkdown(readPortfolioMd("indicators/why-past-may-not-repeat.md"));
 ---
 <Layout title="Economic indicators">
   <h1>Economic indicators</h1>
@@ -16,12 +20,23 @@ const indicators = data.indicators || [];
     {data.label} Intensity labels (low / typical / high) show where today’s reading sits versus each series’ own history — neutral, not recommendations.
     {data.valuation_note && <> {data.valuation_note}</>}
   </p>
+  {data.window_comparison_note && (
+    <p class="muted card">{data.window_comparison_note}</p>
+  )}
 
-  <div class="indicator-grid">
-    {indicators.map((ind: any) => (
-      <IndicatorBox ind={ind} />
-    ))}
-  </div>
+  <section class="indicator-perspective card" id="why-past-may-not-repeat" aria-labelledby="perspective-heading">
+    <p class="indicator-perspective__label">Perspective · education only (not live data or advice)</p>
+    <h2 id="perspective-heading">Why the past may not repeat</h2>
+    <MarkdownArticle html={perspectiveHtml} />
+  </section>
+
+  <IndicatorPeriodShell scopeId="indicators-page">
+    <div class="indicator-grid">
+      {indicators.map((ind: any) => (
+        <IndicatorBox ind={ind} />
+      ))}
+    </div>
+  </IndicatorPeriodShell>
 
   <section class="indicator-read-more">
     <h2>Read more</h2>

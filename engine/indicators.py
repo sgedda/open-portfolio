@@ -48,6 +48,7 @@ from indicator_math import (
     value_on_or_before,
     yoy_from_monthly_levels,
 )
+from indicator_windows import attach_indicator_windows, vs_avg_unit_for_box
 from rulebook_anchors import href_for_subsection
 
 
@@ -260,6 +261,7 @@ def build_fred_box(spec, fetch=True):
         info_only=not spec.get("feeds_rules", False),
         explanation=spec["explanation"],
         _provenance=prov_meta("FRED", spec["fred_id"], page_url, dl_url, hist),
+        _hist_for_windows=hist,
     )
     attach_context(box, hist, value, floor=spec.get("pct_start", "1990-01")[:7], short_note=spec.get("history_note"))
     if spec.get("state_override"):
@@ -302,6 +304,7 @@ def build_cape(fetch=True, rulebook_path=None):
             "(rulebook §5). It can mislead for years if profits shift or if markets simply stay expensive."
         ),
         _provenance=prov_meta("Shiller", "CAPE", page_url, dl_url, hist),
+        _hist_for_windows=hist,
     )
     attach_context(box, hist, value)
     return box, None
@@ -366,6 +369,7 @@ def build_cape_vs_real(fetch=True):
             real_yield=prov_meta("FRED", "DFII10", page_r, dl_r, real_series),
             fetched_at=_BUILD_FETCHED_AT,
         ),
+        _hist_for_windows=spread_hist,
     )
     attach_context(box, spread_hist, spread)
     return box, None
@@ -425,6 +429,7 @@ def build_price_asset(spec):
         info_only=not spec.get("feeds_rules", False),
         explanation=spec["explanation"],
         _provenance=prov_meta(provider, spec.get("fred_id") or spec["yahoo"], page_url, dl_url, hist),
+        _hist_for_windows=hist,
     )
     attach_context(box, hist, value, floor=first_y + "-01", short_note=short_note)
     ctx = box["context_line"]
@@ -475,6 +480,7 @@ def build_monthly_inflation_yoy(box_id, name, fred_id, explanation):
         info_only=True,
         explanation=explanation,
         _provenance=prov_meta("FRED", fred_id, page, dl, yoy),
+        _hist_for_windows=yoy,
     )
     attach_context(box, yoy, value)
     return box, None
@@ -508,9 +514,19 @@ def build_riksbank_policy():
         info_only=True,
         explanation="Sweden’s main policy interest rate (SWEA series SECBREPOEFF). Context for SEK and Nordic rates; not an Open Portfolio trading input.",
         _provenance=prov_meta("Sveriges Riksbank", "SECBREPOEFF", page, api, hist),
+        _hist_for_windows=hist,
     )
     attach_context(box, hist, value, floor="1994-06")
     return box, None
+
+
+def finalize_indicator_windows(box):
+    hist = box.pop("_hist_for_windows", None)
+    if hist is not None:
+        attach_indicator_windows(
+            box, hist, box["value"], box["as_of"], vs_avg_unit=vs_avg_unit_for_box(box)
+        )
+    return box
 
 
 def build_all(fetch=True, portfolio_dir=None):
@@ -634,6 +650,7 @@ def build_all(fetch=True, portfolio_dir=None):
 
     provenance = {}
     for box in boxes:
+        finalize_indicator_windows(box)
         prov = box.pop("_provenance", None)
         if prov:
             provenance[box["id"]] = prov
@@ -641,6 +658,10 @@ def build_all(fetch=True, portfolio_dir=None):
     out = dict(
         generated_at=_BUILD_FETCHED_AT,
         label="Macro context only — not investment advice. Only VIX and Shiller CAPE feed Open Portfolio rules (v2.2).",
+        window_comparison_note=(
+            "Short windows show whether something is high or low compared with recent years; long windows show it "
+            "against history. They can disagree. Example: CAPE vs 5-yr average vs full history since 1871."
+        ),
         valuation_note=extras[0] if extras else None,
         indicators=boxes,
         skipped=skipped,

@@ -5,7 +5,7 @@ cape:
     measure: Shiller CAPE divides the S&P 500 price by the average of inflation-adjusted earnings over the past ten years (Robert Shiller’s public spreadsheet, shillerdata.com).
     how_to_read: A higher CAPE means prices are high relative to that long earnings history. Very high readings have often appeared near major bull-market peaks, but stocks can stay expensive for years.
     history: US CAPE was famously elevated around the 2000 dot-com peak and again in the late 2010s (Shiller’s published series). It does not pin a date for the next crash.
-    limits: Profits can shift because of accounting, buybacks, or one-off shocks. CAPE is slow and can look “wrong” for long periods.
+    limits: Profits can shift because of accounting, buybacks, or one-off shocks. CAPE is slow and can look “wrong” for long periods. Long full-history percentiles can also disagree with how you feel about “normal” after decades of fiat money and a changing index — see [Why the past may not repeat](/indicators/#why-past-may-not-repeat) (perspective only, not a forecast).
     portfolio: Feeds the valuation dial in Open Portfolio rulebook §5 — it helps set how much of the strategy is invested, not whether to trade today.
 cape_earnings_yield_spread:
   tagline: Stock earnings yield versus the real return on 10-year inflation-linked bonds

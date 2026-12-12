@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "engine"))
 
 from indicator_math import changes_on_monthly_series, state_band, yoy_from_monthly_levels, levels_by_calendar_month
+from indicator_windows import attach_indicator_windows
 from indicators import merge_content
 from rulebook_anchors import all_rulebook_slug_ids, href_for_subsection
 
@@ -24,6 +25,21 @@ def test_yoy_skips_missing_calendar_month():
     ch_m, ch_y, _ = changes_on_monthly_series(yoy, "2025-11")
     assert ch_m is None  # October 2025 YoY absent → no 1-month change
     assert ch_y is not None
+
+
+def test_window_stats_percentile_and_avg():
+    hist = [(f"2020-01-{d:02d}", float(d)) for d in range(1, 29)]
+    hist += [(f"2020-02-{d:02d}", 50.0 + d) for d in range(1, 29)]
+    box = {"id": "test", "value": 75.0, "value_display": "75", "category": "fear"}
+    attach_indicator_windows(box, hist, 75.0, "2020-02-28", vs_avg_unit="pts")
+    assert not box["windows"]["1y"]["available"]
+    w = box["windows"]["full"]
+    assert w["available"]
+    assert 0 <= w["percentile"] <= 100
+    assert w["vs_avg_label"]
+    assert w["low"] <= w["avg"] <= w["high"]
+    assert w["state"] in ("low", "typical", "high")
+    assert len(w["sparkline"]) >= 1
 
 
 def test_indicators_json_schema():
@@ -45,12 +61,17 @@ def test_indicators_json_schema():
         "read_more",
         "state",
         "history_since",
+        "windows",
+        "default_window",
     }
     for box in data["indicators"]:
         missing = required - set(box.keys())
         assert not missing, f"{box['id']} missing {missing}"
         assert box["read_more_href"] == f"/indicators/#{box['id']}"
         assert box["state"] in ("low", "typical", "high")
+        assert set(box["windows"].keys()) == {"1y", "5y", "10y", "full"}
+        assert box["default_window"] == "5y"
+        assert box["windows"]["5y"].get("available")
         href = box.get("rulebook_href")
         if href:
             assert href.split("#", 1)[1] in slugs, href

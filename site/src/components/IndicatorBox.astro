@@ -1,4 +1,15 @@
 ---
+export interface WindowPane {
+  available: boolean;
+  unavailable_reason?: string;
+  percentile?: number;
+  context_line?: string;
+  vs_avg_label?: string;
+  range_label?: string;
+  state?: string;
+  sparkline?: { date: string; value: number }[];
+  span_label?: string;
+}
 export interface Indicator {
   id: string;
   name: string;
@@ -12,6 +23,9 @@ export interface Indicator {
   change_1y_label?: string | null;
   context_line?: string;
   state?: string;
+  windows?: Record<string, WindowPane>;
+  default_window?: string;
+  full_history_label?: string;
   feeds_rules?: boolean;
   rulebook_href?: string;
   info_only?: boolean;
@@ -23,8 +37,8 @@ interface Props {
   compact?: boolean;
 }
 const { ind, compact = false } = Astro.props;
-const stateClass = ind.state || "typical";
-const stateLabel = { low: "low vs history", typical: "typical vs history", high: "high vs history" }[stateClass] || stateClass;
+const windowKeys = ["1y", "5y", "10y", "full"] as const;
+const def = ind.default_window || "5y";
 function sparkPath(pts: { value: number }[] | undefined) {
   if (!pts?.length) return "";
   const vals = pts.map((p) => p.value);
@@ -40,8 +54,26 @@ function sparkPath(pts: { value: number }[] | undefined) {
     })
     .join(" ");
 }
+function stateLabel(state: string | undefined) {
+  const s = state || "typical";
+  return { low: "low in window", typical: "typical in window", high: "high in window" }[s] || s;
+}
+function pane(w: WindowPane | undefined, fallback: boolean) {
+  if (w?.available) return w;
+  if (fallback && ind.context_line) {
+    return {
+      available: true,
+      context_line: ind.context_line,
+      state: ind.state,
+      sparkline: ind.sparkline,
+      vs_avg_label: undefined,
+      range_label: undefined,
+    } as WindowPane;
+  }
+  return w;
+}
 ---
-<article class:list={["indicator-box", `indicator-box--${stateClass}`, compact && "indicator-box--compact"]}>
+<article class:list={["indicator-box", `indicator-box--${ind.state || "typical"}`, compact && "indicator-box--compact"]}>
   <header class="indicator-box__head">
     <h3 class="indicator-box__title">{ind.name}</h3>
     {ind.tagline && <p class="indicator-box__tagline">{ind.tagline}</p>}
@@ -67,20 +99,43 @@ function sparkPath(pts: { value: number }[] | undefined) {
       {[ind.change_1m_label, ind.change_1y_label].filter(Boolean).join(" · ")}
     </p>
   )}
-  {ind.sparkline?.length ? (
-    <svg class="indicator-box__spark" viewBox="0 0 120 28" aria-hidden="true">
-      <path d={sparkPath(ind.sparkline)} fill="none" stroke="currentColor" stroke-width="1.5" />
-    </svg>
-  ) : null}
-  {ind.context_line && <p class="indicator-box__context muted">{ind.context_line}</p>}
-  <p class="indicator-box__badge">
-    {ind.feeds_rules ? (
-      <span class="badge badge--rule">Feeds portfolio rules</span>
-    ) : (
-      <span class="badge badge--info">Information only</span>
-    )}
-    <span class:list={["badge", `badge--${stateClass}`]}>{stateLabel}</span>
-  </p>
+  {windowKeys.map((wk) => {
+    const raw = ind.windows?.[wk];
+    const useFallback = wk === def && (!raw || !raw.available);
+    const w = pane(raw, useFallback);
+    const stateClass = w?.state || "typical";
+    const isDefault = wk === def;
+    return (
+      <div
+        class:list={["indicator-window", `indicator-window--${wk}`, isDefault && "indicator-window--default"]}
+        data-window={wk}
+      >
+        {!w?.available ? (
+          <p class="muted indicator-window__na">{raw?.unavailable_reason || "Not enough history for this window."}</p>
+        ) : (
+          <>
+            {w.sparkline?.length ? (
+              <svg class="indicator-box__spark" viewBox="0 0 120 28" aria-hidden="true">
+                <path d={sparkPath(w.sparkline)} fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            ) : null}
+            {w.context_line && <p class="indicator-box__context muted">{w.context_line}</p>}
+            {w.vs_avg_label && <p class="indicator-box__vs-avg muted">{w.vs_avg_label}</p>}
+            {w.range_label && <p class="indicator-box__range muted">{w.range_label}</p>}
+            <p class="indicator-box__badge">
+              {ind.feeds_rules ? (
+                <span class="badge badge--rule">Feeds portfolio rules</span>
+              ) : (
+                <span class="badge badge--info">Information only</span>
+              )}
+              <span class:list={["badge", `badge--${stateClass}`]}>{stateLabel(w.state)}</span>
+            </p>
+          </>
+        )}
+        {wk === "full" && ind.full_history_label && <p class="muted indicator-window__full-label">{ind.full_history_label}</p>}
+      </div>
+    );
+  })}
   <p class="indicator-box__more">
     <a href={ind.read_more_href || `/indicators/#${ind.id}`}>Read more</a>
     {ind.feeds_rules && ind.rulebook_href && (

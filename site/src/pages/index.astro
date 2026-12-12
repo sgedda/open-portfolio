@@ -4,6 +4,7 @@ import { loadJson } from "../lib/md";
 import { loadInstruments, getInstrument } from "../lib/instruments";
 import Jargon from "../components/Jargon.astro";
 import IndicatorBox from "../components/IndicatorBox.astro";
+import IndicatorPeriodShell from "../components/IndicatorPeriodShell.astro";
 const snap = loadJson<any>("snapshot.json");
 const indicatorsData = loadJson<any>("indicators.json");
 const homeIndicators = (indicatorsData.indicators || []).filter((i: any) =>
@@ -110,11 +111,13 @@ const latestBuys = (trades || [])
               Not advice — only <strong>CAPE</strong> and <strong>VIX</strong> feed our rules. <a href="/indicators/">See all indicators →</a>
             </p>
           </div>
-          <div class="indicator-grid indicator-grid--strip">
-            {homeIndicators.map((ind: any) => (
-              <IndicatorBox ind={ind} compact />
-            ))}
-          </div>
+          <IndicatorPeriodShell scopeId="home-indicators">
+            <div class="indicator-grid indicator-grid--strip">
+              {homeIndicators.map((ind: any) => (
+                <IndicatorBox ind={ind} compact />
+              ))}
+            </div>
+          </IndicatorPeriodShell>
         </section>
       )}
 

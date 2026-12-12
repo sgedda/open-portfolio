@@ -679,3 +679,111 @@ tr:last-child td {
 .indicator-read-more h2 {
   margin-top: 2.5rem;
 }
+
+.indicator-perspective {
+  margin: 0 0 1.25rem;
+  border-left: 4px solid #94a3b8;
+}
+
+.indicator-perspective__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin: 0 0 0.75rem;
+}
+
+.indicator-perspective .markdown-article h1 {
+  font-size: 1.35rem;
+  margin-top: 0;
+}
+
+.indicator-period-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  background: #f8fafc;
+}
+
+.indicator-period-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #475569;
+  user-select: none;
+}
+
+.indicator-period-input:focus-visible + .indicator-period-label {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.indicator-period-input:checked + .indicator-period-label {
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.indicator-window {
+  display: none;
+}
+
+.indicator-window--default,
+.indicator-window[data-window="5y"] {
+  display: block;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="1y"]:checked) .indicator-window {
+  display: none;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="1y"]:checked) .indicator-window[data-window="1y"] {
+  display: block;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="5y"]:checked) .indicator-window {
+  display: none;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="5y"]:checked) .indicator-window[data-window="5y"] {
+  display: block;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="10y"]:checked) .indicator-window {
+  display: none;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="10y"]:checked) .indicator-window[data-window="10y"] {
+  display: block;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="full"]:checked) .indicator-window {
+  display: none;
+}
+
+.indicator-period-scope:has(.indicator-period-input[value="full"]:checked) .indicator-window[data-window="full"] {
+  display: block;
+}
+
+.indicator-window__na {
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.indicator-window__full-label {
+  font-size: 0.78rem;
+  margin: 0.35rem 0 0;
+}
+
+.indicator-box__vs-avg,
+.indicator-box__range {
+  font-size: 0.85rem;
+  margin: 0.35rem 0 0;
+}
