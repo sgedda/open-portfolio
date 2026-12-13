@@ -7,6 +7,7 @@ import CapeThermometer from "../components/CapeThermometer.astro";
 import MarketMetricCard from "../components/MarketMetricCard.astro";
 import OutlookTallyBars from "../components/OutlookTallyBars.astro";
 import RuleStanceDial from "../components/RuleStanceDial.astro";
+import RulesBuyListToday from "../components/RulesBuyListToday.astro";
 import CheapVsHistorySection from "../components/CheapVsHistorySection.astro";
 import { loadJson } from "../lib/md";
 import { formatDataAsOfStockholm } from "../lib/format_datetimes";
@@ -19,6 +20,7 @@ import {
 
 const data = loadJson<any>("indicators.json");
 const ruleStance = loadJson<any>("rule_stance.json");
+const buyListToday = loadJson<any>("buy_list_today.json");
 const cheapVsHistory = loadJson<any>("cheap_vs_history.json");
 const indicators = data.indicators || [];
 const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
@@ -76,7 +78,12 @@ const capeWindowLabel =
     )}
   </header>
 
-  {ruleStance?.score != null && <RuleStanceDial stance={ruleStance} />}
+  {(ruleStance?.score != null || buyListToday?.rows) && (
+    <div class="rule-stance-buy-grid">
+      {ruleStance?.score != null && <RuleStanceDial stance={ruleStance} />}
+      {buyListToday && <RulesBuyListToday data={buyListToday} />}
+    </div>
+  )}
 
   {cheapVsHistory?.items?.length > 0 && <CheapVsHistorySection data={cheapVsHistory} />}
 

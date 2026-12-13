@@ -1241,6 +1241,94 @@ tr:last-child td {
   line-height: 1.4;
 }
 
+.rule-stance-buy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 1100px) {
+  .rule-stance-buy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.rule-stance-buy-grid .rule-stance {
+  margin-bottom: 0;
+}
+
+.buy-list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.buy-list__head h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+.buy-list__sub {
+  margin: 0;
+  font-size: 0.88rem;
+  max-width: 36rem;
+}
+.buy-list__brake {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+}
+.buy-list__group {
+  margin-top: 1rem;
+}
+.buy-list__group-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+.buy-list-table-wrap {
+  overflow-x: auto;
+}
+.buy-list-table {
+  width: 100%;
+  font-size: 0.82rem;
+  border-collapse: collapse;
+}
+.buy-list-table th,
+.buy-list-table td {
+  padding: 0.4rem 0.5rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  text-align: left;
+}
+.buy-list__half {
+  font-size: 0.8rem;
+  color: #b45309;
+}
+.buy-list__funding {
+  margin: 1rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.buy-list__empty {
+  margin: 0.75rem 0 0;
+  font-weight: 500;
+}
+.buy-list__meta {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+}
+.buy-list-disclaimer {
+  font-size: 0.88rem;
+  border-left: 4px solid #6366f1;
+  padding: 0.75rem 1rem;
+}
+.buy-list-disclaimer__title {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+.buy-list-disclaimer p {
+  margin: 0.35rem 0 0;
+  line-height: 1.45;
+}
+
 .cheap-history__explainer {
   margin: 0.75rem 0 1rem;
   padding: 0.85rem 1rem;

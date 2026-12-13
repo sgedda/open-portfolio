@@ -1,0 +1,178 @@
+---
+/** MAR-safe: fictional portfolio rule output from pinned data — not reader advice. */
+export type BuyListRow = {
+  instrument_id: string;
+  name: string;
+  ticker: string;
+  theme: string;
+  tranche: string;
+  status_key: string;
+  status_label: string;
+  trade?: { trade_id: string; date: string; href: string } | null;
+  planned_pct_of_target: number;
+  planned_pct_nav: number;
+  planned_sek: number;
+  half_size_applied: boolean;
+  half_size_note?: string | null;
+  drawdown_pct: number;
+  trigger_pct: number;
+  position_cap_headroom_pp?: number | null;
+  theme_cap_headroom_pp?: number | null;
+  price_as_of: string;
+};
+
+export type BuyListData = {
+  title: string;
+  price_as_of: string;
+  nav_sek: number;
+  valuation_brake_on?: boolean;
+  funding: {
+    reserve_id: string;
+    reserve_name: string;
+    reserve_pct: number;
+    reserve_sek: number;
+    planned_deploy_sek: number;
+    remaining_reserve_sek: number;
+  };
+  rows: BuyListRow[];
+  empty: boolean;
+};
+
+type Props = {
+  data: BuyListData;
+};
+
+const { data } = Astro.props;
+const groupOrder: { key: string; title: string }[] = [
+  { key: "ready", title: "Ready to buy" },
+  { key: "waiting", title: "Waiting for trend filter" },
+  { key: "approaching", title: "Approaching trigger" },
+  { key: "done", title: "Already bought" },
+];
+
+function fmtSek(n: number): string {
+  return `${Math.round(n).toLocaleString("sv-SE")} SEK`;
+}
+
+const byGroup = groupOrder.map((g) => ({
+  ...g,
+  rows: data.rows.filter((r) => r.status_key === g.key),
+}));
+const hasRows = !data.empty && data.rows.length > 0;
+---
+
+<section class="buy-list-wrap" aria-labelledby="buy-list-heading">
+  <div class="buy-list-main card">
+    <header class="buy-list__head">
+      <h2 id="buy-list-heading">{data.title}</h2>
+      <p class="muted buy-list__sub">
+        From pinned drop triggers, fear tiers (when VIX qualifies), ledger weights, and rule 4b valuation brake — for this
+        fictional portfolio only.
+      </p>
+      {data.valuation_brake_on && (
+        <p class="buy-list__brake muted">Rule 4b: drop tranche sizes halved while invested share is above the valuation dial aim.</p>
+      )}
+    </header>
+
+    {hasRows ? (
+      <>
+        {byGroup.map(
+          (g) =>
+            g.rows.length > 0 && (
+              <div class="buy-list__group">
+                <h3 class="buy-list__group-title">{g.title}</h3>
+                <div class="buy-list-table-wrap">
+                  <table class="buy-list-table">
+                    <thead>
+                      <tr>
+                        <th>Instrument</th>
+                        <th>Theme</th>
+                        <th>Tranche</th>
+                        <th>Status</th>
+                        <th>Planned size</th>
+                        <th>Drawdown vs trigger</th>
+                        <th>Cap headroom</th>
+                        <th>Prices as of</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {g.rows.map((r) => (
+                        <tr>
+                          <td>
+                            <strong>{r.instrument_id}</strong>
+                            <br />
+                            <span class="muted">{r.name}</span>
+                            <br />
+                            <span class="mono muted">{r.ticker}</span>
+                          </td>
+                          <td>{r.theme}</td>
+                          <td class="mono">{r.tranche}</td>
+                          <td>
+                            {r.status_label}
+                            {r.trade && (
+                              <>
+                                <br />
+                                <a href={r.trade.href}>
+                                  {r.trade.date} ({r.trade.trade_id})
+                                </a>
+                              </>
+                            )}
+                          </td>
+                          <td>
+                            {r.planned_pct_of_target}% of position target
+                            <br />
+                            ~{r.planned_pct_nav}% NAV · {fmtSek(r.planned_sek)}
+                            {r.half_size_applied && r.half_size_note && (
+                              <br />
+                              <span class="buy-list__half">{r.half_size_note}</span>
+                            )}
+                          </td>
+                          <td>
+                            −{r.drawdown_pct}% vs {r.trigger_pct}% trigger
+                          </td>
+                          <td>
+                            {r.position_cap_headroom_pp != null && (
+                              <span>Position: {r.position_cap_headroom_pp} pp</span>
+                            )}
+                            {r.theme_cap_headroom_pp != null && (
+                              <>
+                                <br />
+                                <span>Theme: {r.theme_cap_headroom_pp} pp</span>
+                              </>
+                            )}
+                          </td>
+                          <td class="mono">{r.price_as_of}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ),
+        )}
+        <p class="buy-list__funding muted">
+          <strong>Funding:</strong> ready buys would fund from the cash reserve fund ({data.funding.reserve_id}) —{" "}
+          {fmtSek(data.funding.reserve_sek)} ({data.funding.reserve_pct}% NAV) today. If all ready lines executed at planned
+          size, about {fmtSek(data.funding.planned_deploy_sek)} would leave ~{fmtSek(data.funding.remaining_reserve_sek)} in
+          the reserve.
+        </p>
+      </>
+    ) : (
+      <p class="buy-list__empty">Nothing to buy today — no drop or fear tranche lines are active on pinned data.</p>
+    )}
+
+    <p class="muted buy-list__meta">Portfolio snapshot NAV ~{fmtSek(data.nav_sek)}. Price triggers as of {data.price_as_of}.</p>
+  </div>
+
+  <aside class="buy-list-disclaimer card" role="note">
+    <h3 class="buy-list-disclaimer__title">Not a recommendation</h3>
+    <p>
+      This table is what <strong>this fictional educational portfolio’s published rules</strong> would output today. It is
+      not investment advice for you or anyone else.
+    </p>
+    <p>
+      The author may hold positions in funds mentioned. See{" "}
+      <a href="/disclaimer/">MAR / Finansinspektionen disclosure</a>.
+    </p>
+  </aside>
+</section>
