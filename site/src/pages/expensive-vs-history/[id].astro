@@ -3,8 +3,8 @@ import Layout from "../../components/Layout.astro";
 import Disclaimer from "../../components/Disclaimer.astro";
 import CheapVsHistoryChart from "../../components/CheapVsHistoryChart.astro";
 import ExpensiveEpisodeStats from "../../components/ExpensiveEpisodeStats.astro";
-import CapeStayExpensiveNote from "../../components/CapeStayExpensiveNote.astro";
 import { loadJson } from "../../lib/md";
+import { renderMarkdown } from "../../lib/markdown";
 import { formatPercentileLabel, type ValueContextBullet } from "../../lib/cheap_vs_history";
 
 export function getStaticPaths() {
@@ -65,25 +65,30 @@ const exp = item.portfolio_exposure || {};
 
   <section class="cheap-detail__context">
     <h2>{sn.title || "Why it might stay expensive"}</h2>
-    {sn.summary && <p>{sn.summary}</p>}
-    {sn.v23_brake_note && <p class="muted">{sn.v23_brake_note}</p>}
+    {sn.summary && <div class="markdown-body" set:html={renderMarkdown(sn.summary)} />}
+    {sn.v23_brake_note && <div class="muted markdown-body" set:html={renderMarkdown(sn.v23_brake_note)} />}
     {sn.bullets?.length > 0 && (
-      <ul>
+      <ul class="cape-stay-expensive__list">
         {(sn.bullets as ValueContextBullet[]).map((b) => (
           <li>
-            {b.text}{" "}
-            {b.sources?.map((s) => (
-              <a href={s.url} rel="noopener noreferrer">[{s.title}]</a>
-            ))}
+            <div class="markdown-body" set:html={renderMarkdown(b.text)} />
+            {b.sources?.length > 0 && (
+              <p class="muted cape-stay-expensive__sources">
+                {b.sources?.map((s) => (
+                  <a href={s.url} rel="noopener noreferrer">[{s.title}]</a>
+                ))}
+              </p>
+            )}
           </li>
         ))}
       </ul>
     )}
+    {sn.full_note_href && (
+      <p>
+        <a href={sn.full_note_href}>Full stay-expensive note →</a>
+      </p>
+    )}
   </section>
-
-  {item.id === "us-shiller-cape" && item.stay_expensive_note && (
-    <CapeStayExpensiveNote note={item.stay_expensive_note} />
-  )}
 
   <aside class="card cheap-detail__conflict" role="note">
     <h2>In our fictional portfolio</h2>

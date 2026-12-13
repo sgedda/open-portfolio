@@ -5,11 +5,21 @@ from __future__ import annotations
 import json
 import os
 
+from cheap_indicator_history import chart_points_from_history, episode_points_for_indicator
 from expensive_episodes import compute_expensive_episodes, expensive_episodes_compact
 
 EXPENSIVE_PERCENTILE_MIN = 80.0
 
 CAPE_FAMILY = frozenset({"us-shiller-cape", "us-trailing-pe", "us-buffett"})
+_INDICATOR_SLUG_MAP = {
+    "us-shiller-cape": ("us-shiller-cape", "cape"),
+    "us-trailing-pe": ("us-trailing-pe", "sp500_trailing_pe"),
+    "us-buffett": ("us-buffett", "buffett_indicator"),
+    "gold-nominal": ("gold-nominal", "gold"),
+    "brent-oil": ("brent-oil", "brent_oil"),
+    "wti-oil": ("wti-oil", "wti_oil"),
+    "gold-silver": ("gold-silver", "gold_silver_ratio"),
+}
 GOLD_ITEMS = frozenset({"gold-nominal", "gold-silver"})
 OIL_ITEMS = frozenset({"brent-oil", "wti-oil"})
 
@@ -80,9 +90,10 @@ def _portfolio_exposure(item: dict, rules_adding: set[str]) -> dict:
     }
 
 
-def _history_points(item: dict) -> list[dict]:
-    chart = item.get("history_chart") or {}
-    return [{"date": p["date"], "value": p["value"]} for p in chart.get("points") or []]
+def _full_history_points(cfg: dict, item: dict) -> list[dict]:
+    iid = item["id"]
+    slug, ind_key = _INDICATOR_SLUG_MAP.get(iid, (iid, item.get("series_id") or iid))
+    return episode_points_for_indicator(cfg, slug, ind_key or slug)
 
 
 def build_expensive_vs_history(
@@ -106,8 +117,8 @@ def build_expensive_vs_history(
         if pct is None or float(pct) < EXPENSIVE_PERCENTILE_MIN:
             continue
         row = dict(it)
-        hist = _history_points(it)
-        ep = compute_expensive_episodes(hist)
+        full_hist = _full_history_points(cfg, it)
+        ep = compute_expensive_episodes(full_hist)
         row["expensive_episodes"] = ep
         row["expensive_episodes_compact"] = expensive_episodes_compact(ep)
         row["structural_note"] = _structural_note(it, stay_note)

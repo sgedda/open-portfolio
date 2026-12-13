@@ -9,9 +9,19 @@ from cheap_episodes import (
     _normalize_series,
     expanding_percentile_at_each_point,
 )
+from indicator_math import add_months
 
 EXPENSIVE_PERCENTILE_MIN = 80.0
 FORWARD_HORIZON_MONTHS = 12
+
+
+def _value_after_calendar_months(series: list[tuple[str, float]], start_idx: int, months: int) -> float | None:
+    d0 = series[start_idx][0]
+    target = add_months(d0, months)
+    for j in range(start_idx + 1, len(series)):
+        if series[j][0] >= target:
+            return float(series[j][1])
+    return None
 
 
 def compute_expensive_episodes(
@@ -42,8 +52,6 @@ def compute_expensive_episodes(
             i += 1
         segs.append((start, i - 1))
 
-    from indicator_math import add_months
-
     merged: list[tuple[int, int]] = []
     for start, end in segs:
         if merged:
@@ -65,9 +73,8 @@ def compute_expensive_episodes(
         if dur < MIN_EPISODE_MONTHS:
             continue
         fwd: float | None = None
-        end_i = start + forward_months
-        if end_i < len(series) and v0:
-            _, v1 = series[end_i]
+        v1 = _value_after_calendar_months(series, start, forward_months)
+        if v0 and v1 is not None:
             fwd = round(100.0 * (float(v1) / float(v0) - 1.0), 2)
             forward_returns.append(fwd)
         episodes.append(

@@ -8,12 +8,14 @@ from __future__ import annotations
 import csv
 import json
 import os
+from drop_due_dates import load_drop_cross_dates
 from rule_stance_build import pinned_volatility_path
+from valuation_brake_util import valuation_brake_active
 
 DROP_TRANCHE_SIZES = (("T1", 1.0), ("T2", 1.5), ("T3", 2.0))
 STATUS_ORDER = ("ready", "waiting", "approaching", "done")
 STATUS_LABELS = {
-    "ready": "Ready to buy",
+    "ready": "Rule triggered",
     "waiting": "Waiting for trend filter",
     "approaching": "Approaching trigger",
     "done": "Already bought",
@@ -82,11 +84,7 @@ def compute_buy_list(
     nav = float(total.get("value_base") or 0)
     inv = float(total.get("invested_share_pct") or 0)
     dial_tgt = float(total.get("dial_target_invested_pct") or 60.2)
-    valuation_brake_on = (
-        bool(rule_stance.get("valuation_brake_on"))
-        if rule_stance is not None
-        else inv > dial_tgt + 0.05
-    )
+    snapshot_date = (total.get("snapshot_date") or "")[:10]
 
     vix_box = next((i for i in indicators.get("indicators", []) if i.get("id") == "vix"), None)
     vix = float(vix_box["value"]) if vix_box else 0.0
@@ -98,11 +96,14 @@ def compute_buy_list(
     meta[cfg["reserve"]["id"]] = {**cfg["reserve"], "theme": "Reserve", "role": "reserve"}
     tw = _theme_weights(positions, meta)
     ledger = _ledger_drop_trades(cfg)
+    cross_dates = load_drop_cross_dates(cfg)
 
     price_as_of = ""
     for row in vol_inst.values():
         if row.get("last_date"):
             price_as_of = max(price_as_of, row["last_date"])
+    rules_as_of = max(snapshot_date, price_as_of) if (snapshot_date and price_as_of) else (price_as_of or snapshot_date)
+    valuation_brake_on = valuation_brake_active(rules_as_of, inv, dial_tgt, cfg)
 
     rows: list[dict] = []
 
@@ -124,38 +125,50 @@ def compute_buy_list(
         vol_row = vol_inst.get(iid) or {}
         name = vol_row.get("name") or u.get("name") or iid
         ticker = vol_row.get("symbol") or pos.get("ticker") or iid
-        brake_mult = 1.0
-        half_note = None
-        if valuation_brake_on and not is_fear:
-            brake_mult = 0.5
-            half_note = "half size: valuation brake"
-        # % of position target (dial-scaled) this tranche would deploy
+        apply_brake = valuation_brake_on and not is_fear and status_key != "done"
+        brake_mult = 0.5 if apply_brake else 1.0
+        half_note = "half size: valuation brake (rule 4b)" if apply_brake else None
         planned_pct_of_target = round(size_frac * brake_mult * 100, 2)
-        planned_pct_nav = round(target_pct * size_frac * brake_mult, 3)
-        planned_sek_raw = nav * planned_pct_nav / 100.0
+        planned_pct_nav_raw = target_pct * size_frac * brake_mult
 
-        pos_headroom = round(max(0.0, cap_pct - weight_pct), 2) if cap_pct > 0 else None
+        pos_headroom = max(0.0, cap_pct - weight_pct) if cap_pct > 0 else None
         theme_cap = theme_caps.get(theme)
         theme_headroom = None
         if theme_cap is not None:
-            theme_headroom = round(max(0.0, theme_cap - tw.get(theme, 0.0)), 2)
+            theme_headroom = max(0.0, theme_cap - tw.get(theme, 0.0))
 
-        # Cap binding: cannot buy more than position or theme headroom (pp NAV)
-        planned_pct_nav_capped = planned_pct_nav
+        planned_pct_nav_capped = planned_pct_nav_raw
         if pos_headroom is not None:
             planned_pct_nav_capped = min(planned_pct_nav_capped, pos_headroom)
         if theme_headroom is not None:
             planned_pct_nav_capped = min(planned_pct_nav_capped, theme_headroom)
         planned_sek = round(nav * planned_pct_nav_capped / 100.0, 0)
 
+        inst_cross = cross_dates.get(iid) or {}
+        due_since = inst_cross.get(tranche) or price_as_of
+        ledger_gap_note = None
+        if status_key == "ready" and (iid, tranche) not in ledger:
+            ledger_gap_note = f"Due since {due_since}, not yet recorded in the ledger"
+
         trade = ledger.get((iid, tranche))
         trade_info = None
+        executed_sek = None
+        executed_size_label = None
         if trade and status_key == "done":
+            executed_sek = round(float(trade.get("gross_value_base") or 0), 0)
+            executed_size_label = "full size (launch day 2026-12-09)"
             trade_info = {
                 "trade_id": trade["trade_id"],
                 "date": (trade.get("timestamp") or "")[:10],
                 "href": f"/trades/#{trade['trade_id']}",
+                "executed_sek": executed_sek,
+                "size_label": executed_size_label,
             }
+            planned_sek = executed_sek
+            planned_pct_nav_capped = executed_sek / nav * 100.0 if nav > 0 else 0.0
+            planned_pct_nav_raw = planned_pct_nav_capped
+            half_note = None
+            apply_brake = False
 
         rows.append(
             dict(
@@ -167,18 +180,21 @@ def compute_buy_list(
                 status_key=status_key,
                 status_label=STATUS_LABELS[status_key],
                 trade=trade_info,
+                executed_sek=executed_sek,
+                executed_size_label=executed_size_label,
                 planned_pct_of_target=planned_pct_of_target,
                 planned_pct_nav=round(planned_pct_nav_capped, 3),
-                planned_pct_nav_unclamped=round(planned_pct_nav, 3),
+                planned_pct_nav_unclamped=round(planned_pct_nav_raw, 3),
                 planned_sek=planned_sek,
-                half_size_applied=brake_mult < 1.0,
+                half_size_applied=apply_brake,
                 half_size_note=half_note,
                 drawdown_pct=round(dd * 100, 1),
                 trigger_pct=round(trigger_pct * 100, 1),
-                position_cap_headroom_pp=pos_headroom,
-                theme_cap_headroom_pp=theme_headroom,
+                position_cap_headroom_pp=round(pos_headroom, 2) if pos_headroom is not None else None,
+                theme_cap_headroom_pp=round(theme_headroom, 2) if theme_headroom is not None else None,
                 price_as_of=vol_row.get("last_date") or price_as_of,
-                due_since=price_as_of,
+                due_since=due_since,
+                ledger_gap_note=ledger_gap_note,
             )
         )
 
@@ -252,6 +268,7 @@ def compute_buy_list(
             tranche=r["tranche"],
             name=r["name"],
             due_since=r["due_since"],
+            note=r.get("ledger_gap_note"),
         )
         for r in rows
         if r["status_key"] == "ready"
@@ -265,6 +282,7 @@ def compute_buy_list(
         price_as_of=price_as_of,
         nav_sek=round(nav, 2),
         valuation_brake_on=valuation_brake_on,
+        rules_as_of=rules_as_of,
         vix=round(vix, 2),
         funding=dict(
             reserve_id=xeon_id,

@@ -699,14 +699,14 @@
       "expensive_episodes": {
         "available": true,
         "expensive_band_min_percentile": 80.0,
-        "episode_count": 7,
-        "longest_duration_months": 190,
-        "median_duration_months": 43,
-        "median_forward_change_pct_12m": 33.38,
+        "episode_count": 11,
+        "longest_duration_months": 178,
+        "median_duration_months": 28,
+        "median_forward_change_pct_12m": 4.12,
         "episode_rule": "Monthly expanding percentile \u2265 80.0%; gaps under 3 months merged; episodes shorter than 3 months dropped. Forward change = level 12 months after episode start vs first expensive month (same unit as series).",
         "note": "Expensive band uses the same expanding-window percentile method as the cheap episodes. Forward stats are descriptive only \u2014 not a forecast."
       },
-      "expensive_episodes_compact": "Stayed expensive up to 190 mo (median 43 mo, 7 episodes); median 12m level change from episode start +33.4%",
+      "expensive_episodes_compact": "Stayed expensive up to 178 mo (median 28 mo, 11 episodes); median 12m level change from episode start +4.1%",
       "structural_note": {
         "title": "Why it might stay expensive",
         "bullets": [
@@ -2431,14 +2431,14 @@
       "expensive_episodes": {
         "available": true,
         "expensive_band_min_percentile": 80.0,
-        "episode_count": 4,
-        "longest_duration_months": 361,
-        "median_duration_months": 144,
-        "median_forward_change_pct_12m": -15.29,
+        "episode_count": 6,
+        "longest_duration_months": 299,
+        "median_duration_months": 21,
+        "median_forward_change_pct_12m": 0.26,
         "episode_rule": "Monthly expanding percentile \u2265 80.0%; gaps under 3 months merged; episodes shorter than 3 months dropped. Forward change = level 12 months after episode start vs first expensive month (same unit as series).",
         "note": "Expensive band uses the same expanding-window percentile method as the cheap episodes. Forward stats are descriptive only \u2014 not a forecast."
       },
-      "expensive_episodes_compact": "Stayed expensive up to 361 mo (median 144 mo, 4 episodes); median 12m level change from episode start -15.3%",
+      "expensive_episodes_compact": "Stayed expensive up to 299 mo (median 21 mo, 6 episodes); median 12m level change from episode start +0.3%",
       "structural_note": {
         "title": "Why it might stay expensive",
         "summary": "Monetary-hedge framing: measured CPI can stay moderate while money, credit, and public debt keep rising \u2014 supporting gold as a non-sovereign store of value versus cash and financial assets (see gold thesis and pinned federal debt \u00f7 GDP on the CAPE stay-expensive note). Not a timing signal.",
@@ -4137,14 +4137,14 @@
       "expensive_episodes": {
         "available": true,
         "expensive_band_min_percentile": 80.0,
-        "episode_count": 5,
-        "longest_duration_months": 183,
-        "median_duration_months": 57,
-        "median_forward_change_pct_12m": -30.5,
+        "episode_count": 16,
+        "longest_duration_months": 201,
+        "median_duration_months": 17,
+        "median_forward_change_pct_12m": 7.52,
         "episode_rule": "Monthly expanding percentile \u2265 80.0%; gaps under 3 months merged; episodes shorter than 3 months dropped. Forward change = level 12 months after episode start vs first expensive month (same unit as series).",
         "note": "Expensive band uses the same expanding-window percentile method as the cheap episodes. Forward stats are descriptive only \u2014 not a forecast."
       },
-      "expensive_episodes_compact": "Stayed expensive up to 183 mo (median 57 mo, 5 episodes); median 12m level change from episode start -30.5%",
+      "expensive_episodes_compact": "Stayed expensive up to 201 mo (median 17 mo, 16 episodes); median 12m level change from episode start +7.5%",
       "structural_note": {
         "title": "Why it might stay expensive",
         "bullets": [
@@ -4765,14 +4765,14 @@
       "expensive_episodes": {
         "available": true,
         "expensive_band_min_percentile": 80.0,
-        "episode_count": 11,
-        "longest_duration_months": 159,
-        "median_duration_months": 16,
-        "median_forward_change_pct_12m": -20.76,
+        "episode_count": 24,
+        "longest_duration_months": 151,
+        "median_duration_months": 19,
+        "median_forward_change_pct_12m": 5.63,
         "episode_rule": "Monthly expanding percentile \u2265 80.0%; gaps under 3 months merged; episodes shorter than 3 months dropped. Forward change = level 12 months after episode start vs first expensive month (same unit as series).",
         "note": "Expensive band uses the same expanding-window percentile method as the cheap episodes. Forward stats are descriptive only \u2014 not a forecast."
       },
-      "expensive_episodes_compact": "Stayed expensive up to 159 mo (median 16 mo, 11 episodes); median 12m level change from episode start -20.8%",
+      "expensive_episodes_compact": "Stayed expensive up to 151 mo (median 19 mo, 24 episodes); median 12m level change from episode start +5.6%",
       "structural_note": {
         "title": "Why it might stay expensive",
         "bullets": [
@@ -6497,14 +6497,14 @@
       "expensive_episodes": {
         "available": true,
         "expensive_band_min_percentile": 80.0,
-        "episode_count": 6,
-        "longest_duration_months": 163,
-        "median_duration_months": 57,
-        "median_forward_change_pct_12m": 145.93,
+        "episode_count": 9,
+        "longest_duration_months": 164,
+        "median_duration_months": 24,
+        "median_forward_change_pct_12m": 6.25,
         "episode_rule": "Monthly expanding percentile \u2265 80.0%; gaps under 3 months merged; episodes shorter than 3 months dropped. Forward change = level 12 months after episode start vs first expensive month (same unit as series).",
         "note": "Expensive band uses the same expanding-window percentile method as the cheap episodes. Forward stats are descriptive only \u2014 not a forecast."
       },
-      "expensive_episodes_compact": "Stayed expensive up to 163 mo (median 57 mo, 6 episodes); median 12m level change from episode start +145.9%",
+      "expensive_episodes_compact": "Stayed expensive up to 164 mo (median 24 mo, 9 episodes); median 12m level change from episode start +6.2%",
       "structural_note": {
         "title": "Why it might stay expensive",
         "summary": "Qualitative context only: oil prices embed geopolitical risk and OPEC+ supply management; World Bank Pink Sheet history shows long episodes of elevated nominal prices. We do not hold direct crude futures; energy exposure is via copper miners (COPX) and grid/power themes.",
@@ -7146,14 +7146,14 @@
       "expensive_episodes": {
         "available": true,
         "expensive_band_min_percentile": 80.0,
-        "episode_count": 7,
-        "longest_duration_months": 163,
-        "median_duration_months": 31,
-        "median_forward_change_pct_12m": 3.68,
+        "episode_count": 13,
+        "longest_duration_months": 167,
+        "median_duration_months": 15,
+        "median_forward_change_pct_12m": 5.21,
         "episode_rule": "Monthly expanding percentile \u2265 80.0%; gaps under 3 months merged; episodes shorter than 3 months dropped. Forward change = level 12 months after episode start vs first expensive month (same unit as series).",
         "note": "Expensive band uses the same expanding-window percentile method as the cheap episodes. Forward stats are descriptive only \u2014 not a forecast."
       },
-      "expensive_episodes_compact": "Stayed expensive up to 163 mo (median 31 mo, 7 episodes); median 12m level change from episode start +3.7%",
+      "expensive_episodes_compact": "Stayed expensive up to 167 mo (median 15 mo, 13 episodes); median 12m level change from episode start +5.2%",
       "structural_note": {
         "title": "Why it might stay expensive",
         "summary": "Monetary-hedge framing: measured CPI can stay moderate while money, credit, and public debt keep rising \u2014 supporting gold as a non-sovereign store of value versus cash and financial assets (see gold thesis and pinned federal debt \u00f7 GDP on the CAPE stay-expensive note). Not a timing signal.",
@@ -7763,13 +7763,13 @@
         "available": true,
         "expensive_band_min_percentile": 80.0,
         "episode_count": 6,
-        "longest_duration_months": 129,
-        "median_duration_months": 8,
-        "median_forward_change_pct_12m": 56.57,
+        "longest_duration_months": 147,
+        "median_duration_months": 11,
+        "median_forward_change_pct_12m": -3.62,
         "episode_rule": "Monthly expanding percentile \u2265 80.0%; gaps under 3 months merged; episodes shorter than 3 months dropped. Forward change = level 12 months after episode start vs first expensive month (same unit as series).",
         "note": "Expensive band uses the same expanding-window percentile method as the cheap episodes. Forward stats are descriptive only \u2014 not a forecast."
       },
-      "expensive_episodes_compact": "Stayed expensive up to 129 mo (median 8 mo, 6 episodes); median 12m level change from episode start +56.6%",
+      "expensive_episodes_compact": "Stayed expensive up to 147 mo (median 11 mo, 6 episodes); median 12m level change from episode start -3.6%",
       "structural_note": {
         "title": "Why it might stay expensive",
         "summary": "Qualitative context only: oil prices embed geopolitical risk and OPEC+ supply management; World Bank Pink Sheet history shows long episodes of elevated nominal prices. We do not hold direct crude futures; energy exposure is via copper miners (COPX) and grid/power themes.",

@@ -6,6 +6,8 @@ import json
 import os
 from dataclasses import dataclass
 
+from ledger_base_weights import base_weight_pct, base_weights_map, launch_and_tranche_units
+from rebalance_calendar import next_quarterly_rebalance_label
 from rule_stance_build import _trim_points, rulebook_links, pinned_volatility_path
 
 
@@ -72,17 +74,21 @@ def compute_trim_list(
 
     meta = {u["id"]: u for u in cfg["universe"]}
     theme_caps = {k: float(v) * 100 for k, v in (cfg.get("theme_caps") or {}).items()}
+    launch_units, _, _ = launch_and_tranche_units(cfg)
+    base_w = base_weights_map(cfg, positions)
     tw: dict[str, float] = {}
+    tw_target: dict[str, float] = {}
     for pid, pos in positions.items():
         u = meta.get(pid, {})
         th = u.get("theme") or pos.get("theme") or ""
         if th and pid not in ("XEON", "BENCH"):
-            tw[th] = tw.get(th, 0.0) + float(pos.get("weight_pct") or 0)
+            tw[th] = tw.get(th, 0.0) + base_w.get(pid, 0.0)
+            tw_target[th] = tw_target.get(th, 0.0) + float(pos.get("target_weight_pct") or 0)
 
     # AI theme aggregate trim (rule §8d)
     ai_ids = [u["id"] for u in cfg["universe"] if u.get("theme") == ai_theme]
     ai_target_pp = sum(float(positions[i].get("target_weight_pct") or 0) for i in ai_ids if i in positions)
-    ai_weight_pp = sum(float(positions[i].get("weight_pct") or 0) for i in ai_ids if i in positions)
+    ai_weight_pp = sum(base_w.get(i, 0) for i in ai_ids if i in positions)
     ai_trim_line = ai_hi * ai_target_pp
     ai_trim_to = ai_lo * ai_target_pp
     ai_excess_pp = max(0.0, ai_weight_pp - ai_trim_line)
@@ -104,7 +110,7 @@ def compute_trim_list(
 
     for iid in holdings:
         pos = positions[iid]
-        w = float(pos.get("weight_pct") or 0)
+        w = base_w.get(iid, base_weight_pct(iid, pos, launch_units))
         tgt = float(pos.get("target_weight_pct") or 0)
         cap = float(pos.get("cap_pct") or 0)
         theme = (meta.get(iid) or {}).get("theme") or pos.get("theme") or ""
@@ -149,7 +155,7 @@ def compute_trim_list(
             if iid not in mem:
                 continue
             gcap = float(g["cap"]) * 100
-            gw = sum(float(positions.get(m, {}).get("weight_pct") or 0) for m in mem if m in positions)
+            gw = sum(base_w.get(m, 0) for m in mem if m in positions)
             if gw > gcap + 1e-6:
                 share = w / gw if gw > 0 else 0
                 excess = gw - gcap
@@ -235,11 +241,11 @@ def compute_trim_list(
                 ids = [x for x in lst if x in positions]
                 if iid not in ids:
                     continue
-                basket_w = sum(float(positions[x].get("weight_pct") or 0) for x in ids)
+                basket_w = sum(base_w.get(x, 0) for x in ids)
                 basket_t = sum(float(positions[x].get("target_weight_pct") or 0) for x in ids)
                 if basket_t <= 0:
                     continue
-                for band, label in ((cal_band, "calendar 10%"), (mon_band, "monthly 30%")):
+                for band, label in ((cal_band, "10% band vs target"), (mon_band, "30% monthly band")):
                     line = (1 + band) * basket_t
                     if basket_w > line + 1e-6:
                         share = w / basket_w if basket_w > 0 else 0
@@ -248,7 +254,7 @@ def compute_trim_list(
                         cands.append(
                             _Cand(
                                 "rebalance",
-                                f"Rebalancing sell — {basket} basket ({label}, §7)",
+                                f"Rebalancing sell — {basket} basket ({label}, rulebook section 7)",
                                 line,
                                 basket_w,
                                 line - basket_w,
@@ -262,7 +268,7 @@ def compute_trim_list(
                         cands.append(
                             _Cand(
                                 "rebalance",
-                                f"Rebalancing overweight watch — {basket} ({label}, §7)",
+                                f"Rebalancing overweight watch — {basket} ({label}, rulebook section 7)",
                                 line,
                                 basket_w,
                                 dist,
@@ -300,16 +306,24 @@ def compute_trim_list(
     watchers = [r for r in rows if r["status_key"] != "trim_now"]
     closest = watchers[:3]
 
+    snap_date = (total.get("snapshot_date") or "")[:10]
+    next_rb = next_quarterly_rebalance_label(snap_date) if snap_date else "the next calendar rebalance month"
     return dict(
         title="What the rules would trim today",
-        as_of=total.get("snapshot_date") or "",
+        as_of=snap_date,
         nav_sek=round(nav, 2),
         invested_pct=round(inv, 2),
         dial_target_pct=round(dial_tgt, 2),
         valuation_brake_on=bool(rule_stance.get("valuation_brake_on")) if rule_stance else inv > dial_tgt + 0.05,
+        weight_basis_note=(
+            "Weights here count only the launch (base) sleeve — they **leave out** shares bought via "
+            "drop-buy tranches (T1/T2/T3) and fear-buy tranches, matching rulebook sections 7 and 8."
+        ),
+        next_quarterly_rebalance=next_rb,
         valuation_dial_note=(
             "The invested-share dial and rule 4b valuation brake slow **new buying** when invested share is "
-            "above the dial target; they do **not** force sales under the current rulebook."
+            "above the dial target; they do **not** force sales under the current rulebook. "
+            f"Quarterly calendar rebalancing only runs on its set dates — next check: **{next_rb}**."
         ),
         rows=rows,
         trim_now=trim_now,

@@ -95,6 +95,7 @@ Total possible extra per instrument = +60 % of its dial-scaled target (unchanged
 * A level fires **once per cycle** and re-arms only after the unwind (§8b: drawdown back to ≤ 0.25 × trigger).
 * **Funding order (v2.2, matches the engine):** (1) XEON; (2) only if XEON cannot cover the amount, overflow holdings (§6), the least cheap first, never one that is itself at/below its own trigger. Reserve zones in §6 apply. If nothing can pay, the tranche is skipped, not postponed.
 * Tranches apply to the strategy instruments (not to the overflow sleeve or XEON). A tranche may push the invested share above the dial target; that is intended. It never overrides caps.
+* When planning or executing a tranche, the engine **clips buy size** to remaining **position** and **theme** cap headroom (it does not plan buys above those limits).
 * **Trend filter for deeper tranches (v2.2, official since 2026-12-10, pre-launch; "variant B" of the multi-decade robustness test, `longrun-trend-test.md`):**
   * **T1 always buys** (no trend condition).
   * A **T2 or T3** signal, and each instrument's part of a **VIX fear tranche** (§4a), is executed only if the instrument's close is **above its 200-day simple average**. Otherwise it **waits**: it is checked again at every close and executed at the first close above the 200-day average. It is **dropped (not postponed further)** if the tranche cycle unwinds (§8b: drawdown back to ≤ 0.25 × trigger) or, for fear tranches, if the VIX closes below 20.

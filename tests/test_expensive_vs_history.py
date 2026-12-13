@@ -16,6 +16,26 @@ EXPECTED_EXPENSIVE = {
     "wti-oil": 87.8,
 }
 
+EXPECTED_EPISODE_STATS = {
+    "us-buffett": (11, 178, 28),
+    "gold-nominal": (6, 299, 21),
+    "us-shiller-cape": (16, 201, 17),
+    "us-trailing-pe": (24, 151, 19),
+    "brent-oil": (9, 164, 24),
+    "gold-silver": (13, 167, 15),
+    "wti-oil": (6, 147, 11),
+}
+
+EXPECTED_MEDIAN_FORWARD_12M = {
+    "us-buffett": 4.1,
+    "gold-nominal": 0.3,
+    "us-shiller-cape": 7.5,
+    "us-trailing-pe": 5.6,
+    "brent-oil": 6.3,
+    "gold-silver": 5.2,
+    "wti-oil": -3.6,
+}
+
 
 def test_expensive_json_present():
     assert os.path.isfile(EXP)
@@ -71,6 +91,42 @@ def test_gold_portfolio_flags_sgld_and_copx_rules_adding():
         assert "COPX" not in gold["portfolio_exposure"]["holdings"]
     exp_sgld = next((it for it in d["items"] if it["id"] == "gold-nominal"), None)
     assert exp_sgld is not None
+
+
+def test_expensive_episode_stats_use_full_history():
+    d = json.load(open(EXP))
+    for it in d["items"]:
+        iid = it["id"]
+        if iid not in EXPECTED_EPISODE_STATS:
+            continue
+        ep = it["expensive_episodes"]
+        assert ep.get("available")
+        cnt, longest, median = EXPECTED_EPISODE_STATS[iid]
+        assert ep["episode_count"] == cnt, iid
+        assert ep["longest_duration_months"] == longest, iid
+        assert ep["median_duration_months"] == median, iid
+        fwd = ep.get("median_forward_change_pct_12m")
+        exp_fwd = EXPECTED_MEDIAN_FORWARD_12M[iid]
+        assert fwd is not None
+        assert abs(fwd - exp_fwd) < 0.2, (iid, fwd, exp_fwd)
+
+
+def test_expensive_episodes_not_from_downsampled_chart():
+    import sys
+
+    sys.path.insert(0, os.path.join(ROOT, "engine"))
+    from config import load_portfolio
+    from cheap_indicator_history import chart_points_from_history, episode_points_for_indicator
+    from expensive_episodes import compute_expensive_episodes
+
+    cfg = load_portfolio("open-portfolio")
+    full = episode_points_for_indicator(cfg, "us-buffett", "buffett_indicator")
+    chart = chart_points_from_history(full)
+    assert len(chart) < len(full)
+    ep_full = compute_expensive_episodes(full)
+    ep_chart = compute_expensive_episodes(chart)
+    assert ep_full["episode_count"] == 11
+    assert ep_chart["episode_count"] != ep_full["episode_count"]
 
 
 def test_recompute_matches_committed():

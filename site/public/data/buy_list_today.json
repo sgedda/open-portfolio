@@ -3,15 +3,16 @@
   "as_of": "2026-12-09",
   "price_as_of": "2026-12-11",
   "nav_sek": 999199.87,
-  "valuation_brake_on": true,
+  "valuation_brake_on": false,
+  "rules_as_of": "2026-12-11",
   "vix": 26.23,
   "funding": {
     "reserve_id": "XEON",
     "reserve_name": "Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C",
     "reserve_pct": 20.0,
     "reserve_sek": 199870.0,
-    "planned_deploy_sek": 2248.0,
-    "remaining_reserve_sek": 197622.0
+    "planned_deploy_sek": 4496.0,
+    "remaining_reserve_sek": 195374.0
   },
   "rows": [
     {
@@ -21,20 +22,23 @@
       "theme": "ENERGY",
       "tranche": "T1",
       "status_key": "ready",
-      "status_label": "Ready to buy",
+      "status_label": "Rule triggered",
       "trade": null,
-      "planned_pct_of_target": 7.5,
-      "planned_pct_nav": 0.225,
-      "planned_pct_nav_unclamped": 0.225,
-      "planned_sek": 2248.0,
-      "half_size_applied": true,
-      "half_size_note": "half size: valuation brake",
+      "executed_sek": null,
+      "executed_size_label": null,
+      "planned_pct_of_target": 15.0,
+      "planned_pct_nav": 0.45,
+      "planned_pct_nav_unclamped": 0.45,
+      "planned_sek": 4496.0,
+      "half_size_applied": false,
+      "half_size_note": null,
       "drawdown_pct": 31.8,
       "trigger_pct": 30.0,
       "position_cap_headroom_pp": 7.0,
       "theme_cap_headroom_pp": 7.0,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11"
+      "due_since": "2026-11-18",
+      "ledger_gap_note": "Due since 2026-11-18, not yet recorded in the ledger"
     },
     {
       "instrument_id": "BTCW",
@@ -45,18 +49,21 @@
       "status_key": "waiting",
       "status_label": "Waiting for trend filter",
       "trade": null,
-      "planned_pct_of_target": 10.0,
-      "planned_pct_nav": 0.8,
-      "planned_pct_nav_unclamped": 0.8,
-      "planned_sek": 7994.0,
-      "half_size_applied": true,
-      "half_size_note": "half size: valuation brake",
+      "executed_sek": null,
+      "executed_size_label": null,
+      "planned_pct_of_target": 20.0,
+      "planned_pct_nav": 1.6,
+      "planned_pct_nav_unclamped": 1.6,
+      "planned_sek": 15987.0,
+      "half_size_applied": false,
+      "half_size_note": null,
       "drawdown_pct": 52.1,
       "trigger_pct": 45.0,
       "position_cap_headroom_pp": 2.8,
       "theme_cap_headroom_pp": 2.8,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11"
+      "due_since": "2026-12-11",
+      "ledger_gap_note": null
     },
     {
       "instrument_id": "GRID",
@@ -67,18 +74,21 @@
       "status_key": "approaching",
       "status_label": "Approaching trigger",
       "trade": null,
-      "planned_pct_of_target": 7.5,
-      "planned_pct_nav": 0.225,
-      "planned_pct_nav_unclamped": 0.225,
-      "planned_sek": 2248.0,
-      "half_size_applied": true,
-      "half_size_note": "half size: valuation brake",
+      "executed_sek": null,
+      "executed_size_label": null,
+      "planned_pct_of_target": 15.0,
+      "planned_pct_nav": 0.45,
+      "planned_pct_nav_unclamped": 0.45,
+      "planned_sek": 4496.0,
+      "half_size_applied": false,
+      "half_size_note": null,
       "drawdown_pct": 16.8,
       "trigger_pct": 19.3,
       "position_cap_headroom_pp": 7.0,
       "theme_cap_headroom_pp": 17.51,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11"
+      "due_since": "2026-11-05",
+      "ledger_gap_note": null
     },
     {
       "instrument_id": "NUKL",
@@ -91,20 +101,25 @@
       "trade": {
         "trade_id": "T-20261209-035",
         "date": "2026-12-09",
-        "href": "/trades/#T-20261209-035"
+        "href": "/trades/#T-20261209-035",
+        "executed_sek": 2998.0,
+        "size_label": "full size (launch day 2026-12-09)"
       },
-      "planned_pct_of_target": 7.5,
-      "planned_pct_nav": 0.15,
-      "planned_pct_nav_unclamped": 0.15,
-      "planned_sek": 1499.0,
-      "half_size_applied": true,
-      "half_size_note": "half size: valuation brake",
+      "executed_sek": 2998.0,
+      "executed_size_label": "full size (launch day 2026-12-09)",
+      "planned_pct_of_target": 15.0,
+      "planned_pct_nav": 0.3,
+      "planned_pct_nav_unclamped": 0.3,
+      "planned_sek": 2998.0,
+      "half_size_applied": false,
+      "half_size_note": null,
       "drawdown_pct": 40.1,
       "trigger_pct": 29.7,
       "position_cap_headroom_pp": 5.7,
       "theme_cap_headroom_pp": 17.51,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11"
+      "due_since": "2026-07-17",
+      "ledger_gap_note": null
     },
     {
       "instrument_id": "SGLD",
@@ -117,20 +132,25 @@
       "trade": {
         "trade_id": "T-20261209-039",
         "date": "2026-12-09",
-        "href": "/trades/#T-20261209-039"
+        "href": "/trades/#T-20261209-039",
+        "executed_sek": 14991.0,
+        "size_label": "full size (launch day 2026-12-09)"
       },
-      "planned_pct_of_target": 7.5,
-      "planned_pct_nav": 0.75,
-      "planned_pct_nav_unclamped": 0.75,
-      "planned_sek": 7494.0,
-      "half_size_applied": true,
-      "half_size_note": "half size: valuation brake",
+      "executed_sek": 14991.0,
+      "executed_size_label": "full size (launch day 2026-12-09)",
+      "planned_pct_of_target": 15.0,
+      "planned_pct_nav": 1.5,
+      "planned_pct_nav_unclamped": 1.5,
+      "planned_sek": 14991.0,
+      "half_size_applied": false,
+      "half_size_note": null,
       "drawdown_pct": 24.0,
       "trigger_pct": 19.8,
       "position_cap_headroom_pp": 3.5,
       "theme_cap_headroom_pp": 3.5,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11"
+      "due_since": "2026-06-10",
+      "ledger_gap_note": null
     },
     {
       "instrument_id": "VPN",
@@ -143,20 +163,25 @@
       "trade": {
         "trade_id": "T-20261209-033",
         "date": "2026-12-09",
-        "href": "/trades/#T-20261209-033"
+        "href": "/trades/#T-20261209-033",
+        "executed_sek": 2249.0,
+        "size_label": "full size (launch day 2026-12-09)"
       },
-      "planned_pct_of_target": 7.5,
-      "planned_pct_nav": 0.112,
-      "planned_pct_nav_unclamped": 0.112,
-      "planned_sek": 1119.0,
-      "half_size_applied": true,
-      "half_size_note": "half size: valuation brake",
+      "executed_sek": 2249.0,
+      "executed_size_label": "full size (launch day 2026-12-09)",
+      "planned_pct_of_target": 15.0,
+      "planned_pct_nav": 0.225,
+      "planned_pct_nav_unclamped": 0.225,
+      "planned_sek": 2249.0,
+      "half_size_applied": false,
+      "half_size_note": null,
       "drawdown_pct": 22.8,
       "trigger_pct": 19.1,
       "position_cap_headroom_pp": 4.28,
       "theme_cap_headroom_pp": 17.51,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11"
+      "due_since": "2026-10-21",
+      "ledger_gap_note": null
     },
     {
       "instrument_id": "VVSM",
@@ -169,20 +194,25 @@
       "trade": {
         "trade_id": "T-20261209-031",
         "date": "2026-12-09",
-        "href": "/trades/#T-20261209-031"
+        "href": "/trades/#T-20261209-031",
+        "executed_sek": 9744.0,
+        "size_label": "full size (launch day 2026-12-09)"
       },
-      "planned_pct_of_target": 7.5,
-      "planned_pct_nav": 0.487,
-      "planned_pct_nav_unclamped": 0.487,
-      "planned_sek": 4866.0,
-      "half_size_applied": true,
-      "half_size_note": "half size: valuation brake",
+      "executed_sek": 9744.0,
+      "executed_size_label": "full size (launch day 2026-12-09)",
+      "planned_pct_of_target": 15.0,
+      "planned_pct_nav": 0.975,
+      "planned_pct_nav_unclamped": 0.975,
+      "planned_sek": 9744.0,
+      "half_size_applied": false,
+      "half_size_note": null,
       "drawdown_pct": 31.1,
       "trigger_pct": 30.0,
       "position_cap_headroom_pp": 12.53,
       "theme_cap_headroom_pp": 17.51,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11"
+      "due_since": "2026-11-05",
+      "ledger_gap_note": null
     }
   ],
   "grouped": {
@@ -194,20 +224,23 @@
         "theme": "ENERGY",
         "tranche": "T1",
         "status_key": "ready",
-        "status_label": "Ready to buy",
+        "status_label": "Rule triggered",
         "trade": null,
-        "planned_pct_of_target": 7.5,
-        "planned_pct_nav": 0.225,
-        "planned_pct_nav_unclamped": 0.225,
-        "planned_sek": 2248.0,
-        "half_size_applied": true,
-        "half_size_note": "half size: valuation brake",
+        "executed_sek": null,
+        "executed_size_label": null,
+        "planned_pct_of_target": 15.0,
+        "planned_pct_nav": 0.45,
+        "planned_pct_nav_unclamped": 0.45,
+        "planned_sek": 4496.0,
+        "half_size_applied": false,
+        "half_size_note": null,
         "drawdown_pct": 31.8,
         "trigger_pct": 30.0,
         "position_cap_headroom_pp": 7.0,
         "theme_cap_headroom_pp": 7.0,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11"
+        "due_since": "2026-11-18",
+        "ledger_gap_note": "Due since 2026-11-18, not yet recorded in the ledger"
       }
     ],
     "waiting": [
@@ -220,18 +253,21 @@
         "status_key": "waiting",
         "status_label": "Waiting for trend filter",
         "trade": null,
-        "planned_pct_of_target": 10.0,
-        "planned_pct_nav": 0.8,
-        "planned_pct_nav_unclamped": 0.8,
-        "planned_sek": 7994.0,
-        "half_size_applied": true,
-        "half_size_note": "half size: valuation brake",
+        "executed_sek": null,
+        "executed_size_label": null,
+        "planned_pct_of_target": 20.0,
+        "planned_pct_nav": 1.6,
+        "planned_pct_nav_unclamped": 1.6,
+        "planned_sek": 15987.0,
+        "half_size_applied": false,
+        "half_size_note": null,
         "drawdown_pct": 52.1,
         "trigger_pct": 45.0,
         "position_cap_headroom_pp": 2.8,
         "theme_cap_headroom_pp": 2.8,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11"
+        "due_since": "2026-12-11",
+        "ledger_gap_note": null
       }
     ],
     "approaching": [
@@ -244,18 +280,21 @@
         "status_key": "approaching",
         "status_label": "Approaching trigger",
         "trade": null,
-        "planned_pct_of_target": 7.5,
-        "planned_pct_nav": 0.225,
-        "planned_pct_nav_unclamped": 0.225,
-        "planned_sek": 2248.0,
-        "half_size_applied": true,
-        "half_size_note": "half size: valuation brake",
+        "executed_sek": null,
+        "executed_size_label": null,
+        "planned_pct_of_target": 15.0,
+        "planned_pct_nav": 0.45,
+        "planned_pct_nav_unclamped": 0.45,
+        "planned_sek": 4496.0,
+        "half_size_applied": false,
+        "half_size_note": null,
         "drawdown_pct": 16.8,
         "trigger_pct": 19.3,
         "position_cap_headroom_pp": 7.0,
         "theme_cap_headroom_pp": 17.51,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11"
+        "due_since": "2026-11-05",
+        "ledger_gap_note": null
       }
     ],
     "done": [
@@ -270,20 +309,25 @@
         "trade": {
           "trade_id": "T-20261209-035",
           "date": "2026-12-09",
-          "href": "/trades/#T-20261209-035"
+          "href": "/trades/#T-20261209-035",
+          "executed_sek": 2998.0,
+          "size_label": "full size (launch day 2026-12-09)"
         },
-        "planned_pct_of_target": 7.5,
-        "planned_pct_nav": 0.15,
-        "planned_pct_nav_unclamped": 0.15,
-        "planned_sek": 1499.0,
-        "half_size_applied": true,
-        "half_size_note": "half size: valuation brake",
+        "executed_sek": 2998.0,
+        "executed_size_label": "full size (launch day 2026-12-09)",
+        "planned_pct_of_target": 15.0,
+        "planned_pct_nav": 0.3,
+        "planned_pct_nav_unclamped": 0.3,
+        "planned_sek": 2998.0,
+        "half_size_applied": false,
+        "half_size_note": null,
         "drawdown_pct": 40.1,
         "trigger_pct": 29.7,
         "position_cap_headroom_pp": 5.7,
         "theme_cap_headroom_pp": 17.51,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11"
+        "due_since": "2026-07-17",
+        "ledger_gap_note": null
       },
       {
         "instrument_id": "SGLD",
@@ -296,20 +340,25 @@
         "trade": {
           "trade_id": "T-20261209-039",
           "date": "2026-12-09",
-          "href": "/trades/#T-20261209-039"
+          "href": "/trades/#T-20261209-039",
+          "executed_sek": 14991.0,
+          "size_label": "full size (launch day 2026-12-09)"
         },
-        "planned_pct_of_target": 7.5,
-        "planned_pct_nav": 0.75,
-        "planned_pct_nav_unclamped": 0.75,
-        "planned_sek": 7494.0,
-        "half_size_applied": true,
-        "half_size_note": "half size: valuation brake",
+        "executed_sek": 14991.0,
+        "executed_size_label": "full size (launch day 2026-12-09)",
+        "planned_pct_of_target": 15.0,
+        "planned_pct_nav": 1.5,
+        "planned_pct_nav_unclamped": 1.5,
+        "planned_sek": 14991.0,
+        "half_size_applied": false,
+        "half_size_note": null,
         "drawdown_pct": 24.0,
         "trigger_pct": 19.8,
         "position_cap_headroom_pp": 3.5,
         "theme_cap_headroom_pp": 3.5,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11"
+        "due_since": "2026-06-10",
+        "ledger_gap_note": null
       },
       {
         "instrument_id": "VPN",
@@ -322,20 +371,25 @@
         "trade": {
           "trade_id": "T-20261209-033",
           "date": "2026-12-09",
-          "href": "/trades/#T-20261209-033"
+          "href": "/trades/#T-20261209-033",
+          "executed_sek": 2249.0,
+          "size_label": "full size (launch day 2026-12-09)"
         },
-        "planned_pct_of_target": 7.5,
-        "planned_pct_nav": 0.112,
-        "planned_pct_nav_unclamped": 0.112,
-        "planned_sek": 1119.0,
-        "half_size_applied": true,
-        "half_size_note": "half size: valuation brake",
+        "executed_sek": 2249.0,
+        "executed_size_label": "full size (launch day 2026-12-09)",
+        "planned_pct_of_target": 15.0,
+        "planned_pct_nav": 0.225,
+        "planned_pct_nav_unclamped": 0.225,
+        "planned_sek": 2249.0,
+        "half_size_applied": false,
+        "half_size_note": null,
         "drawdown_pct": 22.8,
         "trigger_pct": 19.1,
         "position_cap_headroom_pp": 4.28,
         "theme_cap_headroom_pp": 17.51,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11"
+        "due_since": "2026-10-21",
+        "ledger_gap_note": null
       },
       {
         "instrument_id": "VVSM",
@@ -348,20 +402,25 @@
         "trade": {
           "trade_id": "T-20261209-031",
           "date": "2026-12-09",
-          "href": "/trades/#T-20261209-031"
+          "href": "/trades/#T-20261209-031",
+          "executed_sek": 9744.0,
+          "size_label": "full size (launch day 2026-12-09)"
         },
-        "planned_pct_of_target": 7.5,
-        "planned_pct_nav": 0.487,
-        "planned_pct_nav_unclamped": 0.487,
-        "planned_sek": 4866.0,
-        "half_size_applied": true,
-        "half_size_note": "half size: valuation brake",
+        "executed_sek": 9744.0,
+        "executed_size_label": "full size (launch day 2026-12-09)",
+        "planned_pct_of_target": 15.0,
+        "planned_pct_nav": 0.975,
+        "planned_pct_nav_unclamped": 0.975,
+        "planned_sek": 9744.0,
+        "half_size_applied": false,
+        "half_size_note": null,
         "drawdown_pct": 31.1,
         "trigger_pct": 30.0,
         "position_cap_headroom_pp": 12.53,
         "theme_cap_headroom_pp": 17.51,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11"
+        "due_since": "2026-11-05",
+        "ledger_gap_note": null
       }
     ]
   },
@@ -371,7 +430,8 @@
       "instrument_id": "COPX",
       "tranche": "T1",
       "name": "Global X Copper Miners UCITS ETF USD Accumulating",
-      "due_since": "2026-12-11"
+      "due_since": "2026-11-18",
+      "note": "Due since 2026-11-18, not yet recorded in the ledger"
     }
   ]
 }

@@ -1,4 +1,6 @@
 ---
+import { renderMarkdown } from "../lib/markdown";
+
 export type TrimRow = {
   instrument_id: string;
   rule_label: string;
@@ -12,6 +14,8 @@ export type TrimListData = {
   empty: boolean;
   closest_holdings: TrimRow[];
   valuation_dial_note: string;
+  weight_basis_note?: string;
+  next_quarterly_rebalance?: string;
 };
 
 type Props = {
@@ -34,18 +38,21 @@ const closest = (data.closest_holdings || []).slice(0, 3);
       </>
     )}
   </p>
-  <p class="muted trim-list-compact__dial">{data.valuation_dial_note}</p>
+  {data.weight_basis_note && (
+    <div class="muted trim-list-compact__dial markdown-body" set:html={renderMarkdown(data.weight_basis_note)} />
+  )}
+  <div class="muted trim-list-compact__dial markdown-body" set:html={renderMarkdown(data.valuation_dial_note)} />
   {closest.length > 0 && (
     <ul class="trim-list-compact__closest">
       {closest.map((r) => (
         <li>
-          <strong>{r.instrument_id}</strong> — {r.rule_label}: {r.distance_pp} pp to line ({r.current_pct}% vs{" "}
-          {r.threshold_pct}%)
+          <strong>{r.instrument_id}</strong> — {r.rule_label}: {r.distance_pp} percentage points to line ({r.current_pct}%
+          vs {r.threshold_pct}% of portfolio value)
         </li>
       ))}
     </ul>
   )}
   <p class="muted trim-list-compact__more">
-    <a href="/rulebook/#8-taking-profits">Take-profit &amp; caps (rulebook §8)</a>
+    <a href="/rulebook/#8-taking-profits">Take-profit &amp; caps (rulebook section 8)</a>
   </p>
 </section>

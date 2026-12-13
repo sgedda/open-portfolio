@@ -83,6 +83,21 @@ def test_rebalance_rows_never_trim_now(built):
             assert r["status_key"] != "trim_now"
 
 
+def test_trim_closest_uses_base_weights(cfg, built):
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from ledger_base_weights import base_weights_map
+
+    positions = {p["instrument_id"]: p for p in built["snap"]["positions"]}
+    base = base_weights_map(cfg, positions)
+    closest = {r["instrument_id"]: r for r in built["trim"]["closest_holdings"]}
+    if "SGLD" in closest:
+        assert abs(closest["SGLD"]["current_pct"] - round(base["SGLD"], 1)) < 0.15
+    if "BTCW" in closest:
+        assert abs(closest["BTCW"]["current_pct"] - round(base["BTCW"], 1)) < 0.15
+
+
 def test_thesis_watch_has_all_themes(cfg, built):
     themes = {u["theme"] for u in cfg["universe"] if u.get("theme")}
     got = {t["theme"] for t in built["trim"]["thesis_watch"]}
