@@ -150,7 +150,11 @@ def main():
             build_and_write(cfg, OUT, indicators_path, snapshot_path)
             from buy_list_build import build_and_write as build_buy_list
 
-            build_buy_list(cfg, OUT, indicators_path, snapshot_path, os.path.join(OUT, "rule_stance.json"))
+            stance_file = os.path.join(OUT, "rule_stance.json")
+            build_buy_list(cfg, OUT, indicators_path, snapshot_path, stance_file)
+            from trim_list_build import build_and_write as build_trim_list
+
+            build_trim_list(cfg, OUT, snapshot_path, stance_file)
         except FileNotFoundError as e:
             if os.environ.get("OP_SKIP_FETCH") == "1" and os.path.isfile(stance_path):
                 print("WARN: rule stance inputs missing; keeping committed", stance_path, file=sys.stderr)

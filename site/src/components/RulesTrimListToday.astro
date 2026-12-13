@@ -1,0 +1,124 @@
+---
+export type TrimRow = {
+  instrument_id: string;
+  name: string;
+  theme: string;
+  rule_label: string;
+  current_pct: number;
+  threshold_pct: number;
+  distance_pp: number;
+  trim_size_pp: number;
+  trim_size_sek: number;
+  status_key: string;
+  status_label: string;
+  weight_pct: number;
+  target_weight_pct: number;
+};
+
+export type ThesisWatchLine = {
+  theme: string;
+  summary: string;
+};
+
+export type TrimListData = {
+  title: string;
+  price_as_of?: string;
+  as_of: string;
+  nav_sek: number;
+  valuation_dial_note: string;
+  empty: boolean;
+  rows: TrimRow[];
+  trim_now: TrimRow[];
+  closest_holdings: TrimRow[];
+  thesis_watch: ThesisWatchLine[];
+};
+
+type Props = {
+  data: TrimListData;
+};
+
+const { data } = Astro.props;
+
+function fmtSek(n: number): string {
+  return `${Math.round(n).toLocaleString("sv-SE")} SEK`;
+}
+---
+
+<section class="trim-list-main card" aria-labelledby="trim-list-heading">
+  <header class="trim-list__head">
+    <h2 id="trim-list-heading">{data.title}</h2>
+    <p class="muted trim-list__sub">
+      From profit-taking, hard caps, and rebalancing bands on snapshot weights — no new rules; fictional portfolio only.
+    </p>
+    <p class="trim-list__dial-note muted" role="note">{data.valuation_dial_note}</p>
+  </header>
+
+  {data.empty ? (
+    <>
+      <p class="trim-list__empty">Nothing to trim today — no holding is past a trim, cap, or rebalance sell line on pinned weights.</p>
+      {data.closest_holdings?.length > 0 && (
+        <div class="trim-list__closest">
+          <h3 class="trim-list__group-title">Closest to a trim line</h3>
+          <ul class="trim-list__closest-list">
+            {data.closest_holdings.map((r) => (
+              <li>
+                <strong>{r.instrument_id}</strong> — {r.rule_label}: {r.current_pct}% vs {r.threshold_pct}% threshold ({r.distance_pp} pp
+                away)
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  ) : (
+    <div class="trim-list-table-wrap">
+      <table class="buy-list-table trim-list-table">
+        <thead>
+          <tr>
+            <th>Holding</th>
+            <th>Rule</th>
+            <th>Current vs threshold</th>
+            <th>Distance</th>
+            <th>Trim if triggered</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.trim_now.map((r) => (
+            <tr>
+              <td>
+                <strong>{r.instrument_id}</strong>
+                <br />
+                <span class="muted">{r.theme}</span>
+              </td>
+              <td>{r.rule_label}</td>
+              <td>
+                {r.current_pct}% vs {r.threshold_pct}%
+              </td>
+              <td>{r.distance_pp} pp</td>
+              <td>
+                {r.trim_size_pp}% NAV · {fmtSek(r.trim_size_sek)}
+              </td>
+              <td>{r.status_label}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  {data.thesis_watch?.length > 0 && (
+    <div class="trim-list__thesis">
+      <h3 class="trim-list__group-title">Thesis watch (pinned data only)</h3>
+      <ul class="trim-list__thesis-list">
+        {data.thesis_watch.map((t) => (
+          <li>
+            <strong>{t.theme}:</strong> {t.summary}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <p class="muted trim-list__meta">Snapshot as of {data.as_of}; NAV ~{fmtSek(data.nav_sek)}.</p>
+</section>
