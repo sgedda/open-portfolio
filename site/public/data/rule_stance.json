@@ -25,65 +25,66 @@
   "vix": 26.23,
   "components": {
     "fear": 0.0,
-    "tranches_raw": 33.5,
-    "tranches": 33.0,
+    "tranches": 33.45,
     "trims": 0.0,
-    "dial": -6.0
+    "dial": -6.0,
+    "total_unrounded": 27.45,
+    "tranches_before_cap": null
   },
   "drivers": [
     {
       "text": "Valuation brake on (rule 4b) \u2014 invested 80.0% above aim 60.2% given valuations; drop tranches at half size",
-      "contribution": 0.0,
+      "contribution": 0,
       "rulebook_href": "/rulebook/#4b-valuation-brake-v23-forward-from-2026-12-13"
     },
     {
       "text": "VIX 26.23: no fear tranche yet (F1 at 28)",
-      "contribution": 0.0,
+      "contribution": 0,
       "rulebook_href": "/rulebook/#4a-the-fear-tranche-vix--extra-buy-when-measurable-panic-peaks"
     },
     {
       "text": "Invested 80.0% vs dial target 60.2% \u2014 above dial from launch/tranches",
-      "contribution": -6.0,
+      "contribution": -6,
       "rulebook_href": "/rulebook/#5-the-invested-share-dial--per-region-valuation"
     },
     {
       "text": "BTCW: T1 crossed (52.1% vs 30.0% trigger) \u2014 rule triggered (half size \u2014 rule 4b valuation brake)",
-      "contribution": 5.0,
+      "contribution": 5,
       "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "COPX: T1 crossed (31.8% vs 30.0% trigger) \u2014 rule triggered (half size \u2014 rule 4b valuation brake)",
-      "contribution": 5.0,
+      "contribution": 5,
       "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "NUKL: T1 crossed (40.1% vs 29.7% trigger) \u2014 rule triggered (half size \u2014 rule 4b valuation brake)",
-      "contribution": 5.0,
+      "contribution": 5,
       "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "SGLD: T1 crossed (24.0% vs 19.8% trigger) \u2014 rule triggered (half size \u2014 rule 4b valuation brake)",
-      "contribution": 5.0,
+      "contribution": 5,
       "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "VPN: T1 crossed (22.8% vs 19.1% trigger) \u2014 rule triggered (half size \u2014 rule 4b valuation brake)",
-      "contribution": 5.0,
+      "contribution": 5,
       "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "VVSM: T1 crossed (31.1% vs 30.0% trigger) \u2014 rule triggered (half size \u2014 rule 4b valuation brake)",
-      "contribution": 5.0,
+      "contribution": 5,
       "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "BTCW: T2 crossed (52.1% drawdown) \u2014 waiting for 200-day average (variant B) (half size \u2014 rule 4b valuation brake)",
-      "contribution": 2.4,
+      "contribution": 2.45,
       "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     },
     {
       "text": "GRID: 2.5 pp from T1 trigger (19.3%) (half size \u2014 rule 4b valuation brake)",
-      "contribution": 1.0,
+      "contribution": 1,
       "rulebook_href": "/rulebook/#4-the-drop-buying-rule-buy-big-drops-but-in-steps"
     }
   ],

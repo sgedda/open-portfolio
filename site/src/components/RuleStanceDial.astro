@@ -27,10 +27,10 @@ export type RuleStanceData = {
   drivers: RuleStanceDriver[];
   components?: {
     fear: number;
-    tranches_raw?: number;
     tranches: number;
     trims: number;
     dial: number;
+    total_unrounded?: number;
   };
   scale_labels: { min: number; max: number; name: string }[];
 };
@@ -56,6 +56,18 @@ const ticks = ["Taking profit", "Trimming", "Holding", "Buying", "Buying hard"];
 const comp = stance.components;
 const inputs = stance.inputs_as_of || {};
 const methodHtml = renderMarkdown(stance.method);
+
+function fmtPart(n: number): string {
+  if (Number.isInteger(n) || Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+  return n.toFixed(2);
+}
+
+function fmtSigned(n: number): string {
+  const s = fmtPart(Math.abs(n));
+  if (n > 0) return `+${s}`;
+  if (n < 0) return `−${s}`;
+  return s;
+}
 ---
 
 <section class="card rule-stance" aria-labelledby="rule-stance-heading">
@@ -91,13 +103,8 @@ const methodHtml = renderMarkdown(stance.method);
   {
     comp && (
       <p class="rule-stance__components muted">
-        Score parts: fear {comp.fear > 0 ? "+" : ""}
-        {comp.fear.toFixed(1)}, tranches{" "}
-        {comp.tranches_raw != null && comp.tranches_raw !== comp.tranches
-          ? `(raw +${comp.tranches_raw.toFixed(1)}, net +${comp.tranches.toFixed(1)})`
-          : `${comp.tranches > 0 ? "+" : ""}${comp.tranches.toFixed(1)}`}
-        , trims {comp.trims.toFixed(1)}, dial {comp.dial > 0 ? "+" : ""}
-        {comp.dial.toFixed(1)} = {score}
+        Score parts: fear {fmtPart(comp.fear)}, tranches {fmtSigned(comp.tranches)}, trims {fmtPart(comp.trims)},
+        dial {fmtSigned(comp.dial)} = {fmtPart(comp.total_unrounded ?? score)}, shown as {score}
       </p>
     )
   }
@@ -151,8 +158,11 @@ const methodHtml = renderMarkdown(stance.method);
           <a href={d.rulebook_href}>{d.text}</a>
           {d.contribution !== 0 && (
             <span class="rule-stance__contrib muted">
-              {" "}({d.contribution > 0 ? "+" : ""}
-              {d.contribution})
+              {" "}(              {d.contribution > 0 ? "+" : ""}
+              {typeof d.contribution === "number" &&
+              !Number.isInteger(d.contribution)
+                ? d.contribution.toFixed(2)
+                : d.contribution})
             </span>
           )}
         </li>

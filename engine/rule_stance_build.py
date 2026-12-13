@@ -74,7 +74,9 @@ class Driver:
     rulebook_href: str
 
     def as_dict(self):
-        return dict(text=self.text, contribution=round(self.contribution, 1), rulebook_href=self.rulebook_href)
+        c = self.contribution
+        disp = int(c) if c == int(c) else round(c, 2)
+        return dict(text=self.text, contribution=disp, rulebook_href=self.rulebook_href)
 
 
 def _label(score: int) -> str:
@@ -249,12 +251,13 @@ def compute_rule_stance(
         )
     score += dial_pts
 
-    score_i = int(max(-100, min(100, round(score))))
+    total_unrounded = fp + tranche_sum + trim_sum + dial_pts
+    score_i = int(max(-100, min(100, round(total_unrounded))))
     label = _label(score_i)
-    comp_fear = round(fp, 1)
-    comp_trims = round(trim_sum, 1)
-    comp_dial = round(dial_pts, 1)
-    comp_tranches = round(score_i - comp_fear - comp_trims - comp_dial, 1)
+    comp_fear = fp
+    comp_tranches = tranche_sum
+    comp_trims = trim_sum
+    comp_dial = dial_pts
 
     reserve_id = (cfg.get("reserve") or {}).get("id", "XEON")
     xeon = float(positions.get(reserve_id, {}).get("weight_pct") or 0)
@@ -330,10 +333,11 @@ def compute_rule_stance(
         vix=round(vix, 2),
         components=dict(
             fear=comp_fear,
-            tranches_raw=round(tranche_raw, 1),
             tranches=comp_tranches,
             trims=comp_trims,
             dial=comp_dial,
+            total_unrounded=round(total_unrounded, 2),
+            tranches_before_cap=round(tranche_raw, 2) if tranche_raw > tranche_sum + 1e-9 else None,
         ),
         drivers=[d.as_dict() for d in top],
         scale_labels=[{"min": lo, "max": hi, "name": name} for lo, hi, name in LABELS],
