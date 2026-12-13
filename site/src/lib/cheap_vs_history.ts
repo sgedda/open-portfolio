@@ -8,6 +8,7 @@ export type FederalDebtGdpChart = {
   source_url: string;
   download_url?: string;
   fetched_at?: string;
+  fetched_at_plain?: string;
   license_note?: string;
   unit: string;
   latest: { date: string; value: number; value_display: string };

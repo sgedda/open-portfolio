@@ -128,10 +128,15 @@ const capeWindowLabel =
         {section.indicatorIds.map((id) => {
           const ind = byId[id];
           if (!ind) return null;
-          const w = ind.windows?.[ind.default_window || "5y"];
+          const windowKey = id === "cape" ? "full" : ind.default_window || "5y";
+          const w = ind.windows?.[windowKey];
           const rawState = w?.state || ind.state;
           const band = resolveMarketBand(id, rawState);
           const spark = sparklineForIndicator(allSpark, id, ind.default_window || "5y");
+          const pctWindowLabel =
+            id === "cape"
+              ? ind.full_history_label || w?.span_label || "full available monthly history"
+              : undefined;
           return (
             <MarketMetricCard
               name={ind.name}
@@ -145,6 +150,8 @@ const capeWindowLabel =
               href={ind.read_more_href || `/indicators/${id}/`}
               sparkPoints={spark}
               percentile={w?.percentile}
+              percentileDecimals={id === "cape" ? 1 : 0}
+              percentileWindowLabel={pctWindowLabel}
             />
           );
         })}

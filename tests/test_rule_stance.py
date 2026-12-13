@@ -90,6 +90,14 @@ def test_valuation_brake_halves_tranche_component_when_above_dial(cfg):
     assert len(fresh.get("drop_trigger_holdings") or []) >= 1
 
 
+def test_rule_stance_displayed_components_sum_to_score():
+    out_dir = os.path.join(ROOT, "site", "public", "data")
+    data = json.load(open(os.path.join(out_dir, "rule_stance.json")))
+    c = data["components"]
+    total = round(c["fear"] + c["tranches"] + c["trims"] + c["dial"], 1)
+    assert total == float(data["score"])
+
+
 def test_market_home_includes_rule_stance_artifact():
     path = os.path.join(ROOT, "site", "public", "data", "rule_stance.json")
     assert os.path.isfile(path)

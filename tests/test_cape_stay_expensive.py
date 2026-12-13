@@ -38,6 +38,14 @@ def test_stay_expensive_stats_match_shiller():
     assert stats["pct_months_above_mean_since_1990"] == pytest.approx(round(pct, 1))
 
 
+def test_btc_2022_stat_not_from_sparkline():
+    from bitcoin_usd_daily import peak_to_trough_2021_22
+
+    cfg = _cfg()
+    stat = peak_to_trough_2021_22(cfg)
+    assert stat["peak_to_trough_pct"] < -70
+
+
 def test_stay_expensive_json_committed_or_buildable():
     path = os.path.join(ROOT, "site", "public", "data", "cape_stay_expensive.json")
     cheap = os.path.join(ROOT, "site", "public", "data", "cheap_vs_history.json")

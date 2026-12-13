@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime
 from typing import Any
 
 FRED_SERIES_ID = "GFDEGDQ188S"
@@ -17,8 +18,9 @@ DEBT_CHART_CAPTION = (
 )
 DEBT_CHART_CAVEAT = (
     "The long-run trend can be directionally right while a **single tightening cycle** still delivers "
-    "**50–75 % drawdowns** in hedge assets (Bitcoin has done worse). That is why these sleeves stay "
-    "**capped** and are bought in **tranches**, not all at once."
+    "**large drawdowns** in hedge assets — often on the order of **50–80 %** (Bitcoin’s 2022 daily peak-to-trough "
+    "was about **77 %** on pinned FRED data). That is why these sleeves stay **capped** and are bought in "
+    "**tranches**, not all at once."
 )
 DEBT_CHART_TIMING = "This gap is a **long-term** argument about incentives and purchasing power — **not a timing signal**."
 
@@ -39,6 +41,17 @@ def quarterly_history(cfg: dict) -> list[dict[str, Any]]:
     return list(raw.get("history") or [])
 
 
+def _fetched_plain(iso: str | None) -> str | None:
+    if not iso:
+        return None
+    try:
+        s = iso.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(s)
+        return dt.strftime("%-d %b %Y") if os.name != "nt" else dt.strftime("%d %b %Y").lstrip("0")
+    except ValueError:
+        return None
+
+
 def build_debt_gdp_chart(cfg: dict) -> dict[str, Any]:
     pinned = load_pinned(cfg)
     prov = pinned.get("provenance") or {}
@@ -52,6 +65,7 @@ def build_debt_gdp_chart(cfg: dict) -> dict[str, Any]:
         "source_url": prov.get("source_url") or FRED_SOURCE_URL,
         "download_url": prov.get("download_url") or FRED_DOWNLOAD_URL,
         "fetched_at": prov.get("fetched_at"),
+        "fetched_at_plain": _fetched_plain(prov.get("fetched_at")),
         "license_note": prov.get(
             "license_note",
             "FRED GFDEGDQ188S: Federal Debt: Total Public Debt as Percent of Gross Domestic Product "

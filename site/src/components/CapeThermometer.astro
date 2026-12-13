@@ -41,10 +41,10 @@ const bandLong =
     <div class="cape-thermometer__copy">
       <p class="cape-thermometer__value">{valueDisplay}</p>
       <p class:list={["market-band", "cape-thermometer__badge", bandClass]}>
-        {formatPercentileShort(p)} · {bandShort}
+        {formatPercentileShort(p, 1)} · {bandShort}
       </p>
       <p class="muted cape-thermometer__pct-detail">
-        {formatPercentileOrdinal(p)} ({historyWindowLabel}) — {bandLong}
+        {formatPercentileOrdinal(p, 1, historyWindowLabel)} — {bandLong}
       </p>
       <p class="muted">As of {asOf}</p>
       <p>

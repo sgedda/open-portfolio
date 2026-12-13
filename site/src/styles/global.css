@@ -1299,6 +1299,17 @@ tr:last-child td {
   padding: 0.1rem 0.35rem;
   border-radius: 0.25rem;
 }
+.federal-debt-chart__license {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: min(100%, 390px);
+}
+@media (min-width: 360px) {
+  .federal-debt-chart__license {
+    max-width: 360px;
+  }
+}
+
 .cheap-history__band--cheap {
   background: #e8f0e6;
   color: #1b4332;

@@ -4,7 +4,14 @@ import Disclaimer from "../components/Disclaimer.astro";
 import InShort from "../components/InShort.astro";
 import PlainTerm from "../components/PlainTerm.astro";
 import { loadJson } from "../lib/md";
-import { crashTakeawayOneLine, fmtPct, fmtPct1, formatRecoveryHuman } from "../lib/crash_lab_plain";
+import {
+  crashEpisodeVersionCompare,
+  crashRulesVersionOverview,
+  crashTakeawayOneLine,
+  fmtPct,
+  fmtPct1,
+  formatRecoveryHuman,
+} from "../lib/crash_lab_plain";
 
 const lab = loadJson<any>("crash_lab.json");
 const crashIds = Object.keys(lab.crashes);
@@ -63,7 +70,7 @@ function whatThisShows(c: any): string {
   </InShort>
   <p class="lead">
     Replay of <strong>v2.3</strong> drop, fear, and dial mechanics on documented equity stand-ins (not today&apos;s fund lineup).
-    Each episode table compares <strong>v2.2</strong> (no §4b brake) with <strong>v2.3</strong> (half-size drop tranches when above dial target).
+    Each episode table compares <strong>v2.2</strong> (no rule 4b brake) with <strong>v2.3</strong> (half-size drop tranches when above how much we aim to be invested given valuations).
     {lab.cash_flow_note}{" "}
     Historical crashes in the charts are not guarantees of the next one — for a balanced view of whether long history
     still applies (fiat money, rates, composition of markets), see{" "}
@@ -72,6 +79,7 @@ function whatThisShows(c: any): string {
 
   <section class="card what-this-shows">
     <h2>What this shows (overall)</h2>
+    <p role="note">{crashRulesVersionOverview()}</p>
     <p>
       In every episode here, simply holding <strong>20% cash</strong> in the static 80/20 comparison cushioned peak-to-trough
       portfolio falls more than the drop rules, because the rules put reserve cash to work when drawdowns and the VIX
@@ -173,7 +181,13 @@ function whatThisShows(c: any): string {
             <p class="chart-disclaimer">Hypothetical backtest — {c.title}</p>
             <svg class="crash-chart static-chart" data-crash={id} viewBox="0 0 840 340" role="img" aria-label={`Drawdown chart ${c.title} hypothetical`}></svg>
           </div>
-          <p class="crash-takeaway">{crashTakeawayOneLine(c.title, m)}</p>
+          <p class="crash-takeaway">
+            <strong>v2.3:</strong> {crashTakeawayOneLine(c.title, m23)}
+          </p>
+          <p class="crash-takeaway muted">
+            <strong>v2.2:</strong> {crashTakeawayOneLine(c.title, m22)}
+          </p>
+          <p class="muted">{crashEpisodeVersionCompare(m22, m23)}</p>
           {c.rules_comparison_note && <p class="muted">{c.rules_comparison_note}</p>}
           <table class="results-table">
             <thead>

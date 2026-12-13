@@ -23,6 +23,32 @@ export function formatRecoveryHuman(days: number | string): { main: string; deta
 }
 
 /** One-line takeaway above results table — template-filled from precomputed metrics only. */
+export function crashEpisodeVersionCompare(
+  m22: { total_return: number },
+  m23: { total_return: number },
+): string {
+  const d22 = fmtPct(m22.total_return);
+  const d23 = fmtPct(m23.total_return);
+  const same = Math.abs(m22.total_return - m23.total_return) < 0.00005;
+  if (same) {
+    return `In this replay, rulebook v2.3 and v2.2 both finished at ${d23} — rule 4b (the valuation brake) did not change the total.`;
+  }
+  const better = m23.total_return > m22.total_return;
+  const word = better ? "better" : "worse";
+  const why = better
+    ? "Half-size drop tranches while invested share was above the valuation dial sometimes left more reserve undeployed, which helped in this window."
+    : "Half-size drop tranches while invested share was above the valuation dial bought less on the way down, so the rules path earned less.";
+  return `v2.3 finished ${word} than v2.2 (${d23} vs ${d22}). ${why}`;
+}
+
+export function crashRulesVersionOverview(): string {
+  return (
+    "Across the four official episodes, v2.3 did worse than v2.2 in dot-com (1.29% vs 1.78%), better in the GFC (2.19% vs 1.93%), " +
+    "and matched v2.2 in COVID and the 2022 bear — because rule 4b only halves drop tranches while invested share is above the valuation dial, " +
+    "and that bites most when many tranches fire in a long US-led fall."
+  );
+}
+
 export function crashTakeawayOneLine(title: string, m: {
   total_return: number;
   bh_total_return: number;

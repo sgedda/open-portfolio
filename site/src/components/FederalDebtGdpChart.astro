@@ -10,6 +10,9 @@ interface Props {
 
 const { chart, heading = "US federal debt ÷ GDP" } = Astro.props;
 const pts = chart.points || [];
+const fetchedPlain =
+  chart.fetched_at_plain ||
+  (chart.fetched_at ? `Data fetched ${chart.fetched_at}` : null);
 ---
 
 <figure class="card federal-debt-chart" id="federal-debt-gdp">
@@ -17,15 +20,15 @@ const pts = chart.points || [];
   <p class="muted">
     Latest (pinned FRED <a href={chart.source_url} rel="noopener noreferrer">{chart.series_id}</a>
     ): <strong>{chart.latest.value_display}</strong> as of {chart.latest.date}.
-    {chart.fetched_at && <> Pinned {chart.fetched_at}.</>}
+    {fetchedPlain && <> {fetchedPlain}.</>}
   </p>
   <CheapVsHistoryChart
     points={pts}
     valueDisplay={chart.latest.value_display}
     ariaLabel={`US federal debt as percent of GDP, ${chart.latest.date}`}
   />
-  <figcaption class="markdown-body" set:html={renderMarkdown(chart.caption)} />
-  <p class="muted markdown-body" set:html={renderMarkdown(chart.caveat)} />
-  <p class="muted markdown-body" set:html={renderMarkdown(chart.timing_note)} />
+  <figcaption class="markdown-body federal-debt-chart__caption" set:html={renderMarkdown(chart.caption)} />
+  <div class="muted markdown-body federal-debt-chart__caveat" set:html={renderMarkdown(chart.caveat)} />
+  <div class="muted markdown-body federal-debt-chart__timing" set:html={renderMarkdown(chart.timing_note)} />
   <p class="muted federal-debt-chart__license">{chart.license_note}</p>
 </figure>

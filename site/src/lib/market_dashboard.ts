@@ -137,19 +137,27 @@ export function capeBandTone(percentile: number): BadgeTone {
   return "typical";
 }
 
-export function formatPercentileOrdinal(pct: number): string {
-  const r = Math.round(pct);
-  if (r <= 0) return "Lowest in its history window";
-  if (r >= 100) return "Highest in its history window";
-  return `${formatOrdinal(r)} percentile vs its history window`;
+export function formatPercentileValue(pct: number, decimals = 0): string {
+  if (decimals > 0) return Number(pct).toFixed(decimals);
+  return String(Math.round(pct));
+}
+
+export function formatPercentileOrdinal(pct: number, decimals = 0, windowLabel?: string): string {
+  const tail = windowLabel ? `percentile of ${windowLabel}` : "percentile vs its history window";
+  const v = decimals > 0 ? Number(pct.toFixed(decimals)) : Math.round(pct);
+  if (v <= 0) return `Lowest in its history window`;
+  if (v >= 100) return `Highest in its history window`;
+  if (decimals > 0) return `${v} ${tail}`;
+  return `${formatOrdinal(v)} ${tail}`;
 }
 
 /** Short percentile for tight badges (e.g. CAPE thermometer). */
-export function formatPercentileShort(pct: number): string {
-  const r = Math.round(pct);
-  if (r <= 0) return "Lowest in window";
-  if (r >= 100) return "Highest in window";
-  return `${formatOrdinal(r)} percentile`;
+export function formatPercentileShort(pct: number, decimals = 0): string {
+  const v = decimals > 0 ? Number(pct.toFixed(decimals)) : Math.round(pct);
+  if (v <= 0) return "Lowest in window";
+  if (v >= 100) return "Highest in window";
+  if (decimals > 0) return `${v} percentile`;
+  return `${formatOrdinal(v)} percentile`;
 }
 
 export function capeValuationWord(tone: BadgeTone): string {

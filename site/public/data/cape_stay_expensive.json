@@ -59,7 +59,7 @@
   ],
   "against_arguments": [
     {
-      "text": "**2022 tightening episode:** Shiller S&P composite **price** (ie_data.xls) fell **-20.3%** from 2021-12 to 2022-10 while policy rates rose \u2014 proof that expensive CAPE does not prevent drawdowns when inflation forces restraint.",
+      "text": "**2022 tightening episode:** Shiller **monthly-average** S&P composite **price** (ie_data.xls) fell **-20.3%** from 2021-12 to 2022-10 while policy rates rose \u2014 expensive CAPE did not prevent a drawdown. Daily closes fell further than these monthly averages in the same episode.",
       "sources": [
         {
           "title": "Robert Shiller \u2014 ie_data.xls (price column)",
@@ -88,10 +88,16 @@
     "shiller_price_trough_month": "2022-10",
     "shiller_price_peak_to_trough_pct_2022": -20.3,
     "bitcoin_usd_2022": {
-      "source": "site/public/data/indicators/sparklines/commodities_fx.json (FRED CBBTCUSD / Yahoo BTC-USD)",
-      "peak_date": "2021-12-12",
-      "trough_date": "2022-09-08",
-      "peak_to_trough_pct": -61.4
+      "series_id": "CBBTCUSD",
+      "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CBBTCUSD",
+      "fetched_at": "2026-12-13T09:48:52+01:00",
+      "window": "2021-01-01\u20132022-12-31 (daily close)",
+      "peak_date": "2021-11-08",
+      "peak_usd": 67510.06,
+      "trough_date": "2022-11-21",
+      "trough_usd": 15755.75,
+      "peak_to_trough_pct": -76.7
     },
     "federal_debt_gdp_latest": {
       "date": "2026-04-01",
@@ -104,6 +110,7 @@
     "source_url": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
     "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GFDEGDQ188S",
     "fetched_at": "2026-12-13T09:36:18+01:00",
+    "fetched_at_plain": "13 Dec 2026",
     "license_note": "Federal Debt: Total Public Debt as Percent of Gross Domestic Product (GFDEGDQ188S). Source: U.S. Office of Management and Budget and Bureau of Economic Analysis via FRED. FRED describes these series as U.S. government data (see https://fred.stlouisfed.org/series/GFDEGDQ188S Notes).",
     "unit": "% of GDP",
     "latest": {
@@ -1082,9 +1089,9 @@
       }
     ],
     "caption": "Federal debt as a share of GDP has tended to rise across cycles. Governments often face incentives to keep nominal rates below inflation over long horizons (**financial repression**), which can erode savers\u2019 purchasing power even when headline CPI looks contained.",
-    "caveat": "The long-run trend can be directionally right while a **single tightening cycle** still delivers **50\u201375 % drawdowns** in hedge assets (Bitcoin has done worse). That is why these sleeves stay **capped** and are bought in **tranches**, not all at once.",
+    "caveat": "The long-run trend can be directionally right while a **single tightening cycle** still delivers **large drawdowns** in hedge assets \u2014 often on the order of **50\u201380 %** (Bitcoin\u2019s 2022 daily peak-to-trough was about **77 %** on pinned FRED data). That is why these sleeves stay **capped** and are bought in **tranches**, not all at once.",
     "timing_note": "This gap is a **long-term** argument about incentives and purchasing power \u2014 **not a timing signal**."
   },
-  "v23_brake_note": "Open Portfolio v2.3 does not treat \u2018expensive CAPE\u2019 as a stop signal: the **\u00a74b valuation brake** halves **drop-tranche** buy sizes while invested share is above the CAPE dial target \u2014 trimming how hard rules lean in, not switching them off.",
+  "v23_brake_note": "Open Portfolio v2.3 does not treat \u2018expensive CAPE\u2019 as a stop signal: **rule 4b, the valuation brake** halves **drop-tranche** buy sizes while invested share stays above **how much we aim to have invested given current valuations** (the CAPE invested-share dial) \u2014 trimming how hard rules lean in, not switching them off.",
   "last_reviewed": "2026-12-13"
 }

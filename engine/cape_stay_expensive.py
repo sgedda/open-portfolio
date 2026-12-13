@@ -6,6 +6,7 @@ import json
 import os
 from typing import Any
 
+from bitcoin_usd_daily import peak_to_trough_2021_22
 from cheap_indicator_history import shiller_cape_monthly, _shiller_rows
 from federal_debt_gdp import build_debt_gdp_chart
 
@@ -53,34 +54,13 @@ def _sp_peak_trough_2022(cfg: dict) -> dict[str, Any]:
     )
 
 
-def _bitcoin_drawdown_2022(sparkline_path: str) -> dict[str, Any] | None:
-    if not os.path.isfile(sparkline_path):
-        return None
-    raw = json.load(open(sparkline_path))
-    btc = (raw.get("bitcoin") or {}).get("5y") or []
-    pts = [(p["date"], float(p["value"])) for p in btc if p.get("value") is not None]
-    window = [(d, v) for d, v in pts if d >= "2021-10" and d <= "2022-12"]
-    if len(window) < 3:
-        return None
-    peak = max(window, key=lambda x: x[1])
-    trough_candidates = [x for x in window if x[0] >= peak[0] and "2022" in x[0][:7]]
-    if not trough_candidates:
-        trough_candidates = [x for x in window if x[0] >= peak[0]]
-    trough = min(trough_candidates, key=lambda x: x[1])
-    dd = round(100.0 * (trough[1] / peak[1] - 1.0), 1)
-    return dict(
-        source="site/public/data/indicators/sparklines/commodities_fx.json (FRED CBBTCUSD / Yahoo BTC-USD)",
-        peak_date=peak[0],
-        trough_date=trough[0],
-        peak_to_trough_pct=dd,
-    )
-
-
 def build_stay_expensive_note(cfg: dict, site_data_dir: str) -> dict[str, Any]:
     cape = _cape_stats(cfg)
     sp22 = _sp_peak_trough_2022(cfg)
-    spark = os.path.join(site_data_dir, "indicators", "sparklines", "commodities_fx.json")
-    btc22 = _bitcoin_drawdown_2022(spark)
+    try:
+        btc22 = peak_to_trough_2021_22(cfg)
+    except FileNotFoundError:
+        btc22 = None
 
     pct = cape["pct_months_above_mean_since_1990"]
     mean = cape["mean_cape_full_history"]
@@ -166,10 +146,10 @@ def build_stay_expensive_note(cfg: dict, site_data_dir: str) -> dict[str, Any]:
         against.append(
             dict(
                 text=(
-                    f"**2022 tightening episode:** Shiller S&P composite **price** (ie_data.xls) fell "
-                    f"**{sp_dd}%** from {sp22['shiller_price_peak_month']} to {sp22['shiller_price_trough_month']} "
-                    f"while policy rates rose — proof that expensive CAPE does not prevent drawdowns when inflation "
-                    "forces restraint."
+                    f"**2022 tightening episode:** Shiller **monthly-average** S&P composite **price** (ie_data.xls) "
+                    f"fell **{sp_dd}%** from {sp22['shiller_price_peak_month']} to {sp22['shiller_price_trough_month']} "
+                    f"while policy rates rose — expensive CAPE did not prevent a drawdown. "
+                    f"Daily closes fell further than these monthly averages in the same episode."
                 ),
                 sources=[dict(title="Robert Shiller — ie_data.xls (price column)", url=SHILLER_XLS)],
             )
@@ -203,9 +183,9 @@ def build_stay_expensive_note(cfg: dict, site_data_dir: str) -> dict[str, Any]:
     )
 
     v23 = (
-        "Open Portfolio v2.3 does not treat ‘expensive CAPE’ as a stop signal: the **§4b valuation brake** halves "
-        "**drop-tranche** buy sizes while invested share is above the CAPE dial target — trimming how hard rules "
-        "lean in, not switching them off."
+        "Open Portfolio v2.3 does not treat ‘expensive CAPE’ as a stop signal: **rule 4b, the valuation brake** halves "
+        "**drop-tranche** buy sizes while invested share stays above **how much we aim to have invested given current "
+        "valuations** (the CAPE invested-share dial) — trimming how hard rules lean in, not switching them off."
     )
 
     debt_chart = build_debt_gdp_chart(cfg)

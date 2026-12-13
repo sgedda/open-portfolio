@@ -71,7 +71,7 @@ const methodHtml = renderMarkdown(stance.method);
       <span class="rule-stance__score-num">{score}</span>
       <span class="rule-stance__score-label">{stance.stance_label}</span>
       {stance.valuation_brake_on && (
-        <span class="rule-stance__brake-badge">Valuation brake on (§4b)</span>
+        <span class="rule-stance__brake-badge">Valuation brake on (rule 4b)</span>
       )}
     </p>
   </header>
@@ -84,8 +84,7 @@ const methodHtml = renderMarkdown(stance.method);
     </p>
     <p>
       Our fictional ledger can still read as “buying” because <strong>drop triggers on specific holdings</strong> have
-      fired ({holdingsLine}), independent of CAPE. Under <strong>v2.3 §4b</strong>, when invested share stays above the CAPE
-      dial target, those drop tranches are <em>half size</em>; fear tranches are unchanged.
+      fired ({holdingsLine}), independent of CAPE.       Under <strong>v2.3 rule 4b (the valuation brake)</strong>, when invested share stays above how much we aim to have invested given current valuations, those drop tranches are <em>half size</em>; fear tranches are unchanged.
     </p>
   </aside>
 
@@ -93,12 +92,12 @@ const methodHtml = renderMarkdown(stance.method);
     comp && (
       <p class="rule-stance__components muted">
         Score parts: fear {comp.fear > 0 ? "+" : ""}
-        {comp.fear}, tranches{" "}
+        {comp.fear.toFixed(1)}, tranches{" "}
         {comp.tranches_raw != null && comp.tranches_raw !== comp.tranches
-          ? `(raw +${comp.tranches_raw}, capped +${comp.tranches})`
-          : `${comp.tranches > 0 ? "+" : ""}${comp.tranches}`}
-        , trims {comp.trims}, dial {comp.dial > 0 ? "+" : ""}
-        {comp.dial} → {score}
+          ? `(raw +${comp.tranches_raw.toFixed(1)}, net +${comp.tranches.toFixed(1)})`
+          : `${comp.tranches > 0 ? "+" : ""}${comp.tranches.toFixed(1)}`}
+        , trims {comp.trims.toFixed(1)}, dial {comp.dial > 0 ? "+" : ""}
+        {comp.dial.toFixed(1)} = {score}
       </p>
     )
   }
@@ -137,10 +136,10 @@ const methodHtml = renderMarkdown(stance.method);
     </div>
     <p class="muted rule-stance__cash-meta">
       <strong>Deployable under rules:</strong> {deployRules}% — {stance.deployable_under_rules_note ||
-        "XEON reserve plus overflow sleeve (ZPRV, AVWS, ZPRX) the engine can spend on §4/§4a buys before selling other holdings."}
+        "the cash reserve fund (XEON) plus overflow small-cap value funds (ZPRV, AVWS, ZPRX) the engine can spend on drop and fear buys before selling other holdings."}
     </p>
     <p class="muted rule-stance__cash-meta">
-      Dial target invested share: {stance.dial_target_pct}%. VIX close (pinned): {stance.vix}.
+      Aim given valuations (invested-share dial): {stance.dial_target_pct}%. VIX close (pinned): {stance.vix}.
     </p>
   </div>
 
