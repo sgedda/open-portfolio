@@ -74,7 +74,7 @@ def test_trim_rows_sorted_by_distance(built):
 
 def test_closest_holdings_when_empty(built):
     assert built["trim"]["empty"]
-    assert 3 <= len(built["trim"]["closest_holdings"]) <= 5
+    assert len(built["trim"]["closest_holdings"]) == 3
 
 
 def test_rebalance_rows_never_trim_now(built):

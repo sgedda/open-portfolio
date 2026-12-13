@@ -350,40 +350,6 @@
       "weight_pct": 3.0,
       "target_weight_pct": 3.0,
       "cap_pct": 10.0
-    },
-    {
-      "instrument_id": "NUKL",
-      "name": "VanEck Uranium and Nuclear Technologies UCITS ETF A",
-      "theme": "AI",
-      "rule_id": "rebalance",
-      "rule_label": "Rebalancing sell \u2014 AI basket (calendar 10%, \u00a77)",
-      "current_pct": 14.49,
-      "threshold_pct": 14.3,
-      "distance_pp": -0.19,
-      "trim_size_pp": 0.237,
-      "trim_size_sek": 2363.0,
-      "status_key": "close",
-      "status_label": "Close",
-      "weight_pct": 2.3,
-      "target_weight_pct": 2.0,
-      "cap_pct": 8.0
-    },
-    {
-      "instrument_id": "VPN",
-      "name": "Global X Data Center REITs & Digital Infrastructure UCITS ETF USD Acc",
-      "theme": "AI",
-      "rule_id": "rebalance",
-      "rule_label": "Rebalancing sell \u2014 AI basket (calendar 10%, \u00a77)",
-      "current_pct": 14.49,
-      "threshold_pct": 14.3,
-      "distance_pp": -0.19,
-      "trim_size_pp": 0.177,
-      "trim_size_sek": 1767.0,
-      "status_key": "close",
-      "status_label": "Close",
-      "weight_pct": 1.72,
-      "target_weight_pct": 1.5,
-      "cap_pct": 6.0
     }
   ],
   "rulebook_hrefs": {

@@ -298,7 +298,7 @@ def compute_trim_list(
     rows.sort(key=lambda r: r["distance_pp"])
     trim_now = [r for r in rows if r["status_key"] == "trim_now"]
     watchers = [r for r in rows if r["status_key"] != "trim_now"]
-    closest = watchers[:5]
+    closest = watchers[:3]
 
     return dict(
         title="What the rules would trim today",

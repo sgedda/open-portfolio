@@ -171,6 +171,9 @@ def main():
 
             enrich_cheap_and_indicators(OUT, cfg, cheap)
             write_output(OUT, cheap)
+            from expensive_vs_history_build import build_expensive_vs_history, write_output as write_expensive
+
+            write_expensive(OUT, build_expensive_vs_history(cheap, cfg, OUT))
         except FileNotFoundError as e:
             if os.environ.get("OP_SKIP_FETCH") == "1" and os.path.isfile(cheap_path):
                 print("WARN: cheap_vs_history inputs missing; keeping committed", cheap_path, file=sys.stderr)

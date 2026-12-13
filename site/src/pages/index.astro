@@ -10,6 +10,7 @@ import RuleStanceDial from "../components/RuleStanceDial.astro";
 import RulesBuyListToday from "../components/RulesBuyListToday.astro";
 import RulesTrimListToday from "../components/RulesTrimListToday.astro";
 import CheapVsHistorySection from "../components/CheapVsHistorySection.astro";
+import ExpensiveVsHistorySection from "../components/ExpensiveVsHistorySection.astro";
 import { loadJson } from "../lib/md";
 import { formatDataAsOfStockholm } from "../lib/format_datetimes";
 import { loadAllSparklines, sparklineForIndicator } from "../lib/market_sparklines";
@@ -24,6 +25,7 @@ const ruleStance = loadJson<any>("rule_stance.json");
 const buyListToday = loadJson<any>("buy_list_today.json");
 const trimListToday = loadJson<any>("trim_list_today.json");
 const cheapVsHistory = loadJson<any>("cheap_vs_history.json");
+const expensiveVsHistory = loadJson<any>("expensive_vs_history.json");
 const indicators = data.indicators || [];
 const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
 const fg = data.fear_greed;
@@ -103,6 +105,7 @@ const capeWindowLabel =
     </div>
   )}
 
+  {expensiveVsHistory?.items?.length > 0 && <ExpensiveVsHistorySection data={expensiveVsHistory} />}
   {cheapVsHistory?.items?.length > 0 && <CheapVsHistorySection data={cheapVsHistory} />}
 
   <div class="market-home-grid">
