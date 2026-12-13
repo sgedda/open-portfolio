@@ -1,0 +1,31 @@
+---
+import CheapVsHistoryChart from "./CheapVsHistoryChart.astro";
+import { renderMarkdown } from "../lib/markdown";
+import type { FederalDebtGdpChart as ChartPayload } from "../lib/cheap_vs_history";
+
+interface Props {
+  chart: ChartPayload;
+  heading?: string;
+}
+
+const { chart, heading = "US federal debt ÷ GDP" } = Astro.props;
+const pts = chart.points || [];
+---
+
+<figure class="card federal-debt-chart" id="federal-debt-gdp">
+  <h3>{heading}</h3>
+  <p class="muted">
+    Latest (pinned FRED <a href={chart.source_url} rel="noopener noreferrer">{chart.series_id}</a>
+    ): <strong>{chart.latest.value_display}</strong> as of {chart.latest.date}.
+    {chart.fetched_at && <> Pinned {chart.fetched_at}.</>}
+  </p>
+  <CheapVsHistoryChart
+    points={pts}
+    valueDisplay={chart.latest.value_display}
+    ariaLabel={`US federal debt as percent of GDP, ${chart.latest.date}`}
+  />
+  <figcaption class="markdown-body" set:html={renderMarkdown(chart.caption)} />
+  <p class="muted markdown-body" set:html={renderMarkdown(chart.caveat)} />
+  <p class="muted markdown-body" set:html={renderMarkdown(chart.timing_note)} />
+  <p class="muted federal-debt-chart__license">{chart.license_note}</p>
+</figure>

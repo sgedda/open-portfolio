@@ -149,7 +149,7 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 
 ## [2026-12-13] Thesis and CAPE “stay expensive” education copy
 - **Type:** documentation
-- **What changed:** Added balanced **“Why it might stay expensive”** note (US Shiller CAPE on Markets home thermometer, `/cheap-vs-history/us-shiller-cape/`, indicators CAPE) including AI/productivity vs CPI vs asset-liquidity arguments with citations. Appended **Update 2026-12-13** sections to **bitcoin** and **gold** thesis pages (inflation CPI doesn’t show / purchasing power vs assets; Bitcoin liquidity caveat and size cap). Prior thesis text and earlier changelog lines unchanged.
+- **What changed:** Added balanced **“Why it might stay expensive”** note (US Shiller CAPE on Markets home thermometer, `/cheap-vs-history/us-shiller-cape/`, indicators CAPE) including AI/productivity vs CPI vs asset-liquidity arguments with citations. Pinned **FRED GFDEGDQ188S** federal debt ÷ GDP with chart (financial-repression context, caps/tranches caveat). Appended **Update 2026-12-13** sections to **bitcoin** and **gold** thesis pages (inflation CPI doesn’t show / purchasing power vs assets; Bitcoin liquidity caveat and size cap). Prior thesis text and earlier changelog lines unchanged.
 - **Why:** Sebastian Gedda (2026-12-13) asked for plain-language, falsifiable context alongside v2.3’s valuation brake — not a forecast.
 - **Requested by:** Sebastian Gedda (2026-12-13)
 - **Proposed by:** AI agent

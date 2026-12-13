@@ -7,6 +7,7 @@ import os
 from typing import Any
 
 from cheap_indicator_history import shiller_cape_monthly, _shiller_rows
+from federal_debt_gdp import build_debt_gdp_chart
 
 SHILLER_XLS = (
     "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/"
@@ -207,6 +208,8 @@ def build_stay_expensive_note(cfg: dict, site_data_dir: str) -> dict[str, Any]:
         "lean in, not switching them off."
     )
 
+    debt_chart = build_debt_gdp_chart(cfg)
+
     return dict(
         title="Why it might stay expensive",
         framing=(
@@ -215,7 +218,13 @@ def build_stay_expensive_note(cfg: dict, site_data_dir: str) -> dict[str, Any]:
         ),
         for_arguments=for_bullets,
         against_arguments=against,
-        computed_stats={**cape, **sp22, **({"bitcoin_usd_2022": btc22} if btc22 else {})},
+        computed_stats={
+            **cape,
+            **sp22,
+            **({"bitcoin_usd_2022": btc22} if btc22 else {}),
+            "federal_debt_gdp_latest": debt_chart["latest"],
+        },
+        debt_gdp_chart=debt_chart,
         v23_brake_note=v23,
         last_reviewed="2026-12-13",
     )

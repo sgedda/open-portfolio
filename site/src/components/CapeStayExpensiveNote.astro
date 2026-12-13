@@ -1,6 +1,7 @@
 ---
 import { renderMarkdown } from "../lib/markdown";
 import type { StayExpensiveNote } from "../lib/cheap_vs_history";
+import FederalDebtGdpChart from "./FederalDebtGdpChart.astro";
 
 interface Props {
   note: StayExpensiveNote;
@@ -64,6 +65,10 @@ const { note, id = "stay-expensive" } = Astro.props;
       ))
     }
   </ul>
+
+  {note.debt_gdp_chart && (
+    <FederalDebtGdpChart chart={note.debt_gdp_chart} heading="Debt, GDP, and purchasing power (context)" />
+  )}
 
   {note.v23_brake_note && (
     <>

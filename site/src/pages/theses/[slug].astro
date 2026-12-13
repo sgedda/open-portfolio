@@ -4,6 +4,9 @@ import PortfolioSubnav from "../../components/PortfolioSubnav.astro";
 import { readPortfolioMd } from "../../lib/md";
 import { renderMarkdown } from "../../lib/markdown";
 import MarkdownArticle from "../../components/MarkdownArticle.astro";
+import FederalDebtGdpChart from "../../components/FederalDebtGdpChart.astro";
+import { loadJson } from "../../lib/md";
+import type { StayExpensiveNote } from "../../lib/cheap_vs_history";
 
 export function getStaticPaths() {
   const names = [
@@ -19,6 +22,15 @@ export function getStaticPaths() {
 }
 const { slug } = Astro.params;
 const html = renderMarkdown(readPortfolioMd(`theses/${slug}.md`));
+const showDebtChart = slug === "bitcoin" || slug === "gold";
+let debtChart = null as StayExpensiveNote["debt_gdp_chart"] | null;
+if (showDebtChart) {
+  try {
+    debtChart = loadJson<StayExpensiveNote>("cape_stay_expensive.json").debt_gdp_chart ?? null;
+  } catch {
+    debtChart = null;
+  }
+}
 ---
 <Layout title={slug}>
   <PortfolioSubnav />
@@ -30,4 +42,5 @@ const html = renderMarkdown(readPortfolioMd(`theses/${slug}.md`));
     </p>
   )}
   <MarkdownArticle html={html} />
+  {debtChart && <FederalDebtGdpChart chart={debtChart} />}
 </Layout>
