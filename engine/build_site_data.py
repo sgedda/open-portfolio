@@ -148,6 +148,13 @@ def main():
 
         try:
             build_and_write(cfg, OUT, indicators_path, snapshot_path)
+            from buy_list_build import build_and_write as build_buy_list
+
+            stance_file = os.path.join(OUT, "rule_stance.json")
+            build_buy_list(cfg, OUT, indicators_path, snapshot_path, stance_file)
+            from trim_list_build import build_and_write as build_trim_list
+
+            build_trim_list(cfg, OUT, snapshot_path, stance_file)
         except FileNotFoundError as e:
             if os.environ.get("OP_SKIP_FETCH") == "1" and os.path.isfile(stance_path):
                 print("WARN: rule stance inputs missing; keeping committed", stance_path, file=sys.stderr)
@@ -164,6 +171,9 @@ def main():
 
             enrich_cheap_and_indicators(OUT, cfg, cheap)
             write_output(OUT, cheap)
+            from expensive_vs_history_build import build_expensive_vs_history, write_output as write_expensive
+
+            write_expensive(OUT, build_expensive_vs_history(cheap, cfg, OUT))
         except FileNotFoundError as e:
             if os.environ.get("OP_SKIP_FETCH") == "1" and os.path.isfile(cheap_path):
                 print("WARN: cheap_vs_history inputs missing; keeping committed", cheap_path, file=sys.stderr)

@@ -1,0 +1,50 @@
+---
+/** Expensive-band episode stats (≥80th expanding percentile). */
+export type ExpensiveEpisodeStatsData = {
+  available: boolean;
+  reason?: string;
+  expensive_band_min_percentile?: number;
+  episode_count?: number;
+  longest_duration_months?: number;
+  median_duration_months?: number;
+  median_forward_change_pct_12m?: number | null;
+  note?: string;
+  episode_rule?: string;
+};
+
+type Props = {
+  stats?: ExpensiveEpisodeStatsData | null;
+};
+
+const { stats } = Astro.props;
+---
+
+{
+  stats && (
+    <aside class="card cheap-detail__episodes" aria-labelledby="expensive-episodes-heading">
+      <h2 id="expensive-episodes-heading">Past expensive episodes</h2>
+      {!stats.available && <p class="muted">{stats.reason}</p>}
+      {stats.available && (
+        <>
+          {stats.episode_rule && <p class="muted">{stats.episode_rule}</p>}
+          {stats.episode_count != null && stats.episode_count > 0 ? (
+            <ul>
+              <li>
+                Episodes: {stats.episode_count}; longest {stats.longest_duration_months} months; median duration{" "}
+                {stats.median_duration_months} months
+              </li>
+              {stats.median_forward_change_pct_12m != null && (
+                <li>Median 12-month level change from episode start: {stats.median_forward_change_pct_12m}%</li>
+              )}
+            </ul>
+          ) : (
+            <p class="muted">{stats.note}</p>
+          )}
+          {stats.note && stats.episode_count != null && stats.episode_count > 0 && (
+            <p class="muted">{stats.note}</p>
+          )}
+        </>
+      )}
+    </aside>
+  )
+}

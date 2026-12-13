@@ -1,0 +1,161 @@
+"""Buy list today artefact: caps, brake halving, ledger statuses (pinned data only)."""
+import json
+import os
+
+import pytest
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+sys_path = os.path.join(ROOT, "engine")
+
+
+@pytest.fixture(scope="module")
+def cfg():
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from config import load_portfolio
+
+    return load_portfolio("open-portfolio")
+
+
+@pytest.fixture(scope="module")
+def built_buy_list():
+    path = os.path.join(ROOT, "site", "public", "data", "buy_list_today.json")
+    assert os.path.isfile(path), "run build_site_data with OP_SKIP_FETCH=1"
+    return json.load(open(path))
+
+
+def test_buy_list_recompute_matches_committed(cfg, built_buy_list):
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from buy_list_build import compute_buy_list
+    from rule_stance_build import pinned_volatility_path
+
+    out_dir = os.path.join(ROOT, "site", "public", "data")
+    vol = json.load(open(pinned_volatility_path(cfg)))
+    snap = json.load(open(os.path.join(out_dir, "snapshot.json")))
+    ind = json.load(open(os.path.join(out_dir, "indicators.json")))
+    stance = json.load(open(os.path.join(out_dir, "rule_stance.json")))
+    fresh = compute_buy_list(vol, snap, ind, cfg, stance)
+    assert fresh["rows"] == built_buy_list["rows"]
+    assert fresh["ledger_gaps"] == built_buy_list["ledger_gaps"]
+
+
+def test_done_rows_have_ledger_trades(built_buy_list):
+    for r in built_buy_list["rows"]:
+        if r["status_key"] == "done":
+            assert r.get("trade"), f"{r['instrument_id']} {r['tranche']} marked done without trade"
+            assert r["trade"]["trade_id"].startswith("T-")
+
+
+def test_valuation_brake_halves_drop_sizes(cfg, built_buy_list):
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from buy_list_build import compute_buy_list
+    from rule_stance_build import pinned_volatility_path
+
+    out_dir = os.path.join(ROOT, "site", "public", "data")
+    vol = json.load(open(pinned_volatility_path(cfg)))
+    snap = json.load(open(os.path.join(out_dir, "snapshot.json")))
+    ind = json.load(open(os.path.join(out_dir, "indicators.json")))
+    stance = json.load(open(os.path.join(out_dir, "rule_stance.json")))
+    for iid, row in vol["instruments"].items():
+        if row.get("last_date"):
+            row["last_date"] = "2026-12-14"
+    fresh = compute_buy_list(vol, snap, ind, cfg, stance)
+    assert fresh["valuation_brake_on"] is True
+    positions = {p["instrument_id"]: p for p in snap["positions"]}
+    ready = [r for r in fresh["rows"] if r["status_key"] == "ready" and not r["tranche"].startswith("F")]
+    assert ready, "need a ready drop row under brake"
+    for r in ready:
+        tgt = float(positions[r["instrument_id"]]["target_weight_pct"])
+        tranche_frac = {"T1": 0.15, "T2": 0.20, "T3": 0.25}[r["tranche"]]
+        expected_pct_target = tranche_frac * 0.5 * 100
+        assert abs(r["planned_pct_of_target"] - expected_pct_target) < 0.01
+        assert r["half_size_applied"] is True
+
+
+def test_done_rows_never_half_size_label(built_buy_list):
+    for r in built_buy_list["rows"]:
+        if r["status_key"] == "done":
+            assert r["half_size_applied"] is False
+            assert not r.get("half_size_note")
+            assert r.get("executed_sek") == r["planned_sek"]
+
+
+def test_launch_day_executed_amounts(built_buy_list):
+    expected = {"NUKL": 2998, "SGLD": 14991, "VPN": 2249, "VVSM": 9744}
+    for r in built_buy_list["rows"]:
+        if r["status_key"] != "done":
+            continue
+        exp = expected.get(r["instrument_id"])
+        if exp is None:
+            continue
+        assert r["executed_sek"] == exp, r["instrument_id"]
+
+
+def test_nav_rounding_uses_unrounded_pct_before_multiply(cfg):
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from buy_list_build import compute_buy_list
+    from rule_stance_build import pinned_volatility_path
+
+    out_dir = os.path.join(ROOT, "site", "public", "data")
+    vol = json.load(open(pinned_volatility_path(cfg)))
+    snap = json.load(open(os.path.join(out_dir, "snapshot.json")))
+    ind = json.load(open(os.path.join(out_dir, "indicators.json")))
+    for iid, row in vol["instruments"].items():
+        if row.get("last_date"):
+            row["last_date"] = "2026-12-14"
+    fresh = compute_buy_list(vol, snap, ind, cfg, None)
+    nav = fresh["nav_sek"]
+    by_id = {r["instrument_id"]: r for r in fresh["rows"] if r["tranche"] == "T1" and r["status_key"] == "ready"}
+    vpn = by_id.get("VPN")
+    vvsm = by_id.get("VVSM")
+    if vpn:
+        pos = {p["instrument_id"]: p for p in snap["positions"]}["VPN"]
+        tgt = float(pos["target_weight_pct"])
+        pct = tgt * 0.15 * 0.5
+        assert vpn["planned_sek"] == round(nav * pct / 100.0, 0)
+        assert vpn["planned_sek"] == 1124
+    if vvsm:
+        pos = {p["instrument_id"]: p for p in snap["positions"]}["VVSM"]
+        tgt = float(pos["target_weight_pct"])
+        pct = tgt * 0.15 * 0.5
+        assert vvsm["planned_sek"] == round(nav * pct / 100.0, 0)
+        assert vvsm["planned_sek"] == 4871
+
+
+def test_planned_sek_consistent_with_nav_and_pct(built_buy_list):
+    nav = float(built_buy_list["nav_sek"])
+    for r in built_buy_list["rows"]:
+        if r["status_key"] == "done":
+            assert r["planned_sek"] == r.get("executed_sek")
+            continue
+        expect = round(nav * float(r["planned_pct_nav"]) / 100.0, 0)
+        assert r["planned_sek"] == expect, r["instrument_id"]
+
+
+def test_cap_clamp_does_not_exceed_headroom(built_buy_list):
+    for r in built_buy_list["rows"]:
+        unclamped = r.get("planned_pct_nav_unclamped", r["planned_pct_nav"])
+        assert r["planned_pct_nav"] <= unclamped + 1e-9
+        if r["position_cap_headroom_pp"] is not None:
+            assert r["planned_pct_nav"] <= r["position_cap_headroom_pp"] + 0.01
+
+
+def test_funding_totals_for_ready(built_buy_list):
+    ready_sum = sum(r["planned_sek"] for r in built_buy_list["rows"] if r["status_key"] == "ready")
+    f = built_buy_list["funding"]
+    assert f["planned_deploy_sek"] == round(ready_sum, 0)
+    assert f["remaining_reserve_sek"] == round(max(0, f["reserve_sek"] - ready_sum), 0)
+
+
+def test_ready_gaps_listed_in_ledger_gaps(built_buy_list):
+    gaps = {(g["instrument_id"], g["tranche"]) for g in built_buy_list["ledger_gaps"]}
+    for r in built_buy_list["rows"]:
+        if r["status_key"] == "ready":
+            assert (r["instrument_id"], r["tranche"]) in gaps

@@ -1,0 +1,90 @@
+{
+  "volatility_as_of": "2026-12-12T16:43:56+01:00",
+  "instruments": {
+    "CSPX": {
+      "T1": null,
+      "T2": null,
+      "T3": null
+    },
+    "CNDX": {
+      "T1": "2026-11-20",
+      "T2": null,
+      "T3": null
+    },
+    "EUNK": {
+      "T1": null,
+      "T2": null,
+      "T3": null
+    },
+    "IJPA": {
+      "T1": null,
+      "T2": null,
+      "T3": null
+    },
+    "EIMI": {
+      "T1": "2026-11-20",
+      "T2": null,
+      "T3": null
+    },
+    "VVSM": {
+      "T1": "2026-11-05",
+      "T2": null,
+      "T3": null
+    },
+    "GRID": {
+      "T1": "2026-11-05",
+      "T2": null,
+      "T3": null
+    },
+    "VPN": {
+      "T1": "2026-10-21",
+      "T2": null,
+      "T3": null
+    },
+    "NUKL": {
+      "T1": "2026-07-17",
+      "T2": null,
+      "T3": null
+    },
+    "COPX": {
+      "T1": "2026-11-18",
+      "T2": null,
+      "T3": null
+    },
+    "HEAL": {
+      "T1": "2026-03-12",
+      "T2": null,
+      "T3": null
+    },
+    "NDIA": {
+      "T1": "2025-12-11",
+      "T2": null,
+      "T3": null
+    },
+    "BTCW": {
+      "T1": "2025-12-15",
+      "T2": null,
+      "T3": null
+    },
+    "SGLD": {
+      "T1": "2026-06-10",
+      "T2": null,
+      "T3": null
+    },
+    "ZPRV": {
+      "T1": null,
+      "T2": null,
+      "T3": null
+    },
+    "AVWS": {
+      "T1": null,
+      "T2": null,
+      "T3": null
+    },
+    "ZPRX": {
+      "T1": "2026-03-20",
+      "T2": null,
+      "T3": null
+    }
+  }
+}

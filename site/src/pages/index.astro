@@ -7,7 +7,10 @@ import CapeThermometer from "../components/CapeThermometer.astro";
 import MarketMetricCard from "../components/MarketMetricCard.astro";
 import OutlookTallyBars from "../components/OutlookTallyBars.astro";
 import RuleStanceDial from "../components/RuleStanceDial.astro";
+import RulesBuyListToday from "../components/RulesBuyListToday.astro";
+import RulesTrimListToday from "../components/RulesTrimListToday.astro";
 import CheapVsHistorySection from "../components/CheapVsHistorySection.astro";
+import ExpensiveVsHistorySection from "../components/ExpensiveVsHistorySection.astro";
 import { loadJson } from "../lib/md";
 import { formatDataAsOfStockholm } from "../lib/format_datetimes";
 import { loadAllSparklines, sparklineForIndicator } from "../lib/market_sparklines";
@@ -19,7 +22,10 @@ import {
 
 const data = loadJson<any>("indicators.json");
 const ruleStance = loadJson<any>("rule_stance.json");
+const buyListToday = loadJson<any>("buy_list_today.json");
+const trimListToday = loadJson<any>("trim_list_today.json");
 const cheapVsHistory = loadJson<any>("cheap_vs_history.json");
+const expensiveVsHistory = loadJson<any>("expensive_vs_history.json");
 const indicators = data.indicators || [];
 const byId = Object.fromEntries(indicators.map((i: any) => [i.id, i]));
 const fg = data.fear_greed;
@@ -76,8 +82,30 @@ const capeWindowLabel =
     )}
   </header>
 
-  {ruleStance?.score != null && <RuleStanceDial stance={ruleStance} />}
+  {(ruleStance?.score != null || buyListToday?.rows || trimListToday?.rows) && (
+    <div class="rule-stance-buy-grid">
+      {ruleStance?.score != null && <RuleStanceDial stance={ruleStance} />}
+      <div class="buy-trim-stack">
+        {buyListToday && <RulesBuyListToday data={buyListToday} />}
+        {trimListToday && <RulesTrimListToday data={trimListToday} />}
+        {(buyListToday || trimListToday) && (
+          <aside class="buy-trim-disclaimer card" role="note">
+            <h3 class="buy-trim-disclaimer__title">Not a recommendation</h3>
+            <p>
+              Buy and trim tables show what <strong>this fictional educational portfolio’s published rules</strong> output
+              today. They are not investment advice for you or anyone else.
+            </p>
+            <p>
+              The author may hold positions in funds mentioned. See{" "}
+              <a href="/disclaimer/">MAR / Finansinspektionen disclosure</a>.
+            </p>
+          </aside>
+        )}
+      </div>
+    </div>
+  )}
 
+  {expensiveVsHistory?.items?.length > 0 && <ExpensiveVsHistorySection data={expensiveVsHistory} />}
   {cheapVsHistory?.items?.length > 0 && <CheapVsHistorySection data={cheapVsHistory} />}
 
   <div class="market-home-grid">
