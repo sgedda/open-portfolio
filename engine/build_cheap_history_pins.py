@@ -49,7 +49,70 @@ def main():
         open(buff_path, "w"),
         indent=2,
     )
-    print("wrote", pinned_pink_json_path(cfg), "and", buff_path, "buffett pts", len(buff))
+
+    from federal_debt_gdp import FRED_DOWNLOAD_URL, FRED_SERIES_ID, FRED_SOURCE_URL, pinned_path
+
+    debt_raw, _, _ = fetch_fred(FRED_SERIES_ID)
+    debt_hist = [{"date": d, "value": round(v, 4)} for d, v in sorted_series(debt_raw)]
+    debt_path = pinned_path(cfg)
+    json.dump(
+        {
+            "provenance": {
+                "provider": "FRED",
+                "series_id": FRED_SERIES_ID,
+                "source_url": FRED_SOURCE_URL,
+                "download_url": FRED_DOWNLOAD_URL,
+                "fetched_at": fetched,
+                "license_note": (
+                    "Federal Debt: Total Public Debt as Percent of Gross Domestic Product "
+                    "(GFDEGDQ188S). Source: U.S. Office of Management and Budget and Bureau of Economic "
+                    "Analysis via FRED. FRED describes these series as U.S. government data (see "
+                    "https://fred.stlouisfed.org/series/GFDEGDQ188S Notes)."
+                ),
+            },
+            "history": debt_hist,
+        },
+        open(debt_path, "w"),
+        indent=2,
+    )
+    from bitcoin_usd_daily import FRED_DOWNLOAD_URL as BTC_DL, FRED_SERIES_ID as BTC_ID
+    from bitcoin_usd_daily import FRED_SOURCE_URL as BTC_URL, pinned_path as btc_pin_path
+
+    btc_raw, _, _ = fetch_fred(BTC_ID)
+    btc_hist = [{"date": d, "value": round(v, 2)} for d, v in sorted_series(btc_raw)]
+    btc_path = btc_pin_path(cfg)
+    json.dump(
+        {
+            "provenance": {
+                "provider": "FRED",
+                "series_id": BTC_ID,
+                "source_url": BTC_URL,
+                "download_url": BTC_DL,
+                "fetched_at": fetched,
+                "license_note": (
+                    "Coinbase Bitcoin (CBBTCUSD) via FRED — U.S. government data per FRED series notes."
+                ),
+            },
+            "history": btc_hist,
+        },
+        open(btc_path, "w"),
+        indent=2,
+    )
+
+    print(
+        "wrote",
+        pinned_pink_json_path(cfg),
+        "and",
+        buff_path,
+        "buffett pts",
+        len(buff),
+        "debt pts",
+        len(debt_hist),
+        debt_path,
+        "btc daily",
+        len(btc_hist),
+        btc_path,
+    )
 
 
 if __name__ == "__main__":

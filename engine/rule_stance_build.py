@@ -19,7 +19,7 @@ Score range −100 (trimming / profit-taking bias) to +100 (drop-buying and fear
 
 2. **Drop tranches (§4)** — per instrument with a vol-scaled trigger (from volatility.json):
    For drawdown d = max(0, −drawdown_from_52w_high) and trigger t:
-   • Each of T1/T2/T3 at 1.0×, 1.5×, 2.0× t: if d ≥ level, add +10/+7/+5.
+   • Each of T1/T2/T3 at 1.0×, 1.5×, 2.0× t: if d ≥ level, add +10/+7/+5 (halved when rule 4b valuation brake is on: invested share > dial target).
    • If T2 or T3 would fire but last close < 200-day average (variant B), add +70% of those points and mark waiting (not executed yet).
    • If d < t but within 3 pp of T1 → +2 approaching.
    Sum capped at +45.
@@ -74,7 +74,9 @@ class Driver:
     rulebook_href: str
 
     def as_dict(self):
-        return dict(text=self.text, contribution=round(self.contribution, 1), rulebook_href=self.rulebook_href)
+        c = self.contribution
+        disp = int(c) if c == int(c) else round(c, 2)
+        return dict(text=self.text, contribution=disp, rulebook_href=self.rulebook_href)
 
 
 def _label(score: int) -> str:
@@ -180,6 +182,10 @@ def compute_rule_stance(
     bench_dd = max(0.0, -float(bench.get("drawdown_from_52w_high", 0)))
 
     rb = rulebook_links(cfg)
+    from rulebook_anchors import href_for_subsection
+
+    brake_href = href_for_subsection(os.path.join(cfg["_dir"], "rulebook.md"), "valuation brake")
+    valuation_brake_on = inv > dial_tgt + 0.05
     score = 0.0
     drivers: list[Driver] = []
 
@@ -195,6 +201,19 @@ def compute_rule_stance(
             continue
         cap = float(positions[iid].get("cap_pct") or 0)
         tpts, tdrv = _tranche_points(iid, row, cap, rb)
+        if valuation_brake_on and tdrv:
+            tpts = 0.0
+            halved: list[Driver] = []
+            brake_tag = " (half size — rule 4b valuation brake)"
+            for d in tdrv:
+                if d.contribution > 0:
+                    c = d.contribution * 0.5
+                    txt = d.text if brake_tag.strip(" ()") in d.text else d.text + brake_tag
+                    halved.append(Driver(txt, c, d.rulebook_href))
+                    tpts += c
+                else:
+                    halved.append(d)
+            tdrv = halved
         tranche_raw += tpts
         tranche_driver_list.extend(tdrv)
     tranche_sum = min(tranche_raw, 45.0)
@@ -232,14 +251,27 @@ def compute_rule_stance(
         )
     score += dial_pts
 
-    score_i = int(max(-100, min(100, round(score))))
+    total_unrounded = fp + tranche_sum + trim_sum + dial_pts
+    score_i = int(max(-100, min(100, round(total_unrounded))))
     label = _label(score_i)
+    comp_fear = fp
+    comp_tranches = tranche_sum
+    comp_trims = trim_sum
+    comp_dial = dial_pts
 
-    xeon = float(positions.get("XEON", {}).get("weight_pct") or 0)
+    reserve_id = (cfg.get("reserve") or {}).get("id", "XEON")
+    xeon = float(positions.get(reserve_id, {}).get("weight_pct") or 0)
     overflow_ids = {"ZPRV", "AVWS", "ZPRX"}
     overflow_w = sum(float(positions.get(o, {}).get("weight_pct") or 0) for o in overflow_ids)
-    deployable_pct = round(xeon + overflow_w, 2)
+    reserve_pct = round(xeon, 2)
     invested_pct = round(inv, 2)
+    deployable_under_rules_pct = round(xeon + overflow_w, 2)
+    drop_trigger_holdings: list[str] = []
+    for d in tranche_driver_list:
+        if d.contribution > 0 and ":" in d.text and "crossed" in d.text:
+            iid = d.text.split(":", 1)[0].strip()
+            if iid and iid not in drop_trigger_holdings:
+                drop_trigger_holdings.append(iid)
 
     fear_d = next((d for d in drivers if "VIX" in d.text), None)
     dial_drivers = [d for d in drivers if "Dial" in d.text or "Invested" in d.text or "Benchmark" in d.text]
@@ -248,6 +280,14 @@ def compute_rule_stance(
     tranche_drivers.sort(key=lambda d: (-abs(d.contribution), d.text))
 
     top: list[Driver] = []
+    if valuation_brake_on:
+        top.append(
+            Driver(
+                f"Valuation brake on (rule 4b) — invested {inv:.1f}% above aim {dial_tgt:.1f}% given valuations; drop tranches at half size",
+                0.0,
+                brake_href,
+            )
+        )
     if fear_d:
         top.append(fear_d)
     for d in dial_drivers:
@@ -280,15 +320,24 @@ def compute_rule_stance(
         score=score_i,
         stance_label=label,
         invested_pct=invested_pct,
-        deployable_cash_pct=deployable_pct,
+        reserve_pct=reserve_pct,
+        deployable_under_rules_pct=deployable_under_rules_pct,
+        deployable_under_rules_note=(
+            "Combined weight of the cash reserve fund (XEON) plus overflow small-cap value funds (ZPRV, AVWS, ZPRX) "
+            "that the engine may spend first on drop and fear buys (rulebook §6). "
+            "Not additive with the invested/reserve bar — overflow sits inside the invested share."
+        ),
+        valuation_brake_on=valuation_brake_on,
+        drop_trigger_holdings=drop_trigger_holdings,
         dial_target_pct=round(dial_tgt, 1),
         vix=round(vix, 2),
         components=dict(
-            fear=round(fp, 1),
-            tranches_raw=round(tranche_raw, 1),
-            tranches=round(tranche_sum, 1),
-            trims=round(trim_sum, 1),
-            dial=round(dial_pts, 1),
+            fear=comp_fear,
+            tranches=comp_tranches,
+            trims=comp_trims,
+            dial=comp_dial,
+            total_unrounded=round(total_unrounded, 2),
+            tranches_before_cap=round(tranche_raw, 2) if tranche_raw > tranche_sum + 1e-9 else None,
         ),
         drivers=[d.as_dict() for d in top],
         scale_labels=[{"min": lo, "max": hi, "name": name} for lo, hi, name in LABELS],

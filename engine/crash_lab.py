@@ -285,6 +285,10 @@ def simulate(
     def run_tranche_buy(lv, d, pre_nav, dd):
         share = tr_levels[lv][1]
         size = share * I_app * pre_nav
+        if params.get("valuation_brake"):
+            eq_frac = (eq_units * px[d]) / pre_nav if pre_nav > 0 else 0.0
+            if eq_frac > I_app + 1e-9:
+                size *= 0.5
         floor = max(0.05, (1 - I_app) - 0.15)
         if cash / pre_nav < floor and lv == 2:
             return
@@ -477,8 +481,13 @@ def params_from_config(cfg, overrides=None):
     fz = cfg["fear_tranche"]
     fear = dict(levels=[(l["vix_at_least"], l["size"]) for l in fz["levels"]], unwind_below=fz["unwind_below"])
     boosts = [(b["at_least"], b["boost"]) for b in cfg["dial"]["drawdown_boost"]]
+    vb = cfg.get("valuation_brake") or {}
+    valuation_brake = o.get("valuation_brake", vb.get("enabled", False))
+    if isinstance(valuation_brake, str):
+        valuation_brake = valuation_brake.lower() in ("1", "true", "yes")
     return dict(
         drop=db,
+        valuation_brake=bool(valuation_brake),
         equity_target=float(o.get("equity_target", defaults["equity_target"])),
         dial_base=float(o.get("dial_base", defaults["dial_base"])),
         include_dial_boost=defaults.get("include_dial_drawdown_boost", True),

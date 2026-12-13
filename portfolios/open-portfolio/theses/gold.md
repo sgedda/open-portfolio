@@ -27,3 +27,9 @@ A price fall is **not** a falsification: the drop-buying rule exists for that.
 
 ## Honest risks
 No cash flows; long periods of flat or falling prices; currency effects for a SEK investor; ETC issuer risk (physical backing mitigates).
+
+## Update 2026-12-13 — inflation CPI doesn’t show / purchasing power vs assets
+
+Gold’s **monetary hedge** role includes the idea that when **money and credit expand** but **measured CPI** stays moderate (e.g. during productivity waves), **real purchasing power versus assets** can still erode — because CPI baskets **do not track** equities, housing, or bullion. The **federal debt ÷ GDP** chart below (FRED **GFDEGDQ188S**, pinned in-repo) illustrates a related long-run pressure: debt rising through cycles and incentives for **financial repression** that hurt cash savers. **Long-term** story only — not when to buy; single tightening episodes can still draw gold and Bitcoin down sharply (Bitcoin about **−77 %** in the 2022 daily peak-to-trough on pinned FRED data), so the sleeve stays **size-limited** and **tranched** like other hedges. Independent checks such as the MIT Billion Prices Project lineage (online scrape vs official CPI) suggest **deliberate CPI understatement** is **mostly not** what the data show; the portfolio-relevant point is that **CPI ≠ asset inflation**.
+
+**What would prove this part wrong (any one):** sustained **disinflation with tight money** where gold fails to diversify (correlation with equities rises per our falsification rule); or **loose liquidity that does not lift real assets** (gold flat in nominal terms while credit grows — hedge narrative breaks for this sleeve).

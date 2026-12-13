@@ -247,9 +247,23 @@ def run(design, env, start, end, contrib=10_000.0, launch=1_000_000.0, verbose_t
         return min(amount, spendable_xeon(d, excess_only))
     def dd_of_safe(o, d):      # an overflow instrument that itself sits at/below its own trigger is not sold to fund tranches
         t = clampf(DB["base_drop"] * vol(env.hist(o, d, 253)) / vol(env.hist("BENCH", d, 253)), DB["trigger_floor"], DB["trigger_cap"]); return dd_of(o, d) >= t
+    def invested_share_frac(d):
+        nv = nav(d)
+        return (nv - val("XEON", d)) / nv if nv > 1 else 0.0
+
+    def valuation_brake_on(d):
+        vb = CFG.get("valuation_brake") or {}
+        if not vb.get("enabled"):
+            return False
+        if I_app is None:
+            return False
+        return invested_share_frac(d) > I_app + 1e-9
+
     def execute_tranche(i, k, d, nv, rule="T%d"):
         mult, share = TR_LEVELS[k]; P, floor = powder_ok(d, k)
         size = share * T[i] * nv
+        if valuation_brake_on(d):
+            size *= 0.5
         if P <= 1e-9: return
         if P < floor:
             if k == 2: return

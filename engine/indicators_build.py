@@ -427,7 +427,7 @@ def run_build_all(ctx):
 
     return dict(
         generated_at=ctx.generated_at,
-        label="Macro context only — not investment advice. Only VIX and Shiller CAPE feed Open Portfolio rules (v2.2).",
+        label="Macro context only — not investment advice. Only VIX and Shiller CAPE feed Open Portfolio rules (v2.3).",
         window_comparison_note=(
             "Short windows show whether something is high or low compared with recent years; long windows show it "
             "against history. They can disagree. Example: CAPE vs 5-yr average vs full history since 1871."

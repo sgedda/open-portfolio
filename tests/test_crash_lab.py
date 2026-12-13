@@ -75,14 +75,25 @@ def test_fear_tranche_waits_below_ma_covid_episode():
     assert min(t["date"] for t in fear_buys) > min(m["date"] for m in fear_signals)
 
 
+def test_crash_lab_includes_v22_and_v23_metrics():
+    path = os.path.join(HERE, "site", "public", "data", "crash_lab.json")
+    data = json.load(open(path))
+    assert data.get("rules_versions_compared") == ["2.2", "2.3"]
+    for cid, ep in data["crashes"].items():
+        assert "metrics_v22" in ep and "metrics_v23" in ep, cid
+        assert ep["metrics"] == ep["metrics_v23"]
+
+
 def test_pinned_crash_lab_metrics_after_fear_wait_fix():
     path = os.path.join(HERE, "site", "public", "data", "crash_lab.json")
     data = json.load(open(path))
     m = data["crashes"]
-    assert abs(m["covid"]["metrics"]["total_return"] - 0.0171) < 1e-4
-    assert abs(m["covid"]["metrics"]["max_drawdown"] + 0.3208) < 1e-4
-    assert abs(m["gfc"]["metrics"]["total_return"] - 0.0193) < 1e-4
-    assert abs(m["dotcom"]["metrics"]["total_return"] - 0.0178) < 1e-4
+    assert abs(m["covid"]["metrics_v23"]["total_return"] - 0.0171) < 1e-4
+    assert abs(m["covid"]["metrics_v23"]["max_drawdown"] + 0.3208) < 1e-4
+    assert abs(m["covid"]["metrics_v22"]["total_return"] - 0.0171) < 1e-4
+    assert abs(m["gfc"]["metrics_v22"]["total_return"] - 0.0193) < 1e-4
+    assert abs(m["dotcom"]["metrics_v22"]["total_return"] - 0.0178) < 1e-4
+    assert abs(m["dotcom"]["metrics_v23"]["total_return"] - 0.0129) < 1e-4
 
 
 def test_simulate_runs_on_synthetic_prices():

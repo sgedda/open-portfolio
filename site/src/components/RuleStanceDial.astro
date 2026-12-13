@@ -14,17 +14,23 @@ export type RuleStanceData = {
   score: number;
   stance_label: string;
   invested_pct: number;
-  deployable_cash_pct: number;
+  reserve_pct?: number;
+  deployable_under_rules_pct?: number;
+  deployable_under_rules_note?: string;
+  /** @deprecated use deployable_under_rules_pct */
+  deployable_cash_pct?: number;
+  valuation_brake_on?: boolean;
+  drop_trigger_holdings?: string[];
   dial_target_pct: number;
   vix: number;
   method: string;
   drivers: RuleStanceDriver[];
   components?: {
     fear: number;
-    tranches_raw?: number;
     tranches: number;
     trims: number;
     dial: number;
+    total_unrounded?: number;
   };
   scale_labels: { min: number; max: number; name: string }[];
 };
@@ -37,14 +43,31 @@ const { stance } = Astro.props;
 const score = stance.score;
 const markerPct = Math.max(0, Math.min(100, ((score + 100) / 200) * 100));
 const invested = stance.invested_pct;
-const deploy = stance.deployable_cash_pct;
-const barTotal = Math.max(invested + deploy, 1);
+const reserve = stance.reserve_pct ?? 100 - invested;
+const deployRules =
+  stance.deployable_under_rules_pct ?? stance.deployable_cash_pct ?? 0;
+const barTotal = Math.max(invested + reserve, 0.01);
 const investedShare = (invested / barTotal) * 100;
-const deployShare = (deploy / barTotal) * 100;
+const reserveShare = (reserve / barTotal) * 100;
+const holdings = stance.drop_trigger_holdings ?? [];
+const holdingsLine =
+  holdings.length > 0 ? holdings.join(", ") : "none with an active drop signal";
 const ticks = ["Taking profit", "Trimming", "Holding", "Buying", "Buying hard"];
 const comp = stance.components;
 const inputs = stance.inputs_as_of || {};
 const methodHtml = renderMarkdown(stance.method);
+
+function fmtPart(n: number): string {
+  if (Number.isInteger(n) || Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+  return n.toFixed(2);
+}
+
+function fmtSigned(n: number): string {
+  const s = fmtPart(Math.abs(n));
+  if (n > 0) return `+${s}`;
+  if (n < 0) return `−${s}`;
+  return s;
+}
 ---
 
 <section class="card rule-stance" aria-labelledby="rule-stance-heading">
@@ -52,26 +75,36 @@ const methodHtml = renderMarkdown(stance.method);
     <div>
       <h2 id="rule-stance-heading">What our rules are doing now</h2>
       <p class="muted rule-stance__sub">
-        Our portfolio’s rule stance — pressure from v2.2 rules on this fictional ledger, not advice for you.
+        Our portfolio’s rule stance — pressure from v2.3 rules on this fictional ledger, not advice for you.
         This is a reading of current rule state, not a forecast.
       </p>
     </div>
     <p class="rule-stance__score" aria-label={`Stance score ${score}, labelled ${stance.stance_label}`}>
       <span class="rule-stance__score-num">{score}</span>
       <span class="rule-stance__score-label">{stance.stance_label}</span>
+      {stance.valuation_brake_on && (
+        <span class="rule-stance__brake-badge">Valuation brake on (rule 4b)</span>
+      )}
     </p>
   </header>
+
+  <aside class="rule-stance__why-expensive card" role="note">
+    <h3 class="rule-stance__why-title">Why buying while expensive?</h3>
+    <p>
+      <strong>Fear &amp; greed</strong> is short-term mood. <strong>CAPE</strong> and the 5–10 year outlook tallies describe
+      how rich the broad US market looks versus its own history — not a timing signal for every holding.
+    </p>
+    <p>
+      Our fictional ledger can still read as “buying” because <strong>drop triggers on specific holdings</strong> have
+      fired ({holdingsLine}), independent of CAPE.       Under <strong>v2.3 rule 4b (the valuation brake)</strong>, when invested share stays above how much we aim to have invested given current valuations, those drop tranches are <em>half size</em>; fear tranches are unchanged.
+    </p>
+  </aside>
 
   {
     comp && (
       <p class="rule-stance__components muted">
-        Score parts: fear {comp.fear > 0 ? "+" : ""}
-        {comp.fear}, tranches{" "}
-        {comp.tranches_raw != null && comp.tranches_raw !== comp.tranches
-          ? `(raw +${comp.tranches_raw}, capped +${comp.tranches})`
-          : `${comp.tranches > 0 ? "+" : ""}${comp.tranches}`}
-        , trims {comp.trims}, dial {comp.dial > 0 ? "+" : ""}
-        {comp.dial} → {score}
+        Score parts: fear {fmtPart(comp.fear)}, tranches {fmtSigned(comp.tranches)}, trims {fmtPart(comp.trims)},
+        dial {fmtSigned(comp.dial)} = {fmtPart(comp.total_unrounded ?? score)}, shown as {score}
       </p>
     )
   }
@@ -98,18 +131,22 @@ const methodHtml = renderMarkdown(stance.method);
 
   <div class="rule-stance__cash">
     <p class="rule-stance__cash-title">
-      <strong>Cash ready to deploy vs invested</strong> <span class="muted">(approximate, from snapshot)</span>
+      <strong>Invested vs cash reserve</strong> <span class="muted">(snapshot weights, sums to 100%)</span>
     </p>
     <div
       class="rule-stance__cash-bar"
       role="img"
-      aria-label={`Invested about ${invested} percent, deployable reserve and overflow about ${deploy} percent`}
+      aria-label={`Invested ${invested} percent of NAV in risk assets, cash reserve ${reserve} percent`}
     >
       <span class="rule-stance__cash-inv" style={`width: ${investedShare}%`}>Invested {invested}%</span>
-      <span class="rule-stance__cash-dep" style={`width: ${deployShare}%`}>Deployable {deploy}%</span>
+      <span class="rule-stance__cash-res" style={`width: ${reserveShare}%`}>Reserve {reserve}%</span>
     </div>
     <p class="muted rule-stance__cash-meta">
-      Dial target invested share: {stance.dial_target_pct}%. VIX close (pinned): {stance.vix}.
+      <strong>Deployable under rules:</strong> {deployRules}% — {stance.deployable_under_rules_note ||
+        "the cash reserve fund (XEON) plus overflow small-cap value funds (ZPRV, AVWS, ZPRX) the engine can spend on drop and fear buys before selling other holdings."}
+    </p>
+    <p class="muted rule-stance__cash-meta">
+      Aim given valuations (invested-share dial): {stance.dial_target_pct}%. VIX close (pinned): {stance.vix}.
     </p>
   </div>
 
@@ -121,8 +158,11 @@ const methodHtml = renderMarkdown(stance.method);
           <a href={d.rulebook_href}>{d.text}</a>
           {d.contribution !== 0 && (
             <span class="rule-stance__contrib muted">
-              {" "}({d.contribution > 0 ? "+" : ""}
-              {d.contribution})
+              {" "}(              {d.contribution > 0 ? "+" : ""}
+              {typeof d.contribution === "number" &&
+              !Number.isInteger(d.contribution)
+                ? d.contribution.toFixed(2)
+                : d.contribution})
             </span>
           )}
         </li>

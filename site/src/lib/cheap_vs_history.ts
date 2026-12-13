@@ -3,6 +3,31 @@ export type ValueContextBullet = {
   sources: { title: string; url: string }[];
 };
 
+export type FederalDebtGdpChart = {
+  series_id: string;
+  source_url: string;
+  download_url?: string;
+  fetched_at?: string;
+  fetched_at_plain?: string;
+  license_note?: string;
+  unit: string;
+  latest: { date: string; value: number; value_display: string };
+  points: { date: string; value: number }[];
+  caption: string;
+  caveat: string;
+  timing_note: string;
+};
+
+export type StayExpensiveNote = {
+  title: string;
+  framing: string;
+  for_arguments: ValueContextBullet[];
+  against_arguments: ValueContextBullet[];
+  debt_gdp_chart?: FederalDebtGdpChart;
+  v23_brake_note?: string;
+  last_reviewed?: string;
+};
+
 export type ValueContext = {
   last_reviewed?: string;
   structural_bullets?: ValueContextBullet[];
@@ -47,6 +72,7 @@ export type CheapVsHistoryItem = {
     note?: string;
   };
   context?: ValueContext | null;
+  stay_expensive_note?: StayExpensiveNote;
   note?: string;
   cheap_episodes?: CheapEpisodeStats;
   cheap_episodes_compact?: string | null;

@@ -63,6 +63,66 @@ def test_rule_stance_score_bounds(cfg):
     assert pts2 == 12.0
 
 
+def test_nav_allocation_bar_sums_to_100():
+    out_dir = os.path.join(ROOT, "site", "public", "data")
+    data = json.load(open(os.path.join(out_dir, "rule_stance.json")))
+    inv = float(data["invested_pct"])
+    res = float(data.get("reserve_pct", 100 - inv))
+    assert abs(inv + res - 100.0) < 0.15
+    deploy = float(data.get("deployable_under_rules_pct", data.get("deployable_cash_pct", 0)))
+    assert deploy >= res - 0.01
+
+
+def test_valuation_brake_halves_tranche_component_when_above_dial(cfg):
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from rule_stance_build import compute_rule_stance, pinned_volatility_path
+
+    out_dir = os.path.join(ROOT, "site", "public", "data")
+    vol = json.load(open(pinned_volatility_path(cfg)))
+    snap = json.load(open(os.path.join(out_dir, "snapshot.json")))
+    ind = json.load(open(os.path.join(out_dir, "indicators.json")))
+    fresh = compute_rule_stance(vol, snap, ind, cfg)
+    assert fresh.get("valuation_brake_on")
+    assert any("half size" in (d.get("text") or "") for d in fresh.get("drivers") or [])
+    assert fresh["components"]["tranches"] < 45.0
+    assert len(fresh.get("drop_trigger_holdings") or []) >= 1
+
+
+def test_rule_stance_parts_and_drivers_recompute(cfg):
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from rule_stance_build import compute_rule_stance, pinned_volatility_path
+
+    out_dir = os.path.join(ROOT, "site", "public", "data")
+    built = json.load(open(os.path.join(out_dir, "rule_stance.json")))
+    vol = json.load(open(pinned_volatility_path(cfg)))
+    snap = json.load(open(os.path.join(out_dir, "snapshot.json")))
+    ind = json.load(open(os.path.join(out_dir, "indicators.json")))
+    fresh = compute_rule_stance(vol, snap, ind, cfg)
+    c = fresh["components"]
+    parts_total = c["fear"] + c["tranches"] + c["trims"] + c["dial"]
+    assert parts_total == pytest.approx(c["total_unrounded"], abs=1e-6)
+    assert fresh["score"] == max(-100, min(100, round(c["total_unrounded"])))
+    assert c["tranches"] == pytest.approx(built["components"]["tranches"], abs=1e-6)
+
+    from rule_stance_build import rulebook_links
+
+    rb = rulebook_links(cfg)
+    tranche_hrefs = {rb["tranche"], rb["trend"]}
+    tr_from_drivers = sum(
+        d["contribution"]
+        for d in fresh["drivers"]
+        if d.get("rulebook_href") in tranche_hrefs and d["contribution"] > 0
+    )
+    assert tr_from_drivers == pytest.approx(c["tranches"], abs=1e-6)
+    assert c["tranches"] == pytest.approx(
+        c["total_unrounded"] - c["fear"] - c["trims"] - c["dial"], abs=1e-6
+    )
+
+
 def test_market_home_includes_rule_stance_artifact():
     path = os.path.join(ROOT, "site", "public", "data", "rule_stance.json")
     assert os.path.isfile(path)

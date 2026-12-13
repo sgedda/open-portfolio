@@ -15,6 +15,8 @@ interface Props {
   href: string;
   sparkPoints?: { date: string; value: number }[];
   percentile?: number;
+  percentileDecimals?: number;
+  percentileWindowLabel?: string;
 }
 const {
   name,
@@ -28,6 +30,8 @@ const {
   href,
   sparkPoints = [],
   percentile,
+  percentileDecimals = 0,
+  percentileWindowLabel,
 } = Astro.props;
 const badgeClass =
   bandTone === "high"
@@ -47,7 +51,9 @@ const badgeClass =
   {tagline && <p class="muted market-metric-card__tag">{tagline}</p>}
   <p class="market-metric-card__value">{valueDisplay}</p>
   {percentile != null && (
-    <p class="muted market-metric-card__pct">{formatPercentileOrdinal(percentile)}</p>
+    <p class="muted market-metric-card__pct">
+      {formatPercentileOrdinal(percentile, percentileDecimals, percentileWindowLabel)}
+    </p>
   )}
   <p class="muted market-metric-card__meta">
     As of {asOf} · <a href={sourceUrl}>{sourceName}</a>

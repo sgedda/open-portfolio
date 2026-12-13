@@ -6,6 +6,7 @@ import Disclaimer from "../../components/Disclaimer.astro";
 import IndicatorBox from "../../components/IndicatorBox.astro";
 import IndicatorPeriodShell from "../../components/IndicatorPeriodShell.astro";
 import MarkdownArticle from "../../components/MarkdownArticle.astro";
+import CapeStayExpensiveNote from "../../components/CapeStayExpensiveNote.astro";
 import { loadJson } from "../../lib/md";
 import { renderMarkdown } from "../../lib/markdown";
 
@@ -79,9 +80,14 @@ if (fs.existsSync(sparkFile)) {
         <a href={ind.rulebook_href}>See rulebook</a>
       </p>
     )}
+    {ind.id === "cape" && ind.stay_expensive_note && (
+      <CapeStayExpensiveNote note={ind.stay_expensive_note} />
+    )}
     {ind.id === "cape" && (
       <p class="muted">
         Long-history perspective: <a href={perspectiveLink}>Why the past may not repeat</a> (education only).
+        {" "}
+        <a href="/cheap-vs-history/us-shiller-cape/#stay-expensive">Cheap vs history — US CAPE</a>
       </p>
     )}
     <p class="muted">

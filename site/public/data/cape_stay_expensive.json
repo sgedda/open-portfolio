@@ -1,0 +1,1097 @@
+{
+  "title": "Why it might stay expensive",
+  "framing": "This is a **balanced argument** for discussion \u2014 not a forecast and not investment advice. It explains why CAPE can look rich for years even when policy or credit conditions shift.",
+  "for_arguments": [
+    {
+      "text": "A **policy backstop** argument: when growth wobbles, central banks have often cut rates and used balance-sheet tools, while governments have stepped up borrowing \u2014 easing financial conditions and supporting asset values even when headline inflation is hot.",
+      "sources": [
+        {
+          "title": "Federal Reserve \u2014 Monetary policy overview",
+          "url": "https://www.federalreserve.gov/monetarypolicy.htm"
+        }
+      ]
+    },
+    {
+      "text": "Easier **credit conditions** (when measured by broad financial-stress indices) and **lower real long yields** can justify higher equity multiples even when nominal GDP growth looks merely OK.",
+      "sources": [
+        {
+          "title": "Chicago Fed \u2014 National Financial Conditions Index (NFCI)",
+          "url": "https://www.chicagofed.org/publications/nfci/index"
+        }
+      ]
+    },
+    {
+      "text": "**History on CAPE itself:** using pinned Shiller monthly CAPE, **94.4%** of months since January 1990 printed above the full-history mean (17.83) \u2014 expensive versus the long arc of history has been the norm, not the exception.",
+      "sources": [
+        {
+          "title": "Robert Shiller \u2014 ie_data.xls",
+          "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+        }
+      ]
+    },
+    {
+      "text": "An **AI / productivity & liquidity** argument (speculative): rapid productivity gains could keep **measured CPI** moderate while money and credit still expand \u2014 so central banks stay looser and liquidity shows up in **asset prices** (equities, housing, gold, bitcoin) because CPI baskets **exclude** owner-occupied housing and financial assets.",
+      "sources": [
+        {
+          "title": "Federal Reserve \u2014 inflation FAQs (what CPI measures)",
+          "url": "https://www.federalreserve.gov/faqs/economy_14419.htm"
+        }
+      ]
+    },
+    {
+      "text": "Claims that official CPI is **deliberately understated** are **mostly not supported** by independent checks that scrape large online price panels (e.g. MIT Billion Prices Project work comparing web prices to official indices). The stronger point for markets is narrower: **CPI is not an asset-price index**.",
+      "sources": [
+        {
+          "title": "PriceStats \u2014 MIT Billion Prices Project (independent online-price inflation checks)",
+          "url": "https://www.pricestats.com/"
+        }
+      ]
+    },
+    {
+      "text": "Historical echoes (qualitative): the **late-1920s** productivity euphoria and the **late-1990s** tech boom both saw high valuations while inflation fears were subdued \u2014 until they were not.",
+      "sources": [
+        {
+          "title": "Essay \u2014 Why the past may not repeat",
+          "url": "/indicators/why-the-past-may-not-repeat/"
+        }
+      ]
+    }
+  ],
+  "against_arguments": [
+    {
+      "text": "**2022 tightening episode:** Shiller **monthly-average** S&P composite **price** (ie_data.xls) fell **-20.3%** from 2021-12 to 2022-10 while policy rates rose \u2014 expensive CAPE did not prevent a drawdown. Daily closes fell further than these monthly averages in the same episode.",
+      "sources": [
+        {
+          "title": "Robert Shiller \u2014 ie_data.xls (price column)",
+          "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+        }
+      ]
+    },
+    {
+      "text": "**Japan after 1990** and **1929-era US** are reminders that \u2018this time is different\u2019 narratives can end in long valuation resets \u2014 we do not pin a CAPE level to those episodes here.",
+      "sources": []
+    },
+    {
+      "text": "**What would weaken the \u2018stay expensive\u2019 story:** broad **disinflation with tight money** (prices and assets fall together), or **loose liquidity that fails to lift asset prices** (e.g. AI optimism showing up as falling consumer prices while multiples still compress).",
+      "sources": []
+    },
+    {
+      "text": "**AI / CPI split \u2014 what would prove it wrong:** measured **goods/services inflation falling** while policy stays tight, or asset prices stagnating **despite** expanding money/credit (liquidity channel broken).",
+      "sources": []
+    }
+  ],
+  "computed_stats": {
+    "mean_cape_full_history": 17.83,
+    "months_since_1990": 444,
+    "pct_months_above_mean_since_1990": 94.4,
+    "shiller_price_peak_month": "2021-12",
+    "shiller_price_trough_month": "2022-10",
+    "shiller_price_peak_to_trough_pct_2022": -20.3,
+    "bitcoin_usd_2022": {
+      "series_id": "CBBTCUSD",
+      "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD",
+      "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CBBTCUSD",
+      "fetched_at": "2026-12-13T09:48:52+01:00",
+      "window": "2021-01-01\u20132022-12-31 (daily close)",
+      "peak_date": "2021-11-08",
+      "peak_usd": 67510.06,
+      "trough_date": "2022-11-21",
+      "trough_usd": 15755.75,
+      "peak_to_trough_pct": -76.7
+    },
+    "federal_debt_gdp_latest": {
+      "date": "2026-04-01",
+      "value": 121.1877,
+      "value_display": "121.2%"
+    }
+  },
+  "debt_gdp_chart": {
+    "series_id": "GFDEGDQ188S",
+    "source_url": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
+    "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GFDEGDQ188S",
+    "fetched_at": "2026-12-13T09:36:18+01:00",
+    "fetched_at_plain": "13 Dec 2026",
+    "license_note": "Federal Debt: Total Public Debt as Percent of Gross Domestic Product (GFDEGDQ188S). Source: U.S. Office of Management and Budget and Bureau of Economic Analysis via FRED. FRED describes these series as U.S. government data (see https://fred.stlouisfed.org/series/GFDEGDQ188S Notes).",
+    "unit": "% of GDP",
+    "latest": {
+      "date": "2026-04-01",
+      "value": 121.1877,
+      "value_display": "121.2%"
+    },
+    "points": [
+      {
+        "date": "1966-01-01",
+        "value": 40.34
+      },
+      {
+        "date": "1966-04-01",
+        "value": 39.2676
+      },
+      {
+        "date": "1966-07-01",
+        "value": 39.6209
+      },
+      {
+        "date": "1966-10-01",
+        "value": 39.5198
+      },
+      {
+        "date": "1967-01-01",
+        "value": 39.2038
+      },
+      {
+        "date": "1967-04-01",
+        "value": 38.0329
+      },
+      {
+        "date": "1967-07-01",
+        "value": 38.8214
+      },
+      {
+        "date": "1967-10-01",
+        "value": 39.1023
+      },
+      {
+        "date": "1968-01-01",
+        "value": 38.4295
+      },
+      {
+        "date": "1968-04-01",
+        "value": 36.9638
+      },
+      {
+        "date": "1968-07-01",
+        "value": 37.309
+      },
+      {
+        "date": "1968-10-01",
+        "value": 36.9853
+      },
+      {
+        "date": "1969-01-01",
+        "value": 36.1958
+      },
+      {
+        "date": "1969-04-01",
+        "value": 34.974
+      },
+      {
+        "date": "1969-07-01",
+        "value": 35.0195
+      },
+      {
+        "date": "1969-10-01",
+        "value": 35.4695
+      },
+      {
+        "date": "1970-01-01",
+        "value": 35.3888
+      },
+      {
+        "date": "1970-04-01",
+        "value": 34.6733
+      },
+      {
+        "date": "1970-07-01",
+        "value": 34.8672
+      },
+      {
+        "date": "1970-10-01",
+        "value": 35.7482
+      },
+      {
+        "date": "1971-01-01",
+        "value": 34.5035
+      },
+      {
+        "date": "1971-04-01",
+        "value": 34.3609
+      },
+      {
+        "date": "1971-07-01",
+        "value": 35.0069
+      },
+      {
+        "date": "1971-10-01",
+        "value": 35.6324
+      },
+      {
+        "date": "1972-01-01",
+        "value": 34.7262
+      },
+      {
+        "date": "1972-04-01",
+        "value": 33.6738
+      },
+      {
+        "date": "1972-07-01",
+        "value": 33.6245
+      },
+      {
+        "date": "1972-10-01",
+        "value": 33.7476
+      },
+      {
+        "date": "1973-01-01",
+        "value": 33.2929
+      },
+      {
+        "date": "1973-04-01",
+        "value": 32.3447
+      },
+      {
+        "date": "1973-07-01",
+        "value": 32.1245
+      },
+      {
+        "date": "1973-10-01",
+        "value": 31.7738
+      },
+      {
+        "date": "1974-01-01",
+        "value": 31.7645
+      },
+      {
+        "date": "1974-04-01",
+        "value": 30.9946
+      },
+      {
+        "date": "1974-07-01",
+        "value": 30.8627
+      },
+      {
+        "date": "1974-10-01",
+        "value": 30.7977
+      },
+      {
+        "date": "1975-01-01",
+        "value": 31.536
+      },
+      {
+        "date": "1975-04-01",
+        "value": 32.2782
+      },
+      {
+        "date": "1975-07-01",
+        "value": 32.3804
+      },
+      {
+        "date": "1975-10-01",
+        "value": 32.7301
+      },
+      {
+        "date": "1976-01-01",
+        "value": 32.9851
+      },
+      {
+        "date": "1976-04-01",
+        "value": 33.4946
+      },
+      {
+        "date": "1976-07-01",
+        "value": 33.6433
+      },
+      {
+        "date": "1976-10-01",
+        "value": 33.7875
+      },
+      {
+        "date": "1977-01-01",
+        "value": 33.6514
+      },
+      {
+        "date": "1977-04-01",
+        "value": 32.8042
+      },
+      {
+        "date": "1977-07-01",
+        "value": 32.9879
+      },
+      {
+        "date": "1977-10-01",
+        "value": 33.2187
+      },
+      {
+        "date": "1978-01-01",
+        "value": 33.5012
+      },
+      {
+        "date": "1978-04-01",
+        "value": 32.1244
+      },
+      {
+        "date": "1978-07-01",
+        "value": 32.2141
+      },
+      {
+        "date": "1978-10-01",
+        "value": 31.8621
+      },
+      {
+        "date": "1979-01-01",
+        "value": 31.536
+      },
+      {
+        "date": "1979-04-01",
+        "value": 31.0628
+      },
+      {
+        "date": "1979-07-01",
+        "value": 30.984
+      },
+      {
+        "date": "1979-10-01",
+        "value": 31.0262
+      },
+      {
+        "date": "1980-01-01",
+        "value": 30.9498
+      },
+      {
+        "date": "1980-04-01",
+        "value": 31.373
+      },
+      {
+        "date": "1980-07-01",
+        "value": 31.7769
+      },
+      {
+        "date": "1980-10-01",
+        "value": 31.157
+      },
+      {
+        "date": "1981-01-01",
+        "value": 30.8728
+      },
+      {
+        "date": "1981-04-01",
+        "value": 30.7087
+      },
+      {
+        "date": "1981-07-01",
+        "value": 30.6033
+      },
+      {
+        "date": "1981-10-01",
+        "value": 31.3559
+      },
+      {
+        "date": "1982-01-01",
+        "value": 32.413
+      },
+      {
+        "date": "1982-04-01",
+        "value": 32.4021
+      },
+      {
+        "date": "1982-07-01",
+        "value": 33.9253
+      },
+      {
+        "date": "1982-10-01",
+        "value": 35.1816
+      },
+      {
+        "date": "1983-01-01",
+        "value": 35.8291
+      },
+      {
+        "date": "1983-04-01",
+        "value": 36.8717
+      },
+      {
+        "date": "1983-07-01",
+        "value": 37.3311
+      },
+      {
+        "date": "1983-10-01",
+        "value": 37.1755
+      },
+      {
+        "date": "1984-01-01",
+        "value": 37.4545
+      },
+      {
+        "date": "1984-04-01",
+        "value": 37.7269
+      },
+      {
+        "date": "1984-07-01",
+        "value": 38.4959
+      },
+      {
+        "date": "1984-10-01",
+        "value": 40.0855
+      },
+      {
+        "date": "1985-01-01",
+        "value": 40.4412
+      },
+      {
+        "date": "1985-04-01",
+        "value": 41.3198
+      },
+      {
+        "date": "1985-07-01",
+        "value": 41.5591
+      },
+      {
+        "date": "1985-10-01",
+        "value": 43.7871
+      },
+      {
+        "date": "1986-01-01",
+        "value": 44.0742
+      },
+      {
+        "date": "1986-04-01",
+        "value": 45.3068
+      },
+      {
+        "date": "1986-07-01",
+        "value": 46.1254
+      },
+      {
+        "date": "1986-10-01",
+        "value": 47.5529
+      },
+      {
+        "date": "1987-01-01",
+        "value": 47.5784
+      },
+      {
+        "date": "1987-04-01",
+        "value": 48.0487
+      },
+      {
+        "date": "1987-07-01",
+        "value": 48.1165
+      },
+      {
+        "date": "1987-10-01",
+        "value": 48.5567
+      },
+      {
+        "date": "1988-01-01",
+        "value": 49.0315
+      },
+      {
+        "date": "1988-04-01",
+        "value": 49.0874
+      },
+      {
+        "date": "1988-07-01",
+        "value": 49.2573
+      },
+      {
+        "date": "1988-10-01",
+        "value": 49.7155
+      },
+      {
+        "date": "1989-01-01",
+        "value": 49.7328
+      },
+      {
+        "date": "1989-04-01",
+        "value": 49.8876
+      },
+      {
+        "date": "1989-07-01",
+        "value": 50.1712
+      },
+      {
+        "date": "1989-10-01",
+        "value": 51.3811
+      },
+      {
+        "date": "1990-01-01",
+        "value": 51.9686
+      },
+      {
+        "date": "1990-04-01",
+        "value": 52.7473
+      },
+      {
+        "date": "1990-07-01",
+        "value": 53.7531
+      },
+      {
+        "date": "1990-10-01",
+        "value": 56.0361
+      },
+      {
+        "date": "1991-01-01",
+        "value": 57.4165
+      },
+      {
+        "date": "1991-04-01",
+        "value": 57.7455
+      },
+      {
+        "date": "1991-07-01",
+        "value": 59.0612
+      },
+      {
+        "date": "1991-10-01",
+        "value": 60.686
+      },
+      {
+        "date": "1992-01-01",
+        "value": 60.9968
+      },
+      {
+        "date": "1992-04-01",
+        "value": 61.5794
+      },
+      {
+        "date": "1992-07-01",
+        "value": 61.898
+      },
+      {
+        "date": "1992-10-01",
+        "value": 62.5226
+      },
+      {
+        "date": "1993-01-01",
+        "value": 62.8666
+      },
+      {
+        "date": "1993-04-01",
+        "value": 63.9152
+      },
+      {
+        "date": "1993-07-01",
+        "value": 64.1009
+      },
+      {
+        "date": "1993-10-01",
+        "value": 64.6686
+      },
+      {
+        "date": "1994-01-01",
+        "value": 64.3071
+      },
+      {
+        "date": "1994-04-01",
+        "value": 64.1072
+      },
+      {
+        "date": "1994-07-01",
+        "value": 64.0118
+      },
+      {
+        "date": "1994-10-01",
+        "value": 64.3858
+      },
+      {
+        "date": "1995-01-01",
+        "value": 64.6627
+      },
+      {
+        "date": "1995-04-01",
+        "value": 65.3129
+      },
+      {
+        "date": "1995-07-01",
+        "value": 64.7391
+      },
+      {
+        "date": "1995-10-01",
+        "value": 64.1828
+      },
+      {
+        "date": "1996-01-01",
+        "value": 65.0417
+      },
+      {
+        "date": "1996-04-01",
+        "value": 64.2497
+      },
+      {
+        "date": "1996-07-01",
+        "value": 64.2547
+      },
+      {
+        "date": "1996-10-01",
+        "value": 64.447
+      },
+      {
+        "date": "1997-01-01",
+        "value": 64.3443
+      },
+      {
+        "date": "1997-04-01",
+        "value": 63.1091
+      },
+      {
+        "date": "1997-07-01",
+        "value": 62.4871
+      },
+      {
+        "date": "1997-10-01",
+        "value": 62.7703
+      },
+      {
+        "date": "1998-01-01",
+        "value": 62.5099
+      },
+      {
+        "date": "1998-04-01",
+        "value": 61.852
+      },
+      {
+        "date": "1998-07-01",
+        "value": 60.5869
+      },
+      {
+        "date": "1998-10-01",
+        "value": 60.407
+      },
+      {
+        "date": "1999-01-01",
+        "value": 60.0489
+      },
+      {
+        "date": "1999-04-01",
+        "value": 59.1923
+      },
+      {
+        "date": "1999-07-01",
+        "value": 58.3926
+      },
+      {
+        "date": "1999-10-01",
+        "value": 58.3434
+      },
+      {
+        "date": "2000-01-01",
+        "value": 57.7213
+      },
+      {
+        "date": "2000-04-01",
+        "value": 55.4849
+      },
+      {
+        "date": "2000-07-01",
+        "value": 54.9921
+      },
+      {
+        "date": "2000-10-01",
+        "value": 54.2579
+      },
+      {
+        "date": "2001-01-01",
+        "value": 55.1443
+      },
+      {
+        "date": "2001-04-01",
+        "value": 54.0316
+      },
+      {
+        "date": "2001-07-01",
+        "value": 54.7976
+      },
+      {
+        "date": "2001-10-01",
+        "value": 55.7522
+      },
+      {
+        "date": "2002-01-01",
+        "value": 55.6965
+      },
+      {
+        "date": "2002-04-01",
+        "value": 56.2709
+      },
+      {
+        "date": "2002-07-01",
+        "value": 56.7026
+      },
+      {
+        "date": "2002-10-01",
+        "value": 57.9103
+      },
+      {
+        "date": "2003-01-01",
+        "value": 57.8191
+      },
+      {
+        "date": "2003-04-01",
+        "value": 58.961
+      },
+      {
+        "date": "2003-07-01",
+        "value": 58.6454
+      },
+      {
+        "date": "2003-10-01",
+        "value": 59.4447
+      },
+      {
+        "date": "2004-01-01",
+        "value": 59.8071
+      },
+      {
+        "date": "2004-04-01",
+        "value": 60.0549
+      },
+      {
+        "date": "2004-07-01",
+        "value": 59.9664
+      },
+      {
+        "date": "2004-10-01",
+        "value": 60.6371
+      },
+      {
+        "date": "2005-01-01",
+        "value": 60.913
+      },
+      {
+        "date": "2005-04-01",
+        "value": 60.6415
+      },
+      {
+        "date": "2005-07-01",
+        "value": 60.3586
+      },
+      {
+        "date": "2005-10-01",
+        "value": 61.3201
+      },
+      {
+        "date": "2006-01-01",
+        "value": 61.5564
+      },
+      {
+        "date": "2006-04-01",
+        "value": 61.2214
+      },
+      {
+        "date": "2006-07-01",
+        "value": 61.3328
+      },
+      {
+        "date": "2006-10-01",
+        "value": 61.8269
+      },
+      {
+        "date": "2007-01-01",
+        "value": 62.253
+      },
+      {
+        "date": "2007-04-01",
+        "value": 61.5722
+      },
+      {
+        "date": "2007-07-01",
+        "value": 61.8483
+      },
+      {
+        "date": "2007-10-01",
+        "value": 62.7192
+      },
+      {
+        "date": "2008-01-01",
+        "value": 64.1728
+      },
+      {
+        "date": "2008-04-01",
+        "value": 63.8517
+      },
+      {
+        "date": "2008-07-01",
+        "value": 67.2845
+      },
+      {
+        "date": "2008-10-01",
+        "value": 73.2451
+      },
+      {
+        "date": "2009-01-01",
+        "value": 77.105
+      },
+      {
+        "date": "2009-04-01",
+        "value": 80.2801
+      },
+      {
+        "date": "2009-07-01",
+        "value": 82.4273
+      },
+      {
+        "date": "2009-10-01",
+        "value": 84.0293
+      },
+      {
+        "date": "2010-01-01",
+        "value": 86.5118
+      },
+      {
+        "date": "2010-04-01",
+        "value": 88.1283
+      },
+      {
+        "date": "2010-07-01",
+        "value": 89.5653
+      },
+      {
+        "date": "2010-10-01",
+        "value": 91.6113
+      },
+      {
+        "date": "2011-01-01",
+        "value": 92.9561
+      },
+      {
+        "date": "2011-04-01",
+        "value": 92.1938
+      },
+      {
+        "date": "2011-07-01",
+        "value": 94.521
+      },
+      {
+        "date": "2011-10-01",
+        "value": 96.0907
+      },
+      {
+        "date": "2012-01-01",
+        "value": 97.1231
+      },
+      {
+        "date": "2012-04-01",
+        "value": 97.8276
+      },
+      {
+        "date": "2012-07-01",
+        "value": 98.4479
+      },
+      {
+        "date": "2012-10-01",
+        "value": 100.075
+      },
+      {
+        "date": "2013-01-01",
+        "value": 100.74
+      },
+      {
+        "date": "2013-04-01",
+        "value": 100.0576
+      },
+      {
+        "date": "2013-07-01",
+        "value": 98.728
+      },
+      {
+        "date": "2013-10-01",
+        "value": 99.7912
+      },
+      {
+        "date": "2014-01-01",
+        "value": 102.3462
+      },
+      {
+        "date": "2014-04-01",
+        "value": 100.6513
+      },
+      {
+        "date": "2014-07-01",
+        "value": 100.1115
+      },
+      {
+        "date": "2014-10-01",
+        "value": 101.2805
+      },
+      {
+        "date": "2015-01-01",
+        "value": 100.4901
+      },
+      {
+        "date": "2015-04-01",
+        "value": 99.3009
+      },
+      {
+        "date": "2015-07-01",
+        "value": 98.6359
+      },
+      {
+        "date": "2015-10-01",
+        "value": 102.6419
+      },
+      {
+        "date": "2016-01-01",
+        "value": 103.989
+      },
+      {
+        "date": "2016-04-01",
+        "value": 103.58
+      },
+      {
+        "date": "2016-07-01",
+        "value": 103.6035
+      },
+      {
+        "date": "2016-10-01",
+        "value": 104.6489
+      },
+      {
+        "date": "2017-01-01",
+        "value": 102.9374
+      },
+      {
+        "date": "2017-04-01",
+        "value": 102.0882
+      },
+      {
+        "date": "2017-07-01",
+        "value": 102.8046
+      },
+      {
+        "date": "2017-10-01",
+        "value": 102.2741
+      },
+      {
+        "date": "2018-01-01",
+        "value": 103.7439
+      },
+      {
+        "date": "2018-04-01",
+        "value": 102.9841
+      },
+      {
+        "date": "2018-07-01",
+        "value": 103.4489
+      },
+      {
+        "date": "2018-10-01",
+        "value": 105.0494
+      },
+      {
+        "date": "2019-01-01",
+        "value": 104.3402
+      },
+      {
+        "date": "2019-04-01",
+        "value": 102.9224
+      },
+      {
+        "date": "2019-07-01",
+        "value": 104.6149
+      },
+      {
+        "date": "2019-10-01",
+        "value": 105.7819
+      },
+      {
+        "date": "2020-01-01",
+        "value": 106.7701
+      },
+      {
+        "date": "2020-04-01",
+        "value": 132.6629
+      },
+      {
+        "date": "2020-07-01",
+        "value": 124.1469
+      },
+      {
+        "date": "2020-10-01",
+        "value": 125.6286
+      },
+      {
+        "date": "2021-01-01",
+        "value": 123.9066
+      },
+      {
+        "date": "2021-04-01",
+        "value": 121.6259
+      },
+      {
+        "date": "2021-07-01",
+        "value": 118.4595
+      },
+      {
+        "date": "2021-10-01",
+        "value": 119.3127
+      },
+      {
+        "date": "2022-01-01",
+        "value": 120.3522
+      },
+      {
+        "date": "2022-04-01",
+        "value": 118.1652
+      },
+      {
+        "date": "2022-07-01",
+        "value": 117.4425
+      },
+      {
+        "date": "2022-10-01",
+        "value": 117.351
+      },
+      {
+        "date": "2023-01-01",
+        "value": 115.4808
+      },
+      {
+        "date": "2023-04-01",
+        "value": 117.427
+      },
+      {
+        "date": "2023-07-01",
+        "value": 118.1845
+      },
+      {
+        "date": "2023-10-01",
+        "value": 119.4531
+      },
+      {
+        "date": "2024-01-01",
+        "value": 120.1205
+      },
+      {
+        "date": "2024-04-01",
+        "value": 119.1519
+      },
+      {
+        "date": "2024-07-01",
+        "value": 119.9417
+      },
+      {
+        "date": "2024-10-01",
+        "value": 121.0129
+      },
+      {
+        "date": "2025-01-01",
+        "value": 120.0263
+      },
+      {
+        "date": "2025-04-01",
+        "value": 118.2216
+      },
+      {
+        "date": "2025-07-01",
+        "value": 120.7087
+      },
+      {
+        "date": "2025-10-01",
+        "value": 122.4123
+      },
+      {
+        "date": "2026-01-01",
+        "value": 122.4381
+      },
+      {
+        "date": "2026-04-01",
+        "value": 121.1877
+      }
+    ],
+    "caption": "Federal debt as a share of GDP has tended to rise across cycles. Governments often face incentives to keep nominal rates below inflation over long horizons (**financial repression**), which can erode savers\u2019 purchasing power even when headline CPI looks contained.",
+    "caveat": "The long-run trend can be directionally right while a **single tightening cycle** still delivers **large drawdowns** in hedge assets \u2014 often on the order of **50\u201380 %** (Bitcoin\u2019s 2022 daily peak-to-trough was about **77 %** on pinned FRED data). That is why these sleeves stay **capped** and are bought in **tranches**, not all at once.",
+    "timing_note": "This gap is a **long-term** argument about incentives and purchasing power \u2014 **not a timing signal**."
+  },
+  "v23_brake_note": "Open Portfolio v2.3 does not treat \u2018expensive CAPE\u2019 as a stop signal: **rule 4b, the valuation brake** halves **drop-tranche** buy sizes while invested share stays above **how much we aim to have invested given current valuations** (the CAPE invested-share dial) \u2014 trimming how hard rules lean in, not switching them off.",
+  "last_reviewed": "2026-12-13"
+}

@@ -135,3 +135,24 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Effective:** 2026-12-12
 - **Affects past results?** No (educational backtest only; live rules were already documented correctly)
 - **Commit:** (set on merge)
+
+## [2026-12-13] Rulebook v2.3 — valuation brake (§4b)
+- **Type:** rule change
+- **What changed:** While the portfolio’s invested share exceeds the §5 CAPE invested-share dial target, **drop tranches T1–T3 execute at half size** (fear tranches F1–F3 unchanged). Forward-only from this entry; past ledger rows and prior changelog lines are not rewritten. Markets home: Shiller CAPE thermometer uses the **same full-history percentile** as `/cheap-vs-history/`; cash display splits **invested vs reserve (100 %)** and states **deployable under rules** separately; rule stance shows **valuation brake on** and a plain-language “why buying while expensive?” note driven from drop-trigger holdings. Crash lab reruns each episode for **v2.2 vs v2.3** (honest comparison, including dot-com where v2.3 finishes lower).
+- **Why:** Stance read **Buying** with ~**80 %** invested vs dial target ~**60 %** while CAPE is rich — drop pressure was too strong relative to valuation; Sebastian Gedda approved v2.3 on 2026-12-13.
+- **Requested by:** Sebastian Gedda (2026-12-13)
+- **Proposed by:** AI agent
+- **Approved by:** Sebastian Gedda
+- **Effective:** 2026-12-13
+- **Affects past results?** No (forward from effective date; hypothetical crash-lab totals updated for education only)
+- **Commit:** (set on merge)
+
+## [2026-12-13] Thesis and CAPE “stay expensive” education copy
+- **Type:** documentation
+- **What changed:** Added balanced **“Why it might stay expensive”** note (US Shiller CAPE on Markets home thermometer, `/cheap-vs-history/us-shiller-cape/`, indicators CAPE) including AI/productivity vs CPI vs asset-liquidity arguments with citations. Pinned **FRED GFDEGDQ188S** federal debt ÷ GDP with chart (financial-repression context, caps/tranches caveat). Appended **Update 2026-12-13** sections to **bitcoin** and **gold** thesis pages (inflation CPI doesn’t show / purchasing power vs assets; Bitcoin liquidity caveat and size cap). Prior thesis text and earlier changelog lines unchanged.
+- **Why:** Sebastian Gedda (2026-12-13) asked for plain-language, falsifiable context alongside v2.3’s valuation brake — not a forecast.
+- **Requested by:** Sebastian Gedda (2026-12-13)
+- **Proposed by:** AI agent
+- **Effective:** 2026-12-13
+- **Affects past results?** No
+- **Commit:** (set on merge)

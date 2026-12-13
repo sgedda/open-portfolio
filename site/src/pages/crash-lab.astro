@@ -4,7 +4,14 @@ import Disclaimer from "../components/Disclaimer.astro";
 import InShort from "../components/InShort.astro";
 import PlainTerm from "../components/PlainTerm.astro";
 import { loadJson } from "../lib/md";
-import { crashTakeawayOneLine, fmtPct, fmtPct1, formatRecoveryHuman } from "../lib/crash_lab_plain";
+import {
+  crashEpisodeVersionCompare,
+  crashRulesVersionOverview,
+  crashTakeawayOneLine,
+  fmtPct,
+  fmtPct1,
+  formatRecoveryHuman,
+} from "../lib/crash_lab_plain";
 
 const lab = loadJson<any>("crash_lab.json");
 const crashIds = Object.keys(lab.crashes);
@@ -62,7 +69,8 @@ function whatThisShows(c: any): string {
     invested or holding a fixed 80% stocks / 20% cash mix. Numbers are from precomputed history, not predictions.
   </InShort>
   <p class="lead">
-    Replay of <strong>v2.2</strong> drop, fear, and dial mechanics on documented equity stand-ins (not today&apos;s fund lineup).
+    Replay of <strong>v2.3</strong> drop, fear, and dial mechanics on documented equity stand-ins (not today&apos;s fund lineup).
+    Each episode table compares <strong>v2.2</strong> (no rule 4b brake) with <strong>v2.3</strong> (half-size drop tranches when above how much we aim to be invested given valuations).
     {lab.cash_flow_note}{" "}
     Historical crashes in the charts are not guarantees of the next one — for a balanced view of whether long history
     still applies (fiat money, rates, composition of markets), see{" "}
@@ -71,6 +79,7 @@ function whatThisShows(c: any): string {
 
   <section class="card what-this-shows">
     <h2>What this shows (overall)</h2>
+    <p role="note">{crashRulesVersionOverview()}</p>
     <p>
       In every episode here, simply holding <strong>20% cash</strong> in the static 80/20 comparison cushioned peak-to-trough
       portfolio falls more than the drop rules, because the rules put reserve cash to work when drawdowns and the VIX
@@ -153,6 +162,8 @@ function whatThisShows(c: any): string {
     {crashIds.map((id) => {
       const c = lab.crashes[id];
       const m = c.metrics;
+      const m22 = c.metrics_v22 || m;
+      const m23 = c.metrics_v23 || m;
       return (
         <article class="card crash-episode" id={`ep-${id}`}>
           <div class="crash-banner crash-banner--sm">Hypothetical backtest · past performance does not predict future results</div>
@@ -170,35 +181,51 @@ function whatThisShows(c: any): string {
             <p class="chart-disclaimer">Hypothetical backtest — {c.title}</p>
             <svg class="crash-chart static-chart" data-crash={id} viewBox="0 0 840 340" role="img" aria-label={`Drawdown chart ${c.title} hypothetical`}></svg>
           </div>
-          <p class="crash-takeaway">{crashTakeawayOneLine(c.title, m)}</p>
+          <p class="crash-takeaway">
+            <strong>v2.3:</strong> {crashTakeawayOneLine(c.title, m23)}
+          </p>
+          <p class="crash-takeaway muted">
+            <strong>v2.2:</strong> {crashTakeawayOneLine(c.title, m22)}
+          </p>
+          <p class="muted">{crashEpisodeVersionCompare(m22, m23)}</p>
+          {c.rules_comparison_note && <p class="muted">{c.rules_comparison_note}</p>}
           <table class="results-table">
             <thead>
-              <tr><th>Metric</th><th>Our rules</th><th>Fully invested all the time</th><th>Fixed mix: 80% stocks, 20% cash</th></tr>
+              <tr><th>Metric</th><th>v2.3 rules</th><th>v2.2 rules</th><th>100% buy-and-hold</th><th>Static 80/20</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td>Gain or loss over the whole period</td>
-                <td>{fmtPct(m.total_return)}</td><td>{fmtPct(m.bh_total_return)}</td><td>{fmtPct(m.static_8020_total_return)}</td>
+                <td>{fmtPct(m23.total_return)}</td>
+                <td>{fmtPct(m22.total_return)}</td>
+                <td>{fmtPct(m.bh_total_return)}</td>
+                <td>{fmtPct(m.static_8020_total_return)}</td>
               </tr>
               <tr title="Portfolio value, peak to trough">
                 <td>Biggest fall from a high</td>
-                <td>{fmtPct1(m.max_drawdown)}</td><td>{fmtPct1(m.bh_max_drawdown)}</td><td>{fmtPct1(m.static_8020_max_drawdown)}</td>
+                <td>{fmtPct1(m23.max_drawdown)}</td>
+                <td>{fmtPct1(m22.max_drawdown)}</td>
+                <td>{fmtPct1(m.bh_max_drawdown)}</td>
+                <td>{fmtPct1(m.static_8020_max_drawdown)}</td>
               </tr>
               <tr>
                 <td>Time to get back to the previous high</td>
-                <td>{fmtRec(m.recovery_days_calendar_rules).main}</td>
+                <td>{fmtRec(m23.recovery_days_calendar_rules).main}</td>
+                <td>{fmtRec(m22.recovery_days_calendar_rules).main}</td>
                 <td>{fmtRec(m.recovery_days_calendar_bh).main}</td>
                 <td>{fmtRec(m.recovery_days_calendar_static_8020).main}</td>
               </tr>
               <tr>
-                <td>Total bought / total sold</td>
-                <td colSpan={3}>
-                  SEK {m.gross_buys_sek.toLocaleString()} bought ({m.n_buys} buys) · SEK {m.gross_sells_sek.toLocaleString()} sold ({fmtUnwinds(m.n_sells)})
-                </td>
+                <td>Total bought (gross)</td>
+                <td>SEK {m23.gross_buys_sek.toLocaleString()} ({m23.n_buys})</td>
+                <td>SEK {m22.gross_buys_sek.toLocaleString()} ({m22.n_buys})</td>
+                <td colSpan={2} class="muted">—</td>
               </tr>
               <tr>
                 <td>Net cash into stocks</td>
-                <td colSpan={3}>SEK {m.net_cash_into_equity_sek.toLocaleString()} (starting reserve SEK {m.starting_reserve_sek.toLocaleString()})</td>
+                <td>SEK {m23.net_cash_into_equity_sek.toLocaleString()}</td>
+                <td>SEK {m22.net_cash_into_equity_sek.toLocaleString()}</td>
+                <td colSpan={2} class="muted">Reserve start SEK {m.starting_reserve_sek.toLocaleString()}</td>
               </tr>
             </tbody>
           </table>

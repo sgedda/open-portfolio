@@ -43,6 +43,17 @@ def test_fear_greed_gauge_has_no_text_inside_svg():
         assert "<text" not in block.lower(), "gauge score/labels must be HTML, not SVG text"
 
 
+def test_cape_full_percentile_matches_cheap_vs_history():
+    import json
+
+    ind = json.loads((HERE / "site/public/data/indicators.json").read_text())
+    cheap = json.loads((HERE / "site/public/data/cheap_vs_history.json").read_text())
+    cape = next(i for i in ind["indicators"] if i["id"] == "cape")
+    full_pct = cape["windows"]["full"]["percentile"]
+    cheap_cape = next(i for i in cheap["items"] if i["id"] == "us-shiller-cape")
+    assert cheap_cape["percentile"] == full_pct
+
+
 def test_rule_stance_rulebook_links_use_slash_before_hash():
     import json
 

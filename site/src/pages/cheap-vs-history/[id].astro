@@ -3,6 +3,7 @@ import Layout from "../../components/Layout.astro";
 import Disclaimer from "../../components/Disclaimer.astro";
 import CheapVsHistoryChart from "../../components/CheapVsHistoryChart.astro";
 import CheapEpisodeStats from "../../components/CheapEpisodeStats.astro";
+import CapeStayExpensiveNote from "../../components/CapeStayExpensiveNote.astro";
 import { loadJson } from "../../lib/md";
 import type { CheapVsHistoryItem, ValueContextBullet } from "../../lib/cheap_vs_history";
 import { formatPercentileLabel, opinionText } from "../../lib/cheap_vs_history";
@@ -69,6 +70,10 @@ function renderBullets(bullets: ValueContextBullet[] | undefined) {
   {chart.note && <p class="muted">{chart.note}</p>}
 
   <CheapEpisodeStats stats={item.cheap_episodes} />
+
+  {item.id === "us-shiller-cape" && item.stay_expensive_note && (
+    <CapeStayExpensiveNote note={item.stay_expensive_note} />
+  )}
 
   {
     disc && (
