@@ -27,3 +27,11 @@ Bitcoin is a scarce, non-sovereign digital asset: its protocol limits total supp
 
 ## Honest risks
 Can fall 70–80 % (it has done before); no cash flows to value; regulatory change; ETP issuer/custodian counterparty risk (physical backing reduces, but does not remove, it); it is an ETP, not a UCITS fund (different investor-protection regime; PRIIPs KID applies). Tax treatment for Swedish investors differs from funds – not covered here.
+
+## Update 2026-12-13 — inflation CPI doesn’t show / purchasing power vs assets
+
+Part of the **monetary hedge** story is not “CPI will spike” but that **broad money and credit can grow faster than the goods-and-services basket in CPI**, while **asset prices** (equities, housing, gold, bitcoin) absorb liquidity. CPI excludes owner-occupied housing and financial assets, so purchasing power measured in **stocks, shelter, or hard assets** can fall even when headline CPI looks tame. Claims that official CPI is **deliberately understated** are **mostly not supported** by independent online-price panels (e.g. MIT Billion Prices Project / PriceStats work); the stronger market point is narrower: **CPI is not an asset-price index**.
+
+**Honest caveat:** Bitcoin has so far traded more like a **liquidity / cheap-money** asset than a steady CPI hedge — it fell sharply when policy tightened in 2022 (pinned commodity sparkline: about **−61 %** USD peak-to-trough from late 2021 into 2022 (see `cape_stay_expensive.json` at site build)). That is a key reason the sleeve stays at **8 % target with a 12 % hard cap**, not dialled up.
+
+**What would prove this part wrong (any one):** measured goods/services **inflation falls while policy stays tight** and Bitcoin still acts as a simple CPI hedge (i.e. it de-couples from liquidity); or **asset prices stagnate despite expanding money/credit** (liquidity channel broken for Bitcoin and peers).

@@ -3,6 +3,15 @@ export type ValueContextBullet = {
   sources: { title: string; url: string }[];
 };
 
+export type StayExpensiveNote = {
+  title: string;
+  framing: string;
+  for_arguments: ValueContextBullet[];
+  against_arguments: ValueContextBullet[];
+  v23_brake_note?: string;
+  last_reviewed?: string;
+};
+
 export type ValueContext = {
   last_reviewed?: string;
   structural_bullets?: ValueContextBullet[];
@@ -47,6 +56,7 @@ export type CheapVsHistoryItem = {
     note?: string;
   };
   context?: ValueContext | null;
+  stay_expensive_note?: StayExpensiveNote;
   note?: string;
   cheap_episodes?: CheapEpisodeStats;
   cheap_episodes_compact?: string | null;

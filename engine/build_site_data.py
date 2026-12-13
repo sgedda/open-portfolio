@@ -160,6 +160,9 @@ def main():
         fetch_ok = os.environ.get("OP_SKIP_FETCH") != "1"
         try:
             cheap = build_cheap_vs_history(OUT, cfg, fetch_allowed=fetch_ok)
+            from cape_stay_expensive import enrich_cheap_and_indicators
+
+            enrich_cheap_and_indicators(OUT, cfg, cheap)
             write_output(OUT, cheap)
         except FileNotFoundError as e:
             if os.environ.get("OP_SKIP_FETCH") == "1" and os.path.isfile(cheap_path):

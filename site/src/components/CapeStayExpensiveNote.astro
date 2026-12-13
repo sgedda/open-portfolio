@@ -1,0 +1,74 @@
+---
+import { renderMarkdown } from "../lib/markdown";
+import type { StayExpensiveNote } from "../lib/cheap_vs_history";
+
+interface Props {
+  note: StayExpensiveNote;
+  id?: string;
+}
+
+const { note, id = "stay-expensive" } = Astro.props;
+---
+
+<section class="card cape-stay-expensive" id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{note.title}</h2>
+  {note.last_reviewed && <p class="muted">Last reviewed: {note.last_reviewed}.</p>}
+  <div class="markdown-body" set:html={renderMarkdown(note.framing)} />
+
+  <h3>For (why CAPE might stay high)</h3>
+  <ul class="cape-stay-expensive__list">
+    {
+      note.for_arguments.map((b) => (
+        <li>
+          <div class="markdown-body" set:html={renderMarkdown(b.text)} />
+          {
+            b.sources && b.sources.length > 0 && (
+              <p class="muted cape-stay-expensive__sources">
+                {b.sources.map((s, i) => (
+                  <>
+                    {i > 0 ? " · " : ""}
+                    <a href={s.url} rel="noopener noreferrer">
+                      {s.title}
+                    </a>
+                  </>
+                ))}
+              </p>
+            )
+          }
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3>Against (why expensive can still break)</h3>
+  <ul class="cape-stay-expensive__list">
+    {
+      note.against_arguments.map((b) => (
+        <li>
+          <div class="markdown-body" set:html={renderMarkdown(b.text)} />
+          {
+            b.sources && b.sources.length > 0 && (
+              <p class="muted cape-stay-expensive__sources">
+                {b.sources.map((s, i) => (
+                  <>
+                    {i > 0 ? " · " : ""}
+                    <a href={s.url} rel="noopener noreferrer">
+                      {s.title}
+                    </a>
+                  </>
+                ))}
+              </p>
+            )
+          }
+        </li>
+      ))
+    }
+  </ul>
+
+  {note.v23_brake_note && (
+    <>
+      <h3>How v2.3 responds</h3>
+      <div class="markdown-body" set:html={renderMarkdown(note.v23_brake_note)} />
+    </>
+  )}
+</section>

@@ -3581,6 +3581,105 @@
           }
         ],
         "opinions": []
+      },
+      "stay_expensive_note": {
+        "title": "Why it might stay expensive",
+        "framing": "This is a **balanced argument** for discussion \u2014 not a forecast and not investment advice. It explains why CAPE can look rich for years even when policy or credit conditions shift.",
+        "for_arguments": [
+          {
+            "text": "A **policy backstop** argument: when growth wobbles, central banks have often cut rates and used balance-sheet tools, while governments have stepped up borrowing \u2014 easing financial conditions and supporting asset values even when headline inflation is hot.",
+            "sources": [
+              {
+                "title": "Federal Reserve \u2014 Monetary policy overview",
+                "url": "https://www.federalreserve.gov/monetarypolicy.htm"
+              }
+            ]
+          },
+          {
+            "text": "Easier **credit conditions** (when measured by broad financial-stress indices) and **lower real long yields** can justify higher equity multiples even when nominal GDP growth looks merely OK.",
+            "sources": [
+              {
+                "title": "Chicago Fed \u2014 National Financial Conditions Index (NFCI)",
+                "url": "https://www.chicagofed.org/publications/nfci/index"
+              }
+            ]
+          },
+          {
+            "text": "**History on CAPE itself:** using pinned Shiller monthly CAPE, **94.4%** of months since January 1990 printed above the full-history mean (17.83) \u2014 expensive versus the long arc of history has been the norm, not the exception.",
+            "sources": [
+              {
+                "title": "Robert Shiller \u2014 ie_data.xls",
+                "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+              }
+            ]
+          },
+          {
+            "text": "An **AI / productivity & liquidity** argument (speculative): rapid productivity gains could keep **measured CPI** moderate while money and credit still expand \u2014 so central banks stay looser and liquidity shows up in **asset prices** (equities, housing, gold, bitcoin) because CPI baskets **exclude** owner-occupied housing and financial assets.",
+            "sources": [
+              {
+                "title": "Federal Reserve \u2014 inflation FAQs (what CPI measures)",
+                "url": "https://www.federalreserve.gov/faqs/economy_14419.htm"
+              }
+            ]
+          },
+          {
+            "text": "Claims that official CPI is **deliberately understated** are **mostly not supported** by independent checks that scrape large online price panels (e.g. MIT Billion Prices Project work comparing web prices to official indices). The stronger point for markets is narrower: **CPI is not an asset-price index**.",
+            "sources": [
+              {
+                "title": "PriceStats \u2014 MIT Billion Prices Project (independent online-price inflation checks)",
+                "url": "https://www.pricestats.com/"
+              }
+            ]
+          },
+          {
+            "text": "Historical echoes (qualitative): the **late-1920s** productivity euphoria and the **late-1990s** tech boom both saw high valuations while inflation fears were subdued \u2014 until they were not.",
+            "sources": [
+              {
+                "title": "Essay \u2014 Why the past may not repeat",
+                "url": "/indicators/why-the-past-may-not-repeat/"
+              }
+            ]
+          }
+        ],
+        "against_arguments": [
+          {
+            "text": "**2022 tightening episode:** Shiller S&P composite **price** (ie_data.xls) fell **-20.3%** from 2021-12 to 2022-10 while policy rates rose \u2014 proof that expensive CAPE does not prevent drawdowns when inflation forces restraint.",
+            "sources": [
+              {
+                "title": "Robert Shiller \u2014 ie_data.xls (price column)",
+                "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls"
+              }
+            ]
+          },
+          {
+            "text": "**Japan after 1990** and **1929-era US** are reminders that \u2018this time is different\u2019 narratives can end in long valuation resets \u2014 we do not pin a CAPE level to those episodes here.",
+            "sources": []
+          },
+          {
+            "text": "**What would weaken the \u2018stay expensive\u2019 story:** broad **disinflation with tight money** (prices and assets fall together), or **loose liquidity that fails to lift asset prices** (e.g. AI optimism showing up as falling consumer prices while multiples still compress).",
+            "sources": []
+          },
+          {
+            "text": "**AI / CPI split \u2014 what would prove it wrong:** measured **goods/services inflation falling** while policy stays tight, or asset prices stagnating **despite** expanding money/credit (liquidity channel broken).",
+            "sources": []
+          }
+        ],
+        "computed_stats": {
+          "mean_cape_full_history": 17.83,
+          "months_since_1990": 444,
+          "pct_months_above_mean_since_1990": 94.4,
+          "shiller_price_peak_month": "2021-12",
+          "shiller_price_trough_month": "2022-10",
+          "shiller_price_peak_to_trough_pct_2022": -20.3,
+          "bitcoin_usd_2022": {
+            "source": "site/public/data/indicators/sparklines/commodities_fx.json (FRED CBBTCUSD / Yahoo BTC-USD)",
+            "peak_date": "2021-12-12",
+            "trough_date": "2022-09-08",
+            "peak_to_trough_pct": -61.4
+          }
+        },
+        "v23_brake_note": "Open Portfolio v2.3 does not treat \u2018expensive CAPE\u2019 as a stop signal: the **\u00a74b valuation brake** halves **drop-tranche** buy sizes while invested share is above the CAPE dial target \u2014 trimming how hard rules lean in, not switching them off.",
+        "last_reviewed": "2026-12-13"
       }
     },
     {
