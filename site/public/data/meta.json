@@ -1,6 +1,6 @@
 {
   "name": "Open Portfolio",
-  "version": "2.2",
+  "version": "2.3",
   "base_currency": "SEK",
   "benchmark": "iShares MSCI ACWI UCITS ETF USD (Acc)",
   "as_of_date": "2026-12-09",

@@ -43,8 +43,10 @@ const horizons = outlook?.horizons
   : [];
 
 const cape = byId.cape;
-const capePane = cape?.windows?.[cape.default_window || "5y"];
-const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
+const capeFull = cape?.windows?.full;
+const capePct = capeFull?.percentile ?? cape?.windows?.full?.percentile ?? 50;
+const capeWindowLabel =
+  cape?.full_history_label || capeFull?.span_label || "full available history";
 ---
 
 <Layout title="Markets today">
@@ -82,6 +84,7 @@ const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
     {cape && (
       <CapeThermometer
         percentile={Number(capePct)}
+        historyWindowLabel={capeWindowLabel}
         valueDisplay={cape.value_display}
         asOf={cape.as_of}
         href={cape.read_more_href || "/indicators/cape/"}

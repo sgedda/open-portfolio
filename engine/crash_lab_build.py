@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build pinned Crash Lab JSON for the static site."""
+import copy
 import json
 import os
 import sys
@@ -40,17 +41,36 @@ def pack_episode(r, max_curve=200):
     )
 
 
+def _cfg_rules_variant(cfg: dict, version: str, *, valuation_brake: bool) -> dict:
+    c = copy.deepcopy(cfg)
+    c["portfolio"] = dict(c.get("portfolio") or {}, version=version)
+    c["valuation_brake"] = {"enabled": valuation_brake}
+    return c
+
+
 def build_official(cfg, cdir, clab):
+    cfg_v22 = _cfg_rules_variant(cfg, "2.2", valuation_brake=False)
+    cfg_v23 = _cfg_rules_variant(cfg, "2.3", valuation_brake=True)
     crashes = {}
     for cid in clab["crashes"]:
-        crashes[cid] = pack_episode(run_crash(cfg, cid, cdir))
+        ep23 = pack_episode(run_crash(cfg_v23, cid, cdir))
+        ep22 = run_crash(cfg_v22, cid, cdir)
+        ep23["metrics_v22"] = ep22["metrics"]
+        ep23["metrics_v23"] = ep23["metrics"]
+        ep23["rules_comparison_note"] = (
+            "v2.3 adds §4b valuation brake (half-size T1–T3 while equity share exceeds dial target); "
+            "v2.2 runs the same window without that brake. Fear tranches unchanged."
+        )
+        crashes[cid] = ep23
     return dict(
         label="Hypothetical backtest on historical stand-ins — NOT the live Open Portfolio ledger. Past performance does not predict future results.",
         recovery_label="calendar days from pre-crash peak NAV to first close after the post-peak trough when NAV reaches the peak-NAV level again",
-        rules_version=cfg["portfolio"].get("version", "2.2"),
+        rules_version=cfg["portfolio"].get("version", "2.3"),
+        rules_versions_compared=["2.2", "2.3"],
         defaults=clab["defaults"],
         comparison_notes=dict(
-            rules="v2.2 drop/fear/dial rules; starts 80 % stand-in / 20 % cash reserve on the peak day",
+            rules="v2.3 drop/fear/dial rules (§4b half-size drop tranches when above dial target); starts 80 % stand-in / 20 % cash on peak day",
+            rules_v22="v2.2 — same mechanics without §4b valuation brake",
             bh="100 % buy-and-hold in the stand-in from the peak day (same starting capital)",
             static_8020="80 % stand-in / 20 % cash at the 3-month T-bill rate, rebalanced to 80/20 each calendar year (no dip-buying)",
         ),

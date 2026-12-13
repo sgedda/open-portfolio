@@ -1,9 +1,9 @@
-# Open Portfolio – strategy parameters (rulebook v2.2, pre-launch).
+# Open Portfolio – strategy parameters (rulebook v2.3).
 # Every number the engine uses lives here; the code in ../../engine reads only this file (plus fetched market data).
 # Change a rule = change this file AND add a dated changelog entry (see ledger/changelog.md).
 portfolio:
   name: Open Portfolio
-  version: "2.2"
+  version: "2.3"
   base_currency: SEK
   timezone: Europe/Stockholm
   launch_capital: 1000000
@@ -155,6 +155,9 @@ trend_filter:                      # rulebook §4 "Trend filter" – see longrun
   variant: B                       # variant used if enabled: A none | B T2/T3/fear tranche need close > 200d MA (T1 always buys) | C all buys | D like B with 50d
   ma_days: 200
   status: adopted_v2.2_pre_launch  # official from v2.2 (2026-12-10)
+
+valuation_brake:                   # rulebook §4b — v2.3 (2026-12-13)
+  enabled: true                    # while invested share > §5 dial target, drop tranches T1–T3 at half size; fear F1–F3 unchanged
 
 adjustable:                            # site "Adjust" panel (docs/site-spec.md): client-side what-if only.
   # Bounds and defaults for the visitor sliders. Never changes the official portfolio or ledger;

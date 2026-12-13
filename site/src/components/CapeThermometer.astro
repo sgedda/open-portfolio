@@ -8,11 +8,12 @@ import {
 
 interface Props {
   percentile: number;
+  historyWindowLabel: string;
   valueDisplay: string;
   asOf: string;
   href: string;
 }
-const { percentile, valueDisplay, asOf, href } = Astro.props;
+const { percentile, historyWindowLabel, valueDisplay, asOf, href } = Astro.props;
 const p = Math.max(0, Math.min(100, percentile));
 const tubeTop = 8;
 const tubeH = 104;
@@ -43,7 +44,7 @@ const bandLong =
         {formatPercentileShort(p)} · {bandShort}
       </p>
       <p class="muted cape-thermometer__pct-detail">
-        {formatPercentileOrdinal(p)} — {bandLong}
+        {formatPercentileOrdinal(p)} ({historyWindowLabel}) — {bandLong}
       </p>
       <p class="muted">As of {asOf}</p>
       <p><a href={href}>CAPE detail →</a></p>

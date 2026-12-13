@@ -104,6 +104,11 @@ Total possible extra per instrument = +60 % of its dial-scaled target (unchanged
   * **Why:** Sebastian delegated the choice on 2026-12-10 ("change in the best way, not based on just this year"). Across six non-overlapping windows since 2000 and five forward-looking scenarios, B was the most robust variant that keeps every first tranche and every deployment immediate; the old filter on all buys (variant C) was clearly the least robust. The evidence for B over no filter (A) is weak; the change is not based on the last 12 months (in that window B trails A by 0.18 pp TWR). See `strategy.md` §5b.
   * Config: `trend_filter.enabled: true`, `variant: B`, `ma_days: 200`.
 
+### 4b. Valuation brake (v2.3, forward from 2026-12-13)
+While the portfolio's **invested share** (NAV minus the XEON reserve sleeve, as a % of total NAV) is **above** the **§5 invested-share dial target** *I*, each **drop tranche buy (T1–T3)** is executed at **half** the nominal size in the §4 table (same triggers and funding order; fear tranches §4a **unchanged**).
+* **Why:** On 2026-12-13 the fictional ledger showed ~80 % invested versus a CAPE dial target ~60 % while rule stance still read strong "Buying" from cross-threshold drop signals — the brake trims **how much** drops buy when valuation already has us above the dial, without cancelling signals.
+* **Config:** `valuation_brake.enabled: true` in `portfolio.config.yaml` (effective from the dated changelog entry; past ledger lines are not rewritten).
+
 ### 4a. The fear tranche (VIX) – extra buy when measurable panic peaks
 * **Signal:** Cboe **VIX** daily close (free, official history: `https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv`, fetched 2026-12-10; last row 2026-12-09 = 20.73). VSTOXX had no free feed we could fetch (Yahoo returned "not found") and CNN Fear & Greed blocks automated requests (HTTP 418), so **neither is used**.
 * **Thresholds (fixed, calibrated on 2016-12-12 to 2026-12-09 = 2,546 trading days; recalibrated only via changelog):**
