@@ -7,6 +7,7 @@ import CapeThermometer from "../components/CapeThermometer.astro";
 import MarketMetricCard from "../components/MarketMetricCard.astro";
 import OutlookTallyBars from "../components/OutlookTallyBars.astro";
 import RuleStanceDial from "../components/RuleStanceDial.astro";
+import LiveEstimateMount from "../components/LiveEstimateMount.astro";
 import CheapVsHistorySection from "../components/CheapVsHistorySection.astro";
 import { loadJson } from "../lib/md";
 import { formatDataAsOfStockholm } from "../lib/format_datetimes";
@@ -73,6 +74,8 @@ const capePct = capePane?.percentile ?? cape?.percentile_since_1990 ?? 50;
       </div>
     )}
   </header>
+
+  <LiveEstimateMount />
 
   {ruleStance?.score != null && <RuleStanceDial stance={ruleStance} />}
 

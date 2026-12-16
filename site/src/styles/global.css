@@ -1528,3 +1528,32 @@ tr:last-child td {
 .market-portfolio-teaser {
   margin-top: 2rem;
 }
+
+.live-estimate-mount {
+  margin: 1rem 0;
+}
+.live-estimate__lead,
+.live-estimate__official {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin: 0.35rem 0;
+}
+.live-estimate__holdings-title {
+  margin: 1rem 0 0.35rem;
+  font-size: 0.95rem;
+}
+.live-estimate__holdings {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+.live-estimate__notice {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+.live-estimate--off {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+}
