@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
         working-directory: site
       - run: pytest -q
+      - run: node --test tests/live-quotes.test.js
   site:
     runs-on: ubuntu-latest
     steps:
