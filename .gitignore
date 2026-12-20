@@ -9,3 +9,7 @@ site/.astro/
 data-cache/
 **/crash_lab/
 /open-portfolio/
+
+.wrangler/
+node_modules/
+

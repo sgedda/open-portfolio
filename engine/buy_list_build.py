@@ -8,9 +8,9 @@ from __future__ import annotations
 import csv
 import json
 import os
-from drop_due_dates import load_drop_cross_dates
+from drop_due_dates import load_drop_cross_dates, portfolio_drop_due_since
 from rule_stance_build import pinned_volatility_path
-from valuation_brake_util import valuation_brake_active
+from valuation_brake_util import rules_evaluation_as_of, valuation_brake_active
 
 DROP_TRANCHE_SIZES = (("T1", 1.0), ("T2", 1.5), ("T3", 2.0))
 STATUS_ORDER = ("ready", "waiting", "approaching", "done")
@@ -102,7 +102,7 @@ def compute_buy_list(
     for row in vol_inst.values():
         if row.get("last_date"):
             price_as_of = max(price_as_of, row["last_date"])
-    rules_as_of = max(snapshot_date, price_as_of) if (snapshot_date and price_as_of) else (price_as_of or snapshot_date)
+    rules_as_of = rules_evaluation_as_of(snapshot, volatility)
     valuation_brake_on = valuation_brake_active(rules_as_of, inv, dial_tgt, cfg)
 
     rows: list[dict] = []
@@ -144,11 +144,18 @@ def compute_buy_list(
             planned_pct_nav_capped = min(planned_pct_nav_capped, theme_headroom)
         planned_sek = round(nav * planned_pct_nav_capped / 100.0, 0)
 
-        inst_cross = cross_dates.get(iid) or {}
-        due_since = inst_cross.get(tranche) or price_as_of
+        due_since, first_cross = portfolio_drop_due_since(
+            cfg, iid, tranche, cross_dates, price_as_of=price_as_of
+        )
         ledger_gap_note = None
         if status_key == "ready" and (iid, tranche) not in ledger:
-            ledger_gap_note = f"Due since {due_since}, not yet recorded in the ledger"
+            if first_cross:
+                ledger_gap_note = (
+                    f"Due since {due_since} for this portfolio (price first crossed trigger on {first_cross}), "
+                    "not yet recorded in the ledger"
+                )
+            else:
+                ledger_gap_note = f"Due since {due_since}, not yet recorded in the ledger"
 
         trade = ledger.get((iid, tranche))
         trade_info = None

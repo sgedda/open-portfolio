@@ -4,7 +4,7 @@
   "nav_sek": 999199.87,
   "invested_pct": 80.0,
   "dial_target_pct": 60.2,
-  "valuation_brake_on": true,
+  "valuation_brake_on": false,
   "weight_basis_note": "Weights here count only the launch (base) sleeve \u2014 they **leave out** shares bought via drop-buy tranches (T1/T2/T3) and fear-buy tranches, matching rulebook sections 7 and 8.",
   "next_quarterly_rebalance": "first trading day of January 2027 (calendar rebalance, rulebook \u00a77)",
   "valuation_dial_note": "The invested-share dial and rule 4b valuation brake slow **new buying** when invested share is above the dial target; they do **not** force sales under the current rulebook. Quarterly calendar rebalancing only runs on its set dates \u2014 next check: **first trading day of January 2027 (calendar rebalance, rulebook \u00a77)**.",

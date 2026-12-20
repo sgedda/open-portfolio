@@ -88,3 +88,23 @@ def load_drop_cross_dates(cfg) -> dict[str, dict[str, str | None]]:
         return {}
     payload = json.load(open(path))
     return dict(payload.get("instruments") or {})
+
+
+def portfolio_drop_due_since(
+    cfg,
+    instrument_id: str,
+    tranche: str,
+    cross_dates: dict[str, dict[str, str | None]],
+    *,
+    price_as_of: str,
+) -> tuple[str, str | None]:
+    """First date this portfolio owed the drop buy (never before launch). Returns (due_since, first_cross_if_earlier)."""
+    from valuation_brake_util import portfolio_launch_date
+
+    launch = portfolio_launch_date(cfg)
+    first_cross = (cross_dates.get(instrument_id) or {}).get(tranche)
+    if first_cross and first_cross < launch:
+        return launch, first_cross
+    if first_cross:
+        return first_cross, None
+    return (price_as_of or launch), None

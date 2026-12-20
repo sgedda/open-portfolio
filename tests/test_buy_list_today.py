@@ -154,6 +154,39 @@ def test_funding_totals_for_ready(built_buy_list):
     assert f["remaining_reserve_sek"] == round(max(0, f["reserve_sek"] - ready_sum), 0)
 
 
+def test_stance_and_buy_list_agree_on_brake_and_copx(cfg):
+    import sys
+
+    sys.path.insert(0, sys_path)
+    from buy_list_build import compute_buy_list
+    from rule_stance_build import compute_rule_stance, pinned_volatility_path
+
+    out_dir = os.path.join(ROOT, "site", "public", "data")
+    vol = json.load(open(pinned_volatility_path(cfg)))
+    snap = json.load(open(os.path.join(out_dir, "snapshot.json")))
+    ind = json.load(open(os.path.join(out_dir, "indicators.json")))
+    for iid, row in vol["instruments"].items():
+        if row.get("last_date"):
+            row["last_date"] = "2026-12-14"
+    stance = compute_rule_stance(vol, snap, ind, cfg)
+    buy = compute_buy_list(vol, snap, ind, cfg, stance)
+    assert stance["valuation_brake_on"] == buy["valuation_brake_on"]
+    assert stance["rules_as_of"] == buy["rules_as_of"]
+    copx = next(r for r in buy["rows"] if r["instrument_id"] == "COPX" and r["status_key"] == "ready")
+    assert copx["half_size_applied"] is stance["valuation_brake_on"]
+    tgt = float({p["instrument_id"]: p for p in snap["positions"]}["COPX"]["target_weight_pct"])
+    mult = 0.5 if buy["valuation_brake_on"] else 1.0
+    assert copx["planned_sek"] == round(buy["nav_sek"] * tgt * 0.15 * mult / 100.0, 0)
+
+
+def test_copx_due_since_not_before_launch(built_buy_list):
+    copx = next(
+        r for r in built_buy_list["rows"] if r["instrument_id"] == "COPX" and r["tranche"] == "T1"
+    )
+    assert copx["due_since"] == "2026-12-09"
+    assert "first crossed trigger on 2026-11-18" in (copx.get("ledger_gap_note") or "")
+
+
 def test_ready_gaps_listed_in_ledger_gaps(built_buy_list):
     gaps = {(g["instrument_id"], g["tranche"]) for g in built_buy_list["ledger_gaps"]}
     for r in built_buy_list["rows"]:
