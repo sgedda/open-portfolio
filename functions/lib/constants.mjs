@@ -1,7 +1,7 @@
 export const CACHE_TTL_SECONDS = 600; // 10 minutes
 
 /** Bump when live-quotes logic or inputs change — invalidates Workers cache across deploys. */
-export const LIVE_QUOTES_CACHE_VERSION = "9";
+export const LIVE_QUOTES_CACHE_VERSION = "10";
 
 /** Cloudflare free plan: 50 subrequests per invocation (safe cap for upstream fetches). */
 /** Includes ASSETS + ECB + file list + late-session minute files (≤36). */

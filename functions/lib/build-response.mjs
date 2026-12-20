@@ -22,7 +22,18 @@ function summarizeXetraUpstream(diagnostics) {
         failed.flatMap((d) => (d.hops || []).map((h) => h.status).filter(Boolean)),
       ),
     ];
-    parts.push(`${failed.length} gzip download(s) failed (HTTP ${codes.join(", ") || "—"})`);
+    const storageErrs = [
+      ...new Set(
+        failed.flatMap((d) =>
+          (d.hops || [])
+            .map((h) => h.storage_error_code)
+            .filter(Boolean),
+        ),
+      ),
+    ];
+    let failLine = `${failed.length} gzip download(s) failed (HTTP ${codes.join(", ") || "—"})`;
+    if (storageErrs.length) failLine += `; GCS ${storageErrs.join(", ")}`;
+    parts.push(failLine);
   }
   if (diagnostics.daily_skipped_reason) {
     parts.push(diagnostics.daily_skipped_reason);

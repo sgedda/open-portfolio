@@ -6,15 +6,14 @@ import {
 import { decompressGzipBuffer } from "./gzip-multimember.mjs";
 import { fetchDbGzipFile, sleep } from "./fetch-db-gzip.mjs";
 
-/** Cloudflare follows redirects; budget two subrequests per gzip file when applicable. */
-const SUBREQUESTS_PER_GZIP_FILE = 2;
+/** download API + storage, up to 3 attempts on ExpiredToken (immediate retries). */
+const SUBREQUESTS_PER_GZIP_FILE = 6;
 const MAX_GZIP_DOWNLOADS = 18;
 /** Daily gz is ~17MB — only attempt when minutes failed and buffer size is acceptable. */
 const MAX_DAILY_BYTES = 12 * 1024 * 1024;
-/** Pause between minute downloads on Workers to reduce upstream 429 rate limits. */
+/** No pause between files — signed storage URLs expire in ~2s wall time. */
 async function interFileDelay() {
-  if (typeof caches === "undefined") return;
-  await sleep(200);
+  return;
 }
 
 /** Xetra cash session (UTC, winter approximation used for minute filenames). */

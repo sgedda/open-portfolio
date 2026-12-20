@@ -55,6 +55,40 @@ const SAMPLE_INPUTS = {
   },
 };
 
+const DB_STORAGE = "https://storage.test/detr.gz";
+
+/** Mock Deutsche Börse download API 301 → storage (manual redirect flow). */
+function dbGzipHopResponses(gz, storageStatus = 200, storageXml = null) {
+  return async (url) => {
+    const u = String(url);
+    if (u.includes("/api/download/")) {
+      return {
+        status: 301,
+        ok: false,
+        headers: {
+          get: (n) => (String(n).toLowerCase() === "location" ? DB_STORAGE : null),
+        },
+        arrayBuffer: async () => new ArrayBuffer(0),
+      };
+    }
+    if (u === DB_STORAGE || u.startsWith("https://storage.test/")) {
+      const ok = storageStatus >= 200 && storageStatus < 300;
+      return {
+        ok,
+        status: storageStatus,
+        text: async () =>
+          storageXml ??
+          (storageStatus === 400
+            ? '<?xml version="1.0" encoding="UTF-8"?><Error><Code>ExpiredToken</Code></Error>'
+            : ""),
+        arrayBuffer: async () =>
+          gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
+      };
+    }
+    return null;
+  };
+}
+
 test("ECB FX parse", async () => {
   const fx = await fetchEcbFx(async () => ({
     ok: true,
@@ -173,14 +207,11 @@ test("xetra fetch stops within subrequest budget when ISINs resolve early", asyn
     if (u.includes("DETR-posttrade") && !u.includes("download")) {
       return { ok: true, json: async () => ({ CurrentFiles: files }) };
     }
-    if (u.includes("download")) {
-      downloads += 1;
-      return {
-        ok: true,
-        status: 200,
-        redirected: true,
-        arrayBuffer: async () => gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
-      };
+  const hop = dbGzipHopResponses(gz);
+    const hit = await hop(url);
+    if (hit) {
+      if (u.includes("/api/download/")) downloads += 1;
+      return hit;
     }
     return { ok: false };
   });
@@ -251,15 +282,9 @@ test("onRequestGet caches only successful payloads under versioned cache key", a
         }),
       };
     }
-    if (u.includes("download")) {
-      return {
-        ok: true,
-        status: 200,
-        redirected: true,
-        arrayBuffer: async () =>
-          gzMinute.buffer.slice(gzMinute.byteOffset, gzMinute.byteOffset + gzMinute.byteLength),
-      };
-    }
+    const hop = dbGzipHopResponses(gzMinute);
+    const hit = await hop(url);
+    if (hit) return hit;
     throw new Error(u);
   };
   const res = await onRequestGet(context);
@@ -278,11 +303,20 @@ test("fetchDbGzip retries 429 on download API", async () => {
       const u = String(url);
       if (u.includes("download/")) {
         apiCalls += 1;
-        if (apiCalls === 1) return { status: 429, ok: false, redirected: false };
+        if (apiCalls === 1) return { status: 429, ok: false };
+        return {
+          status: 301,
+          ok: false,
+          headers: {
+            get: (n) => (String(n).toLowerCase() === "location" ? DB_STORAGE : null),
+          },
+          arrayBuffer: async () => new ArrayBuffer(0),
+        };
+      }
+      if (u === DB_STORAGE) {
         return {
           ok: true,
           status: 200,
-          redirected: true,
           arrayBuffer: async () => gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
         };
       }
@@ -291,6 +325,49 @@ test("fetchDbGzip retries 429 on download API", async () => {
   );
   assert.ok(buf.ok);
   assert.ok(apiCalls >= 2);
+});
+
+test("fetchDbGzip retries immediately on GCS ExpiredToken", async () => {
+  const { fetchDbGzipFile } = await import("../functions/lib/fetch-db-gzip.mjs");
+  const gz = zlib.gzipSync('{"x":1}\n');
+  let storageHits = 0;
+  const buf = await fetchDbGzipFile(
+    "DETR-posttrade-2026-12-18T16_30.json.gz",
+    "https://mfs.test/api/download/",
+    async (url) => {
+      const u = String(url);
+      if (u.includes("/api/download/")) {
+        return {
+          status: 301,
+          ok: false,
+          headers: {
+            get: (n) => (String(n).toLowerCase() === "location" ? DB_STORAGE : null),
+          },
+          arrayBuffer: async () => new ArrayBuffer(0),
+        };
+      }
+      if (u === DB_STORAGE) {
+        storageHits += 1;
+        if (storageHits === 1) {
+          return {
+            ok: false,
+            status: 400,
+            text: async () =>
+              '<?xml version="1.0"?><Error><Code>ExpiredToken</Code></Error>',
+          };
+        }
+        return {
+          ok: true,
+          status: 200,
+          arrayBuffer: async () => gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
+        };
+      }
+      throw new Error(u);
+    },
+  );
+  assert.ok(buf.ok);
+  assert.equal(storageHits, 2);
+  assert.equal(buf.hops.at(-1)?.storage_error_code, undefined);
 });
 
 test("incomplete xetra coverage returns unavailable not partial nav", async () => {
@@ -305,9 +382,9 @@ test("incomplete xetra coverage returns unavailable not partial nav", async () =
         }),
       };
     }
-    if (u.includes("download")) {
-      return { ok: false, status: 400, redirected: true };
-    }
+    const hopFn = dbGzipHopResponses(zlib.gzipSync("x"), 400);
+    const hit = await hopFn(url);
+    if (hit) return hit;
     return { ok: false };
   };
   const payload = await buildLiveQuotesPayload(SAMPLE_INPUTS, fetchImpl);
@@ -376,15 +453,9 @@ test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {
         }),
       };
     }
-    if (u.includes("download")) {
-      return {
-        ok: true,
-        status: 200,
-        redirected: true,
-        arrayBuffer: async () =>
-          gzMinute.buffer.slice(gzMinute.byteOffset, gzMinute.byteOffset + gzMinute.byteLength),
-      };
-    }
+    const hop = dbGzipHopResponses(gzMinute);
+    const hit = await hop(url);
+    if (hit) return hit;
     throw new Error(`unexpected ${url}`);
   };
 
