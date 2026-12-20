@@ -57,6 +57,9 @@ export async function onRequestGet(context) {
 
   try {
     const payload = await buildLiveQuotesPayload(inputs, fetch);
+    if (payload.status === "unavailable") {
+      return json(payload, 503);
+    }
     const body = JSON.stringify(payload);
     memoryCache[memKey] = { body, expires: now + CACHE_TTL_SECONDS * 1000 };
 

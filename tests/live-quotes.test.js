@@ -3,7 +3,14 @@ import assert from "node:assert/strict";
 import { fetchEcbFx, priceToSek } from "../functions/lib/fetch-ecb-fx.mjs";
 import { buildLiveEstimate } from "../functions/lib/live-estimate.mjs";
 import { buildLiveQuotesPayload } from "../functions/lib/build-response.mjs";
-import { ingestXetraNdjson, upsertXetraTrade } from "../functions/lib/fetch-xetra-delayed.mjs";
+import {
+  ingestXetraNdjson,
+  upsertXetraTrade,
+  parseMinuteFileMeta,
+  isXetraTradingMinute,
+} from "../functions/lib/fetch-xetra-delayed.mjs";
+import { decompressGzipBuffer } from "../functions/lib/gzip-multimember.mjs";
+import zlib from "node:zlib";
 import { onRequestGet } from "../functions/api/live-quotes.js";
 
 const SAMPLE_XML = `<?xml version="1.0" encoding="UTF-8"?>
@@ -105,6 +112,40 @@ test("buildLiveQuotesPayload fails closed without FX", async () => {
   assert.equal(payload.status, "unavailable");
 });
 
+test("multi-member gzip decompress concatenates all members", async () => {
+  const row = JSON.stringify({
+    instrumentIdentificationCode: "IE00B5BMR087",
+    price: 1,
+    priceCurrency: "EUR",
+    tradingDateAndTime: "2026-12-18T16:00:00Z",
+  });
+  const a = zlib.gzipSync(`${row}\n`);
+  const b = zlib.gzipSync('{"instrumentIdentificationCode":"X","price":2,"priceCurrency":"EUR","tradingDateAndTime":"2026-12-18T16:01:00Z"}\n');
+  const text = await decompressGzipBuffer(Buffer.concat([a, b]));
+  assert.match(text, /IE00B5BMR087/);
+  assert.match(text, /"X"/);
+});
+
+test("minute file filter skips post-close buckets", () => {
+  const late = parseMinuteFileMeta("DETR-posttrade-2026-12-18T22_00.json.gz");
+  const close = parseMinuteFileMeta("DETR-posttrade-2026-12-18T16_30.json.gz");
+  assert.ok(!isXetraTradingMinute(late));
+  assert.ok(isXetraTradingMinute(close));
+});
+
+test("buildLiveQuotesPayload unavailable when no delayed trades", async () => {
+  const fetchImpl = async (url) => {
+    const u = String(url);
+    if (u.includes("eurofxref")) return { ok: true, text: async () => SAMPLE_XML };
+    if (u.includes("DETR-posttrade") && !u.includes("download")) {
+      return { ok: true, json: async () => ({ CurrentFiles: [] }) };
+    }
+    return { ok: false };
+  };
+  const payload = await buildLiveQuotesPayload(SAMPLE_INPUTS, fetchImpl);
+  assert.equal(payload.status, "unavailable");
+});
+
 test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {
   const fakeCache = {
     store: null,
@@ -116,19 +157,6 @@ test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {
     },
   };
   globalThis.caches = { default: fakeCache };
-
-  const upstreamFetch = async (url) => {
-    if (String(url).includes("eurofxref")) {
-      return { ok: true, text: async () => SAMPLE_XML };
-    }
-    if (String(url).includes("DETR-posttrade")) {
-      return {
-        ok: true,
-        json: async () => ({ CurrentFiles: [] }),
-      };
-    }
-    throw new Error(`unexpected fetch ${url}`);
-  };
 
   const context = {
     request: new Request("https://example.com/api/live-quotes"),
@@ -145,9 +173,44 @@ test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {
     },
   };
 
-  const res = await onRequestGet(context);
+  const minuteNdjson = JSON.stringify({
+    instrumentIdentificationCode: "IE00B5BMR087",
+    price: 700,
+    priceCurrency: "EUR",
+    tradingDateAndTime: "2026-12-18T16:30:00Z",
+  });
+  const gzMinute = zlib.gzipSync(`${minuteNdjson}\n`);
+
+  const upstreamFetch = async (url) => {
+    const u = String(url);
+    if (u.includes("eurofxref")) return { ok: true, text: async () => SAMPLE_XML };
+    if (u.includes("DETR-posttrade") && !u.includes("download")) {
+      return {
+        ok: true,
+        json: async () => ({
+          CurrentFiles: [
+            "DETR-posttrade-daily-2026-12-18.json.gz",
+            "DETR-posttrade-2026-12-18T16_30.json.gz",
+          ],
+        }),
+      };
+    }
+    if (u.includes("download")) {
+      return { ok: true, arrayBuffer: async () => gzMinute.buffer.slice(gzMinute.byteOffset, gzMinute.byteOffset + gzMinute.byteLength) };
+    }
+    throw new Error(`unexpected ${url}`);
+  };
+
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = upstreamFetch;
+  let res;
+  try {
+    res = await onRequestGet(context);
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.notEqual(body.status, "unavailable");
-  assert.equal(body.reason, undefined);
+  assert.ok(body.estimate?.included_count > 0);
 });

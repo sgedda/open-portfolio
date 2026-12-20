@@ -1,4 +1,10 @@
 import { DB_XETRA_API, DB_DOWNLOAD } from "./constants.mjs";
+import { decompressGzipBuffer } from "./gzip-multimember.mjs";
+
+/** Xetra cash session (UTC, winter approximation used for minute filenames). */
+const SESSION_OPEN_UTC_MIN = 7 * 60;
+const SESSION_CLOSE_UTC_MIN = 16 * 60 + 35;
+const MAX_MINUTE_FILES = 120;
 
 /**
  * @param {Map<string, object>} out
@@ -33,8 +39,39 @@ export function ingestXetraNdjson(text, want, out) {
   }
 }
 
+/** @param {string} name e.g. DETR-posttrade-2026-12-18T16_30.json.gz */
+export function parseMinuteFileMeta(name) {
+  const m = name.match(/(\d{4}-\d{2}-\d{2})T(\d{2})_(\d{2})\.json\.gz$/);
+  if (!m) return null;
+  const mins = Number(m[2]) * 60 + Number(m[3]);
+  return { sessionDate: m[1], minuteOfDayUtc: mins };
+}
+
+export function isXetraTradingMinute(meta) {
+  if (!meta) return false;
+  return (
+    meta.minuteOfDayUtc >= SESSION_OPEN_UTC_MIN &&
+    meta.minuteOfDayUtc <= SESSION_CLOSE_UTC_MIN
+  );
+}
+
+function parseDailySessionDate(name) {
+  const m = name.match(/-daily-(\d{4}-\d{2}-\d{2})\.json\.gz$/);
+  return m ? m[1] : null;
+}
+
+function missingIsins(want, out, sessionDate) {
+  const miss = [];
+  for (const isin of want) {
+    const q = out.get(isin);
+    if (!q?.trade_time?.startsWith(sessionDate)) miss.push(isin);
+  }
+  return miss;
+}
+
 /**
- * Latest trade price per ISIN from Xetra delayed post-trade files (daily + recent minutes).
+ * Latest trade price per ISIN from Xetra delayed post-trade minute files (session close → open).
+ * Daily concatenated gzip is only used as a fallback for still-missing ISINs.
  * @param {string[]} isins
  */
 export async function fetchXetraLastPrices(isins, fetchImpl = fetch) {
@@ -49,33 +86,39 @@ export async function fetchXetraLastPrices(isins, fetchImpl = fetch) {
   if (!files.length) return out;
 
   const daily = files.filter((f) => f.includes("-daily-"));
-  const minute = files.filter((f) => !f.includes("-daily-"));
+  const sessionDate =
+    (daily[0] && parseDailySessionDate(daily[0])) ||
+    parseMinuteFileMeta(files.find((f) => !f.includes("-daily-")) || "")?.sessionDate ||
+    null;
 
-  async function loadFile(name) {
-    const dl = await fetchImpl(`${DB_DOWNLOAD}${encodeURIComponent(name)}`);
-    if (!dl.ok) return;
-    const buf = await dl.arrayBuffer();
-    const text = await decompressGzip(buf);
-    if (text) ingestXetraNdjson(text, want, out);
+  if (!sessionDate) return out;
+
+  const minuteNames = files
+    .filter((f) => !f.includes("-daily-"))
+    .map((name) => ({ name, meta: parseMinuteFileMeta(name) }))
+    .filter((x) => x.meta && x.meta.sessionDate === sessionDate && isXetraTradingMinute(x.meta))
+    .sort((a, b) => b.meta.minuteOfDayUtc - a.meta.minuteOfDayUtc)
+    .map((x) => x.name);
+
+  let loaded = 0;
+  for (const name of minuteNames) {
+    if (loaded >= MAX_MINUTE_FILES) break;
+    if (missingIsins(want, out, sessionDate).length === 0) break;
+    await loadGzipFile(name, want, out, fetchImpl);
+    loaded += 1;
   }
 
-  for (const name of daily.slice(0, 2)) {
-    await loadFile(name);
-  }
-  for (const name of minute.slice(0, 12)) {
-    await loadFile(name);
+  if (missingIsins(want, out, sessionDate).length > 0 && daily[0]) {
+    await loadGzipFile(daily[0], want, out, fetchImpl);
   }
 
   return out;
 }
 
-async function decompressGzip(buf) {
-  if (typeof DecompressionStream === "undefined") return null;
-  try {
-    const ds = new DecompressionStream("gzip");
-    const stream = new Blob([buf]).stream().pipeThrough(ds);
-    return await new Response(stream).text();
-  } catch {
-    return null;
-  }
+async function loadGzipFile(name, want, out, fetchImpl) {
+  const dl = await fetchImpl(`${DB_DOWNLOAD}${encodeURIComponent(name)}`);
+  if (!dl.ok) return;
+  const buf = await dl.arrayBuffer();
+  const text = await decompressGzipBuffer(buf);
+  if (text) ingestXetraNdjson(text, want, out);
 }

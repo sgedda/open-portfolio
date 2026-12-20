@@ -14,4 +14,4 @@ export const ATTRIBUTION = {
 };
 
 export const NO_REDISTRIBUTION_NOTICE =
-  "Delayed prices are shown for your personal viewing on this page only. Do not redistribute or resell this data. Source terms prohibit onward commercial use.";
+  "Deutsche Börse delayed data may not be commercialised, including onward dissemination for a fee or as part of fee-based value-added services. Show attribution and the ~15-minute delay.";

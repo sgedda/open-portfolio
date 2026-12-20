@@ -32,10 +32,15 @@ export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch) {
   for (const [isin, q] of xetra) liveByIsin.set(isin, { ...q, source: "db_xetra" });
 
   const estimate = buildLiveEstimate(inputs, liveByIsin, fx);
-  const anyLive = estimate.included_count > 0;
+  if (estimate.included_count === 0) {
+    return unavailablePayload(
+      fetchedAt,
+      "No qualifying Xetra delayed trades in the latest files.",
+    );
+  }
 
   return {
-    status: anyLive ? (estimate.partial_coverage ? "partial" : "ok") : "partial",
+    status: estimate.partial_coverage ? "partial" : "ok",
     fetched_at: fetchedAt,
     delay_minutes: DELAY_MINUTES,
     label:

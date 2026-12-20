@@ -109,8 +109,9 @@
     .then((r) => r.json())
     .then((data) => {
       roots.forEach((el) => {
-        if (data.status === "unavailable") renderUnavailable(el, data.reason);
-        else renderOk(el, data);
+        if (data.status === "unavailable" || !(data.estimate?.included_count > 0)) {
+          renderUnavailable(el, data.reason || "No live delayed prices available.");
+        } else renderOk(el, data);
       });
     })
     .catch(() => {

@@ -20,7 +20,7 @@ Educational fiction site only. This document records the licence basis for the `
 - **Overview URL:** https://www.mds.deutsche-boerse.com/mds-en/real-time-data/Delayed-data
 - **Terms URL:** https://mfs.deutsche-boerse.com/DETR-posttrade (on-page licence)
 - **Quoted licence (excerpt):** grants a “non-exclusive, non-transferable and non-sublicensable right … **free of charge**” if the user “**does not commercialize** the Delayed Data”; commercialization includes onward dissemination **for a fee** or paid value-added services using the data.
-- **Attribution:** 15-minute delay, cite Deutsche Börse, onward-dissemination notice on the live block.
+- **Attribution:** ~15-minute delay, cite Deutsche Börse. On-page notice matches the licence: do not commercialise the data (including onward dissemination for a fee or fee-based value-added services).
 
 ## Not used
 
