@@ -5,6 +5,9 @@ import {
 } from "./constants.mjs";
 import { decompressGzipBuffer } from "./gzip-multimember.mjs";
 
+/** Each gzip minute download is API 301 + signed storage URL (two Worker subrequests). */
+const SUBREQUESTS_PER_GZIP_FILE = 2;
+
 /** Xetra cash session (UTC, winter approximation used for minute filenames). */
 const SESSION_OPEN_UTC_MIN = 7 * 60;
 const SESSION_CLOSE_UTC_MIN = 16 * 60 + 35;
@@ -124,8 +127,8 @@ export async function fetchXetraLastPrices(isins, fetchImpl = fetch, counter = n
       .map((x) => x.name);
     for (const name of names) {
       if (missingIsins(want, out, sessionDate).length === 0) break;
-      if (remainingBudget(used) < 1) break;
-      await loadGzipFile(name, want, out, fetchImpl);
+      if (remainingBudget(used) < SUBREQUESTS_PER_GZIP_FILE) break;
+      await loadGzipFile(name, want, out, fetchImpl, counter);
     }
   }
 
@@ -134,8 +137,9 @@ export async function fetchXetraLastPrices(isins, fetchImpl = fetch, counter = n
   return out;
 }
 
-async function loadGzipFile(name, want, out, fetchImpl) {
+async function loadGzipFile(name, want, out, fetchImpl, counter) {
   const dl = await fetchImpl(`${DB_DOWNLOAD}${encodeURIComponent(name)}`);
+  counter?.noteSubrequest?.();
   if (!dl.ok) return;
   const buf = await dl.arrayBuffer();
   const text = await decompressGzipBuffer(buf);
