@@ -1,10 +1,15 @@
-import { DB_XETRA_API, DB_DOWNLOAD } from "./constants.mjs";
+import {
+  DB_XETRA_API,
+  DB_DOWNLOAD,
+  WORKER_SUBREQUEST_LIMIT,
+} from "./constants.mjs";
 import { decompressGzipBuffer } from "./gzip-multimember.mjs";
 
 /** Xetra cash session (UTC, winter approximation used for minute filenames). */
 const SESSION_OPEN_UTC_MIN = 7 * 60;
 const SESSION_CLOSE_UTC_MIN = 16 * 60 + 35;
-const MAX_MINUTE_FILES = 120;
+/** Prefer the last hour of the session — closing prints cluster here (~16:19–16:36). */
+const SESSION_SCAN_FROM_UTC_MIN = 16 * 60;
 
 /**
  * @param {Map<string, object>} out
@@ -70,14 +75,28 @@ function missingIsins(want, out, sessionDate) {
 }
 
 /**
- * Latest trade price per ISIN from Xetra delayed post-trade minute files (session close → open).
- * Daily concatenated gzip is only used as a fallback for still-missing ISINs.
- * @param {string[]} isins
+ * @param {typeof fetch} fetchImpl
+ * @param {() => number} subrequestsUsed
  */
-export async function fetchXetraLastPrices(isins, fetchImpl = fetch) {
+function remainingBudget(subrequestsUsed) {
+  return Math.max(0, WORKER_SUBREQUEST_LIMIT - subrequestsUsed());
+}
+
+/**
+ * Latest trade price per ISIN from Xetra delayed post-trade minute files (session close → open).
+ * Avoids the large multi-member daily file unless minute coverage is insufficient.
+ * @param {string[]} isins
+ * @param {typeof fetch} fetchImpl
+ * @param {{ getCount?: () => number }} [counter]
+ */
+export async function fetchXetraLastPrices(isins, fetchImpl = fetch, counter = null) {
   const want = new Set(isins.filter(Boolean));
   const out = new Map();
   if (want.size === 0) return out;
+
+  const used = () => counter?.getCount?.() ?? 0;
+
+  if (remainingBudget(used) < 2) return out;
 
   const listRes = await fetchImpl(DB_XETRA_API);
   if (!listRes.ok) return out;
@@ -93,22 +112,37 @@ export async function fetchXetraLastPrices(isins, fetchImpl = fetch) {
 
   if (!sessionDate) return out;
 
-  const minuteNames = files
+  let minuteNames = files
     .filter((f) => !f.includes("-daily-"))
     .map((name) => ({ name, meta: parseMinuteFileMeta(name) }))
     .filter((x) => x.meta && x.meta.sessionDate === sessionDate && isXetraTradingMinute(x.meta))
-    .sort((a, b) => b.meta.minuteOfDayUtc - a.meta.minuteOfDayUtc)
-    .map((x) => x.name);
+    .sort((a, b) => b.meta.minuteOfDayUtc - a.meta.minuteOfDayUtc);
 
-  let loaded = 0;
-  for (const name of minuteNames) {
-    if (loaded >= MAX_MINUTE_FILES) break;
-    if (missingIsins(want, out, sessionDate).length === 0) break;
-    await loadGzipFile(name, want, out, fetchImpl);
-    loaded += 1;
+  async function scanMinuteWindow(scanFromUtcMin) {
+    const names = minuteNames
+      .filter((x) => x.meta.minuteOfDayUtc >= scanFromUtcMin)
+      .map((x) => x.name);
+    for (const name of names) {
+      if (missingIsins(want, out, sessionDate).length === 0) break;
+      if (remainingBudget(used) < 1) break;
+      await loadGzipFile(name, want, out, fetchImpl);
+    }
   }
 
-  if (missingIsins(want, out, sessionDate).length > 0 && daily[0]) {
+  await scanMinuteWindow(SESSION_SCAN_FROM_UTC_MIN);
+
+  if (
+    missingIsins(want, out, sessionDate).length > 0 &&
+    remainingBudget(used) >= 1
+  ) {
+    await scanMinuteWindow(SESSION_OPEN_UTC_MIN);
+  }
+
+  if (
+    missingIsins(want, out, sessionDate).length > 0 &&
+    daily[0] &&
+    remainingBudget(used) >= 1
+  ) {
     await loadGzipFile(daily[0], want, out, fetchImpl);
   }
 
@@ -121,4 +155,12 @@ async function loadGzipFile(name, want, out, fetchImpl) {
   const buf = await dl.arrayBuffer();
   const text = await decompressGzipBuffer(buf);
   if (text) ingestXetraNdjson(text, want, out);
+}
+
+/** @returns {number} upper bound of fetch calls for a full close-to-open minute scan at budget */
+export function xetraMinuteScanUpperBound(minuteFileCount, scanFromUtcMin = SESSION_SCAN_FROM_UTC_MIN) {
+  const from = scanFromUtcMin;
+  const to = SESSION_CLOSE_UTC_MIN;
+  const minutesSpan = Math.max(0, to - from + 1);
+  return Math.min(minuteFileCount, minutesSpan, WORKER_SUBREQUEST_LIMIT);
 }

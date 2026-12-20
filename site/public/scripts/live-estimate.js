@@ -94,9 +94,13 @@
           portfolio ${fmtSek(data.official?.nav_sek)} · return ${data.official?.portfolio_twr_pct}% vs benchmark ${data.official?.benchmark_twr_pct}% (${data.official?.excess_return_pp} pp).
         </p>
         <div class="card-grid">
-          <article class="card"><div class="stat">${fmtSek(est.nav_sek)}</div><div class="stat-label">Estimated value (included holdings only)</div></article>
-          <article class="card"><div class="stat">${est.portfolio_return_pct ?? "—"}%</div><div class="stat-label">Return on included holdings vs ${fmtSek(data.cumulative_contributions_sek || 1000000)} contributed (partial if exclusions)</div></article>
-          <article class="card"><div class="stat">${est.excess_return_pp ?? "—"} pp</div><div class="stat-label">Vs benchmark (IUSQ) when both legs have delayed prices</div></article>
+          <article class="card"><div class="stat">${fmtSek(est.nav_sek)}</div><div class="stat-label">Estimated value (included holdings only; excludes ${est.excluded?.map((e) => e.instrument_id).join(", ") || "some listings"})</div></article>
+          ${
+            est.partial_coverage
+              ? `<article class="card"><div class="stat muted">—</div><div class="stat-label">Return vs contributions not shown — partial coverage (${est.excluded_count} holding(s) excluded, including any not on Xetra).</div></article>`
+              : `<article class="card"><div class="stat">${est.portfolio_return_pct}%</div><div class="stat-label">Return on all holdings vs ${fmtSek(data.cumulative_contributions_sek || 1000000)} contributed</div></article>
+          <article class="card"><div class="stat">${est.excess_return_pp} pp</div><div class="stat-label">Vs benchmark (IUSQ) on the same delayed-price basis</div></article>`
+          }
         </div>
         ${list ? `<h3 class="live-estimate__holdings-title">Included holdings — drop triggers</h3><ul class="live-estimate__holdings">${list}</ul>` : ""}
         ${excludedList || ""}

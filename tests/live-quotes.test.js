@@ -8,7 +8,10 @@ import {
   upsertXetraTrade,
   parseMinuteFileMeta,
   isXetraTradingMinute,
+  fetchXetraLastPrices,
 } from "../functions/lib/fetch-xetra-delayed.mjs";
+import { createSubrequestCounter } from "../functions/lib/subrequest-fetch.mjs";
+import { WORKER_SUBREQUEST_LIMIT } from "../functions/lib/constants.mjs";
 import { decompressGzipBuffer } from "../functions/lib/gzip-multimember.mjs";
 import zlib from "node:zlib";
 import { onRequestGet } from "../functions/api/live-quotes.js";
@@ -144,6 +147,107 @@ test("buildLiveQuotesPayload unavailable when no delayed trades", async () => {
   };
   const payload = await buildLiveQuotesPayload(SAMPLE_INPUTS, fetchImpl);
   assert.equal(payload.status, "unavailable");
+});
+
+test("xetra fetch stops within subrequest budget when ISINs resolve early", async () => {
+  const isin = "IE00B5BMR087";
+  const row = (min) =>
+    JSON.stringify({
+      instrumentIdentificationCode: isin,
+      price: 100,
+      priceCurrency: "EUR",
+      tradingDateAndTime: `2026-12-18T16:${String(min).padStart(2, "0")}:00Z`,
+    });
+  const gz = zlib.gzipSync(`${row(30)}\n`);
+  let downloads = 0;
+  const files = [
+    "DETR-posttrade-daily-2026-12-18.json.gz",
+    ...Array.from({ length: 40 }, (_, i) => {
+      const m = 35 - i;
+      return `DETR-posttrade-2026-12-18T16_${String(m).padStart(2, "0")}.json.gz`;
+    }),
+  ];
+  const counter = createSubrequestCounter(async (url) => {
+    const u = String(url);
+    if (u.includes("DETR-posttrade") && !u.includes("download")) {
+      return { ok: true, json: async () => ({ CurrentFiles: files }) };
+    }
+    if (u.includes("download")) {
+      downloads += 1;
+      return {
+        ok: true,
+        arrayBuffer: async () => gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
+      };
+    }
+    return { ok: false };
+  });
+  const out = await fetchXetraLastPrices([isin], counter, counter);
+  assert.ok(out.has(isin));
+  assert.ok(counter.getCount() <= WORKER_SUBREQUEST_LIMIT);
+  assert.ok(downloads <= 37, `expected early stop, got ${downloads} minute downloads`);
+});
+
+test("onRequestGet caches only successful payloads under versioned cache key", async () => {
+  let cachedKey = "";
+  const fakeCache = {
+    async match(req) {
+      cachedKey = req.url;
+      return null;
+    },
+    async put(req) {
+      cachedKey = req.url;
+    },
+  };
+  globalThis.caches = { default: fakeCache };
+
+  const context = {
+    request: new Request("https://example.com/api/live-quotes?check=1"),
+    env: {
+      ASSETS: {
+        fetch: async () => ({
+          ok: true,
+          json: async () => SAMPLE_INPUTS,
+        }),
+      },
+    },
+    waitUntil(p) {
+      return p;
+    },
+  };
+
+  const minuteNdjson = JSON.stringify({
+    instrumentIdentificationCode: "IE00B5BMR087",
+    price: 700,
+    priceCurrency: "EUR",
+    tradingDateAndTime: "2026-12-18T16:30:00Z",
+  });
+  const gzMinute = zlib.gzipSync(`${minuteNdjson}\n`);
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes("eurofxref")) return { ok: true, text: async () => SAMPLE_XML };
+    if (u.includes("DETR-posttrade") && !u.includes("download")) {
+      return {
+        ok: true,
+        json: async () => ({
+          CurrentFiles: [
+            "DETR-posttrade-daily-2026-12-18.json.gz",
+            "DETR-posttrade-2026-12-18T16_30.json.gz",
+          ],
+        }),
+      };
+    }
+    if (u.includes("download")) {
+      return {
+        ok: true,
+        arrayBuffer: async () =>
+          gzMinute.buffer.slice(gzMinute.byteOffset, gzMinute.byteOffset + gzMinute.byteLength),
+      };
+    }
+    throw new Error(u);
+  };
+  const res = await onRequestGet(context);
+  assert.equal(res.status, 200);
+  assert.match(cachedKey, /__cache_v=/);
 });
 
 test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {

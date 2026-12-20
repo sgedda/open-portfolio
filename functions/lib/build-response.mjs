@@ -11,7 +11,7 @@ import { buildLiveEstimate } from "./live-estimate.mjs";
  * @param {object} inputs
  * @param {typeof fetch} fetchImpl
  */
-export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch) {
+export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch, meta = {}) {
   const fetchedAt = new Date().toISOString();
 
   const fx = await fetchEcbFx(fetchImpl);
@@ -25,7 +25,7 @@ export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch) {
   }
   if (inputs.benchmark?.isin) xetraIsins.push(inputs.benchmark.isin);
 
-  const xetra = await fetchXetraLastPrices(xetraIsins, fetchImpl);
+  const xetra = await fetchXetraLastPrices(xetraIsins, fetchImpl, meta.counter);
 
   /** @type {Map<string, any>} */
   const liveByIsin = new Map();
@@ -39,9 +39,13 @@ export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch) {
     );
   }
 
+  const subrequest_count =
+    meta.counter?.getCount?.() != null ? meta.counter.getCount() : undefined;
+
   return {
     status: estimate.partial_coverage ? "partial" : "ok",
     fetched_at: fetchedAt,
+    ...(subrequest_count != null ? { subrequest_count } : {}),
     delay_minutes: DELAY_MINUTES,
     label:
       "Live estimate (delayed prices, not the official ledger). For learning only — not investment advice.",

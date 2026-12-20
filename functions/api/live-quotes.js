@@ -1,16 +1,29 @@
-import { CACHE_TTL_SECONDS } from "../lib/constants.mjs";
+import {
+  CACHE_TTL_SECONDS,
+  LIVE_QUOTES_CACHE_VERSION,
+} from "../lib/constants.mjs";
 import { buildLiveQuotesPayload } from "../lib/build-response.mjs";
+import { createSubrequestCounter } from "../lib/subrequest-fetch.mjs";
 import bundledInputs from "../data/live_quote_inputs.bundled.mjs";
 
 /** @type {Record<string, { body: string, expires: number }>} */
 const memoryCache = {};
 
+function workersCacheRequest(origin) {
+  return new Request(
+    `${origin}/api/live-quotes?__cache_v=${LIVE_QUOTES_CACHE_VERSION}`,
+    { method: "GET" },
+  );
+}
+
 export async function onRequestGet(context) {
   const cacheCtl = `public, max-age=${CACHE_TTL_SECONDS}`;
+  const origin = new URL(context.request.url).origin;
+  const cacheLookup = workersCacheRequest(origin);
 
   const cfCache = caches?.default;
   if (cfCache) {
-    const hit = await cfCache.match(context.request);
+    const hit = await cfCache.match(cacheLookup);
     if (hit) {
       const cloned = new Response(hit.body, hit);
       cloned.headers.set("Cache-Control", cacheCtl);
@@ -19,7 +32,7 @@ export async function onRequestGet(context) {
   }
 
   const now = Date.now();
-  const memKey = "live-quotes-v1";
+  const memKey = `live-quotes-${LIVE_QUOTES_CACHE_VERSION}`;
   const mem = memoryCache[memKey];
   if (mem && mem.expires > now) {
     return cachedResponse(mem.body, cacheCtl);
@@ -31,6 +44,7 @@ export async function onRequestGet(context) {
   url.hash = "";
 
   let inputs;
+  const counter = createSubrequestCounter(fetch);
   try {
     const inputsRequest = new Request(url.toString(), { method: "GET" });
     const assetFetch = context.env?.ASSETS?.fetch;
@@ -41,7 +55,7 @@ export async function onRequestGet(context) {
     const resJsonOk = (r) =>
       r?.ok && (r.headers.get("content-type") || "").includes("application/json");
     if (!resJsonOk(res)) {
-      res = await fetch(inputsRequest);
+      res = await counter(inputsRequest);
     }
     if (resJsonOk(res)) {
       inputs = await res.json();
@@ -56,16 +70,27 @@ export async function onRequestGet(context) {
   }
 
   try {
-    const payload = await buildLiveQuotesPayload(inputs, fetch);
-    if (payload.status === "unavailable") {
-      return json(payload, 503);
+    const payload = await buildLiveQuotesPayload(inputs, counter, { counter });
+    if (payload.status === "unavailable" || !(payload.estimate?.included_count > 0)) {
+      return json(
+        payload.status === "unavailable"
+          ? payload
+          : {
+              ...payload,
+              status: "unavailable",
+              reason: "No qualifying Xetra delayed trades in the latest files.",
+              label: "Live prices unavailable",
+            },
+        503,
+      );
     }
+
     const body = JSON.stringify(payload);
     memoryCache[memKey] = { body, expires: now + CACHE_TTL_SECONDS * 1000 };
 
     const response = cachedResponse(body, cacheCtl);
     if (cfCache) {
-      context.waitUntil(cfCache.put(context.request, response.clone()));
+      context.waitUntil(cfCache.put(cacheLookup, response.clone()));
     }
     return response;
   } catch (err) {
