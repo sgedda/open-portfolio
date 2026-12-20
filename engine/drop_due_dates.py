@@ -108,17 +108,23 @@ def portfolio_drop_due_since(
     pinned_first = (cross_dates.get(instrument_id) or {}).get(tranche)
     first_cross_note = pinned_first if pinned_first and pinned_first < launch else None
 
-    sym = vol_row.get("symbol")
-    if not sym:
-        return (price_as_of or launch), first_cross_note
-    prices = _read_prices(cfg, sym)
-    if len(prices) < 253:
-        return (price_as_of or launch), first_cross_note
-
     levels = vol_row.get("trigger_levels") or {}
     t = float(vol_row["trigger"])
     mult = {"T1": 1.0, "T2": 1.5, "T3": 2.0}.get(tranche, 1.0)
     lvl = float(levels.get(tranche, mult * t))
+    vol_last = (vol_row.get("last_date") or price_as_of or launch)[:10]
+    dd_now = max(0.0, -float(vol_row.get("drawdown_from_52w_high", 0)))
+
+    sym = vol_row.get("symbol")
+    if not sym:
+        if dd_now >= lvl and vol_last >= launch:
+            return vol_last, first_cross_note
+        return (price_as_of or launch), first_cross_note
+    prices = _read_prices(cfg, sym)
+    if len(prices) < 253:
+        if dd_now >= lvl and vol_last >= launch:
+            return vol_last, first_cross_note
+        return (price_as_of or launch), first_cross_note
 
     for i in range(252, len(prices)):
         d, c = prices[i]
@@ -133,6 +139,11 @@ def portfolio_drop_due_since(
             closes = [p for _, p in window[-200:]]
             if len(closes) < 200 or c <= sum(closes) / len(closes):
                 continue
-        return d.isoformat(), first_cross_note
+        due = d.isoformat()
+        if vol_last and due < vol_last and dd_now >= lvl and vol_last >= launch:
+            due = vol_last
+        return due, first_cross_note
 
+    if dd_now >= lvl and vol_last >= launch:
+        return vol_last, first_cross_note
     return (price_as_of or launch), first_cross_note

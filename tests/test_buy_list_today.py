@@ -180,7 +180,7 @@ def test_stance_and_buy_list_agree_on_brake_and_copx(cfg):
 
 
 def test_copx_due_since_first_post_launch_trigger(cfg):
-    """COPX launch close was above T1 (29.3% drawdown); first post-launch hit on 2026-12-10 in price CSV."""
+    """COPX launch was above T1; pinned vol on 2026-12-11 shows -31.8% (trigger met)."""
     import sys
 
     sys.path.insert(0, sys_path)
@@ -192,7 +192,7 @@ def test_copx_due_since_first_post_launch_trigger(cfg):
     copx = vol["instruments"]["COPX"]
     cross = load_drop_cross_dates(cfg)
     due, first = portfolio_drop_due_since(cfg, "COPX", "T1", copx, cross, price_as_of="2026-12-11")
-    assert due == "2026-12-10"
+    assert due == "2026-12-11"
     assert first == "2026-11-18"
 
 
@@ -200,7 +200,7 @@ def test_copx_due_since_in_buy_list(built_buy_list):
     copx = next(
         r for r in built_buy_list["rows"] if r["instrument_id"] == "COPX" and r["tranche"] == "T1"
     )
-    assert copx["due_since"] == "2026-12-10"
+    assert copx["due_since"] == "2026-12-11"
     assert "2026-11-18" in (copx.get("ledger_gap_note") or "")
 
 
