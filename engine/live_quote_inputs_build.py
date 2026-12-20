@@ -92,4 +92,7 @@ def write_live_quote_inputs(cfg, site_out: str, snapshot_path: str) -> str:
     payload = build_live_quote_inputs(cfg, snapshot)
     out = os.path.join(site_out, "live_quote_inputs.json")
     json.dump(payload, open(out, "w"), indent=2)
+    fn_data = os.path.join(cfg["_dir"], "..", "functions", "data")
+    os.makedirs(fn_data, exist_ok=True)
+    json.dump(payload, open(os.path.join(fn_data, "live_quote_inputs.json"), "w"), indent=2)
     return out

@@ -1,5 +1,6 @@
 import { CACHE_TTL_SECONDS } from "../lib/constants.mjs";
 import { buildLiveQuotesPayload } from "../lib/build-response.mjs";
+import bundledInputs from "../data/live_quote_inputs.json";
 
 /** @type {Record<string, { body: string, expires: number }>} */
 const memoryCache = {};
@@ -25,15 +26,32 @@ export async function onRequestGet(context) {
   }
 
   const url = new URL(context.request.url);
-  const inputsUrl = new URL("/data/live_quote_inputs.json", url.origin);
+  url.pathname = "/data/live_quote_inputs.json";
+  url.search = "";
+  url.hash = "";
 
   let inputs;
   try {
+    const inputsRequest = new Request(url.toString(), { method: "GET" });
     const assetFetch = context.env?.ASSETS?.fetch;
-    const res = assetFetch ? await assetFetch(inputsUrl) : await fetch(inputsUrl);
-    if (!res.ok) throw new Error("inputs missing");
-    inputs = await res.json();
+    let res;
+    if (assetFetch) {
+      res = await assetFetch(inputsRequest);
+    }
+    const resJsonOk = (r) =>
+      r?.ok && (r.headers.get("content-type") || "").includes("application/json");
+    if (!resJsonOk(res)) {
+      res = await fetch(inputsRequest);
+    }
+    if (resJsonOk(res)) {
+      inputs = await res.json();
+    } else {
+      inputs = bundledInputs;
+    }
   } catch {
+    inputs = bundledInputs;
+  }
+  if (!inputs?.positions) {
     return json({ status: "unavailable", reason: "Static portfolio inputs missing." }, 503);
   }
 
