@@ -6,15 +6,11 @@ export const ECB_DAILY_XML =
 export const DB_XETRA_API = "https://mfs.deutsche-boerse.com/api/DETR-posttrade";
 export const DB_DOWNLOAD = "https://mfs.deutsche-boerse.com/api/download/";
 
-export const LSEG_FILES_API = "https://dmd.lseg.com/api/web/files";
-export const LSEG_DOWNLOAD_API = "https://dmd.lseg.com/api/web/download";
-
 export const DELAY_MINUTES = 15;
 
 export const ATTRIBUTION = {
   ecb: "European Central Bank (euro foreign exchange reference rates)",
   db: "Deutsche Börse AG — Xetra delayed post-trade (MiFID II Art. 13)",
-  lseg: "London Stock Exchange Group — XLON delayed post-trade (MiFID II Art. 13)",
 };
 
 export const NO_REDISTRIBUTION_NOTICE =

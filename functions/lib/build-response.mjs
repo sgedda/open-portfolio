@@ -5,7 +5,6 @@ import {
 } from "./constants.mjs";
 import { fetchEcbFx } from "./fetch-ecb-fx.mjs";
 import { fetchXetraLastPrices } from "./fetch-xetra-delayed.mjs";
-import { fetchLsegXlonLastPrices } from "./fetch-lseg-delayed.mjs";
 import { buildLiveEstimate } from "./live-estimate.mjs";
 
 /**
@@ -21,38 +20,39 @@ export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch) {
   }
 
   const xetraIsins = [];
-  const xlonIsins = [];
   for (const p of inputs.positions || []) {
-    if (p.venue === "xlon") xlonIsins.push(p.isin);
-    else xetraIsins.push(p.isin);
+    if (p.permitted_live_delayed !== false) xetraIsins.push(p.isin);
   }
   if (inputs.benchmark?.isin) xetraIsins.push(inputs.benchmark.isin);
 
-  const [xetra, xlon] = await Promise.all([
-    fetchXetraLastPrices(xetraIsins, fetchImpl),
-    fetchLsegXlonLastPrices(xlonIsins, fetchImpl),
-  ]);
+  const xetra = await fetchXetraLastPrices(xetraIsins, fetchImpl);
 
   /** @type {Map<string, any>} */
   const liveByIsin = new Map();
   for (const [isin, q] of xetra) liveByIsin.set(isin, { ...q, source: "db_xetra" });
-  for (const [isin, q] of xlon) liveByIsin.set(isin, { ...q, source: "lseg_xlon" });
 
   const estimate = buildLiveEstimate(inputs, liveByIsin, fx);
-  const anyLive = estimate.holdings.some((h) => h.status === "live_delayed");
+  const anyLive = estimate.included_count > 0;
 
   return {
-    status: anyLive ? "ok" : "partial",
+    status: anyLive ? (estimate.partial_coverage ? "partial" : "ok") : "partial",
     fetched_at: fetchedAt,
     delay_minutes: DELAY_MINUTES,
     label:
       "Live estimate (delayed prices, not the official ledger). For learning only — not investment advice.",
     sources: [
-      { id: "ecb_fx", name: ATTRIBUTION.ecb, url: "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml" },
-      { id: "db_xetra", name: ATTRIBUTION.db, url: "https://www.mds.deutsche-boerse.com/mds-en/real-time-data/Delayed-data" },
-      { id: "lseg_xlon", name: ATTRIBUTION.lseg, url: "https://dmd.lseg.com/" },
+      {
+        id: "ecb_fx",
+        name: ATTRIBUTION.ecb,
+        url: "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+      },
+      {
+        id: "db_xetra",
+        name: ATTRIBUTION.db,
+        url: "https://www.mds.deutsche-boerse.com/mds-en/real-time-data/Delayed-data",
+      },
     ],
-    attribution_text: `${ATTRIBUTION.ecb}; ${ATTRIBUTION.db}; ${ATTRIBUTION.lseg}.`,
+    attribution_text: `${ATTRIBUTION.ecb}; ${ATTRIBUTION.db}.`,
     no_redistribution_notice: NO_REDISTRIBUTION_NOTICE,
     fx,
     estimate,
@@ -65,6 +65,7 @@ export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch) {
       excess_return_pp: inputs.official_excess_return_pp,
     },
     vix_note: inputs.vix_note,
+    excluded_live_sources_note: inputs.excluded_live_sources_note,
   };
 }
 

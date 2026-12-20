@@ -5,36 +5,47 @@ import { buildLiveQuotesPayload } from "../lib/build-response.mjs";
 const memoryCache = {};
 
 export async function onRequestGet(context) {
+  const cacheCtl = `public, max-age=${CACHE_TTL_SECONDS}`;
+
+  const cfCache = caches?.default;
+  if (cfCache) {
+    const hit = await cfCache.match(context.request);
+    if (hit) {
+      const cloned = new Response(hit.body, hit);
+      cloned.headers.set("Cache-Control", cacheCtl);
+      return cloned;
+    }
+  }
+
+  const now = Date.now();
+  const memKey = "live-quotes-v1";
+  const mem = memoryCache[memKey];
+  if (mem && mem.expires > now) {
+    return cachedResponse(mem.body, cacheCtl);
+  }
+
   const url = new URL(context.request.url);
   const inputsUrl = new URL("/data/live_quote_inputs.json", url.origin);
 
   let inputs;
   try {
-    const res = await context.env?.ASSETS?.fetch
-      ? context.env.ASSETS.fetch(inputsUrl)
-      : fetch(inputsUrl);
+    const assetFetch = context.env?.ASSETS?.fetch;
+    const res = assetFetch ? await assetFetch(inputsUrl) : await fetch(inputsUrl);
     if (!res.ok) throw new Error("inputs missing");
     inputs = await res.json();
   } catch {
     return json({ status: "unavailable", reason: "Static portfolio inputs missing." }, 503);
   }
 
-  const cacheKey = "live-quotes-v1";
-  const now = Date.now();
-  const cached = memoryCache[cacheKey];
-  if (cached && cached.expires > now) {
-    return cachedResponse(cached.body);
-  }
-
   try {
     const payload = await buildLiveQuotesPayload(inputs, fetch);
     const body = JSON.stringify(payload);
-    memoryCache[cacheKey] = { body, expires: now + CACHE_TTL_SECONDS * 1000 };
+    memoryCache[memKey] = { body, expires: now + CACHE_TTL_SECONDS * 1000 };
 
-    const cfCache = caches.default;
-    const response = cachedResponse(body);
-    response.headers.set("Cache-Control", `public, max-age=${CACHE_TTL_SECONDS}`);
-    context.waitUntil(cfCache.put(context.request, response.clone()));
+    const response = cachedResponse(body, cacheCtl);
+    if (cfCache) {
+      context.waitUntil(cfCache.put(context.request, response.clone()));
+    }
     return response;
   } catch (err) {
     return json(
@@ -48,12 +59,13 @@ export async function onRequestGet(context) {
   }
 }
 
-function cachedResponse(body) {
+function cachedResponse(body, cacheCtl) {
   return new Response(body, {
     status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",
+      "Cache-Control": cacheCtl,
     },
   });
 }

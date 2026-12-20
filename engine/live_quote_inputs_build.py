@@ -31,12 +31,14 @@ def build_live_quote_inputs(cfg, snapshot: dict) -> dict:
         v = vol_inst.get(iid) or {}
         ex = (uni.get(iid) or {}).get("exchange") or ""
         venue = "xlon" if "london" in ex.lower() else "xetra"
+        permitted = venue != "xlon"
         row = dict(
             instrument_id=iid,
             isin=(p.get("isin") or "").strip(),
             units=float(p.get("units") or 0),
             currency=p.get("currency") or "EUR",
             venue=venue,
+            permitted_live_delayed=permitted,
             ledger_price=float(p.get("price") or 0),
             ledger_price_date=(p.get("price_fetch_time") or snapshot.get("total", {}).get("snapshot_date") or "")[:10],
             ledger_price_source=p.get("price_source") or "ledger snapshot",
@@ -76,6 +78,11 @@ def build_live_quote_inputs(cfg, snapshot: dict) -> dict:
         vix_note=(
             "VIX is not shown live: Cboe index values require a separate display/redistribution "
             "licence for public websites. Use pinned indicators for VIX."
+        ),
+        excluded_live_sources_note=(
+            "BTCW (London listing) has no delayed price we may republish on this site without an "
+            "LSEG redistribution agreement; it is excluded from the live estimate. Ledger prices "
+            "from third-party APIs (e.g. Yahoo) are never shown in the live block."
         ),
     )
 
