@@ -37,8 +37,8 @@
       "position_cap_headroom_pp": 7.0,
       "theme_cap_headroom_pp": 7.0,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11",
-      "ledger_gap_note": "Due since 2026-12-11 for this portfolio (price first crossed trigger on 2026-11-18), not yet recorded in the ledger"
+      "due_since": "2026-12-10",
+      "ledger_gap_note": "Due since 2026-12-10 for this portfolio (price first crossed trigger on 2026-11-18), not yet recorded in the ledger"
     },
     {
       "instrument_id": "BTCW",
@@ -62,7 +62,6 @@
       "position_cap_headroom_pp": 2.8,
       "theme_cap_headroom_pp": 2.8,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11",
       "ledger_gap_note": null
     },
     {
@@ -87,7 +86,6 @@
       "position_cap_headroom_pp": 7.0,
       "theme_cap_headroom_pp": 17.51,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11",
       "ledger_gap_note": null
     },
     {
@@ -118,7 +116,6 @@
       "position_cap_headroom_pp": 5.7,
       "theme_cap_headroom_pp": 17.51,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11",
       "ledger_gap_note": null
     },
     {
@@ -149,7 +146,6 @@
       "position_cap_headroom_pp": 3.5,
       "theme_cap_headroom_pp": 3.5,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11",
       "ledger_gap_note": null
     },
     {
@@ -180,7 +176,6 @@
       "position_cap_headroom_pp": 4.28,
       "theme_cap_headroom_pp": 17.51,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11",
       "ledger_gap_note": null
     },
     {
@@ -211,7 +206,6 @@
       "position_cap_headroom_pp": 12.53,
       "theme_cap_headroom_pp": 17.51,
       "price_as_of": "2026-12-11",
-      "due_since": "2026-12-11",
       "ledger_gap_note": null
     }
   ],
@@ -239,8 +233,8 @@
         "position_cap_headroom_pp": 7.0,
         "theme_cap_headroom_pp": 7.0,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11",
-        "ledger_gap_note": "Due since 2026-12-11 for this portfolio (price first crossed trigger on 2026-11-18), not yet recorded in the ledger"
+        "due_since": "2026-12-10",
+        "ledger_gap_note": "Due since 2026-12-10 for this portfolio (price first crossed trigger on 2026-11-18), not yet recorded in the ledger"
       }
     ],
     "waiting": [
@@ -266,7 +260,6 @@
         "position_cap_headroom_pp": 2.8,
         "theme_cap_headroom_pp": 2.8,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11",
         "ledger_gap_note": null
       }
     ],
@@ -293,7 +286,6 @@
         "position_cap_headroom_pp": 7.0,
         "theme_cap_headroom_pp": 17.51,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11",
         "ledger_gap_note": null
       }
     ],
@@ -326,7 +318,6 @@
         "position_cap_headroom_pp": 5.7,
         "theme_cap_headroom_pp": 17.51,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11",
         "ledger_gap_note": null
       },
       {
@@ -357,7 +348,6 @@
         "position_cap_headroom_pp": 3.5,
         "theme_cap_headroom_pp": 3.5,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11",
         "ledger_gap_note": null
       },
       {
@@ -388,7 +378,6 @@
         "position_cap_headroom_pp": 4.28,
         "theme_cap_headroom_pp": 17.51,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11",
         "ledger_gap_note": null
       },
       {
@@ -419,7 +408,6 @@
         "position_cap_headroom_pp": 12.53,
         "theme_cap_headroom_pp": 17.51,
         "price_as_of": "2026-12-11",
-        "due_since": "2026-12-11",
         "ledger_gap_note": null
       }
     ]
@@ -430,8 +418,8 @@
       "instrument_id": "COPX",
       "tranche": "T1",
       "name": "Global X Copper Miners UCITS ETF USD Accumulating",
-      "due_since": "2026-12-11",
-      "note": "Due since 2026-12-11 for this portfolio (price first crossed trigger on 2026-11-18), not yet recorded in the ledger"
+      "due_since": "2026-12-10",
+      "note": "Due since 2026-12-10 for this portfolio (price first crossed trigger on 2026-11-18), not yet recorded in the ledger"
     }
   ]
 }

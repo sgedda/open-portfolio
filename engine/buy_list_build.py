@@ -144,24 +144,27 @@ def compute_buy_list(
             planned_pct_nav_capped = min(planned_pct_nav_capped, theme_headroom)
         planned_sek = round(nav * planned_pct_nav_capped / 100.0, 0)
 
-        due_since, first_cross = portfolio_drop_due_since(
-            cfg,
-            iid,
-            tranche,
-            vol_row,
-            cross_dates,
-            price_as_of=price_as_of,
-            trend_variant_b=trend_b,
-        )
+        due_since = None
+        first_cross = None
         ledger_gap_note = None
-        if status_key == "ready" and (iid, tranche) not in ledger:
-            if first_cross:
-                ledger_gap_note = (
-                    f"Due since {due_since} for this portfolio (price first crossed trigger on {first_cross}), "
-                    "not yet recorded in the ledger"
-                )
-            else:
-                ledger_gap_note = f"Due since {due_since}, not yet recorded in the ledger"
+        if status_key == "ready":
+            due_since, first_cross = portfolio_drop_due_since(
+                cfg,
+                iid,
+                tranche,
+                vol_row,
+                cross_dates,
+                price_as_of=price_as_of,
+                trend_variant_b=trend_b,
+            )
+            if (iid, tranche) not in ledger:
+                if due_since and first_cross:
+                    ledger_gap_note = (
+                        f"Due since {due_since} for this portfolio (price first crossed trigger on {first_cross}), "
+                        "not yet recorded in the ledger"
+                    )
+                elif due_since:
+                    ledger_gap_note = f"Due since {due_since}, not yet recorded in the ledger"
 
         trade = ledger.get((iid, tranche))
         trade_info = None
@@ -206,7 +209,7 @@ def compute_buy_list(
                 position_cap_headroom_pp=round(pos_headroom, 2) if pos_headroom is not None else None,
                 theme_cap_headroom_pp=round(theme_headroom, 2) if theme_headroom is not None else None,
                 price_as_of=vol_row.get("last_date") or price_as_of,
-                due_since=due_since,
+                **({"due_since": due_since} if due_since else {}),
                 ledger_gap_note=ledger_gap_note,
             )
         )
@@ -280,11 +283,11 @@ def compute_buy_list(
             instrument_id=r["instrument_id"],
             tranche=r["tranche"],
             name=r["name"],
-            due_since=r["due_since"],
+            **({"due_since": r["due_since"]} if r.get("due_since") else {}),
             note=r.get("ledger_gap_note"),
         )
         for r in rows
-        if r["status_key"] == "ready"
+        if r["status_key"] == "ready" and r.get("due_since")
     ]
 
     grouped = {k: [r for r in rows if r["status_key"] == k] for k in STATUS_ORDER}

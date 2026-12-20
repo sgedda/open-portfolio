@@ -180,7 +180,7 @@ def test_stance_and_buy_list_agree_on_brake_and_copx(cfg):
 
 
 def test_copx_due_since_first_post_launch_trigger(cfg):
-    """COPX launch was above T1; pinned vol on 2026-12-11 shows -31.8% (trigger met)."""
+    """COPX launch close was above T1; first post-launch close meeting T1 is in pinned prices_4COP.DE.csv."""
     import sys
 
     sys.path.insert(0, sys_path)
@@ -192,7 +192,7 @@ def test_copx_due_since_first_post_launch_trigger(cfg):
     copx = vol["instruments"]["COPX"]
     cross = load_drop_cross_dates(cfg)
     due, first = portfolio_drop_due_since(cfg, "COPX", "T1", copx, cross, price_as_of="2026-12-11")
-    assert due == "2026-12-11"
+    assert due == "2026-12-10"
     assert first == "2026-11-18"
 
 
@@ -200,8 +200,22 @@ def test_copx_due_since_in_buy_list(built_buy_list):
     copx = next(
         r for r in built_buy_list["rows"] if r["instrument_id"] == "COPX" and r["tranche"] == "T1"
     )
-    assert copx["due_since"] == "2026-12-11"
+    assert copx["due_since"] == "2026-12-10"
     assert "2026-11-18" in (copx.get("ledger_gap_note") or "")
+
+
+def test_due_since_not_shared_across_all_rows(built_buy_list):
+    """Only rule-triggered rows carry due_since; dates must not all match price_as_of."""
+    dated_rows = [r for r in built_buy_list["rows"] if r.get("due_since")]
+    assert len(dated_rows) == 1
+    assert dated_rows[0]["instrument_id"] == "COPX"
+    assert dated_rows[0]["due_since"] != built_buy_list["price_as_of"]
+
+
+def test_non_ready_rows_have_no_due_since(built_buy_list):
+    for r in built_buy_list["rows"]:
+        if r["status_key"] in ("waiting", "approaching", "done"):
+            assert r.get("due_since") in (None, ""), (r["instrument_id"], r["status_key"])
 
 
 def test_ready_gaps_listed_in_ledger_gaps(built_buy_list):

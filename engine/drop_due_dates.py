@@ -99,8 +99,8 @@ def portfolio_drop_due_since(
     *,
     price_as_of: str,
     trend_variant_b: bool = True,
-) -> tuple[str, str | None]:
-    """First close on or after launch when tranche trigger was met (ledger R-DROP not required)."""
+) -> tuple[str | None, str | None]:
+    """First close on or after portfolio launch when this tranche's rules were satisfied, or None."""
     from valuation_brake_util import portfolio_launch_date
 
     launch = portfolio_launch_date(cfg)
@@ -112,19 +112,13 @@ def portfolio_drop_due_since(
     t = float(vol_row["trigger"])
     mult = {"T1": 1.0, "T2": 1.5, "T3": 2.0}.get(tranche, 1.0)
     lvl = float(levels.get(tranche, mult * t))
-    vol_last = (vol_row.get("last_date") or price_as_of or launch)[:10]
-    dd_now = max(0.0, -float(vol_row.get("drawdown_from_52w_high", 0)))
 
     sym = vol_row.get("symbol")
     if not sym:
-        if dd_now >= lvl and vol_last >= launch:
-            return vol_last, first_cross_note
-        return (price_as_of or launch), first_cross_note
+        return None, first_cross_note
     prices = _read_prices(cfg, sym)
     if len(prices) < 253:
-        if dd_now >= lvl and vol_last >= launch:
-            return vol_last, first_cross_note
-        return (price_as_of or launch), first_cross_note
+        return None, first_cross_note
 
     for i in range(252, len(prices)):
         d, c = prices[i]
@@ -139,11 +133,6 @@ def portfolio_drop_due_since(
             closes = [p for _, p in window[-200:]]
             if len(closes) < 200 or c <= sum(closes) / len(closes):
                 continue
-        due = d.isoformat()
-        if vol_last and due < vol_last and dd_now >= lvl and vol_last >= launch:
-            due = vol_last
-        return due, first_cross_note
+        return d.isoformat(), first_cross_note
 
-    if dd_now >= lvl and vol_last >= launch:
-        return vol_last, first_cross_note
-    return (price_as_of or launch), first_cross_note
+    return None, first_cross_note
