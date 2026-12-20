@@ -83,8 +83,12 @@ def test_valuation_brake_halves_tranche_component_when_above_dial(cfg):
     vol = json.load(open(pinned_volatility_path(cfg)))
     snap = json.load(open(os.path.join(out_dir, "snapshot.json")))
     ind = json.load(open(os.path.join(out_dir, "indicators.json")))
+    for iid, row in vol["instruments"].items():
+        if row.get("last_date"):
+            row["last_date"] = "2026-12-14"
     fresh = compute_rule_stance(vol, snap, ind, cfg)
     assert fresh.get("valuation_brake_on")
+    assert fresh.get("rules_as_of") >= "2026-12-13"
     assert any("half size" in (d.get("text") or "") for d in fresh.get("drivers") or [])
     assert fresh["components"]["tranches"] < 45.0
     assert len(fresh.get("drop_trigger_holdings") or []) >= 1
@@ -117,7 +121,8 @@ def test_rule_stance_parts_and_drivers_recompute(cfg):
         for d in fresh["drivers"]
         if d.get("rulebook_href") in tranche_hrefs and d["contribution"] > 0
     )
-    assert tr_from_drivers == pytest.approx(c["tranches"], abs=1e-6)
+    expected_tr = c.get("tranches_before_cap") or c["tranches"]
+    assert tr_from_drivers == pytest.approx(expected_tr, abs=1e-6)
     assert c["tranches"] == pytest.approx(
         c["total_unrounded"] - c["fear"] - c["trims"] - c["dial"], abs=1e-6
     )

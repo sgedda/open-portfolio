@@ -1,0 +1,245 @@
+---
+import { renderMarkdown } from "../lib/markdown";
+
+/** MAR-safe: fictional portfolio rule output from pinned data — not reader advice. */
+export type BuyListRow = {
+  instrument_id: string;
+  name: string;
+  ticker: string;
+  theme: string;
+  tranche: string;
+  status_key: string;
+  status_label: string;
+  trade?: {
+    trade_id: string;
+    date: string;
+    href: string;
+    executed_sek?: number;
+    size_label?: string;
+  } | null;
+  executed_sek?: number | null;
+  executed_size_label?: string | null;
+  planned_pct_of_target: number;
+  planned_pct_nav: number;
+  planned_sek: number;
+  half_size_applied: boolean;
+  half_size_note?: string | null;
+  drawdown_pct: number;
+  trigger_pct: number;
+  position_cap_headroom_pp?: number | null;
+  theme_cap_headroom_pp?: number | null;
+  price_as_of: string;
+  due_since?: string;
+  ledger_gap_note?: string | null;
+};
+
+export type BuyListData = {
+  title: string;
+  price_as_of: string;
+  nav_sek: number;
+  valuation_brake_on?: boolean;
+  rules_as_of?: string;
+  funding: {
+    reserve_id: string;
+    reserve_name: string;
+    reserve_pct: number;
+    reserve_sek: number;
+    planned_deploy_sek: number;
+    remaining_reserve_sek: number;
+  };
+  rows: BuyListRow[];
+  empty: boolean;
+};
+
+type Props = {
+  data: BuyListData;
+};
+
+const { data } = Astro.props;
+const groupOrder: { key: string; title: string }[] = [
+  { key: "ready", title: "Rule triggered" },
+  { key: "waiting", title: "Waiting for trend filter" },
+  { key: "approaching", title: "Approaching trigger" },
+  { key: "done", title: "Already bought" },
+];
+
+function fmtSek(n: number): string {
+  return `${Math.round(n).toLocaleString("sv-SE")} SEK`;
+}
+
+const byGroup = groupOrder.map((g) => ({
+  ...g,
+  rows: data.rows.filter((r) => r.status_key === g.key),
+}));
+const hasRows = !data.empty && data.rows.length > 0;
+---
+
+<section class="buy-list-wrap" aria-labelledby="buy-list-heading">
+  <div class="buy-list-main card">
+    <header class="buy-list__head">
+      <h2 id="buy-list-heading">{data.title}</h2>
+      <p class="muted buy-list__mar">
+        Not a recommendation. Fictional paper portfolio — see <a href="/disclaimer/">MAR notice</a>.
+      </p>
+      <p class="muted buy-list__sub">
+        From pinned drop triggers, fear tiers (when VIX qualifies), ledger weights, and{" "}
+        <a href="/rulebook/#4b-valuation-brake-v23-forward-from-2026-12-13">rule 4b valuation brake</a> — for this
+        fictional portfolio only. <strong>T1</strong> / <strong>T2</strong> = first / second drop-buy size step;{" "}
+        <strong>NAV</strong> = total portfolio value in SEK.
+      </p>
+      {data.valuation_brake_on && (
+        <p class="buy-list__brake muted">
+          Rule 4b: drop tranche sizes halved while invested share is above the valuation dial aim (from 2026-12-13).
+        </p>
+      )}
+    </header>
+
+    {hasRows ? (
+      <>
+        {byGroup.map(
+          (g) =>
+            g.rows.length > 0 && (
+              <div class="buy-list__group">
+                <h3 class="buy-list__group-title">{g.title}</h3>
+                <ul class="buy-list-cards">
+                  {g.rows.map((r) => (
+                    <li class="buy-list-card">
+                      <div class="buy-list-card__primary">
+                        <strong class="buy-list-card__id">{r.instrument_id}</strong>
+                        <span class="buy-list-card__status">{r.status_label}</span>
+                        <span class="mono buy-list-card__tranche">{r.tranche}</span>
+                      </div>
+                      <p class="muted buy-list-card__name">{r.name}</p>
+                      <dl class="buy-list-card__dl">
+                        <div>
+                          <dt>Drawdown vs trigger</dt>
+                          <dd>
+                            −{r.drawdown_pct}% vs {r.trigger_pct}%
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>{r.status_key === "done" ? "Executed size" : "Planned size"}</dt>
+                          <dd>
+                            {r.status_key === "done" && r.executed_sek != null ? (
+                              <>
+                                {fmtSek(r.executed_sek)}
+                                {r.executed_size_label && (
+                                  <span class="muted"> · {r.executed_size_label}</span>
+                                )}
+                              </>
+                            ) : (
+                              <>
+                                ~{r.planned_pct_nav}% of portfolio · {fmtSek(r.planned_sek)}
+                                <span class="muted"> ({r.planned_pct_of_target}% of position target)</span>
+                              </>
+                            )}
+                            {r.half_size_applied && r.half_size_note && (
+                              <span class="buy-list__half"> · {r.half_size_note}</span>
+                            )}
+                          </dd>
+                        </div>
+                        {r.ledger_gap_note && (
+                          <div>
+                            <dt>Ledger</dt>
+                            <dd>{r.ledger_gap_note}</dd>
+                          </div>
+                        )}
+                        {(r.position_cap_headroom_pp != null || r.theme_cap_headroom_pp != null) && (
+                          <div>
+                            <dt>Room under caps</dt>
+                            <dd>
+                              {r.position_cap_headroom_pp != null && (
+                                <span>Position: {r.position_cap_headroom_pp} percentage points</span>
+                              )}
+                              {r.theme_cap_headroom_pp != null && (
+                                <>
+                                  <br />
+                                  <span>Theme: {r.theme_cap_headroom_pp} percentage points</span>
+                                </>
+                              )}
+                            </dd>
+                          </div>
+                        )}
+                        <div>
+                          <dt>Theme</dt>
+                          <dd>{r.theme}</dd>
+                        </div>
+                      </dl>
+                      {r.trade && (
+                        <p class="buy-list-card__trade">
+                          <a href={r.trade.href}>
+                            Ledger {r.trade.date} ({r.trade.trade_id})
+                          </a>
+                        </p>
+                      )}
+                      <p class="mono muted buy-list-card__asof">Prices as of {r.price_as_of}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+        )}
+        <p class="buy-list__funding muted">
+          <strong>Funding:</strong> ready buys would fund from the cash reserve fund ({data.funding.reserve_id}) —{" "}
+          {fmtSek(data.funding.reserve_sek)} ({data.funding.reserve_pct}% of portfolio value) today. If all ready lines
+          executed at planned size, about {fmtSek(data.funding.planned_deploy_sek)} would leave ~{fmtSek(data.funding.remaining_reserve_sek)} in
+          the reserve.
+        </p>
+      </>
+    ) : (
+      <p class="buy-list__empty">Nothing to buy today — no drop or fear tranche lines are active on pinned data.</p>
+    )}
+
+    <p class="muted buy-list__meta">
+      Portfolio snapshot value ~{fmtSek(data.nav_sek)}. Price triggers as of {data.price_as_of}.
+    </p>
+  </div>
+</section>
+
+<style>
+  .buy-list-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .buy-list-card {
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 8px;
+    padding: 0.65rem 0.75rem;
+    background: var(--card-bg, #fff);
+  }
+  .buy-list-card__primary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.5rem;
+  }
+  .buy-list-card__status {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .buy-list-card__tranche {
+    margin-left: auto;
+    font-size: 0.85rem;
+  }
+  .buy-list-card__dl {
+    margin: 0.5rem 0 0;
+    font-size: 0.82rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .buy-list-card__dl dt {
+    font-weight: 600;
+    margin: 0;
+  }
+  .buy-list-card__dl dd {
+    margin: 0.1rem 0 0;
+  }
+  .buy-list__mar {
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem;
+  }
+</style>

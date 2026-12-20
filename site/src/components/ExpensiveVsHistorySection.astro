@@ -1,0 +1,61 @@
+---
+import type { CheapVsHistoryItem } from "../lib/cheap_vs_history";
+import { formatPercentileLabel } from "../lib/cheap_vs_history";
+import { renderMarkdown } from "../lib/markdown";
+
+export type ExpensiveVsHistoryPayload = {
+  disclaimer: string;
+  section_explainer?: {
+    title: string;
+    body: string;
+    rules_no_sell?: string;
+  };
+  items: CheapVsHistoryItem & { expensive_episodes_compact?: string | null }[];
+};
+
+type Props = {
+  data: ExpensiveVsHistoryPayload;
+};
+
+const { data } = Astro.props;
+const items = [...(data.items || [])].filter((i) => i.percentile != null);
+items.sort((a, b) => (b.percentile as number) - (a.percentile as number));
+const top = items.slice(0, 12);
+---
+
+<section class="card cheap-history expensive-history" aria-labelledby="expensive-history-heading">
+  <h2 id="expensive-history-heading">Expensive vs their own history</h2>
+  {data.section_explainer && (
+    <aside class="cheap-history__explainer" role="note">
+      <p class="cheap-history__explainer-title"><strong>{data.section_explainer.title}</strong></p>
+      <div class="markdown-body" set:html={renderMarkdown(data.section_explainer.body)} />
+      {data.section_explainer.rules_no_sell && (
+        <div class="markdown-body" set:html={renderMarkdown(data.section_explainer.rules_no_sell)} />
+      )}
+    </aside>
+  )}
+  <p class="muted cheap-history__lead">
+    {data.disclaimer}
+    <a href="/expensive-vs-history/">Full ranking &amp; context →</a>
+    · <a href="/cheap-vs-history/">Cheap vs history →</a>
+  </p>
+  <ol class="cheap-history__list">
+    {
+      top.map((item) => (
+        <li class="cheap-history__row">
+          <a class="cheap-history__name" href={`/expensive-vs-history/${item.id}/`}>
+            {item.name}
+          </a>
+          <span class:list={["cheap-history__band", `cheap-history__band--${item.band}`]}>{item.band_label}</span>
+          <div class="cheap-history__bar-wrap" aria-hidden="true">
+            <span class="cheap-history__bar cheap-history__bar--expensive" style={`width: ${Math.max(4, item.percentile as number)}%`} />
+          </div>
+          <span class="cheap-history__pct muted">{formatPercentileLabel(item.percentile as number)}</span>
+          {(item as any).expensive_episodes_compact && (
+            <span class="cheap-history__ep muted">{(item as any).expensive_episodes_compact}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</section>

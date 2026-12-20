@@ -185,7 +185,10 @@ def compute_rule_stance(
     from rulebook_anchors import href_for_subsection
 
     brake_href = href_for_subsection(os.path.join(cfg["_dir"], "rulebook.md"), "valuation brake")
-    valuation_brake_on = inv > dial_tgt + 0.05
+    from valuation_brake_util import rules_evaluation_as_of, valuation_brake_active
+
+    rules_as_of = rules_evaluation_as_of(snapshot, volatility)
+    valuation_brake_on = valuation_brake_active(rules_as_of, inv, dial_tgt, cfg)
     score = 0.0
     drivers: list[Driver] = []
 
@@ -316,6 +319,7 @@ def compute_rule_stance(
     return dict(
         method=METHOD_DOC,
         as_of=inputs_as_of["snapshot_weights"] or inputs_as_of["volatility_triggers"],
+        rules_as_of=rules_as_of,
         inputs_as_of=inputs_as_of,
         score=score_i,
         stance_label=label,

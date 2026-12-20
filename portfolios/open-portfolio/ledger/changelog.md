@@ -147,6 +147,13 @@ Append-only. New entries go at the end. History is never rewritten. Format: see 
 - **Affects past results?** No (forward from effective date; hypothetical crash-lab totals updated for education only)
 - **Commit:** (set on merge)
 
+## [2026-12-13] Rulebook §4 — cap clip on tranche size (clarification)
+- **Type:** documentation
+- **What changed:** Added one sentence to §4 drop tranches: the engine **clips** tranche buy size to remaining position and theme cap headroom when planning or executing buys.
+- **Why:** Buy-list review — planned sizes must match the engine and rulebook; caps already blocked oversized buys.
+- **Effective:** 2026-12-13
+- **Affects past results?** No (clarifies existing engine behaviour)
+
 ## [2026-12-13] Thesis and CAPE “stay expensive” education copy
 - **Type:** documentation
 - **What changed:** Added balanced **“Why it might stay expensive”** note (US Shiller CAPE on Markets home thermometer, `/cheap-vs-history/us-shiller-cape/`, indicators CAPE) including AI/productivity vs CPI vs asset-liquidity arguments with citations. Pinned **FRED GFDEGDQ188S** federal debt ÷ GDP with chart (financial-repression context, caps/tranches caveat). Appended **Update 2026-12-13** sections to **bitcoin** and **gold** thesis pages (inflation CPI doesn’t show / purchasing power vs assets; Bitcoin liquidity caveat and size cap). Prior thesis text and earlier changelog lines unchanged.

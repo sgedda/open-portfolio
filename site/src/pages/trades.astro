@@ -31,7 +31,7 @@ const rows = (trades || []).filter((t) => !(t.instrument_id === "XEON" && t.side
         {rows.map((t: any) => {
           const inst = getInstrument(t.instrument_id, instruments);
           return (
-            <tr>
+            <tr id={t.trade_id}>
               <td class="mono">{t.trade_id}</td>
               <td>
                 <InstrumentDisplay id={t.instrument_id} inst={inst} compact={true} />

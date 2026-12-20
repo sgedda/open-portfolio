@@ -1,0 +1,58 @@
+---
+import { renderMarkdown } from "../lib/markdown";
+
+export type TrimRow = {
+  instrument_id: string;
+  rule_label: string;
+  current_pct: number;
+  threshold_pct: number;
+  distance_pp: number;
+  status_label: string;
+};
+
+export type TrimListData = {
+  empty: boolean;
+  closest_holdings: TrimRow[];
+  valuation_dial_note: string;
+  weight_basis_note?: string;
+  next_quarterly_rebalance?: string;
+};
+
+type Props = {
+  data: TrimListData;
+};
+
+const { data } = Astro.props;
+const closest = (data.closest_holdings || []).slice(0, 3);
+---
+
+<section class="trim-list-compact card" aria-labelledby="trim-list-heading">
+  <h2 id="trim-list-heading">What the rules would trim today</h2>
+  <p class="muted trim-list-compact__line">
+    {data.empty ? (
+      <strong>Rules: nothing to trim today</strong>
+    ) : (
+      <>
+        <strong>Rules: trims due on caps / take-profit</strong> — see{" "}
+        <a href="/expensive-vs-history/">expensive vs history</a> for valuation context (does not trigger sells).
+      </>
+    )}
+  </p>
+  {data.weight_basis_note && (
+    <div class="muted trim-list-compact__dial markdown-body" set:html={renderMarkdown(data.weight_basis_note)} />
+  )}
+  <div class="muted trim-list-compact__dial markdown-body" set:html={renderMarkdown(data.valuation_dial_note)} />
+  {closest.length > 0 && (
+    <ul class="trim-list-compact__closest">
+      {closest.map((r) => (
+        <li>
+          <strong>{r.instrument_id}</strong> — {r.rule_label}: {r.distance_pp} percentage points to line ({r.current_pct}%
+          vs {r.threshold_pct}% of portfolio value)
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="muted trim-list-compact__more">
+    <a href="/rulebook/#8-taking-profits">Take-profit &amp; caps (rulebook section 8)</a>
+  </p>
+</section>
