@@ -147,6 +147,7 @@ test("buildLiveQuotesPayload unavailable when no delayed trades", async () => {
   };
   const payload = await buildLiveQuotesPayload(SAMPLE_INPUTS, fetchImpl);
   assert.equal(payload.status, "unavailable");
+  assert.match(payload.reason, /Deutsche Börse delayed feed failed/);
 });
 
 test("xetra fetch stops within subrequest budget when ISINs resolve early", async () => {
@@ -175,14 +176,25 @@ test("xetra fetch stops within subrequest budget when ISINs resolve early", asyn
     if (u.includes("download")) {
       downloads += 1;
       return {
+        status: 301,
+        ok: false,
+        headers: {
+          get: (n) =>
+            String(n).toLowerCase() === "location" ? "https://storage.test/minute.gz" : null,
+        },
+      };
+    }
+    if (u.includes("storage.test")) {
+      return {
         ok: true,
+        status: 200,
         arrayBuffer: async () => gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
       };
     }
     return { ok: false };
   });
   const out = await fetchXetraLastPrices([isin], counter, counter);
-  assert.ok(out.has(isin));
+  assert.ok(out.prices.has(isin));
   assert.ok(counter.getCount() <= WORKER_SUBREQUEST_LIMIT);
   assert.ok(downloads <= 37, `expected early stop, got ${downloads} minute downloads`);
 });
@@ -248,6 +260,37 @@ test("onRequestGet caches only successful payloads under versioned cache key", a
   const res = await onRequestGet(context);
   assert.equal(res.status, 200);
   assert.match(cachedKey, /__cache_v=/);
+});
+
+test("fetchDbGzip retries 429 on download API", async () => {
+  const { fetchDbGzipFile } = await import("../functions/lib/fetch-db-gzip.mjs");
+  const gz = zlib.gzipSync('{"x":1}\n');
+  let apiCalls = 0;
+  const buf = await fetchDbGzipFile(
+    "DETR-posttrade-2026-12-18T16_30.json.gz",
+    "https://example.test/download/",
+    async (url) => {
+      const u = String(url);
+      if (u.includes("download/")) {
+        apiCalls += 1;
+        if (apiCalls === 1) return { status: 429, ok: false };
+        return {
+          status: 301,
+          ok: false,
+          headers: {
+            get: (n) =>
+              String(n).toLowerCase() === "location" ? "https://storage.test/f.gz" : null,
+          },
+        };
+      }
+      return {
+        ok: true,
+        arrayBuffer: async () => gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
+      };
+    },
+  );
+  assert.ok(buf.ok);
+  assert.ok(apiCalls >= 2);
 });
 
 test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {

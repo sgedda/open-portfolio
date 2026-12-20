@@ -7,6 +7,29 @@ import { fetchEcbFx } from "./fetch-ecb-fx.mjs";
 import { fetchXetraLastPrices } from "./fetch-xetra-delayed.mjs";
 import { buildLiveEstimate } from "./live-estimate.mjs";
 
+function summarizeXetraUpstream(diagnostics) {
+  if (!diagnostics) return "unknown upstream error";
+  const parts = [];
+  if (diagnostics.file_list_error) {
+    parts.push(`file list ${diagnostics.file_list_error}`);
+  } else if (diagnostics.file_list_status != null) {
+    parts.push(`file list HTTP ${diagnostics.file_list_status}`);
+  }
+  const failed = (diagnostics.downloads || []).filter((d) => !d.ok);
+  if (failed.length) {
+    const codes = [
+      ...new Set(
+        failed.flatMap((d) => (d.hops || []).map((h) => h.status).filter(Boolean)),
+      ),
+    ];
+    parts.push(`${failed.length} gzip download(s) failed (HTTP ${codes.join(", ") || "—"})`);
+  }
+  if (diagnostics.daily_skipped_reason) {
+    parts.push(diagnostics.daily_skipped_reason);
+  }
+  return parts.length ? parts.join("; ") : "deutsche-boerse upstream error";
+}
+
 /**
  * @param {object} inputs
  * @param {typeof fetch} fetchImpl
@@ -25,22 +48,31 @@ export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch, meta = {
   }
   if (inputs.benchmark?.isin) xetraIsins.push(inputs.benchmark.isin);
 
-  const xetra = await fetchXetraLastPrices(xetraIsins, fetchImpl, meta.counter);
+  const xetraResult = await fetchXetraLastPrices(xetraIsins, fetchImpl, meta.counter);
+  const xetra = xetraResult.prices;
+  const xetraDiagnostics = xetraResult.diagnostics;
 
   /** @type {Map<string, any>} */
   const liveByIsin = new Map();
   for (const [isin, q] of xetra) liveByIsin.set(isin, { ...q, source: "db_xetra" });
 
   const estimate = buildLiveEstimate(inputs, liveByIsin, fx);
-  if (estimate.included_count === 0) {
-    return unavailablePayload(
-      fetchedAt,
-      "No qualifying Xetra delayed trades in the latest files.",
-    );
-  }
-
   const subrequest_count =
     meta.counter?.getCount?.() != null ? meta.counter.getCount() : undefined;
+
+  if (estimate.included_count === 0) {
+    const upstreamSummary = summarizeXetraUpstream(xetraDiagnostics);
+    const sourceFailed =
+      xetraResult.upstreamFailed ||
+      (xetraDiagnostics?.gzip_downloads > 0 && xetraDiagnostics?.successful_decompresses === 0);
+    const reason = sourceFailed
+      ? `Deutsche Börse delayed feed failed (${upstreamSummary}).`
+      : "No qualifying Xetra delayed trades in the latest files.";
+    return unavailablePayload(fetchedAt, reason, {
+      subrequest_count,
+      xetra_diagnostics: xetraDiagnostics,
+    });
+  }
 
   return {
     status: estimate.partial_coverage ? "partial" : "ok",
@@ -78,12 +110,13 @@ export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch, meta = {
   };
 }
 
-function unavailablePayload(fetchedAt, reason) {
+function unavailablePayload(fetchedAt, reason, extra = {}) {
   return {
     status: "unavailable",
     fetched_at: fetchedAt,
     reason,
     label: "Live prices unavailable",
     no_redistribution_notice: NO_REDISTRIBUTION_NOTICE,
+    ...extra,
   };
 }

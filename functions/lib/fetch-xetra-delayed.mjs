@@ -4,16 +4,22 @@ import {
   WORKER_SUBREQUEST_LIMIT,
 } from "./constants.mjs";
 import { decompressGzipBuffer } from "./gzip-multimember.mjs";
+import { fetchDbGzipFile, sleep } from "./fetch-db-gzip.mjs";
 
-/** Each gzip minute download is API 301 + signed storage URL (two Worker subrequests). */
+/** Cloudflare follows redirects; budget two subrequests per gzip file when applicable. */
 const SUBREQUESTS_PER_GZIP_FILE = 2;
-/** Hard cap so a bad minute file cannot scan the whole late session past Worker limits. */
-const MAX_GZIP_DOWNLOADS = 20;
+const MAX_GZIP_DOWNLOADS = 18;
+/** Daily gz is ~17MB — only attempt when minutes failed and buffer size is acceptable. */
+const MAX_DAILY_BYTES = 12 * 1024 * 1024;
+/** Pause between minute downloads on Workers to reduce upstream 429 rate limits. */
+async function interFileDelay() {
+  if (typeof caches === "undefined") return;
+  await sleep(200);
+}
 
 /** Xetra cash session (UTC, winter approximation used for minute filenames). */
 const SESSION_OPEN_UTC_MIN = 7 * 60;
 const SESSION_CLOSE_UTC_MIN = 16 * 60 + 35;
-/** Prefer the last hour of the session — closing prints cluster here (~16:19–16:36). */
 const SESSION_SCAN_FROM_UTC_MIN = 16 * 60;
 
 /**
@@ -79,35 +85,105 @@ function missingIsins(want, out, sessionDate) {
   return miss;
 }
 
-/**
- * @param {typeof fetch} fetchImpl
- * @param {() => number} subrequestsUsed
- */
 function remainingBudget(subrequestsUsed) {
   return Math.max(0, WORKER_SUBREQUEST_LIMIT - subrequestsUsed());
 }
 
 /**
- * Latest trade price per ISIN from Xetra delayed post-trade minute files (session close → open).
- * Avoids the large multi-member daily file unless minute coverage is insufficient.
+ * @typedef {{ file: string, hops: import('./fetch-db-gzip.mjs').HopStatus[], ok: boolean, bytes?: number, decompress_ok?: boolean, trades_matched?: number, error?: string }} DownloadDiag
+ */
+
+/**
+ * @param {string} name
+ * @param {Set<string>} want
+ * @param {Map<string, object>} out
+ * @param {string} sessionDate
+ * @param {typeof fetch} fetchImpl
+ * @param {object} counter
+ * @param {DownloadDiag[]} downloadLog
+ * @returns {Promise<boolean>} true if decompression yielded any new trades for session
+ */
+async function ingestGzipFile(name, want, out, sessionDate, fetchImpl, counter, downloadLog) {
+  const before = missingIsins(want, out, sessionDate).length;
+  const dl = await fetchDbGzipFile(name, DB_DOWNLOAD, fetchImpl, counter);
+  /** @type {DownloadDiag} */
+  const entry = {
+    file: name,
+    hops: dl.hops,
+    ok: dl.ok,
+    error: dl.error,
+  };
+  downloadLog.push(entry);
+
+  if (!dl.ok || !dl.buffer) return false;
+
+  entry.bytes = dl.buffer.byteLength;
+  const text = await decompressGzipBuffer(dl.buffer);
+  entry.decompress_ok = Boolean(text);
+  if (!text) return false;
+
+  const sizeBefore = out.size;
+  ingestXetraNdjson(text, want, out);
+  entry.trades_matched = out.size - sizeBefore;
+  const after = missingIsins(want, out, sessionDate).length;
+  return after < before || entry.trades_matched > 0;
+}
+
+/**
  * @param {string[]} isins
  * @param {typeof fetch} fetchImpl
- * @param {{ getCount?: () => number }} [counter]
+ * @param {{ getCount?: () => number, noteSubrequest?: () => void }} [counter]
+ * @returns {Promise<{ prices: Map<string, object>, diagnostics: object, upstreamFailed: boolean }>}
  */
 export async function fetchXetraLastPrices(isins, fetchImpl = fetch, counter = null) {
   const want = new Set(isins.filter(Boolean));
+  /** @type {Map<string, object>} */
   const out = new Map();
-  if (want.size === 0) return out;
+  /** @type {DownloadDiag[]} */
+  const downloads = [];
 
   const used = () => counter?.getCount?.() ?? 0;
 
-  if (remainingBudget(used) < 2) return out;
+  const diagnostics = {
+    file_list_status: null,
+    file_list_error: null,
+    session_date: null,
+    downloads,
+    gzip_downloads: 0,
+    successful_decompresses: 0,
+    daily_attempted: false,
+    daily_skipped_reason: null,
+  };
 
-  const listRes = await fetchImpl(DB_XETRA_API);
-  if (!listRes.ok) return out;
+  if (want.size === 0) {
+    return { prices: out, diagnostics, upstreamFailed: false };
+  }
+
+  if (remainingBudget(used) < 2) {
+    diagnostics.file_list_error = "subrequest_budget_exhausted_before_list";
+    return { prices: out, diagnostics, upstreamFailed: true };
+  }
+
+  let listRes;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) await sleep(RETRY_DELAY_MS);
+    listRes = await fetchImpl(DB_XETRA_API);
+    diagnostics.file_list_status = listRes.status;
+    if (listRes.ok) break;
+    if (![429, 502, 503, 504].includes(listRes.status)) break;
+  }
+
+  if (!listRes?.ok) {
+    diagnostics.file_list_error = `file_list_http_${listRes?.status ?? "unknown"}`;
+    return { prices: out, diagnostics, upstreamFailed: true };
+  }
+
   const list = await listRes.json();
   const files = list.CurrentFiles || list.currentFiles || [];
-  if (!files.length) return out;
+  if (!files.length) {
+    diagnostics.file_list_error = "file_list_empty";
+    return { prices: out, diagnostics, upstreamFailed: true };
+  }
 
   const daily = files.filter((f) => f.includes("-daily-"));
   const sessionDate =
@@ -115,41 +191,91 @@ export async function fetchXetraLastPrices(isins, fetchImpl = fetch, counter = n
     parseMinuteFileMeta(files.find((f) => !f.includes("-daily-")) || "")?.sessionDate ||
     null;
 
-  if (!sessionDate) return out;
+  diagnostics.session_date = sessionDate;
+  if (!sessionDate) {
+    diagnostics.file_list_error = "session_date_unknown";
+    return { prices: out, diagnostics, upstreamFailed: true };
+  }
 
-  let minuteNames = files
+  const minuteNames = files
     .filter((f) => !f.includes("-daily-"))
     .map((name) => ({ name, meta: parseMinuteFileMeta(name) }))
     .filter((x) => x.meta && x.meta.sessionDate === sessionDate && isXetraTradingMinute(x.meta))
-    .sort((a, b) => b.meta.minuteOfDayUtc - a.meta.minuteOfDayUtc);
+    .sort((a, b) => b.meta.minuteOfDayUtc - a.meta.minuteOfDayUtc)
+    .map((x) => x.name);
 
   let gzipDownloads = 0;
 
-  async function scanMinuteWindow(scanFromUtcMin) {
-    const names = minuteNames
-      .filter((x) => x.meta.minuteOfDayUtc >= scanFromUtcMin)
-      .map((x) => x.name);
+  async function scanMinutes(scanFromUtcMin) {
+    const names = minuteNames.filter((name) => {
+      const meta = parseMinuteFileMeta(name);
+      return meta && meta.minuteOfDayUtc >= scanFromUtcMin;
+    });
     for (const name of names) {
       if (missingIsins(want, out, sessionDate).length === 0) break;
       if (gzipDownloads >= MAX_GZIP_DOWNLOADS) break;
       if (remainingBudget(used) < SUBREQUESTS_PER_GZIP_FILE) break;
-      await loadGzipFile(name, want, out, fetchImpl, counter);
+      const ok = await ingestGzipFile(name, want, out, sessionDate, fetchImpl, counter, downloads);
       gzipDownloads += 1;
+      diagnostics.gzip_downloads = gzipDownloads;
+      if (ok) diagnostics.successful_decompresses += 1;
+      await interFileDelay();
     }
   }
 
-  await scanMinuteWindow(SESSION_SCAN_FROM_UTC_MIN);
+  await scanMinutes(SESSION_SCAN_FROM_UTC_MIN);
 
-  return out;
+  const stillMissing = missingIsins(want, out, sessionDate).length > 0;
+  const anyDecompress = diagnostics.successful_decompresses > 0;
+
+  if (
+    stillMissing &&
+    daily[0] &&
+    !anyDecompress &&
+    remainingBudget(used) >= SUBREQUESTS_PER_GZIP_FILE
+  ) {
+    diagnostics.daily_attempted = true;
+    const dl = await fetchDbGzipFile(daily[0], DB_DOWNLOAD, fetchImpl, counter);
+    const dailyEntry = {
+      file: daily[0],
+      hops: dl.hops,
+      ok: dl.ok,
+      error: dl.error,
+    };
+    downloads.push(dailyEntry);
+    diagnostics.gzip_downloads += 1;
+
+    if (dl.ok && dl.buffer) {
+      dailyEntry.bytes = dl.buffer.byteLength;
+      if (dl.buffer.byteLength > MAX_DAILY_BYTES) {
+        diagnostics.daily_skipped_reason = "daily_file_too_large_for_worker";
+        dailyEntry.error = "daily_too_large";
+      } else {
+        const text = await decompressGzipBuffer(dl.buffer);
+        dailyEntry.decompress_ok = Boolean(text);
+        if (text) {
+          ingestXetraNdjson(text, want, out);
+          diagnostics.successful_decompresses += 1;
+        }
+      }
+    }
+  }
+
+  const upstreamFailed =
+    diagnostics.file_list_error != null ||
+    (out.size === 0 && downloads.length > 0 && downloads.every((d) => !d.ok));
+
+  return {
+    prices: out,
+    diagnostics,
+    upstreamFailed,
+  };
 }
 
-async function loadGzipFile(name, want, out, fetchImpl, counter) {
-  const dl = await fetchImpl(`${DB_DOWNLOAD}${encodeURIComponent(name)}`);
-  counter?.noteSubrequest?.();
-  if (!dl.ok) return;
-  const buf = await dl.arrayBuffer();
-  const text = await decompressGzipBuffer(buf);
-  if (text) ingestXetraNdjson(text, want, out);
+/** Backwards-compat helper for tests expecting a Map only. */
+export async function fetchXetraLastPricesMap(isins, fetchImpl, counter) {
+  const { prices } = await fetchXetraLastPrices(isins, fetchImpl, counter);
+  return prices;
 }
 
 /** @returns {number} upper bound of fetch calls for a full close-to-open minute scan at budget */
