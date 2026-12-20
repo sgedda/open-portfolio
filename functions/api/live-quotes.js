@@ -1,6 +1,6 @@
 import { CACHE_TTL_SECONDS } from "../lib/constants.mjs";
 import { buildLiveQuotesPayload } from "../lib/build-response.mjs";
-import bundledInputs from "../data/live_quote_inputs.json";
+import bundledInputs from "../data/live_quote_inputs.bundled.mjs";
 
 /** @type {Record<string, { body: string, expires: number }>} */
 const memoryCache = {};
