@@ -131,21 +131,6 @@ export async function fetchXetraLastPrices(isins, fetchImpl = fetch, counter = n
 
   await scanMinuteWindow(SESSION_SCAN_FROM_UTC_MIN);
 
-  if (
-    missingIsins(want, out, sessionDate).length > 0 &&
-    remainingBudget(used) >= 1
-  ) {
-    await scanMinuteWindow(SESSION_OPEN_UTC_MIN);
-  }
-
-  if (
-    missingIsins(want, out, sessionDate).length > 0 &&
-    daily[0] &&
-    remainingBudget(used) >= 1
-  ) {
-    await loadGzipFile(daily[0], want, out, fetchImpl);
-  }
-
   return out;
 }
 

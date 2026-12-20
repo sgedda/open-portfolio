@@ -50,6 +50,7 @@ export async function onRequestGet(context) {
     const assetFetch = context.env?.ASSETS?.fetch;
     let res;
     if (assetFetch) {
+      counter.noteSubrequest();
       res = await assetFetch(inputsRequest);
     }
     const resJsonOk = (r) =>

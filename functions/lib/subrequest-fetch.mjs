@@ -10,6 +10,9 @@ export function createSubrequestCounter(fetchImpl = fetch) {
     return fetchImpl(input, init);
   };
   wrapped.getCount = () => count;
+  wrapped.noteSubrequest = () => {
+    count += 1;
+  };
   wrapped.reset = () => {
     count = 0;
   };
