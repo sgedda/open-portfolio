@@ -145,7 +145,13 @@ def compute_buy_list(
         planned_sek = round(nav * planned_pct_nav_capped / 100.0, 0)
 
         due_since, first_cross = portfolio_drop_due_since(
-            cfg, iid, tranche, cross_dates, price_as_of=price_as_of
+            cfg,
+            iid,
+            tranche,
+            vol_row,
+            cross_dates,
+            price_as_of=price_as_of,
+            trend_variant_b=trend_b,
         )
         ledger_gap_note = None
         if status_key == "ready" and (iid, tranche) not in ledger:

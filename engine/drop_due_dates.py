@@ -94,17 +94,45 @@ def portfolio_drop_due_since(
     cfg,
     instrument_id: str,
     tranche: str,
+    vol_row: dict,
     cross_dates: dict[str, dict[str, str | None]],
     *,
     price_as_of: str,
+    trend_variant_b: bool = True,
 ) -> tuple[str, str | None]:
-    """First date this portfolio owed the drop buy (never before launch). Returns (due_since, first_cross_if_earlier)."""
+    """First close on or after launch when tranche trigger was met (ledger R-DROP not required)."""
     from valuation_brake_util import portfolio_launch_date
 
     launch = portfolio_launch_date(cfg)
-    first_cross = (cross_dates.get(instrument_id) or {}).get(tranche)
-    if first_cross and first_cross < launch:
-        return launch, first_cross
-    if first_cross:
-        return first_cross, None
-    return (price_as_of or launch), None
+    launch_d = dt.date.fromisoformat(launch)
+    pinned_first = (cross_dates.get(instrument_id) or {}).get(tranche)
+    first_cross_note = pinned_first if pinned_first and pinned_first < launch else None
+
+    sym = vol_row.get("symbol")
+    if not sym:
+        return (price_as_of or launch), first_cross_note
+    prices = _read_prices(cfg, sym)
+    if len(prices) < 253:
+        return (price_as_of or launch), first_cross_note
+
+    levels = vol_row.get("trigger_levels") or {}
+    t = float(vol_row["trigger"])
+    mult = {"T1": 1.0, "T2": 1.5, "T3": 2.0}.get(tranche, 1.0)
+    lvl = float(levels.get(tranche, mult * t))
+
+    for i in range(252, len(prices)):
+        d, c = prices[i]
+        if d < launch_d:
+            continue
+        window = prices[i - 251 : i + 1]
+        high = max(p for _, p in window)
+        dd = 1.0 - c / high if high > 0 else 0.0
+        if dd < lvl:
+            continue
+        if tranche != "T1" and trend_variant_b:
+            closes = [p for _, p in window[-200:]]
+            if len(closes) < 200 or c <= sum(closes) / len(closes):
+                continue
+        return d.isoformat(), first_cross_note
+
+    return (price_as_of or launch), first_cross_note
