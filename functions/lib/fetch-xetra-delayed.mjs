@@ -7,6 +7,8 @@ import { decompressGzipBuffer } from "./gzip-multimember.mjs";
 
 /** Each gzip minute download is API 301 + signed storage URL (two Worker subrequests). */
 const SUBREQUESTS_PER_GZIP_FILE = 2;
+/** Hard cap so a bad minute file cannot scan the whole late session past Worker limits. */
+const MAX_GZIP_DOWNLOADS = 20;
 
 /** Xetra cash session (UTC, winter approximation used for minute filenames). */
 const SESSION_OPEN_UTC_MIN = 7 * 60;
@@ -121,14 +123,18 @@ export async function fetchXetraLastPrices(isins, fetchImpl = fetch, counter = n
     .filter((x) => x.meta && x.meta.sessionDate === sessionDate && isXetraTradingMinute(x.meta))
     .sort((a, b) => b.meta.minuteOfDayUtc - a.meta.minuteOfDayUtc);
 
+  let gzipDownloads = 0;
+
   async function scanMinuteWindow(scanFromUtcMin) {
     const names = minuteNames
       .filter((x) => x.meta.minuteOfDayUtc >= scanFromUtcMin)
       .map((x) => x.name);
     for (const name of names) {
       if (missingIsins(want, out, sessionDate).length === 0) break;
+      if (gzipDownloads >= MAX_GZIP_DOWNLOADS) break;
       if (remainingBudget(used) < SUBREQUESTS_PER_GZIP_FILE) break;
       await loadGzipFile(name, want, out, fetchImpl, counter);
+      gzipDownloads += 1;
     }
   }
 
