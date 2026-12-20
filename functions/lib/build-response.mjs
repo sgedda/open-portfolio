@@ -60,6 +60,19 @@ export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch, meta = {
   const subrequest_count =
     meta.counter?.getCount?.() != null ? meta.counter.getCount() : undefined;
 
+  const missingDelayed = (estimate.excluded || []).filter(
+    (e) => e.reason !== "no_permitted_delayed_source",
+  );
+  if (missingDelayed.length > 0) {
+    const ids = missingDelayed.map((e) => e.instrument_id).join(", ");
+    const upstreamSummary = summarizeXetraUpstream(xetraDiagnostics);
+    return unavailablePayload(
+      fetchedAt,
+      `Deutsche Börse delayed feed incomplete (${ids} missing; ${upstreamSummary}).`,
+      { subrequest_count, xetra_diagnostics: xetraDiagnostics },
+    );
+  }
+
   if (estimate.included_count === 0) {
     const upstreamSummary = summarizeXetraUpstream(xetraDiagnostics);
     const sourceFailed =
@@ -74,8 +87,12 @@ export async function buildLiveQuotesPayload(inputs, fetchImpl = fetch, meta = {
     });
   }
 
+  const onlyBtcwExcluded =
+    !estimate.excluded?.length ||
+    estimate.excluded.every((e) => e.reason === "no_permitted_delayed_source");
+
   return {
-    status: estimate.partial_coverage ? "partial" : "ok",
+    status: onlyBtcwExcluded && estimate.partial_coverage ? "partial" : "ok",
     fetched_at: fetchedAt,
     ...(subrequest_count != null ? { subrequest_count } : {}),
     delay_minutes: DELAY_MINUTES,

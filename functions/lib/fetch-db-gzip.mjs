@@ -1,5 +1,5 @@
 const RETRYABLE = new Set([429, 502, 503, 504]);
-const MAX_ATTEMPTS = 3;
+const MAX_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 1100;
 
 /** @typedef {{ hop: string, status: number, redirect_followed?: boolean }} HopStatus */
@@ -12,8 +12,9 @@ export function sleep(ms) {
 }
 
 /**
- * Download one Deutsche Börse gzip via download API (301 + short-lived signed storage URL).
- * Follows redirect immediately; retries on 429/503. Never logs signed URLs.
+ * Download one Deutsche Börse gzip via download API (301 → signed storage URL).
+ * Uses automatic redirect follow so the runtime requests the signed URL unchanged.
+ * Retries on 429/503 and on HTTP 400 (often expired signed URL). Never logs URLs.
  * @param {string} fileName e.g. DETR-posttrade-daily-2026-12-18.json.gz
  * @param {string} downloadBase
  * @param {typeof fetch} fetchImpl
@@ -28,39 +29,20 @@ export async function fetchDbGzipFile(fileName, downloadBase, fetchImpl, counter
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     if (attempt > 0) await sleep(RETRY_DELAY_MS);
 
-    const hop1 = await fetchImpl(apiUrl, { redirect: "manual" });
-    hops.push({ hop: "download_api", status: hop1.status });
+    const res = await fetchImpl(apiUrl, { redirect: "follow" });
+    const redirectFollowed = Boolean(res.redirected);
+    hops.push({ hop: "download", status: res.status, redirect_followed: redirectFollowed });
+    if (redirectFollowed) counter?.noteSubrequest?.();
 
-    if (RETRYABLE.has(hop1.status)) continue;
+    if (RETRYABLE.has(res.status)) continue;
+    if (res.status === 400 && attempt < MAX_ATTEMPTS - 1) continue;
 
-    if (hop1.status >= 300 && hop1.status < 400) {
-      const loc = hop1.headers.get("Location");
-      if (!loc) {
-        return { ok: false, hops, error: "download_redirect_missing_location" };
-      }
-      const hop2 = await fetchImpl(loc, { redirect: "follow" });
-      hops.push({ hop: "storage", status: hop2.status, redirect_followed: true });
-      if (RETRYABLE.has(hop2.status)) continue;
-      if (!hop2.ok) {
-        return { ok: false, hops, error: `storage_http_${hop2.status}` };
-      }
-      const buffer = await hop2.arrayBuffer();
-      return { ok: true, buffer, hops };
+    if (!res.ok) {
+      return { ok: false, hops, error: `download_http_${res.status}` };
     }
-
-    if (!hop1.ok) {
-      return { ok: false, hops, error: `download_api_http_${hop1.status}` };
-    }
-    const buffer = await hop1.arrayBuffer();
+    const buffer = await res.arrayBuffer();
     return { ok: true, buffer, hops };
   }
 
   return { ok: false, hops, error: "download_retries_exhausted" };
-}
-
-/**
- * @param {HopStatus[]} hops
- */
-export function hopsHadRetryableFailure(hops) {
-  return hops.some((h) => RETRYABLE.has(h.status));
 }

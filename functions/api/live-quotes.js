@@ -3,6 +3,7 @@ import {
   LIVE_QUOTES_CACHE_VERSION,
 } from "../lib/constants.mjs";
 import { buildLiveQuotesPayload } from "../lib/build-response.mjs";
+import { liveQuotesPayloadIsComplete } from "../lib/live-quotes-validate.mjs";
 import { createSubrequestCounter } from "../lib/subrequest-fetch.mjs";
 import bundledInputs from "../data/live_quote_inputs.bundled.mjs";
 
@@ -72,18 +73,19 @@ export async function onRequestGet(context) {
 
   try {
     const payload = await buildLiveQuotesPayload(inputs, counter, { counter });
-    if (payload.status === "unavailable" || !(payload.estimate?.included_count > 0)) {
-      return json(
+    if (payload.status === "unavailable" || !liveQuotesPayloadIsComplete(payload)) {
+      const out =
         payload.status === "unavailable"
           ? payload
           : {
               ...payload,
               status: "unavailable",
-              reason: "No qualifying Xetra delayed trades in the latest files.",
+              reason:
+                payload.reason ||
+                "Live delayed prices incomplete for permitted Xetra holdings.",
               label: "Live prices unavailable",
-            },
-        503,
-      );
+            };
+      return json(out, 503);
     }
 
     const body = JSON.stringify(payload);

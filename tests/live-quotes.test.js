@@ -147,7 +147,7 @@ test("buildLiveQuotesPayload unavailable when no delayed trades", async () => {
   };
   const payload = await buildLiveQuotesPayload(SAMPLE_INPUTS, fetchImpl);
   assert.equal(payload.status, "unavailable");
-  assert.match(payload.reason, /Deutsche Börse delayed feed failed/);
+  assert.match(payload.reason, /Deutsche Börse delayed feed/);
 });
 
 test("xetra fetch stops within subrequest budget when ISINs resolve early", async () => {
@@ -176,18 +176,9 @@ test("xetra fetch stops within subrequest budget when ISINs resolve early", asyn
     if (u.includes("download")) {
       downloads += 1;
       return {
-        status: 301,
-        ok: false,
-        headers: {
-          get: (n) =>
-            String(n).toLowerCase() === "location" ? "https://storage.test/minute.gz" : null,
-        },
-      };
-    }
-    if (u.includes("storage.test")) {
-      return {
         ok: true,
         status: 200,
+        redirected: true,
         arrayBuffer: async () => gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
       };
     }
@@ -218,6 +209,10 @@ test("onRequestGet caches only successful payloads under versioned cache key", a
       ASSETS: {
         fetch: async () => ({
           ok: true,
+          headers: {
+            get: (n) =>
+              String(n).toLowerCase() === "content-type" ? "application/json" : null,
+          },
           json: async () => SAMPLE_INPUTS,
         }),
       },
@@ -227,13 +222,21 @@ test("onRequestGet caches only successful payloads under versioned cache key", a
     },
   };
 
-  const minuteNdjson = JSON.stringify({
-    instrumentIdentificationCode: "IE00B5BMR087",
-    price: 700,
-    priceCurrency: "EUR",
-    tradingDateAndTime: "2026-12-18T16:30:00Z",
-  });
-  const gzMinute = zlib.gzipSync(`${minuteNdjson}\n`);
+  const minuteRows = [
+    {
+      instrumentIdentificationCode: "IE00B5BMR087",
+      price: 700,
+      priceCurrency: "EUR",
+      tradingDateAndTime: "2026-12-18T16:30:00Z",
+    },
+    {
+      instrumentIdentificationCode: "IE00B6R52259",
+      price: 108,
+      priceCurrency: "EUR",
+      tradingDateAndTime: "2026-12-18T16:30:00Z",
+    },
+  ];
+  const gzMinute = zlib.gzipSync(`${minuteRows.map((r) => JSON.stringify(r)).join("\n")}\n`);
   globalThis.fetch = async (url) => {
     const u = String(url);
     if (u.includes("eurofxref")) return { ok: true, text: async () => SAMPLE_XML };
@@ -251,6 +254,8 @@ test("onRequestGet caches only successful payloads under versioned cache key", a
     if (u.includes("download")) {
       return {
         ok: true,
+        status: 200,
+        redirected: true,
         arrayBuffer: async () =>
           gzMinute.buffer.slice(gzMinute.byteOffset, gzMinute.byteOffset + gzMinute.byteLength),
       };
@@ -273,24 +278,41 @@ test("fetchDbGzip retries 429 on download API", async () => {
       const u = String(url);
       if (u.includes("download/")) {
         apiCalls += 1;
-        if (apiCalls === 1) return { status: 429, ok: false };
+        if (apiCalls === 1) return { status: 429, ok: false, redirected: false };
         return {
-          status: 301,
-          ok: false,
-          headers: {
-            get: (n) =>
-              String(n).toLowerCase() === "location" ? "https://storage.test/f.gz" : null,
-          },
+          ok: true,
+          status: 200,
+          redirected: true,
+          arrayBuffer: async () => gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
         };
       }
-      return {
-        ok: true,
-        arrayBuffer: async () => gz.buffer.slice(gz.byteOffset, gz.byteOffset + gz.byteLength),
-      };
+      throw new Error(u);
     },
   );
   assert.ok(buf.ok);
   assert.ok(apiCalls >= 2);
+});
+
+test("incomplete xetra coverage returns unavailable not partial nav", async () => {
+  const fetchImpl = async (url) => {
+    const u = String(url);
+    if (u.includes("eurofxref")) return { ok: true, text: async () => SAMPLE_XML };
+    if (u.includes("DETR-posttrade") && !u.includes("download")) {
+      return {
+        ok: true,
+        json: async () => ({
+          CurrentFiles: ["DETR-posttrade-2026-12-18T16_30.json.gz"],
+        }),
+      };
+    }
+    if (u.includes("download")) {
+      return { ok: false, status: 400, redirected: true };
+    }
+    return { ok: false };
+  };
+  const payload = await buildLiveQuotesPayload(SAMPLE_INPUTS, fetchImpl);
+  assert.equal(payload.status, "unavailable");
+  assert.match(payload.reason, /incomplete|failed/i);
 });
 
 test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {
@@ -311,6 +333,10 @@ test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {
       ASSETS: {
         fetch: async (url) => ({
           ok: true,
+          headers: {
+            get: (n) =>
+              String(n).toLowerCase() === "content-type" ? "application/json" : null,
+          },
           json: async () => SAMPLE_INPUTS,
         }),
       },
@@ -320,13 +346,21 @@ test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {
     },
   };
 
-  const minuteNdjson = JSON.stringify({
-    instrumentIdentificationCode: "IE00B5BMR087",
-    price: 700,
-    priceCurrency: "EUR",
-    tradingDateAndTime: "2026-12-18T16:30:00Z",
-  });
-  const gzMinute = zlib.gzipSync(`${minuteNdjson}\n`);
+  const minuteRows = [
+    {
+      instrumentIdentificationCode: "IE00B5BMR087",
+      price: 700,
+      priceCurrency: "EUR",
+      tradingDateAndTime: "2026-12-18T16:30:00Z",
+    },
+    {
+      instrumentIdentificationCode: "IE00B6R52259",
+      price: 108,
+      priceCurrency: "EUR",
+      tradingDateAndTime: "2026-12-18T16:30:00Z",
+    },
+  ];
+  const gzMinute = zlib.gzipSync(`${minuteRows.map((r) => JSON.stringify(r)).join("\n")}\n`);
 
   const upstreamFetch = async (url) => {
     const u = String(url);
@@ -343,7 +377,13 @@ test("onRequestGet loads inputs via env.ASSETS.fetch", async () => {
       };
     }
     if (u.includes("download")) {
-      return { ok: true, arrayBuffer: async () => gzMinute.buffer.slice(gzMinute.byteOffset, gzMinute.byteOffset + gzMinute.byteLength) };
+      return {
+        ok: true,
+        status: 200,
+        redirected: true,
+        arrayBuffer: async () =>
+          gzMinute.buffer.slice(gzMinute.byteOffset, gzMinute.byteOffset + gzMinute.byteLength),
+      };
     }
     throw new Error(`unexpected ${url}`);
   };
