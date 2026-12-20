@@ -168,6 +168,18 @@ def main():
                 print("ERROR:", e, file=sys.stderr)
                 sys.exit(1)
 
+    live_inputs_path = os.path.join(OUT, "snapshot.json")
+    try:
+        from live_quote_inputs_build import write_live_quote_inputs
+
+        write_live_quote_inputs(cfg, OUT, live_inputs_path)
+    except FileNotFoundError as e:
+        if os.environ.get("OP_SKIP_FETCH") == "1" and os.path.isfile(os.path.join(OUT, "live_quote_inputs.json")):
+            print("WARN: live_quote_inputs:", e, file=sys.stderr)
+        else:
+            print("ERROR:", e, file=sys.stderr)
+            sys.exit(1)
+
     print("wrote", OUT, "as_of", as_of)
 
 
